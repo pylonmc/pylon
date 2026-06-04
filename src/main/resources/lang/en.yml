@@ -2650,6 +2650,12 @@ item:
       <arrow> <attr>Power usage:</attr> %power-usage%
       <arrow> <attr>Smelting speed:</attr> %speed%
 
+  redstone_link:
+    name: "Redstone Link"
+    lore: |-
+      <arrow> TBD
+    waila: "Redstone Link | %direction%"
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"
