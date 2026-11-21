@@ -7,6 +7,7 @@ import io.github.pylonmc.pylon.content.components.ItemInputHatch;
 import io.github.pylonmc.pylon.content.components.ItemOutputHatch;
 import io.github.pylonmc.pylon.recipes.KilnRecipe;
 import io.github.pylonmc.pylon.util.PylonUtils;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.*;
@@ -23,7 +24,6 @@ import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.gui.ProgressItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 import net.kyori.adventure.text.Component;
@@ -64,11 +64,33 @@ public class Kiln extends RebarBlock implements
     public static final NamespacedKey FUEL_TICKS_TOTAL_KEY = pylonKey("fuel_ticks_total");
     public static final NamespacedKey FUEL_TICKS_REMAINING_KEY = pylonKey("fuel_ticks_remaining");
 
-    private static final Vector3i ITEM_INPUT_HATCH_1 = new Vector3i(1, 0, 1);
-    private static final Vector3i ITEM_INPUT_HATCH_2 = new Vector3i(1, 1, 1);
-    private static final Vector3i ITEM_OUTPUT_HATCH = new Vector3i(-1, 0, 1);
-    private static final Vector3i FLUID_OUTPUT_HATCH = new Vector3i(-1, 1, 1);
-    private static final Vector3i LIGHT = new Vector3i(0, 1, 1);
+    private static final MultiblockStructure structure = new MultiblockStructure()
+            .setOrigin(0, 0, 1)
+
+            .add(0, 0, 0, Material.MUD_BRICKS)
+
+            .enableSymmetryX()
+            .enableSymmetryZ()
+            .add(1, 0, 1,  Material.MUD_BRICK_WALL)
+            .add(1, 1, 1,  Material.MUD_BRICK_WALL)
+            .add(1, 2, 1,  Material.MUD_BRICK_WALL)
+            .disableSymmetryX()
+            .disableSymmetryZ()
+
+            .add(0, 2, 1,  Material.MUD_BRICKS)
+            .add(0, 2, -1,  Material.MUD_BRICKS)
+            .add(-1, 2, 0,  Material.MUD_BRICKS)
+
+            .add("item_input_1", 1, 0, 0, PylonKeys.ITEM_INPUT_HATCH)
+            .add("item_output", -1, 0, 0, PylonKeys.ITEM_OUTPUT_HATCH)
+            .add(0, 0, 1, Material.MUD_BRICKS)
+
+            .add(0, 1, 1, Material.MUD_BRICKS)
+            .add("item_input_2", 1, 1, 0, PylonKeys.ITEM_INPUT_HATCH)
+            .add(0, 1, -1, PylonKeys.BRONZE_GRATING)
+            .add("fluid_output", -1, 1, 0, PylonKeys.FLUID_OUTPUT_HATCH);
+
+    private static final Vector3i LIGHT_POSITION = new Vector3i(0, 1, 1);
 
     private static final Random RANDOM = new Random();
 
@@ -120,36 +142,8 @@ public class Kiln extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(Material.MUD_BRICKS));
-        components.put(new Vector3i(0, 0, 2), MultiblockComponent.of(Material.MUD_BRICKS));
-        components.put(ITEM_INPUT_HATCH_1, MultiblockComponent.of(PylonKeys.ITEM_INPUT_HATCH));
-        components.put(ITEM_OUTPUT_HATCH, MultiblockComponent.of(PylonKeys.ITEM_OUTPUT_HATCH));
-        components.put(new Vector3i(1, 0, 0), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-        components.put(new Vector3i(-1, 0, 0), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-        components.put(new Vector3i(1, 0, 2), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-        components.put(new Vector3i(-1, 0, 2), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-
-        components.put(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(ITEM_INPUT_HATCH_2, MultiblockComponent.of(PylonKeys.ITEM_INPUT_HATCH));
-        components.put(FLUID_OUTPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        components.put(new Vector3i(0, 1, 2), MultiblockComponent.of(Material.MUD_BRICKS));
-        components.put(new Vector3i(1, 1, 0), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-        components.put(new Vector3i(-1, 1, 0), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-        components.put(new Vector3i(1, 1, 2), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-        components.put(new Vector3i(-1, 1, 2), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-
-        components.put(new Vector3i(0, 2, 0), MultiblockComponent.of(Material.MUD_BRICKS));
-        components.put(new Vector3i(1, 2, 1), MultiblockComponent.of(Material.MUD_BRICKS));
-        components.put(new Vector3i(0, 2, 2), MultiblockComponent.of(Material.MUD_BRICKS));
-        components.put(new Vector3i(1, 2, 0), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-        components.put(new Vector3i(-1, 2, 0), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-        components.put(new Vector3i(1, 2, 2), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-        components.put(new Vector3i(-1, 2, 2), MultiblockComponent.of(Material.MUD_BRICK_WALL));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return structure;
     }
 
     @Override
@@ -207,9 +201,9 @@ public class Kiln extends RebarBlock implements
         tryStartRecipe();
         KilnRecipe recipe = getCurrentRecipe();
         if (recipe != null) {
-            boolean canHoldOutputItem = getMultiblockComponentOrThrow(ItemOutputHatch.class, ITEM_OUTPUT_HATCH)
+            boolean canHoldOutputItem = getMultiblockComponentOrThrow(ItemOutputHatch.class, "item_output")
                     .inventory.canHold(recipe.outputItem());
-            FluidOutputHatch fluidOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, FLUID_OUTPUT_HATCH);
+            FluidOutputHatch fluidOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
             boolean canHoldOutputFluid = recipe.outputFluid() == null
                     || fluidOutputHatch.getFluidType() == null
                     || recipe.outputFluid().equals(fluidOutputHatch.getFluidType()) && fluidOutputHatch.canSetFluid(fluidOutputHatch.getFluidAmount() + recipe.outputFluidAmount());
@@ -246,7 +240,7 @@ public class Kiln extends RebarBlock implements
         }
 
         if (recipe.outputItem() != null) {
-            boolean canHoldOutputItem = getMultiblockComponentOrThrow(ItemOutputHatch.class, ITEM_OUTPUT_HATCH)
+            boolean canHoldOutputItem = getMultiblockComponentOrThrow(ItemOutputHatch.class, "item_output")
                     .inventory.canHold(recipe.outputItem());
             if (!canHoldOutputItem) {
                 return false;
@@ -254,7 +248,7 @@ public class Kiln extends RebarBlock implements
         }
 
         if (recipe.outputFluid() != null && recipe.outputFluidAmount() != null) {
-            FluidOutputHatch fluidOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, FLUID_OUTPUT_HATCH);
+            FluidOutputHatch fluidOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
             boolean canHoldFluidOutput = fluidOutputHatch.getFluidType() == null
                     || fluidOutputHatch.getFluidAmount() < 1.0e-6
                     || fluidOutputHatch.getFluidType().equals(recipe.outputFluid()) && fluidOutputHatch.getFluidSpaceRemaining() > recipe.outputFluidAmount();
@@ -263,8 +257,8 @@ public class Kiln extends RebarBlock implements
             }
         }
 
-        ItemInputHatch itemInputHatch1 = getMultiblockComponentOrThrow(ItemInputHatch.class, ITEM_INPUT_HATCH_1);
-        ItemInputHatch itemInputHatch2 = getMultiblockComponentOrThrow(ItemInputHatch.class, ITEM_INPUT_HATCH_2);
+        ItemInputHatch itemInputHatch1 = getMultiblockComponentOrThrow(ItemInputHatch.class, "item_input_1");
+        ItemInputHatch itemInputHatch2 = getMultiblockComponentOrThrow(ItemInputHatch.class, "item_input_2");
         ItemStack input1 = itemInputHatch1.inventory.getUnsafeItem(0);
         ItemStack input2 = itemInputHatch2.inventory.getUnsafeItem(0);
 
@@ -339,12 +333,12 @@ public class Kiln extends RebarBlock implements
     @Override
     public void onRecipeFinished(@NonNull KilnRecipe recipe) {
         if (recipe.outputFluid() != null && recipe.outputFluidAmount() != null) {
-            FluidOutputHatch fluidOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, FLUID_OUTPUT_HATCH);
+            FluidOutputHatch fluidOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
             fluidOutputHatch.setFluidType(recipe.outputFluid());
             fluidOutputHatch.addFluid(recipe.outputFluidAmount());
         }
         if (recipe.outputItem() != null) {
-            getMultiblockComponentOrThrow(ItemOutputHatch.class, ITEM_OUTPUT_HATCH)
+            getMultiblockComponentOrThrow(ItemOutputHatch.class, "item_output")
                     .inventory.addItem(new MachineUpdateReason(), recipe.outputItem());
         }
         getRecipeProgressItem().setItem(GuiItems.background());
@@ -372,7 +366,7 @@ public class Kiln extends RebarBlock implements
     }
 
     public @NotNull Block getLight() {
-        return getMultiblockBlock(LIGHT);
+        return getMultiblockBlock(LIGHT_POSITION);
     }
 
     @Override
