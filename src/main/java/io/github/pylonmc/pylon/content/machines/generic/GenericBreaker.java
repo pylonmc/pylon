@@ -98,7 +98,7 @@ public abstract class GenericBreaker extends RebarBlock implements
     public void onProcessFinished() {
         Block toDrill = getBlock().getRelative(getFacing());
         ItemStack tool = toolInventory.getItem(0);
-        List<ItemStack> drops = toDrill.getDrops().stream().toList();
+        List<ItemStack> drops = toDrill.getDrops(tool).stream().toList();
         if (tool == null
                 || !PylonUtils.shouldBreakBlockUsingTool(toDrill, tool)
                 || !outputInventory.canHold(drops)
