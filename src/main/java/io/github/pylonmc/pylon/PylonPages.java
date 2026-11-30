@@ -16,6 +16,11 @@ public class PylonPages {
     public static final SimpleStaticGuidePage RESOURCES_MAGIC = new SimpleStaticGuidePage(pylonKey("resources_magic"));
     public static final SimpleStaticGuidePage RESOURCES_MISCELLANEOUS = new SimpleStaticGuidePage(pylonKey("resources_miscellaneous"));
     public static final SimpleStaticGuidePage RESOURCES = new SimpleStaticGuidePage(pylonKey("resources"));
+    public static final SimpleStaticGuidePage SIMPLE_COMPONENTS = new SimpleStaticGuidePage(pylonKey("simple_components"));
+    public static final SimpleStaticGuidePage MECHANICAL_COMPONENTS = new SimpleStaticGuidePage(pylonKey("mechanical_components"));
+    public static final SimpleStaticGuidePage MAGIC_COMPONENTS = new SimpleStaticGuidePage(pylonKey("magic_components"));
+    public static final SimpleStaticGuidePage CONSTRUCTION_COMPONENTS = new SimpleStaticGuidePage(pylonKey("construction_components"));
+    public static final SimpleStaticGuidePage HATCHES = new SimpleStaticGuidePage(pylonKey("hatches"));
     public static final SimpleStaticGuidePage COMPONENTS = new SimpleStaticGuidePage(pylonKey("components"));
     public static final SimpleStaticGuidePage TOOLS = new SimpleStaticGuidePage(pylonKey("tools"));
     public static final SimpleStaticGuidePage COMBAT = new SimpleStaticGuidePage(pylonKey("combat"));
@@ -60,6 +65,11 @@ public class PylonPages {
         RESOURCES.addPage(PylonItems.UNFIRED_REFRACTORY_BRICK, RESOURCES_MISCELLANEOUS);
         RebarGuide.getRootPage().addPage(PylonItems.COPPER_DUST, RESOURCES);
 
+        COMPONENTS.addPage(PylonItems.IRON_SHEET, SIMPLE_COMPONENTS);
+        COMPONENTS.addPage(PylonItems.ELECTRIC_GRINDSTONE, MECHANICAL_COMPONENTS);
+        COMPONENTS.addPage(PylonItems.PORTABILITY_CATALYST, MAGIC_COMPONENTS);
+        COMPONENTS.addPage(PylonItems.BRONZE_FOUNDATION, CONSTRUCTION_COMPONENTS);
+        COMPONENTS.addPage(PylonItems.FLUID_INPUT_HATCH, HATCHES);
         RebarGuide.getRootPage().addPage(PylonItems.BRONZE_DRILL_BIT, COMPONENTS);
 
         RebarGuide.getRootPage().addPage(PylonItems.BRONZE_PICKAXE, TOOLS);

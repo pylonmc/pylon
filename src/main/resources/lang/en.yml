@@ -2264,20 +2264,20 @@ item:
   experience_fountain_spout:
     name: "Experience Fountain Spout"
 
-  liquid_xp_bottle:
-    name: "Liquid XP Bottle"
+  liquid_xp_bottle_1:
+    name: "Liquid XP Bottle I"
     lore: |-
       <arrow> Throw using <insn>right click</insn> to release stored XP
       <arrow> <attr>Stored XP:</attr> %experience-amount%
 
-  liquid_xp_bottle_super:
-    name: "Super Liquid XP Bottle"
+  liquid_xp_bottle_2:
+    name: "Liquid XP Bottle II"
     lore: |-
       <arrow> Throw using <insn>right click</insn> to release stored XP
       <arrow> <attr>Stored XP:</attr> %experience-amount%
 
-  liquid_xp_bottle_ultra:
-    name: "Ultra Liquid XP Bottle"
+  liquid_xp_bottle_3:
+    name: "Liquid XP Bottle III"
     lore: |-
       <arrow> Throw using <insn>right click</insn> to release stored XP
       <arrow> <attr>Stored XP:</attr> %experience-amount%
@@ -2285,7 +2285,7 @@ item:
   hydraulic_experience_bottler:
     name: "Hydraulic Experience Bottler"
     lore: |-
-      <arrow> Bottles <#1dc420>Liquid XP</#1dc420> into <item:pylon:liquid_xp_bottle/>s from empty glass bottles
+      <arrow> Bottles <#1dc420>Liquid XP</#1dc420> into <item:pylon:liquid_xp_bottle_1/>s from empty glass bottles
       <arrow> <attr>Seconds per bottle:</attr> %time-per-bottle%
       <arrow> <attr>Hydraulic fluid usage:</attr> %fluid-input-consumption%
       
@@ -2298,7 +2298,7 @@ item:
   diesel_experience_bottler:
     name: "Diesel Experience Bottler"
     lore: |-
-      <arrow> Bottles <#1dc420>Liquid XP</#1dc420> into <item:pylon:liquid_xp_bottle/>s from empty glass bottles
+      <arrow> Bottles <#1dc420>Liquid XP</#1dc420> into <item:pylon:liquid_xp_bottle_1/>s from empty glass bottles
       <arrow> <attr>Seconds per bottle:</attr> %time-per-bottle%
       <arrow> <attr>Diesel usage:</attr> %fluid-input-consumption%
 
@@ -2784,6 +2784,11 @@ guide:
     resources_magic: "<white>Magic"
     resources_miscellaneous: "<white>Miscellaneous"
     resources: "<white>Resources"
+    simple_components: "<white>Simple Components"
+    mechanical_components: "<white>Mechanical Components"
+    magic_components: "<white>Magic Components"
+    construction_components: "<white>Construction Components"
+    hatches: "<white>Hatches"
     components: "<white>Components"
     tools: "<white>Tools"
     combat: "<white>Combat"
@@ -2806,7 +2811,7 @@ guide:
     hydraulics: "<white>Hydraulics"
     petrochemicals_oil_extraction: "<white>Oil Extraction"
     petrochemicals_oil_refining: "<white>Oil Refining"
-    petrochemicals: "<white<Petrochemicals"
+    petrochemicals: "<white>Petrochemicals"
     diesel_machines: "<white>Diesel Machines"
     electricity_electric_utilities: "<white>Electric Utilities"
     electricity_electric_generators: "<white>Electric Generators"

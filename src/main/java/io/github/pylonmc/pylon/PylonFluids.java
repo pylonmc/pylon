@@ -50,15 +50,6 @@ public final class PylonFluids {
         IngredientCalculator.addBaseIngredient(POWDER_SNOW);
     }
 
-    public static final RebarFluid STEAM = new RebarFluid(
-            pylonKey("steam"),
-            TextColor.fromHexString("#ffffff"),
-            Material.WHITE_STAINED_GLASS
-    ).addTag(FluidTemperature.HOT).addTag(new GasTag());
-    static {
-        STEAM.register();
-    }
-
     public static final RebarFluid PLANT_OIL = new RebarFluid(
             pylonKey("plant_oil"),
             TextColor.fromHexString("#c4b352"),
@@ -94,6 +85,15 @@ public final class PylonFluids {
     ).addTag(FluidTemperature.NORMAL);
     static {
         REFLECTOR_FLUID.register();
+    }
+
+    public static final RebarFluid LIQUID_XP = new RebarFluid(
+            pylonKey("liquid_xp"),
+            TextColor.fromHexString("#1dc420"),
+            Material.LIME_CONCRETE
+    ).addTag(FluidTemperature.NORMAL);
+    static {
+        LIQUID_XP.register();
     }
 
     public static final RebarFluid SUGARCANE = new RebarFluid(
@@ -296,13 +296,13 @@ public final class PylonFluids {
         SPONGE_IRON_SLURRY.register();
     }
 
-    public static final RebarFluid LIQUID_XP = new RebarFluid(
-            pylonKey("liquid_xp"),
-            TextColor.fromHexString("#1dc420"),
-            Material.LIME_CONCRETE
-    ).addTag(FluidTemperature.NORMAL);
+    public static final RebarFluid STEAM = new RebarFluid(
+            pylonKey("steam"),
+            TextColor.fromHexString("#ffffff"),
+            Material.WHITE_STAINED_GLASS
+    ).addTag(FluidTemperature.HOT).addTag(new GasTag());
     static {
-        LIQUID_XP.register();
+        STEAM.register();
     }
 
     public static final RebarFluid VERY_HOT_EXHAUST = new RebarFluid(
