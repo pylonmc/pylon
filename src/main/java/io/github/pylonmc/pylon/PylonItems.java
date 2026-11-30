@@ -3967,6 +3967,8 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, HEAT_EXCHANGER, PylonKeys.HEAT_EXCHANGER);
         PylonPages.ELECTRICITY_PRODUCTION.addItem(HEAT_EXCHANGER);
+        RebarGuide.getOrCreateInfoPage(PylonKeys.HEAT_EXCHANGER)
+                .addButton(new MachineRecipesButton(HeatExchangerRecipe.RECIPE_TYPE));
     }
 
     public static final ItemStack ELECTRIC_GRINDSTONE = ItemStackBuilder.rebar(Material.SMOOTH_STONE, PylonKeys.ELECTRIC_GRINDSTONE)
