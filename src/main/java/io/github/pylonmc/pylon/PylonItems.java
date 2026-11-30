@@ -2644,6 +2644,13 @@ public final class PylonItems {
         PylonPages.FLUID_PIPES_AND_TANKS.addItem(FLUID_PIPE_STEEL);
     }
 
+    public static final ItemStack FLUID_PIPE_HIGH_VOLUME = ItemStackBuilder.rebar(Material.WHITE_CONCRETE, PylonKeys.FLUID_PIPE_HIGH_VOLUME)
+            .build();
+    static {
+        RebarItem.register(RestrictedFluidsPipe.class, FLUID_PIPE_HIGH_VOLUME, PylonKeys.FLUID_PIPE_HIGH_VOLUME);
+        PylonPages.FLUID_PIPES_AND_TANKS.addItem(FLUID_PIPE_HIGH_VOLUME);
+    }
+
     public static final ItemStack PORTABLE_FLUID_TANK_WOOD
             = ItemStackBuilder.rebar(Material.BROWN_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_WOOD)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))

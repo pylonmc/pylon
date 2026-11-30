@@ -585,6 +585,18 @@ pylon:fluid_pipe_steel:
     pylon:fluid_pipe_steel: 8
   category: building
 
+pylon:fluid_pipe_high_volume:
+  pattern:
+    - "CSC"
+    - "S S"
+    - "CSC"
+  key:
+    C: "#minecraft:wool_carpets"
+    S: pylon:steel_sheet
+  result:
+    pylon:fluid_pipe_high_volume: 4
+  category: building
+
 pylon:portable_fluid_tank_wood:
   pattern:
     - "CGC"

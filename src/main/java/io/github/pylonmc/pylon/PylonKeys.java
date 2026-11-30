@@ -194,6 +194,7 @@ public class PylonKeys {
     public static final NamespacedKey FLUID_PIPE_OBSIDIAN = pylonKey("fluid_pipe_obsidian");
     public static final NamespacedKey FLUID_PIPE_IGNEOUS_COMPOSITE = pylonKey("fluid_pipe_igneous_composite");
     public static final NamespacedKey FLUID_PIPE_STEEL = pylonKey("fluid_pipe_steel");
+    public static final NamespacedKey FLUID_PIPE_HIGH_VOLUME = pylonKey("fluid_pipe_high_volume");
     public static final NamespacedKey FLUID_PIPE_CREATIVE = pylonKey("fluid_pipe_creative");
 
     public static final NamespacedKey PORTABLE_FLUID_TANK_WOOD =  pylonKey("portable_fluid_tank_wood");

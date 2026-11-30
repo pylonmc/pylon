@@ -276,6 +276,16 @@ item:
       <arrow> <attr>Fluid:</attr> %fluid_per_second%
       <arrow> <attr>Temperatures:</attr> %temperatures%
 
+  fluid_pipe_high_volume:
+    name: "High-Volume Fluid Pipe"
+    lore: |-
+      <arrow> Can carry a large amount of specific fluids
+      <arrow> <insn>Right click</insn> a connection point, another pipe, or a block to start placing
+      <arrow> <insn>Right click</insn> a placed pipe with a block to make it look like that block
+      <arrow> You can only connect pipes of the same type
+      <arrow> <attr>Fluid:</attr> %fluid_per_second%
+      <arrow> <attr>Allowed fluids:</attr> %fluids%
+
   fluid_pipe_creative:
     name: "<#ff00ff>Creative Fluid Pipe"
     lore: |-
