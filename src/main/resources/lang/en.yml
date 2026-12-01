@@ -2815,6 +2815,21 @@ item:
   capacitor:
     name: "Capacitor"
 
+  solar_cell:
+    name: "Solar Cell"
+
+  solar_panel_1:
+    name: "Solar Panel I"
+    lore: |-
+      <arrow> Produces power during the day
+      <arrow> <attr>Power production:</attr> %power%
+
+  solar_panel_2:
+    name: "Solar Panel II"
+    lore: |-
+      <arrow> Produces power during the day
+      <arrow> <attr>Power production:</attr> %power%
+
   creative_battery:
     name: "<#ff00ff>Creative Battery"
     lore: |-

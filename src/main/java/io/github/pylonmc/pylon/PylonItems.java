@@ -21,6 +21,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.CombustionTower;
+import io.github.pylonmc.pylon.content.machines.electricity.generation.SolarPanel;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.SteamEngine;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.WindTurbine;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
@@ -3883,6 +3884,13 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, DYNAMO, PylonKeys.DYNAMO);
         PylonPages.COMPONENTS.addItem(DYNAMO);
     }
+
+    public static final ItemStack SOLAR_CELL = ItemStackBuilder.rebar(Material.DAYLIGHT_DETECTOR, PylonKeys.SOLAR_CELL)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, SOLAR_CELL, PylonKeys.SOLAR_CELL);
+        PylonPages.COMPONENTS.addItem(SOLAR_CELL);
+    }
     
     public static final ItemStack COPPER_WIRE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COPPER_WIRE)
         .set(DataComponentTypes.ITEM_MODEL, Material.STRING.getKey())
@@ -4265,6 +4273,20 @@ public final class PylonItems {
     static {
         RebarItem.register(WindTurbine.Item.class, WIND_TURBINE, PylonKeys.WIND_TURBINE);
         PylonPages.ELECTRICITY_PRODUCTION.addItem(WIND_TURBINE);
+    }
+
+    public static final ItemStack SOLAR_PANEL_1 = ItemStackBuilder.rebar(Material.DAYLIGHT_DETECTOR, PylonKeys.SOLAR_PANEL_1)
+            .build();
+    static {
+        RebarItem.register(SolarPanel.Item.class, SOLAR_PANEL_1, PylonKeys.SOLAR_PANEL_1);
+        PylonPages.ELECTRICITY_PRODUCTION.addItem(SOLAR_PANEL_1);
+    }
+
+    public static final ItemStack SOLAR_PANEL_2 = ItemStackBuilder.rebar(Material.DAYLIGHT_DETECTOR, PylonKeys.SOLAR_PANEL_2)
+            .build();
+    static {
+        RebarItem.register(SolarPanel.Item.class, SOLAR_PANEL_2, PylonKeys.SOLAR_PANEL_2);
+        PylonPages.ELECTRICITY_PRODUCTION.addItem(SOLAR_PANEL_2);
     }
     // </editor-fold>
 

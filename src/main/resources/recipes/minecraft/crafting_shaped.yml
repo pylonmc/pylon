@@ -3667,3 +3667,42 @@ pylon:wind_turbine:
     W: pylon:copper_wire
   result: pylon:wind_turbine
   category: building
+  
+pylon:solar_cell:
+  pattern:
+    - "GPG"
+    - "GNG"
+    - "WNW"
+  key:
+    G: minecraft:glass
+    P: pylon:silicon_type_p
+    N: pylon:silicon_type_n
+    W: pylon:copper_wire
+  result: pylon:solar_cell
+  category: misc
+  
+pylon:solar_panel_1:
+  pattern:
+    - "GGG"
+    - "CCC"
+    - "WRW"
+  key:
+    G: minecraft:glass
+    C: pylon:solar_cell
+    W: pylon:copper_wire
+    R: pylon:resistor
+  result: pylon:solar_panel_1
+  category: building
+
+pylon:solar_panel_2:
+  pattern:
+    - "GGG"
+    - "CCC"
+    - "WRW"
+  key:
+    G: minecraft:glass
+    C: pylon:solar_panel_1
+    W: pylon:copper_wire
+    R: pylon:resistor
+  result: pylon:solar_panel_2
+  category: building
