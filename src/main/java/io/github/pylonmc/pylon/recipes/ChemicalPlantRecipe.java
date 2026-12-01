@@ -53,10 +53,11 @@ public record ChemicalPlantRecipe(
 
         @Override
         protected @NotNull ChemicalPlantRecipe loadRecipe(@NotNull NamespacedKey key, @NotNull ConfigSection section) {
+            ItemStack displayItem = section.getOrThrow("display.item", ConfigAdapter.ITEM_STACK);
             return new ChemicalPlantRecipe(
                     key,
-                    section.getOrThrow("display.name", ConfigAdapter.MINI_MESSAGE),
-                    section.getOrThrow("display.item", ConfigAdapter.ITEM_STACK),
+                    section.get("display.name", ConfigAdapter.MINI_MESSAGE, displayItem.effectiveName()),
+                    displayItem,
                     section.get("inputs.items", ConfigAdapter.LIST.from(ConfigAdapter.ITEM_CHOICE), Collections.emptyList()),
                     section.get("inputs.fluids", ConfigAdapter.LIST.from(ConfigAdapter.FLUID_CHOICE), Collections.emptyList()),
                     section.get("results.items", ConfigAdapter.LIST.from(ConfigAdapter.ITEM_STACK), Collections.emptyList()),

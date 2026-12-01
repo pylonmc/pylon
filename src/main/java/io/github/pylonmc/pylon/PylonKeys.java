@@ -23,6 +23,9 @@ public class PylonKeys {
     public static final NamespacedKey CARBON = pylonKey("carbon");
     public static final NamespacedKey CHARCOAL_BLOCK = pylonKey("charcoal_block");
 
+    public static final NamespacedKey SILICON_TYPE_N = pylonKey("silicon_type_n");
+    public static final NamespacedKey SILICON_TYPE_P = pylonKey("silicon_type_p");
+
     public static final NamespacedKey SALT_BLOCK = pylonKey("salt_block");
     public static final NamespacedKey SALT = pylonKey("salt");
 

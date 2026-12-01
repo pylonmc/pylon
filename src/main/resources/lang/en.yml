@@ -58,6 +58,12 @@ item:
   carbon:
     name: "Carbon"
 
+  silicon_type_n:
+    name: "Silicon (<i>n</i>-type)"
+
+  silicon_type_p:
+    name: "Silicon (<i>p</i>-type)"
+
   salt_block:
     name: "Block of Salt"
 

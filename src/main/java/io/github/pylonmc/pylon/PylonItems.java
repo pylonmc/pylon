@@ -641,6 +641,24 @@ public final class PylonItems {
         PylonPages.COMPONENTS.addItem(CARBON_ROD);
     }
 
+    public static final ItemStack SILICON_TYPE_N = ItemStackBuilder.rebar(Material.FIREWORK_STAR, PylonKeys.SILICON_TYPE_N)
+            .set(DataComponentTypes.FIREWORK_EXPLOSION, FireworkEffect.builder().withColor(Color.fromRGB(0x6689D3)).build())
+            .hideFromTooltip(DataComponentTypes.FIREWORK_EXPLOSION)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, SILICON_TYPE_N, PylonKeys.SILICON_TYPE_N);
+        PylonPages.METALS.addItem(SILICON_TYPE_N);
+    }
+
+    public static final ItemStack SILICON_TYPE_P = ItemStackBuilder.rebar(Material.FIREWORK_STAR, PylonKeys.SILICON_TYPE_P)
+            .set(DataComponentTypes.FIREWORK_EXPLOSION, FireworkEffect.builder().withColor(Color.fromRGB(0xEB8844)).build())
+            .hideFromTooltip(DataComponentTypes.FIREWORK_EXPLOSION)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, SILICON_TYPE_P, PylonKeys.SILICON_TYPE_P);
+        PylonPages.METALS.addItem(SILICON_TYPE_P);
+    }
+
     public static final ItemStack SALT = ItemStackBuilder.rebar(Material.SUGAR, PylonKeys.SALT)
             .build();
     static {
