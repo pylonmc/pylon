@@ -287,7 +287,7 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, NICKEL_INGOT, PylonKeys.NICKEL_INGOT);
         PylonPages.METALS.addItem(NICKEL_INGOT);
     }
-    
+
     public static final ItemStack NICKEL_DUST = ItemStackBuilder.rebar(Material.SUGAR, PylonKeys.NICKEL_DUST)
             .build();
     static {
@@ -1200,7 +1200,7 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, FLARE_STACK_STRUCTURE, PylonKeys.FLARE_STACK_STRUCTURE);
         PylonPages.COMPONENTS.addItem(FLARE_STACK_STRUCTURE);
     }
-    
+
     public static final ItemStack LATHE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.LATHE)
             .set(DataComponentTypes.ITEM_MODEL, Material.LODESTONE.getKey())
             .build();
@@ -3774,7 +3774,7 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE, PylonKeys.HYDRAULIC_FRACTURE);
     }
-    
+
     public static final ItemStack CHEMICAL_PLANT = ItemStackBuilder.rebar(Material.HONEYCOMB_BLOCK, PylonKeys.CHEMICAL_PLANT)
             .build();
     static {
@@ -3821,12 +3821,36 @@ public final class PylonItems {
         PylonPages.COMPONENTS.addItem(HIGH_VOLTAGE_CIRCUIT);
     }
 
+    public static final ItemStack SENSOR = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SENSOR)
+            .set(DataComponentTypes.ITEM_MODEL, Material.DETECTOR_RAIL.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, SENSOR, PylonKeys.SENSOR);
+        PylonPages.COMPONENTS.addItem(SENSOR);
+    }
+
     public static final ItemStack RESISTOR = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.RESISTOR)
-        .set(DataComponentTypes.ITEM_MODEL, Material.ACTIVATOR_RAIL.getKey())
-        .build();
+            .set(DataComponentTypes.ITEM_MODEL, Material.ACTIVATOR_RAIL.getKey())
+            .build();
     static {
         RebarItem.register(RebarItem.class, RESISTOR, PylonKeys.RESISTOR);
         PylonPages.COMPONENTS.addItem(RESISTOR);
+    }
+
+    public static final ItemStack TRANSISTOR = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.TRANSISTOR)
+            .set(DataComponentTypes.ITEM_MODEL, Material.DETECTOR_RAIL.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, TRANSISTOR, PylonKeys.TRANSISTOR);
+        PylonPages.COMPONENTS.addItem(TRANSISTOR);
+    }
+
+    public static final ItemStack DIODE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DIODE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.POWERED_RAIL.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, DIODE, PylonKeys.DIODE);
+        PylonPages.COMPONENTS.addItem(DIODE);
     }
 
     public static final ItemStack HEATING_ELEMENT = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.HEATING_ELEMENT)
@@ -3853,14 +3877,14 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, WIRE_HUB, PylonKeys.WIRE_HUB);
         PylonPages.BUILDING.addItem(WIRE_HUB);
     }
-    
+
     public static final ItemStack MAGNETIC_BAR = ItemStackBuilder.rebar(Material.NETHERITE_INGOT, PylonKeys.MAGNETIC_BAR)
             .build();
     static {
         RebarItem.register(RebarItem.class, MAGNETIC_BAR, PylonKeys.MAGNETIC_BAR);
         PylonPages.COMPONENTS.addItem(MAGNETIC_BAR);
     }
-    
+
     public static final ItemStack ELECTROMAGNET = ItemStackBuilder.rebar(Material.NETHERITE_INGOT, PylonKeys.ELECTROMAGNET)
             .set(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true)
             .build();
@@ -3868,7 +3892,7 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, ELECTROMAGNET, PylonKeys.ELECTROMAGNET);
         PylonPages.COMPONENTS.addItem(ELECTROMAGNET);
     }
-    
+
     public static final ItemStack ELECTRIC_MOTOR = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.ELECTRIC_MOTOR)
         .set(DataComponentTypes.ITEM_MODEL, Material.DETECTOR_RAIL.getKey())
         .build();
@@ -3891,7 +3915,7 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, SOLAR_CELL, PylonKeys.SOLAR_CELL);
         PylonPages.COMPONENTS.addItem(SOLAR_CELL);
     }
-    
+
     public static final ItemStack COPPER_WIRE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COPPER_WIRE)
         .set(DataComponentTypes.ITEM_MODEL, Material.STRING.getKey())
         .build();
@@ -4097,14 +4121,14 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, ELECTROLYTIC_POWDER, PylonKeys.ELECTROLYTIC_POWDER);
         PylonPages.MISCELLANEOUS.addItem(ELECTROLYTIC_POWDER);
     }
-    
+
     public static final ItemStack NIMH_MIX = ItemStackBuilder.rebar(Material.GUNPOWDER, PylonKeys.NIMH_MIX)
             .build();
     static {
         RebarItem.register(RebarItem.class, NIMH_MIX, PylonKeys.NIMH_MIX);
         PylonPages.MISCELLANEOUS.addItem(NIMH_MIX);
     }
-    
+
     public static final ItemStack NIMH_CATHODE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.NIMH_CATHODE)
         .set(DataComponentTypes.ITEM_MODEL, Material.LIGHT_GRAY_CANDLE.getKey())
         .build();
@@ -4112,7 +4136,7 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, NIMH_CATHODE, PylonKeys.NIMH_CATHODE);
         PylonPages.COMPONENTS.addItem(NIMH_CATHODE);
     }
-    
+
     public static final ItemStack FUSE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FUSE)
         .set(DataComponentTypes.ITEM_MODEL, Material.STRING.getKey())
         .build();
@@ -4120,7 +4144,7 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, FUSE, PylonKeys.FUSE);
         PylonPages.COMPONENTS.addItem(FUSE);
     }
-    
+
     public static final ItemStack BATTERY_HOLDER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_HOLDER)
             .set(DataComponentTypes.ITEM_MODEL, Material.MINECART.getKey())
             .build();
@@ -4251,14 +4275,14 @@ public final class PylonItems {
         RebarItem.register(ChargingStation.Item.class, CHARGING_STATION, PylonKeys.CHARGING_STATION);
         PylonPages.TOOLS.addItem(CHARGING_STATION);
     }
-    
+
     public static final ItemStack GEOTHERMAL_PIPE = ItemStackBuilder.rebar(Material.POLISHED_BASALT, PylonKeys.GEOTHERMAL_PIPE)
             .build();
     static {
         RebarItem.register(RebarItem.class, GEOTHERMAL_PIPE, PylonKeys.GEOTHERMAL_PIPE);
         PylonPages.COMPONENTS.addItem(GEOTHERMAL_PIPE);
     }
-    
+
     public static final ItemStack GEOTHERMAL_PLANT = ItemStackBuilder.rebar(Material.SMOOTH_BASALT, PylonKeys.GEOTHERMAL_PLANT)
             .build();
     static {
@@ -4267,7 +4291,7 @@ public final class PylonItems {
         RebarGuide.getOrCreateInfoPage(PylonKeys.GEOTHERMAL_PLANT)
                 .addButton(GeothermalBiomesPage.getButton());
     }
-    
+
     public static final ItemStack WIND_TURBINE = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.WIND_TURBINE)
             .build();
     static {

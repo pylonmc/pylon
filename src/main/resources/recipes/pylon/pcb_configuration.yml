@@ -1,2 +1,5 @@
 pylon:pcb_high_voltage_circuit:
   item: pylon:high_voltage_circuit
+
+pylon:pcb_sensor:
+  item: pylon:sensor

@@ -3706,3 +3706,51 @@ pylon:solar_panel_2:
     R: pylon:resistor
   result: pylon:solar_panel_2
   category: building
+  
+pylon:transistor:
+  pattern:
+    - "W W"
+    - "NPN"
+    - " W "
+  key:
+    W: pylon:copper_wire
+    N: pylon:silicon_type_n
+    P: pylon:silicon_type_p
+  result: pylon:transistor
+  category: misc
+
+pylon:diode:
+  pattern:
+    - "   "
+    - "WPN"
+    - "   "
+  key:
+    W: pylon:copper_wire
+    N: pylon:silicon_type_n
+    P: pylon:silicon_type_p
+  result: pylon:diode
+  category: misc
+  
+pylon:entity_sensor:
+  pattern:
+    - " H "
+    - "WCW"
+    - "SSS"
+  key:
+    H: "#minecraft:skulls"
+    W: pylon:copper_wire
+    C: pylon:sensor
+    S: pylon:bronze_sheet
+  result: pylon:entity_sensor
+  category: building
+
+pylon:tezla_tower:
+  pattern:
+    - "   "
+    - " L "
+    - " C "
+  key:
+    L: minecraft:lightning_rod
+    C: pylon:high_voltage_circuit
+  result: pylon:tezla_tower
+  category: building

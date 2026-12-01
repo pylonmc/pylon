@@ -2608,6 +2608,17 @@ item:
   high_voltage_circuit:
     name: "High Voltage Circuit"
 
+  sensor:
+    name: "Sensor"
+    story: <story>After Waxwell's equations revealed a connection between the shimmer and electric fields, Nikorela Tezla put it into practice, creating his first prototype <item:pylon:sensor>. With his eponymous Tower finally being viable, Tezla disappeared. His legacy did not however, as it kickstarted the field now known as shimmerelectronics.
+
+  transistor:
+    name: "Transistor"
+    story: <story>The discovery of the transistor is still widely considered to be one of the greatest achievements in history, finally realizing Allay Turning's and Alpodzol Church's dream of practical computation as outlined in the now-famous Turning-Church thesis.
+
+  diode:
+    name: "Diode"
+
   wire_hub:
     name: "Wire Hub"
     lore: |-
@@ -2936,7 +2947,6 @@ item:
       <arrow> Target selectors may be separated by pipes (the | character) to add multiple different selectors together
       <arrow> Consumes power proportional to the volume of the sphere it is sensing
       <arrow> <attr>Power consumption:</attr> %power%
-    story: <story>After Waxwell's equations revealed a connection between the shimmer and electric fields, Nikorela Tezla put it into practice, creating his first prototype <item:pylon:entity_sensor>. With his eponymous Tower finally being viable, Tezla disappeared. His legacy did not however, as it kickstarted the field now known as shimmerelectrics.
 
   tezla_tower:
     name: "Tezla Tower"

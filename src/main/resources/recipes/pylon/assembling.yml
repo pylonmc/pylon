@@ -516,7 +516,7 @@ pylon:high_voltage_circuit:
   steps:
     - tool: "screwdriver"
       icon: pylon:steel_screwdriver
-      clicks: 4
+      clicks: 1
       add-displays:
         - name: "pcb"
           item: minecraft:green_carpet
@@ -606,6 +606,85 @@ pylon:high_voltage_circuit:
           item: minecraft:cyan_concrete
           position: [ 0.5, 0.8 ]
           scale: [ 0.2, 0.4, 0.2 ]
+    - tool: "hammer"
+      icon: pylon:stone_hammer
+      clicks: 1
+
+pylon:sensor:
+  inputs:
+    - pylon:pcb_sensor
+    - pylon:liselette_cathode
+    - pylon:liselette_anode
+    - pylon:silicon_type_p
+    - pylon:transistor: 2
+    - pylon:diode
+  results:
+    - pylon:sensor
+  steps:
+    - tool: "screwdriver"
+      icon: pylon:steel_screwdriver
+      clicks: 1
+      add-displays:
+        - name: "pcb"
+          item: minecraft:green_carpet
+          position: [ 0.5, 0.5 ]
+          scale: [ 1, 0.5, 1 ]
+        - name: "trace_right"
+          item: minecraft:red_concrete
+          position: [ 0.2, 0.45 ]
+          scale: [ 0.05, 0.05, 0.7 ]
+        - name: "trace_left"
+          item: minecraft:red_concrete
+          position: [ 0.8, 0.45 ]
+          scale: [ 0.05, 0.05, 0.7 ]
+        - name: "trace_top"
+          item: minecraft:red_concrete
+          position: [ 0.5, 0.8 ]
+          scale: [ 0.65, 0.05, 0.05 ]
+        - name: "trace_bottom"
+          item: minecraft:red_concrete
+          position: [ 0.5, 0.3 ]
+          scale: [ 0.65, 0.05, 0.05 ]
+    - tool: "redstone_soldering_iron"
+      icon: pylon:redstone_soldering_iron
+      clicks: 2
+      add-displays:
+        - name: "sensor"
+          item: minecraft:netherite_block
+          position: [ 0.5, 0.8 ]
+          scale: [ 0.4, 0.051, 0.4 ]
+        - name: "anode"
+          item: minecraft:warped_button
+          position: [ 0.4, 0.8 ]
+          scale: [ 0.2, 0.2, 0.2 ]
+        - name: "cathode"
+          item: minecraft:crimson_button
+          position: [ 0.6, 0.8 ]
+          scale: [ 0.2, 0.2, 0.2 ]
+    - tool: "redstone_soldering_iron"
+      icon: pylon:redstone_soldering_iron
+      clicks: 2
+      add-displays:
+        - name: "transistor_right"
+          item: minecraft:gray_concrete
+          position: [ 0.2, 0.3 ]
+          scale: [ 0.1, 0.2, 0.1 ]
+    - tool: "redstone_soldering_iron"
+      icon: pylon:redstone_soldering_iron
+      clicks: 2
+      add-displays:
+        - name: "transistor_left"
+          item: minecraft:gray_concrete
+          position: [ 0.8, 0.3 ]
+          scale: [ 0.1, 0.2, 0.1 ]
+    - tool: "redstone_soldering_iron"
+      icon: pylon:redstone_soldering_iron
+      clicks: 2
+      add-displays:
+        - name: "diode"
+          item: minecraft:gray_concrete
+          position: [ 0.5, 0.3 ]
+          scale: [ 0.2, 0.1, 0.1 ]
     - tool: "hammer"
       icon: pylon:stone_hammer
       clicks: 1
