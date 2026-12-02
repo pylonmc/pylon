@@ -3,3 +3,6 @@ pylon:pcb_high_voltage_circuit:
 
 pylon:pcb_sensor:
   item: pylon:sensor
+
+pylon:pcb_phantom_generator:
+  item: pylon:phantom_generator

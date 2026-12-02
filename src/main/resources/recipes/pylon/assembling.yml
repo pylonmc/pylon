@@ -688,3 +688,43 @@ pylon:sensor:
     - tool: "hammer"
       icon: pylon:stone_hammer
       clicks: 1
+
+pylon:phantom_generator:
+  inputs:
+    - pylon:pcb_phantom_generator
+    - pylon:antenna
+    - pylon:diode
+  results:
+    - pylon:phantom_generator
+  steps:
+    - tool: "screwdriver"
+      icon: pylon:steel_screwdriver
+      clicks: 1
+      add-displays:
+        - name: "pcb"
+          item: minecraft:green_carpet
+          position: [ 0.5, 0.5 ]
+          scale: [ 1, 0.5, 1 ]
+        - name: "trace"
+          item: minecraft:red_concrete
+          position: [ 0.25, 0.5 ]
+          scale: [ 0.5, 0.05, 0.05 ]
+    - tool: "redstone_soldering_iron"
+      icon: pylon:redstone_soldering_iron
+      clicks: 1
+      add-displays:
+        - name: "antenna"
+          item: minecraft:lightning_rod
+          position: [ 0.5, 0.5 ]
+          scale: [ 0.4, 0.4, 0.4 ]
+    - tool: "redstone_soldering_iron"
+      icon: pylon:redstone_soldering_iron
+      clicks: 2
+      add-displays:
+        - name: "diode"
+          item: minecraft:gray_concrete
+          position: [ 0.25, 0.5 ]
+          scale: [ 0.2, 0.1, 0.1 ]
+    - tool: "hammer"
+      icon: pylon:stone_hammer
+      clicks: 1

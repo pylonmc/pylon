@@ -20,10 +20,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.machines.*;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
-import io.github.pylonmc.pylon.content.machines.electricity.generation.CombustionTower;
-import io.github.pylonmc.pylon.content.machines.electricity.generation.SolarPanel;
-import io.github.pylonmc.pylon.content.machines.electricity.generation.SteamEngine;
-import io.github.pylonmc.pylon.content.machines.electricity.generation.WindTurbine;
+import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceFountain;
@@ -3852,6 +3849,13 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, DIODE, PylonKeys.DIODE);
         PylonPages.COMPONENTS.addItem(DIODE);
     }
+    
+    public static final ItemStack ANTENNA = ItemStackBuilder.rebar(Material.LIGHTNING_ROD, PylonKeys.ANTENNA)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, ANTENNA, PylonKeys.ANTENNA);
+        PylonPages.COMPONENTS.addItem(ANTENNA);
+    }
 
     public static final ItemStack HEATING_ELEMENT = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.HEATING_ELEMENT)
             .set(DataComponentTypes.ITEM_MODEL, Material.FLINT_AND_STEEL.getKey())
@@ -4311,6 +4315,14 @@ public final class PylonItems {
     static {
         RebarItem.register(SolarPanel.Item.class, SOLAR_PANEL_2, PylonKeys.SOLAR_PANEL_2);
         PylonPages.ELECTRICITY_PRODUCTION.addItem(SOLAR_PANEL_2);
+    }
+    
+    public static final ItemStack PHANTOM_GENERATOR = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.PHANTOM_GENERATOR)
+            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_BULB.getKey())
+            .build();
+    static {
+        RebarItem.register(PhantomGenerator.Item.class, PHANTOM_GENERATOR, PylonKeys.PHANTOM_GENERATOR);
+        PylonPages.ELECTRICITY_PRODUCTION.addItem(PHANTOM_GENERATOR);
     }
     // </editor-fold>
 

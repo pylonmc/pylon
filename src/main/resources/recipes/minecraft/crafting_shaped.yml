@@ -3754,3 +3754,14 @@ pylon:tezla_tower:
     C: pylon:high_voltage_circuit
   result: pylon:tezla_tower
   category: building
+
+pylon:antenna:
+  pattern:
+    - "W W"
+    - "WRW"
+    - "W W"
+  key:
+    W: pylon:copper_wire
+    R: minecraft:lightning_rod
+  result: pylon:antenna
+  category: misc

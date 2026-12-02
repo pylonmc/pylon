@@ -2826,6 +2826,16 @@ item:
   capacitor:
     name: "Capacitor"
 
+  antenna:
+    name: "Antenna"
+
+  phantom_generator:
+    name: "Phantom Generator"
+    lore: |-
+      <arrow> Produces a minuscule amount of power from ambient radio waves
+      <arrow> Useful for powering logic circuits
+      <arrow> <attr>Power production:</attr> %power%
+
   solar_cell:
     name: "Solar Cell"
 

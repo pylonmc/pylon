@@ -257,5 +257,6 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.WIND_TURBINE, Material.IRON_BLOCK, WindTurbine.class);
         RebarBlock.register(PylonKeys.SOLAR_PANEL_1, Material.DAYLIGHT_DETECTOR, SolarPanel.class);
         RebarBlock.register(PylonKeys.SOLAR_PANEL_2, Material.DAYLIGHT_DETECTOR, SolarPanel.class);
+        RebarBlock.register(PylonKeys.PHANTOM_GENERATOR, Material.STRUCTURE_VOID, PhantomGenerator.class);
     }
 }

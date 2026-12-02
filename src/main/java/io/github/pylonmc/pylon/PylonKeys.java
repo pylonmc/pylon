@@ -564,6 +564,7 @@ public class PylonKeys {
     public static final NamespacedKey CAPACITOR = pylonKey("capacitor");
     public static final NamespacedKey TRANSISTOR = pylonKey("transistor");
     public static final NamespacedKey DIODE = pylonKey("diode");
+    public static final NamespacedKey ANTENNA = pylonKey("antenna");
     public static final NamespacedKey BEARING = pylonKey("bearing");
     public static final NamespacedKey OILED_BEARING = pylonKey("oiled_bearing");
     public static final NamespacedKey SOLAR_CELL = pylonKey("solar_cell");
@@ -591,4 +592,5 @@ public class PylonKeys {
     public static final NamespacedKey WIND_TURBINE = pylonKey("wind_turbine");
     public static final NamespacedKey SOLAR_PANEL_1 = pylonKey("solar_panel_1");
     public static final NamespacedKey SOLAR_PANEL_2 = pylonKey("solar_panel_2");
+    public static final NamespacedKey PHANTOM_GENERATOR = pylonKey("phantom_generator");
 }
