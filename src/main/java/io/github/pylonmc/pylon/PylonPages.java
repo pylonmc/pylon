@@ -43,6 +43,9 @@ public class PylonPages {
 
     public static final SimpleStaticGuidePage ASSEMBLING = new SimpleStaticGuidePage(pylonKey("assembling"));
     public static final SimpleStaticGuidePage BUILDING = new SimpleStaticGuidePage(pylonKey("building"));
+
+    public static final SimpleStaticGuidePage LOGIC = new SimpleStaticGuidePage(pylonKey("logic"));
+
     public static final SimpleStaticGuidePage CREATIVE_ITEMS = new SimpleStaticGuidePage(pylonKey("creative_items")) {
         @Override
         public boolean shouldDisplay(@NotNull Player player) {
@@ -84,6 +87,7 @@ public class PylonPages {
         RebarGuide.getRootPage().addPage(PylonItems.ASSEMBLY_TABLE, ASSEMBLING);
 
         RebarGuide.getRootPage().addPage(PylonItems.ELEVATOR_1, BUILDING);
+        RebarGuide.getRootPage().addPage(PylonItems.TRANSISTOR, LOGIC);
         RebarGuide.getRootPage().addPage(PylonItems.FLUID_PIPE_CREATIVE, CREATIVE_ITEMS);
     }
 }

@@ -2949,6 +2949,13 @@ item:
       <arrow> <attr>Charge:</attr> %charge%
     story: <story>Ever wanted to know what happens when you short three megajoules of battery? Now you can with our patented ElectroBOOM™ system! Recommended for all ages 3000+.
 
+  block_sensor:
+    name: "Block Sensor"
+    lore: |-
+      <arrow> Outputs %power% when a block of the specified type is in front of the block
+      <arrow> <insn>Right click</insn> to configure block selectors
+      <arrow> Selectors may be separated by pipes (the | character) to add multiple different selectors together
+
   entity_sensor:
     name: "Entity Sensor"
     lore: |-
@@ -3198,6 +3205,7 @@ guide:
     machines: "<white>Machines"
     assembling: "<white>Assembling"
     building: "<white>Building"
+    logic: "<white>Logic"
     creative_items: "<light_purple>Creative Items <#ff0000>(admin only)</#ff0000>"
     magic: "<white>Magic"
     help: "<white>Pylon Help"
@@ -3476,7 +3484,9 @@ gui:
   entity-sensor:
     selector-hint: "Target selectors"
     range-hint: "Detection radius"
-    invalid-selector: "<red>At least one of the selectors you have inputted is invalid"
+  invalid-selector: "<red>At least one of the selectors you have inputted is invalid"
+  block-sensor:
+    selector-hint: "Selectors"
   tezla-tower:
     power-per-discharge: "Power use per discharge (J)"
   select-recipe: "Select recipe"
@@ -3487,6 +3497,9 @@ gui:
     recipe: "Recipe: %name%"
     click-to-select: "<insn>Click</insn> to select recipe"
     missing-modules: "<red>Modules required for recipe are missing or inactive"
+  logic:
+    "true": "Outputting <green>true"
+    "false": "Outputting <red>false"
 
 inventory:
   fuel: "Fuel"

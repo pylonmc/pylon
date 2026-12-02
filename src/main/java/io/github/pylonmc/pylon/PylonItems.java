@@ -21,6 +21,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
+import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceFountain;
@@ -4264,6 +4265,13 @@ public final class PylonItems {
     static {
         RebarItem.register(EntitySensor.Item.class, ENTITY_SENSOR, PylonKeys.ENTITY_SENSOR);
         PylonPages.ELECTRIC_MACHINES.addItem(ENTITY_SENSOR);
+    }
+    
+    public static final ItemStack BLOCK_SENSOR = ItemStackBuilder.rebar(Material.OBSERVER, PylonKeys.BLOCK_SENSOR)
+            .build();
+    static {
+        RebarItem.register(BlockSensor.Item.class, BLOCK_SENSOR, PylonKeys.BLOCK_SENSOR);
+        PylonPages.LOGIC.addItem(BLOCK_SENSOR);
     }
 
     public static final ItemStack TEZLA_TOWER = ItemStackBuilder.rebar(Material.LIGHTNING_ROD, PylonKeys.TEZLA_TOWER)

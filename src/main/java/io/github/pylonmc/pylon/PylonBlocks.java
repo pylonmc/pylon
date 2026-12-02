@@ -16,6 +16,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.BatteryBank;
 import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
+import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceFountain;
@@ -247,6 +248,7 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.ELECTRIC_FURNACE, Material.FURNACE, ElectricFurnace.class);
         RebarBlock.register(PylonKeys.ELECTRIC_TABLE_SAW, Material.IRON_BLOCK, ElectricTableSaw.class);
         RebarBlock.register(PylonKeys.ENTITY_SENSOR, Material.CHISELED_QUARTZ_BLOCK, EntitySensor.class);
+        RebarBlock.register(PylonKeys.BLOCK_SENSOR, Material.OBSERVER, BlockSensor.class);
         RebarBlock.register(PylonKeys.TEZLA_TOWER, Material.LIGHTNING_ROD, TezlaTower.class);
         RebarBlock.register(PylonKeys.CHARGING_STATION, Material.CRAFTING_TABLE, ChargingStation.class);
         RebarBlock.register(PylonKeys.BATTERY_BANK, Material.CHISELED_BOOKSHELF, BatteryBank.class);

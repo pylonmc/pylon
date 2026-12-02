@@ -163,7 +163,7 @@ public class EntitySensor extends RebarBlock implements
             //noinspection DataFlowIssue
             setRange(response.getFloat("range"));
         } catch (IllegalArgumentException e) {
-            audience.sendMessage(Component.translatable("pylon.gui.entity-sensor.invalid-selector"));
+            audience.sendMessage(Component.translatable("pylon.gui.invalid-selector"));
         }
     }
 

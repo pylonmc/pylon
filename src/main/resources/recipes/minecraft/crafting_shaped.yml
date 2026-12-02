@@ -3730,6 +3730,19 @@ pylon:diode:
     P: pylon:silicon_type_p
   result: pylon:diode
   category: misc
+
+pylon:block_sensor:
+  pattern:
+    - " O "
+    - "WCW"
+    - "SSS"
+  key:
+    O: minecraft:observer
+    W: pylon:copper_wire
+    C: pylon:sensor
+    S: pylon:bronze_sheet
+  result: pylon:block_sensor
+  category: building
   
 pylon:entity_sensor:
   pattern:
