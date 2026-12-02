@@ -2,7 +2,7 @@ package io.github.pylonmc.pylon.content.machines.electricity.generation;
 
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonKeys;
-import io.github.pylonmc.pylon.api.FlammableTag;
+import io.github.pylonmc.pylon.api.FlammableProperty;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.rebar.block.RebarBlock;
@@ -75,7 +75,7 @@ public class CombustionTower extends RebarBlock implements
 
         double secondsPassed = getTickInterval() / 20.0;
         double outputRatio = Math.min(outputHatch.getFluidSpaceRemaining() / (exhaustProduction * secondsPassed), 1);
-        double theoreticalMaxFuel = secondsPassed / inputHatch.getFluidType().getTag(FlammableTag.class).secondsPerBucket() * 1000;
+        double theoreticalMaxFuel = secondsPassed / inputHatch.getFluidType().getProperty(FlammableProperty.class).secondsPerBucket() * 1000;
         double inputRatio = Math.min(inputHatch.getFluidAmount() / theoreticalMaxFuel, 1);
         double finalRatio = Math.min(outputRatio, inputRatio);
 
@@ -113,6 +113,6 @@ public class CombustionTower extends RebarBlock implements
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, INPUT_HATCH).setAllowedFluids(FlammableTag.getFlammableFluids());
+        getMultiblockComponentOrThrow(FluidInputHatch.class, INPUT_HATCH).setAllowedFluids(FlammableProperty.getFlammableFluids());
     }
 }

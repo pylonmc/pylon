@@ -42,7 +42,7 @@ public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
         getMultiblockComponentOrThrow(FluidOutputHatch.class, steamOutputPosition())
                 .setFluidType(PylonFluids.STEAM);
         getMultiblockComponentOrThrow(FluidInputHatch.class, fuelInputPosition())
-                .setAllowedFluids(FlammableTag.getFlammableFluids());
+                .setAllowedFluids(FlammableProperty.getFlammableFluids());
     }
 
     @Override

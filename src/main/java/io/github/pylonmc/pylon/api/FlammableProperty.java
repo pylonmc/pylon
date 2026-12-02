@@ -28,7 +28,7 @@ public record FlammableProperty(double secondsPerBucket) implements RebarFluidPr
     public static @NonNull List<RebarFluid> getFlammableFluids() {
         List<RebarFluid> fluids = new ArrayList<>();
         for (RebarFluid fluid : RebarRegistry.FLUIDS) {
-            if (fluid.hasTag(FlammableTag.class)) {
+            if (fluid.hasProperty(FlammableProperty.class)) {
                 fluids.add(fluid);
             }
         }

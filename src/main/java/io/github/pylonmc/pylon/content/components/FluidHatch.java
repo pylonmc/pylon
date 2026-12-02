@@ -1,7 +1,7 @@
 package io.github.pylonmc.pylon.content.components;
 
 import com.google.common.base.Preconditions;
-import io.github.pylonmc.pylon.api.EffectTag;
+import io.github.pylonmc.pylon.api.EffectProperty;
 import io.github.pylonmc.pylon.content.machines.fluid.FluidTankCasing;
 import io.github.pylonmc.pylon.content.machines.fluid.FluidTankWithDisplayEntity;
 import io.github.pylonmc.pylon.content.machines.fluid.multiblock.FluidTankCasingComponent;
@@ -43,8 +43,8 @@ public abstract class FluidHatch extends RebarBlock implements
 
     private void spawnAreaEffectClouds() {
         RebarFluid fluid = getFluidType();
-        if (fluid != null && fluid.hasTag(EffectTag.class) && getFluidAmount() > 0) {
-            fluid.getTag(EffectTag.class).spawnAreaEffectClouds(getBlock().getLocation().toCenterLocation(), getFluidAmount());
+        if (fluid != null && fluid.hasProperty(EffectProperty.class) && getFluidAmount() > 0) {
+            fluid.getProperty(EffectProperty.class).spawnAreaEffectClouds(getBlock().getLocation().toCenterLocation(), getFluidAmount());
         }
     }
 

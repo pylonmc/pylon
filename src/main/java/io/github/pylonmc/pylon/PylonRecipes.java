@@ -1,6 +1,6 @@
 package io.github.pylonmc.pylon;
 
-import io.github.pylonmc.pylon.api.FlammableTag;
+import io.github.pylonmc.pylon.api.FlammableProperty;
 import io.github.pylonmc.pylon.content.machines.hydraulics.HydraulicPurifier;
 import io.github.pylonmc.pylon.recipes.*;
 import io.github.pylonmc.rebar.config.ConfigSection;
@@ -164,8 +164,8 @@ public class PylonRecipes {
         double exhaustProduction = setting.getOrThrow("exhaust-production", ConfigAdapter.DOUBLE);
 
         List<FluidWithAmount> fluids = new ArrayList<>();
-        for (RebarFluid flammable : FlammableTag.getFlammableFluids()) {
-            fluids.add(new FluidWithAmount(flammable, 1 / flammable.getTag(FlammableTag.class).secondsPerBucket() * 1000));
+        for (RebarFluid flammable : FlammableProperty.getFlammableFluids()) {
+            fluids.add(new FluidWithAmount(flammable, 1 / flammable.getProperty(FlammableProperty.class).secondsPerBucket() * 1000));
         }
         FluidWithAmount output = new FluidWithAmount(PylonFluids.VERY_HOT_EXHAUST, exhaustProduction);
 

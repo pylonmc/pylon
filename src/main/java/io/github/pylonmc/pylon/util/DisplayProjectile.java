@@ -10,6 +10,7 @@ import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.LineBuilder;
 import io.github.pylonmc.rebar.entity.interfaces.TickingRebarEntity;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Optional;
 import net.kyori.adventure.sound.Sound;
@@ -28,8 +29,6 @@ import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
-
-import net.kyori.adventure.sound.Sound;
 
 
 public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements TickingRebarEntity {

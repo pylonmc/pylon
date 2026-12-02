@@ -1,6 +1,6 @@
 package io.github.pylonmc.pylon;
 
-import io.github.pylonmc.pylon.api.EffectTag;
+import io.github.pylonmc.pylon.api.EffectProperty;
 import io.github.pylonmc.pylon.api.FlammableProperty;
 import io.github.pylonmc.pylon.api.GasProperty;
 import io.github.pylonmc.pylon.api.MeltingPointProperty;
@@ -158,7 +158,7 @@ public final class PylonFluids {
             pylonKey("mercury"),
             TextColor.fromHexString("#dedede"),
             Material.CYAN_TERRACOTTA
-    ).addProperty(FluidTemperature.NORMAL).addTag(new EffectTag(new PotionEffect(PotionEffectType.WITHER, 20 * 20, 0)));
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new EffectProperty(new PotionEffect(PotionEffectType.WITHER, 20 * 20, 0)));
     static {
         MERCURY.register();
     }
@@ -221,7 +221,7 @@ public final class PylonFluids {
             pylonKey("nickel"),
             TextColor.fromHexString("#ededed"),
             Material.LIGHT_GRAY_CONCRETE
-    ).addTag(FluidTemperature.HOT).addTag(new MeltingPointTag(1455));
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(1455));
     static {
         NICKEL.register();
     }
@@ -339,8 +339,8 @@ public final class PylonFluids {
             pylonKey("chlorine"),
             TextColor.fromHexString("#d4ff14"),
             Material.LIME_STAINED_GLASS
-    ).addTag(FluidTemperature.NORMAL).addTag(new GasTag())
-            .addTag(new EffectTag(new PotionEffect(PotionEffectType.POISON, 5 * 20, 2)));
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new GasProperty())
+            .addProperty(new EffectProperty(new PotionEffect(PotionEffectType.POISON, 5 * 20, 2)));
     static {
         CHLORINE.register();
     }

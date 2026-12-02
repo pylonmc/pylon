@@ -1,6 +1,6 @@
 package io.github.pylonmc.pylon.api;
 
-import io.github.pylonmc.rebar.fluid.RebarFluidTag;
+import io.github.pylonmc.rebar.fluid.RebarFluidProperty;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
@@ -8,7 +8,7 @@ import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.potion.PotionEffect;
 import org.jetbrains.annotations.NotNull;
 
-public record EffectTag(PotionEffect effect) implements RebarFluidTag {
+public record EffectProperty(PotionEffect effect) implements RebarFluidProperty {
 
     private static final double AREA_EFFECT_LIMIT = 20;
 

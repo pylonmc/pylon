@@ -1,6 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.fluid;
 
-import io.github.pylonmc.pylon.api.EffectTag;
+import io.github.pylonmc.pylon.api.EffectProperty;
 import io.github.pylonmc.pylon.content.machines.fluid.multiblock.FluidTankCasingComponent;
 import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.RebarBlock;
@@ -156,8 +156,8 @@ public class FluidTank extends RebarBlock
 
     private void spawnAreaEffectClouds(double fluidAmount) {
         RebarFluid fluid = getFluidType();
-        if (fluid != null && fluid.hasTag(EffectTag.class) && fluidAmount > 0) {
-            fluid.getTag(EffectTag.class).spawnAreaEffectClouds(getBlock().getLocation().toCenterLocation(), fluidAmount);
+        if (fluid != null && fluid.hasProperty(EffectProperty.class) && fluidAmount > 0) {
+            fluid.getProperty(EffectProperty.class).spawnAreaEffectClouds(getBlock().getLocation().toCenterLocation(), fluidAmount);
         }
     }
 

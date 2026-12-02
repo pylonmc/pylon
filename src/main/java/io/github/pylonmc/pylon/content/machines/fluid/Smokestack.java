@@ -2,7 +2,7 @@ package io.github.pylonmc.pylon.content.machines.fluid;
 
 import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.PylonKeys;
-import io.github.pylonmc.pylon.api.EffectTag;
+import io.github.pylonmc.pylon.api.EffectProperty;
 import io.github.pylonmc.pylon.api.GasProperty;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
@@ -77,8 +77,8 @@ public class Smokestack extends RebarBlock implements SimpleRebarMultiblock, Dir
                     .speed(0.05)
                     .spawn();
         }
-        if (fluid.hasTag(EffectTag.class)) {
-            fluid.getTag(EffectTag.class).spawnAreaEffectClouds(smokeLocation, amount / (RebarConfig.FLUID_TICK_INTERVAL / 20.0));
+        if (fluid.hasProperty(EffectProperty.class)) {
+            fluid.getProperty(EffectProperty.class).spawnAreaEffectClouds(smokeLocation, amount / (RebarConfig.FLUID_TICK_INTERVAL / 20.0));
         }
     }
 
