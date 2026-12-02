@@ -312,7 +312,7 @@ item:
     lore: |-
       <arrow> Can be placed down and connected with pipes
       <arrow> Retains contents when broken
-      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water or lava)
+      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water)
       <arrow> <attr>Fluid:</attr> %fluid%
       <arrow> <attr>Allowed temperatures:</attr> %temperatures%
 
@@ -321,7 +321,7 @@ item:
     lore: |-
       <arrow> Can be placed down and connected with pipes
       <arrow> Retains contents when broken
-      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water or lava)
+      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water)
       <arrow> <attr>Fluid:</attr> %fluid%
       <arrow> <attr>Allowed temperatures:</attr> %temperatures%
 
@@ -331,7 +331,7 @@ item:
     lore: |-
       <arrow> Can be placed down and connected with pipes
       <arrow> Retains contents when broken
-      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water or lava)
+      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water)
       <arrow> <attr>Fluid:</attr> %fluid%
       <arrow> <attr>Allowed temperatures:</attr> %temperatures%
 
@@ -340,7 +340,7 @@ item:
     lore: |-
       <arrow> Can be placed down and connected with pipes
       <arrow> Retains contents when broken
-      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water or lava)
+      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water)
       <arrow> <attr>Fluid:</attr> %fluid%
       <arrow> <attr>Allowed temperatures:</attr> %temperatures%
 
@@ -349,7 +349,7 @@ item:
     lore: |-
       <arrow> Can be placed down and connected with pipes
       <arrow> Retains contents when broken
-      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water or lava)
+      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water)
       <arrow> <attr>Fluid:</attr> %fluid%
       <arrow> <attr>Allowed temperatures:</attr> %temperatures%
 
@@ -358,7 +358,7 @@ item:
     lore: |-
       <arrow> Can be placed down and connected with pipes
       <arrow> Retains contents when broken
-      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with water or lava)
+      <arrow> <insn>Right click</insn> with a bucket to add/remove fluids (only works with lava)
       <arrow> <attr>Fluid:</attr> %fluid%
       <arrow> <attr>Allowed temperatures:</attr> %temperatures%
 
@@ -2173,8 +2173,8 @@ item:
     name: "Liselette Anode"
     story: <story>Creates a Liselette gradient when paired with a Liselette Cathode and appropriate mediating conductors.
 
-  cargo_controller:
-    name: "Cargo Controller"
+  cargo_circuit:
+    name: "Cargo Circuit"
 
   steel_helmet:
     name: "Steel Helmet"
@@ -3027,7 +3027,7 @@ item:
       <diamond> 16x <yellow><item:minecraft:iron_bars/></yellow>      
 
 fluid:
-  tag:
+  property:
     melting-point: "<arrow> Melting point: %temperature%"
     gas: "<arrow> <#b0abce>Gas</#b0abce>"
     flammable: "<arrow> <#ff6702>Flammable</#ff6702> (%burn-time% per bucket)"
@@ -3342,6 +3342,9 @@ message:
   silo:
     empty: "Empty"
     not-empty: "<gray>%item% <white>(<yellow>%amount%<white>/<yellow>%capacity%<white>)"
+  smeltery:
+    fluid: "<white>%amount% <gray>/ <white>%capacity% <gray>(%fluid%%more%<gray>)"
+    more-fluids: "<white> + %amount%"
   hydraulic-cannon:
     empty: "<red>The cannon is out of hydraulic fluid"
     full: "<red>The cannon is full with dirty hydraulic fluid"

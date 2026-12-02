@@ -19,6 +19,7 @@ import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.logistics.slot.ItemDisplayLogisticSlot;
 import io.github.pylonmc.rebar.util.ProgressBar;
+import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
 import java.util.Map;
@@ -115,10 +116,6 @@ public class Grindstone extends RebarBlock implements
             return;
         }
 
-        if (!isFormedAndFullyLoaded()) {
-            return;
-        }
-
         ItemDisplay itemDisplay = getItemDisplay();
         ItemStack oldStack = itemDisplay.getItemStack();
         ItemStack newStack = event.getItem();
@@ -185,7 +182,7 @@ public class Grindstone extends RebarBlock implements
 
         ItemStack particleItem = input.clone();
 
-        itemDisplay.setItemStack(input.subtract(nextRecipe.input().getAmount()));
+        RebarUtils.consumeItem(itemDisplay, nextRecipe.input().getAmount());
 
         startRecipe(nextRecipe, nextRecipe.timeTicks());
 
@@ -206,7 +203,7 @@ public class Grindstone extends RebarBlock implements
                     new ParticleBuilder(Particle.ITEM)
                             .data(particleItem)
                             .count(20)
-                            .extra(0.1)
+                            .speed(0.1)
                             .location(getBlock().getLocation().toCenterLocation())
                             .spawn();
 

@@ -2,8 +2,8 @@ package io.github.pylonmc.pylon.content.machines.fluid;
 
 import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.PylonKeys;
-import io.github.pylonmc.pylon.api.FlammableTag;
-import io.github.pylonmc.pylon.api.GasTag;
+import io.github.pylonmc.pylon.api.FlammableProperty;
+import io.github.pylonmc.pylon.api.GasProperty;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
@@ -62,7 +62,7 @@ public class FlareStack extends RebarBlock implements SimpleRebarMultiblock, Flu
             return 0.0;
         }
 
-        return fluid.hasTag(FlammableTag.class)
+        return fluid.hasProperty(FlammableProperty.class)
                 ? fluidPerFluidTick()
                 : 0.0;
     }
@@ -72,7 +72,7 @@ public class FlareStack extends RebarBlock implements SimpleRebarMultiblock, Flu
         new ParticleBuilder(Particle.FLAME)
                 .location(getBlock().getLocation().toCenterLocation().add(0, 3.6, 0))
                 .count(flameAmount)
-                .extra(0.001)
+                .speed(0.001)
                 .offset(0.05, 0.05, 0.05)
                 .spawn();
 
@@ -81,7 +81,7 @@ public class FlareStack extends RebarBlock implements SimpleRebarMultiblock, Flu
                     .location(getBlock().getLocation().toCenterLocation().add(0, 4, 0))
                     .offset(0, 1, 0)
                     .count(0)
-                    .extra(0.08)
+                    .speed(0.08)
                     .spawn();
         }
     }

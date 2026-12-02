@@ -1,5 +1,8 @@
 package io.github.pylonmc.pylon.util;
 
+import com.google.common.base.Function;
+import com.google.common.base.Functions;
+import com.google.common.collect.ImmutableMap;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.api.item.CannonProjectileRebarItem;
 import io.github.pylonmc.rebar.entity.RebarEntity;
@@ -26,8 +29,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
+import net.kyori.adventure.sound.Sound;
+
 
 public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements TickingRebarEntity {
+    private static final Function<? super Double, Double> ZERO = Functions.constant(-0.0);
     private final Player player;
     private final float thickness;
     private final double damage;
@@ -120,7 +126,8 @@ public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements
                             .withCausingEntity(player)
                             .withDirectEntity(hitEntity)
                             .build(),
-                    damage
+                    new EnumMap<>(ImmutableMap.of(EntityDamageEvent.DamageModifier.BASE, damage)),
+                    new EnumMap<EntityDamageEvent.DamageModifier, Function<? super Double, Double>>(ImmutableMap.of(EntityDamageEvent.DamageModifier.BASE, ZERO))
             );
             if (event.callEvent()) {
                 hitEntity.damage(damage, player);
