@@ -3778,3 +3778,14 @@ pylon:antenna:
     R: minecraft:lightning_rod
   result: pylon:antenna
   category: misc
+
+pylon:soldering_table:
+  pattern:
+    - " S "
+    - " T "
+    - "   "
+  key:
+    S: pylon:solder
+    T: minecraft:smithing_table
+  result: pylon:soldering_table
+  category: building

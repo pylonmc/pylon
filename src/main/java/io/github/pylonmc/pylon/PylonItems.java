@@ -3803,11 +3803,20 @@ public final class PylonItems {
     }
 
     // <editor-fold desc="Electricity" defaultstate=collapsed>
+    public static final ItemStack SOLDERING_TABLE = ItemStackBuilder.rebar(Material.SMITHING_TABLE, PylonKeys.SOLDERING_TABLE)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, SOLDERING_TABLE, PylonKeys.SOLDERING_TABLE);
+        PylonPages.BUILDING.addItem(SOLDERING_TABLE);
+        RebarGuide.getOrCreateInfoPage(PylonKeys.SOLDERING_TABLE)
+                .addButton(new MachineRecipesButton(SolderingTableRecipe.RECIPE_TYPE));
+    }
+
     public static final ItemStack PRINTED_CIRCUIT_BOARD = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.PRINTED_CIRCUIT_BOARD)
             .set(DataComponentTypes.ITEM_MODEL, Material.GREEN_CARPET.getKey())
             .build();
     static {
-        RebarItem.register(PrintedCircuitBoard.class, PRINTED_CIRCUIT_BOARD, PylonKeys.PRINTED_CIRCUIT_BOARD);
+        RebarItem.register(RebarItem.class, PRINTED_CIRCUIT_BOARD, PylonKeys.PRINTED_CIRCUIT_BOARD);
         PylonPages.COMPONENTS.addItem(PRINTED_CIRCUIT_BOARD);
     }
 

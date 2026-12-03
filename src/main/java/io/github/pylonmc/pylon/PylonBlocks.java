@@ -15,6 +15,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.BatteryBank;
 import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
+import io.github.pylonmc.pylon.content.machines.electricity.SolderingTable;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
@@ -251,6 +252,7 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.BLOCK_SENSOR, Material.OBSERVER, BlockSensor.class);
         RebarBlock.register(PylonKeys.TEZLA_TOWER, Material.LIGHTNING_ROD, TezlaTower.class);
         RebarBlock.register(PylonKeys.CHARGING_STATION, Material.CRAFTING_TABLE, ChargingStation.class);
+        RebarBlock.register(PylonKeys.SOLDERING_TABLE, Material.SMITHING_TABLE, SolderingTable.class);
         RebarBlock.register(PylonKeys.BATTERY_BANK, Material.CHISELED_BOOKSHELF, BatteryBank.class);
         RebarBlock.register(PylonKeys.CHEMICAL_PLANT, Material.HONEYCOMB_BLOCK, ChemicalPlant.class);
         RebarBlock.register(PylonKeys.ELECTROLYSIS_MODULE, Material.WAXED_CHISELED_COPPER, ElectrolysisModule.class);

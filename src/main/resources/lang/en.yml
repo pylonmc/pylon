@@ -2600,10 +2600,6 @@ item:
     
   printed_circuit_board:
     name: "Printed Circuit Board"
-    lore: |-
-      <arrow> Can be configured for different types of circuits
-      <arrow> <insn>Right click</insn> to change configurations
-      <arrow> <attr>Current configuration:</attr> %config%
 
   high_voltage_circuit:
     name: "High Voltage Circuit"
@@ -3033,6 +3029,12 @@ item:
       <diamond> 4x <yellow><item:pylon:steel_support_beam/></yellow>
       <diamond> 16x <yellow><item:minecraft:iron_bars/></yellow>      
 
+  soldering_table:
+    name: "Soldering Table"
+    lore: |-
+      <arrow> Allows for the proper soldering of Printed Circuit Boards
+    story: "<story>True story: I only made this block a separate thing because I was too tired of making a unique display entity animation for every PCB recipe in the assembly table"
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"
@@ -3169,6 +3171,7 @@ research:
   nickel_metal_hydrides: "<#f3c600>Nickel-Metal Hydrides"
   grid_scale_power: "<#f3c600>Grid-Scale Power"
   green_energy: "<#befe00>Green Energy"
+  printed_circuit_boards: "<green>Printed Circuit Boards"
 
 guide:
   pressable_items: "<arrow> %plant-oil%"
@@ -3512,6 +3515,9 @@ inventory:
   right: "Right"
   filtered: "Filtered"
   unfiltered: "Unfiltered"
+  solder: "Solder"
+  soldering-iron: "Redstone Soldering Iron"
+  pcb: "Printed Circuit Board"
   input1: "Input 1"
   input2: "Input 2"
   input3: "Input 3"

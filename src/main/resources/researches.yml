@@ -765,6 +765,11 @@ electric_components:
     - pylon:fuse
     - pylon:battery_holder
     - pylon:capacitor
+
+printed_circuit_boards:
+  item: pylon:printed_circuit_board
+  cost: 30
+  unlocks:
     - pylon:printed_circuit_board
     - pylon:high_voltage_circuit
 
