@@ -3065,6 +3065,11 @@ item:
     lore: |-
       <arrow> Outputs %power% only when both of its inputs are receiving %power%, or neither is
 
+  not_gate:
+    name: "NOT Gate"
+    lore: |-
+      <arrow> Outputs nothing when powered with %power%, but outputs %power% when not powered
+
   relay:
     name: "Relay"
     lore: |-

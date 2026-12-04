@@ -24,6 +24,7 @@ import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.Relay;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.gate.BinaryLogicGate;
+import io.github.pylonmc.pylon.content.machines.electricity.logic.gate.NotGate;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceFountain;
@@ -4391,6 +4392,14 @@ public final class PylonItems {
     static {
         RebarItem.register(BinaryLogicGate.Item.class, XNOR_GATE, PylonKeys.XNOR_GATE);
         PylonPages.LOGIC.addItem(XNOR_GATE);
+    }
+
+    public static final ItemStack NOT_GATE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.NOT_GATE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WARPED_FENCE_GATE.getKey())
+            .build();
+    static {
+        RebarItem.register(NotGate.Item.class, NOT_GATE, PylonKeys.NOT_GATE);
+        PylonPages.LOGIC.addItem(NOT_GATE);
     }
 
     public static final ItemStack RELAY = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.RELAY)
