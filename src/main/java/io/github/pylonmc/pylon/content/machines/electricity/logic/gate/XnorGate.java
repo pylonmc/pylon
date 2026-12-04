@@ -19,7 +19,7 @@ public class XnorGate extends BinaryLogicGate {
 
     @Override
     protected char getSymbol() {
-        return '↔';
+        return '⊙';
     }
 
     @Override
