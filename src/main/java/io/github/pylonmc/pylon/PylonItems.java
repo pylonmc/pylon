@@ -22,6 +22,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
+import io.github.pylonmc.pylon.content.machines.electricity.logic.gate.BinaryLogicGate;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceFountain;
@@ -4340,6 +4341,55 @@ public final class PylonItems {
     static {
         RebarItem.register(PhantomGenerator.Item.class, PHANTOM_GENERATOR, PylonKeys.PHANTOM_GENERATOR);
         PylonPages.ELECTRICITY_PRODUCTION.addItem(PHANTOM_GENERATOR);
+    }
+    // </editor-fold>
+    // <editor-fold desc="Logic" defaultstate=collapsed>
+    public static final ItemStack AND_GATE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.AND_GATE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WARPED_FENCE_GATE.getKey())
+            .build();
+    static {
+        RebarItem.register(BinaryLogicGate.Item.class, AND_GATE, PylonKeys.AND_GATE);
+        PylonPages.LOGIC.addItem(AND_GATE);
+    }
+
+    public static final ItemStack OR_GATE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.OR_GATE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WARPED_FENCE_GATE.getKey())
+            .build();
+    static {
+        RebarItem.register(BinaryLogicGate.Item.class, OR_GATE, PylonKeys.OR_GATE);
+        PylonPages.LOGIC.addItem(OR_GATE);
+    }
+
+    public static final ItemStack NOR_GATE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.NOR_GATE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WARPED_FENCE_GATE.getKey())
+            .build();
+    static {
+        RebarItem.register(BinaryLogicGate.Item.class, NOR_GATE, PylonKeys.NOR_GATE);
+        PylonPages.LOGIC.addItem(NOR_GATE);
+    }
+
+    public static final ItemStack NAND_GATE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.NAND_GATE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WARPED_FENCE_GATE.getKey())
+            .build();
+    static {
+        RebarItem.register(BinaryLogicGate.Item.class, NAND_GATE, PylonKeys.NAND_GATE);
+        PylonPages.LOGIC.addItem(NAND_GATE);
+    }
+
+    public static final ItemStack XOR_GATE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.XOR_GATE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WARPED_FENCE_GATE.getKey())
+            .build();
+    static {
+        RebarItem.register(BinaryLogicGate.Item.class, XOR_GATE, PylonKeys.XOR_GATE);
+        PylonPages.LOGIC.addItem(XOR_GATE);
+    }
+
+    public static final ItemStack XNOR_GATE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.XNOR_GATE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WARPED_FENCE_GATE.getKey())
+            .build();
+    static {
+        RebarItem.register(BinaryLogicGate.Item.class, XNOR_GATE, PylonKeys.XNOR_GATE);
+        PylonPages.LOGIC.addItem(XNOR_GATE);
     }
     // </editor-fold>
 

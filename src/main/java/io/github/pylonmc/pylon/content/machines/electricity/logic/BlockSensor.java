@@ -12,6 +12,7 @@ import io.github.pylonmc.rebar.block.interfaces.SimpleElectricRebarBlock;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.datatypes.RebarSerializers;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricNodeType;
+import io.github.pylonmc.rebar.electricity.nodes.ElectricPortSpec;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -29,6 +30,7 @@ import java.util.regex.Pattern;
 import lombok.Getter;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -70,7 +72,7 @@ public class BlockSensor extends RebarBlock implements
     public BlockSensor(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         setFacing(context.getFacingVertical());
-        createSimpleElectricPort(ElectricNodeType.PRODUCER, getFacing());
+        addElectricPort(new ElectricPortSpec(createSimpleElectricNode(ElectricNodeType.PRODUCER), getFacing()).material(Material.ORANGE_CONCRETE));
     }
 
     @SuppressWarnings({"unused", "DataFlowIssue"})
