@@ -718,6 +718,8 @@ power_grids:
     - pylon:wire_2_gauge
     - pylon:wire_hub
     - pylon:battery_bank
+    - pylon:relay
+    - pylon:redstone_relay
 
 electric_machines:
   item: pylon:electric_mixer

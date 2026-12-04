@@ -3065,6 +3065,16 @@ item:
     lore: |-
       <arrow> Outputs %power% only when both of its inputs are receiving %power%, or neither is
 
+  relay:
+    name: "Relay"
+    lore: |-
+      <arrow> Connects the two gray nodes if the cyan node is receiving %power%
+
+  redstone_relay:
+    name: "Redstone Relay"
+    lore: |-
+      <arrow> Connects the two gray nodes when powered by redstone
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"

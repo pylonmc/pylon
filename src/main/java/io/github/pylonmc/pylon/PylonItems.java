@@ -22,6 +22,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
+import io.github.pylonmc.pylon.content.machines.electricity.logic.Relay;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.gate.BinaryLogicGate;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
@@ -4390,6 +4391,21 @@ public final class PylonItems {
     static {
         RebarItem.register(BinaryLogicGate.Item.class, XNOR_GATE, PylonKeys.XNOR_GATE);
         PylonPages.LOGIC.addItem(XNOR_GATE);
+    }
+
+    public static final ItemStack RELAY = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.RELAY)
+            .set(DataComponentTypes.ITEM_MODEL, Material.LEVER.getKey())
+            .build();
+    static {
+        RebarItem.register(Relay.Item.class, RELAY, PylonKeys.RELAY);
+        PylonPages.LOGIC.addItem(RELAY);
+    }
+
+    public static final ItemStack REDSTONE_RELAY = ItemStackBuilder.rebar(Material.REDSTONE_LAMP, PylonKeys.REDSTONE_RELAY)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, REDSTONE_RELAY, PylonKeys.REDSTONE_RELAY);
+        PylonPages.LOGIC.addItem(REDSTONE_RELAY);
     }
     // </editor-fold>
 

@@ -18,6 +18,8 @@ import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
 import io.github.pylonmc.pylon.content.machines.electricity.SolderingTable;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
+import io.github.pylonmc.pylon.content.machines.electricity.logic.RedstoneRelay;
+import io.github.pylonmc.pylon.content.machines.electricity.logic.Relay;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.gate.*;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
@@ -269,5 +271,7 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.NOR_GATE, Material.STRUCTURE_VOID, NorGate.class);
         RebarBlock.register(PylonKeys.XOR_GATE, Material.STRUCTURE_VOID, XorGate.class);
         RebarBlock.register(PylonKeys.XNOR_GATE, Material.STRUCTURE_VOID, XnorGate.class);
+        RebarBlock.register(PylonKeys.RELAY, Material.STRUCTURE_VOID, Relay.class);
+        RebarBlock.register(PylonKeys.REDSTONE_RELAY, Material.REDSTONE_LAMP, RedstoneRelay.class);
     }
 }

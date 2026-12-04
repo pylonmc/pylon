@@ -3789,3 +3789,29 @@ pylon:soldering_table:
     T: minecraft:smithing_table
   result: pylon:soldering_table
   category: building
+  
+pylon:relay:
+  pattern:
+    - "WSW"
+    - "C C"
+    - "WMW"
+  key:
+    W: "#minecraft:planks"
+    S: pylon:iron_sheet
+    C: pylon:copper_wire
+    M: pylon:electromagnet
+  result: pylon:relay
+  category: building
+
+pylon:redstone_relay:
+  pattern:
+    - "WSW"
+    - "C C"
+    - "WPW"
+  key:
+    W: "#minecraft:planks"
+    S: pylon:iron_sheet
+    C: pylon:copper_wire
+    P: minecraft:sticky_piston
+  result: pylon:redstone_relay
+  category: building
