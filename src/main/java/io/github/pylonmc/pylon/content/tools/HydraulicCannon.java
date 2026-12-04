@@ -17,7 +17,6 @@ import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RandomizedSound;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import java.util.List;
-import java.util.Objects;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -105,10 +104,11 @@ public class HydraulicCannon extends RebarItem implements InteractRebarItemHandl
             return;
         }
 
-        ItemStack projectile = null;
+        CannonProjectileRebarItem projectile = null;
         for (ItemStack stack : player.getInventory()) {
-            if (RebarItem.isRebarItem(stack, CannonProjectileRebarItem.class)) {
-                projectile = stack;
+            CannonProjectileRebarItem maybeProjectile = RebarItem.fromStack(stack, CannonProjectileRebarItem.class);
+            if (maybeProjectile != null) {
+                projectile = maybeProjectile;
                 break;
             }
         }
@@ -125,7 +125,7 @@ public class HydraulicCannon extends RebarItem implements InteractRebarItemHandl
         Vector direction = player.getEyeLocation().getDirection();
         EntityStorage.add(new DisplayProjectile(
                 player,
-                PylonKeys.TIN_PROJECTILE,
+                ((RebarItem) projectile).getKey(),
                 projectileMaterial,
                 source,
                 direction,
@@ -135,11 +135,11 @@ public class HydraulicCannon extends RebarItem implements InteractRebarItemHandl
                 projectileDamage,
                 projectileTickInterval,
                 projectileLifetimeTicks,
-                Objects.requireNonNull(RebarItem.fromStack(projectile.asOne(), CannonProjectileRebarItem.class)),
+                projectile,
                 hitSound.create(),
                 playerHitSound.create()
         ));
-        projectile.subtract();
+        ((RebarItem) projectile).getStack().subtract();
 
         sound.play(source);
         player.setVelocity(player.getVelocity().subtract(direction.clone().multiply(recoilVelocity)));
