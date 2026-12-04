@@ -1,10 +1,10 @@
 package io.github.pylonmc.pylon.content.machines.electricity.generation;
 
-import io.github.pylonmc.pylon.PylonConfig;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.EntityHolderRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.SimpleElectricRebarBlock;
+import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricNodeType;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
@@ -13,6 +13,7 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import java.util.List;
+import lombok.Getter;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -26,6 +27,9 @@ public class PhantomGenerator extends RebarBlock implements
 
     public static class Item extends RebarItem {
 
+        @Getter
+        private final double powerProduction = getSettingOrThrow("power-production", ConfigAdapter.DOUBLE);
+
         @SuppressWarnings("unused")
         public Item(@NotNull ItemStack stack) {
             super(stack);
@@ -33,7 +37,7 @@ public class PhantomGenerator extends RebarBlock implements
 
         @Override
         public @NotNull List<@NotNull RebarArgument> getPlaceholders() {
-            return List.of(RebarArgument.of("power", UnitFormat.WATTS.format(PylonConfig.MIN_LOGIC_POWER).selectPrefixAndRescale().decimalPlaces(2)));
+            return List.of(RebarArgument.of("power", UnitFormat.WATTS.format(powerProduction).selectPrefixAndRescale().decimalPlaces(2)));
         }
     }
 
@@ -50,7 +54,7 @@ public class PhantomGenerator extends RebarBlock implements
             createSimpleElectricPort(ElectricNodeType.PRODUCER, face, 0.25);
         }
 
-        setPowerProduced(PylonConfig.MIN_LOGIC_POWER);
+        setPowerProduced(getSettingOrThrow("power-produced", ConfigAdapter.DOUBLE));
     }
 
     @SuppressWarnings("unused")
