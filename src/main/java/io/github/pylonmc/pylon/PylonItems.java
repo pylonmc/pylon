@@ -930,12 +930,12 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.MECHANICAL_COMPONENTS);
     }
 
-    public static final ItemStack CARGO_CONTROLLER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.CARGO_CONTROLLER)
+    public static final ItemStack CARGO_CIRCUIT = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.CARGO_CIRCUIT)
             .set(DataComponentTypes.ITEM_MODEL, Material.NOTE_BLOCK.getKey())
             .build();
 
     static {
-        RebarItem.register(RebarItem.class, CARGO_CONTROLLER)
+        RebarItem.register(RebarItem.class, CARGO_CIRCUIT)
                 .withGuidePage(PylonPages.MECHANICAL_COMPONENTS);
     }
 
