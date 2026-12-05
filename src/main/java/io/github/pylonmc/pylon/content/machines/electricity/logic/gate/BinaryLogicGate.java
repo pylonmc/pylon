@@ -107,7 +107,11 @@ public abstract class BinaryLogicGate extends RebarBlock implements
 
     @Override
     public void tick() {
-        output.setPower(doTheLogickyBit(input1.isPowered(), input2.isPowered()) ? PylonConfig.MIN_LOGIC_POWER : 0);
+        if (doTheLogickyBit(input1.isPowered(), input2.isPowered())) {
+            output.setPower(PylonConfig.MIN_LOGIC_POWER);
+        } else {
+            output.setPower(0);
+        }
     }
 
     @Override
