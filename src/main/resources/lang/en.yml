@@ -3191,6 +3191,10 @@ research:
   green_energy: "<#befe00>Green Energy"
   printed_circuit_boards: "<green>Printed Circuit Boards"
   drilling: "<gray>Drilling"
+  logic: "Logic"
+  semiconductors: "<gray>Semiconductors"
+  solar_power: "<#fef600>Solar Power"
+  electrocution: "<#f3c600>Electrocution"
 
 guide:
   pressable_items: "<arrow> %plant-oil%"

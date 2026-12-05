@@ -619,6 +619,7 @@ components_3:
     - pylon:electricity_output_hatch
     - pylon:bearing
     - pylon:oiled_bearing
+    - pylon:blisk
 
 straining:
   item: pylon:fluid_strainer
@@ -767,6 +768,7 @@ electric_components:
     - pylon:fuse
     - pylon:battery_holder
     - pylon:capacitor
+    - pylon:antenna
 
 printed_circuit_boards:
   item: pylon:printed_circuit_board
@@ -774,6 +776,8 @@ printed_circuit_boards:
   unlocks:
     - pylon:printed_circuit_board
     - pylon:high_voltage_circuit
+    - pylon:sensor
+    - pylon:soldering_table
 
 voltaic_cells:
   item: pylon:disposable_battery_1_kj
@@ -823,3 +827,35 @@ drilling:
   cost: 50
   unlocks:
     - pylon:handheld_electric_drill
+
+logic:
+  item: pylon:transistor
+  cost: 50
+  unlocks:
+    - pylon:entity_sensor
+    - pylon:block_sensor
+    - pylon:phantom_generator
+
+semiconductors:
+  item: pylon:transistor
+  cost: 80
+  unlocks:
+    - pylon:transistor
+    - pylon:diode
+    - pylon:silicon_type_p
+    - pylon:silicon_type_n
+
+solar_power:
+  item: pylon:solar_panel_1
+  cost: 50
+  unlocks:
+    - pylon:solar_cell
+    - pylon:solar_panel_1
+    - pylon:solar_panel_2
+
+electrocution:
+  item: pylon:tezla_tower
+  cost: 100
+  unlocks:
+    - pylon:electro_boom
+    - pylon:tezla_tower
