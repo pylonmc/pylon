@@ -49,7 +49,7 @@ public class FluidExperienceBottler extends RebarBlock implements
         NoJobRebarBlock,
         ProcessorRebarBlock {
 
-    private final int xpAmount = ConfigSection.fromSettings(PylonKeys.LIQUID_XP_BOTTLE)
+    private final int xpAmount = ConfigSection.fromSettings(PylonKeys.LIQUID_XP_BOTTLE_1)
             .getOrThrow("experience-amount", ConfigAdapter.INTEGER);
     public final double bottleProductionTime = getSettingOrThrow("bottle-production-time-seconds", ConfigAdapter.DOUBLE);
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
@@ -96,7 +96,7 @@ public class FluidExperienceBottler extends RebarBlock implements
             Preconditions.checkNotNull(outputFluidAmount, "An output-fluid was provided, but output-fluid-amount was not.");
         }
         setFacing(ctx.getFacing());
-        setProcessProgressItem(new ProgressItem(PylonItems.LIQUID_XP_BOTTLE, false));
+        setProcessProgressItem(new ProgressItem(PylonItems.LIQUID_XP_BOTTLE_1, false));
     }
 
     @SuppressWarnings("unused")
@@ -148,7 +148,7 @@ public class FluidExperienceBottler extends RebarBlock implements
             return;
         }
         ItemStack bottleOutputItem = bottleOutput.getItem(0);
-        if (bottleOutputItem != null && (!RebarItem.isRebarItem(bottleOutputItem, PylonKeys.LIQUID_XP_BOTTLE) || bottleOutputItem.getAmount() == bottleOutputItem.getMaxStackSize())) {
+        if (bottleOutputItem != null && (!RebarItem.isRebarItem(bottleOutputItem, PylonKeys.LIQUID_XP_BOTTLE_1) || bottleOutputItem.getAmount() == bottleOutputItem.getMaxStackSize())) {
             return;
         }
         if (outputFluid != null && outputHatch.getFluidSpaceRemaining() < outputFluidAmount) {
@@ -165,7 +165,7 @@ public class FluidExperienceBottler extends RebarBlock implements
 
     @Override
     public void onProcessFinished() {
-        bottleOutput.addItem(null, PylonItems.LIQUID_XP_BOTTLE.clone());
+        bottleOutput.addItem(null, PylonItems.LIQUID_XP_BOTTLE_1.clone());
     }
 
     @Override
