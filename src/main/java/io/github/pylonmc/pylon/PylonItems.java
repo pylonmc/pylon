@@ -64,9 +64,8 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.*;
 import io.papermc.paper.datacomponent.item.consumable.ConsumeEffect;
 import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
-import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.keys.SoundEventKeys;
-import io.papermc.paper.registry.set.RegistrySet;
+import io.papermc.paper.registry.keys.tags.BlockTypeTagKeys;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.util.TriState;
 import org.bukkit.*;
@@ -4371,7 +4370,7 @@ public final class PylonItems {
                     .defaultMiningSpeed(ConfigSection.fromSettings(PylonKeys.HANDHELD_ELECTRIC_DRILL).getOrThrow("mining-speed", ConfigAdapter.FLOAT))
                     .damagePerBlock(0)
                     .addRule(Tool.rule(
-                            RegistrySet.keySetFromValues(RegistryKey.BLOCK, Registry.BLOCK),
+                            Registry.BLOCK.getTag(BlockTypeTagKeys.MINEABLE_PICKAXE),
                             null,
                             TriState.TRUE
                     ))

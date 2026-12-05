@@ -3815,3 +3815,16 @@ pylon:redstone_relay:
     P: minecraft:sticky_piston
   result: pylon:redstone_relay
   category: building
+
+pylon:handheld_electric_drill:
+  pattern:
+    - " D "
+    - " B "
+    - "HM "
+  key:
+    D: minecraft:diamond
+    B: pylon:steel_drill_bit
+    H: pylon:battery_holder
+    M: pylon:electric_motor
+  result: pylon:handheld_electric_drill
+  category: equipment

@@ -817,3 +817,9 @@ sodium_sulfur_chemistry:
     - pylon:battery_20_kj
     - pylon:battery_100_kj
     - pylon:battery_1_mj
+
+drilling:
+  item: pylon:handheld_electric_drill
+  cost: 50
+  unlocks:
+    - pylon:handheld_electric_drill

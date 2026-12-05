@@ -3048,8 +3048,8 @@ item:
   handheld_electric_drill:
     name: "Handheld Electric Drill"
     lore: |-
-      <arrow> Breaks blocks very fast using energy proportional to the block's hardness
-      <arrow> Affected by enchantments
+      <arrow> Breaks blocks using energy proportional to the block's hardness
+      <arrow> Can be enchanted
       <arrow> <attr>Power usage:</attr> %multiplier%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -3190,6 +3190,7 @@ research:
   grid_scale_power: "<#f3c600>Grid-Scale Power"
   green_energy: "<#befe00>Green Energy"
   printed_circuit_boards: "<green>Printed Circuit Boards"
+  drilling: "<gray>Drilling"
 
 guide:
   pressable_items: "<arrow> %plant-oil%"
