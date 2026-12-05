@@ -12,6 +12,7 @@ import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.position.ChunkPosition;
 import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.Tool;
 import io.papermc.paper.event.block.BlockBreakBlockEvent;
 import java.util.ArrayList;
 import java.util.List;
@@ -113,8 +114,8 @@ public abstract class GenericBreaker extends RebarBlock implements
             outputInventory.addItem(new MachineUpdateReason(), drop);
         }
 
-        int damageAmount = tool.getDataOrDefault(DataComponentTypes.TOOL, tool.getType().getDefaultData(DataComponentTypes.TOOL)).damagePerBlock();
-        RebarUtils.damageItem(tool, damageAmount, toDrill.getWorld());
+        Tool component = tool.getDataOrDefault(DataComponentTypes.TOOL, tool.getType().getDefaultData(DataComponentTypes.TOOL));
+        RebarUtils.damageItem(tool, component == null ? 1 : component.damagePerBlock(), toDrill.getWorld());
         toolInventory.setItem(new MachineUpdateReason(), 0, tool);
     }
 
