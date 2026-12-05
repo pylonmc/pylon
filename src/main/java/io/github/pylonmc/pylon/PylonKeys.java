@@ -596,12 +596,6 @@ public class PylonKeys {
     public static final NamespacedKey SOLAR_PANEL_2 = pylonKey("solar_panel_2");
     public static final NamespacedKey PHANTOM_GENERATOR = pylonKey("phantom_generator");
 
-    public static final NamespacedKey AND_GATE = pylonKey("and_gate");
-    public static final NamespacedKey OR_GATE = pylonKey("or_gate");
-    public static final NamespacedKey NOR_GATE = pylonKey("nor_gate");
-    public static final NamespacedKey NAND_GATE = pylonKey("nand_gate");
-    public static final NamespacedKey XOR_GATE = pylonKey("xor_gate");
-    public static final NamespacedKey XNOR_GATE = pylonKey("xnor_gate");
     public static final NamespacedKey RELAY = pylonKey("relay");
     public static final NamespacedKey REDSTONE_RELAY = pylonKey("redstone_relay");
 }

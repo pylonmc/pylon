@@ -3035,36 +3035,6 @@ item:
       <arrow> Allows for the proper soldering of Printed Circuit Boards
     story: "<story>True story: I only made this block a separate thing because I was too tired of making a unique display entity animation for every PCB recipe in the assembly table"
 
-  and_gate:
-    name: "AND Gate"
-    lore: |-
-      <arrow> Outputs %power% only when both of its inputs are receiving %power%
-
-  or_gate:
-    name: "OR Gate"
-    lore: |-
-      <arrow> Outputs %power% when at least one of its inputs is receiving %power%
-
-  nor_gate:
-    name: "NOR Gate"
-    lore: |-
-      <arrow> Outputs %power% only when neither of its inputs is receiving %power%
-
-  nand_gate:
-    name: "NAND Gate"
-    lore: |-
-      <arrow> Outputs %power% only when both of its inputs are not receiving %power%
-
-  xor_gate:
-    name: "XOR Gate"
-    lore: |-
-      <arrow> Outputs %power% only when exactly one of its inputs is receiving %power%
-
-  xnor_gate:
-    name: "XNOR Gate"
-    lore: |-
-      <arrow> Outputs %power% only when both of its inputs are receiving %power%, or neither is
-
   relay:
     name: "Relay"
     lore: |-

@@ -20,7 +20,6 @@ import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.RedstoneRelay;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.Relay;
-import io.github.pylonmc.pylon.content.machines.electricity.logic.gate.*;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceFountain;
@@ -265,12 +264,6 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.SOLAR_PANEL_1, Material.DAYLIGHT_DETECTOR, SolarPanel.class);
         RebarBlock.register(PylonKeys.SOLAR_PANEL_2, Material.DAYLIGHT_DETECTOR, SolarPanel.class);
         RebarBlock.register(PylonKeys.PHANTOM_GENERATOR, Material.STRUCTURE_VOID, PhantomGenerator.class);
-        RebarBlock.register(PylonKeys.AND_GATE, Material.STRUCTURE_VOID, AndGate.class);
-        RebarBlock.register(PylonKeys.OR_GATE, Material.STRUCTURE_VOID, OrGate.class);
-        RebarBlock.register(PylonKeys.NAND_GATE, Material.STRUCTURE_VOID, NandGate.class);
-        RebarBlock.register(PylonKeys.NOR_GATE, Material.STRUCTURE_VOID, NorGate.class);
-        RebarBlock.register(PylonKeys.XOR_GATE, Material.STRUCTURE_VOID, XorGate.class);
-        RebarBlock.register(PylonKeys.XNOR_GATE, Material.STRUCTURE_VOID, XnorGate.class);
         RebarBlock.register(PylonKeys.RELAY, Material.STRUCTURE_VOID, Relay.class);
         RebarBlock.register(PylonKeys.REDSTONE_RELAY, Material.REDSTONE_LAMP, RedstoneRelay.class);
     }
