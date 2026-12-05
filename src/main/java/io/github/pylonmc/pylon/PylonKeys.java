@@ -598,4 +598,6 @@ public class PylonKeys {
 
     public static final NamespacedKey RELAY = pylonKey("relay");
     public static final NamespacedKey REDSTONE_RELAY = pylonKey("redstone_relay");
+
+    public static final NamespacedKey HANDHELD_ELECTRIC_DRILL = pylonKey("handheld_electric_drill");
 }

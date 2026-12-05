@@ -3045,6 +3045,14 @@ item:
     lore: |-
       <arrow> Connects the two gray nodes when powered by redstone
 
+  handheld_electric_drill:
+    name: "Handheld Electric Drill"
+    lore: |-
+      <arrow> Breaks blocks very fast using energy proportional to the block's hardness
+      <arrow> Affected by enchantments
+      <arrow> <attr>Power usage:</attr> %multiplier%
+      <arrow> <attr>Charge:</attr> %charge%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"

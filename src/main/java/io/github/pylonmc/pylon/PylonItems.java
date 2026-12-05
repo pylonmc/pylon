@@ -64,8 +64,11 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.*;
 import io.papermc.paper.datacomponent.item.consumable.ConsumeEffect;
 import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
+import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.keys.SoundEventKeys;
+import io.papermc.paper.registry.set.RegistrySet;
 import net.kyori.adventure.key.Key;
+import net.kyori.adventure.util.TriState;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
@@ -4343,6 +4346,7 @@ public final class PylonItems {
         PylonPages.ELECTRICITY_PRODUCTION.addItem(PHANTOM_GENERATOR);
     }
     // </editor-fold>
+
     // <editor-fold desc="Logic" defaultstate=collapsed>
     public static final ItemStack RELAY = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.RELAY)
             .set(DataComponentTypes.ITEM_MODEL, Material.LEVER.getKey())
@@ -4357,6 +4361,25 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, REDSTONE_RELAY, PylonKeys.REDSTONE_RELAY);
         PylonPages.LOGIC.addItem(REDSTONE_RELAY);
+    }
+    // </editor-fold>
+
+    // <editor-fold desc="Electric Tools">
+    public static final ItemStack HANDHELD_ELECTRIC_DRILL = ItemStackBuilder.rebar(Material.NETHERITE_PICKAXE, PylonKeys.HANDHELD_ELECTRIC_DRILL)
+            .set(DataComponentTypes.ENCHANTABLE, Enchantable.enchantable(ConfigSection.fromSettings(PylonKeys.HANDHELD_ELECTRIC_DRILL).getOrThrow("enchantability", ConfigAdapter.INTEGER)))
+            .set(DataComponentTypes.TOOL, Tool.tool()
+                    .defaultMiningSpeed(ConfigSection.fromSettings(PylonKeys.HANDHELD_ELECTRIC_DRILL).getOrThrow("mining-speed", ConfigAdapter.FLOAT))
+                    .damagePerBlock(0)
+                    .addRule(Tool.rule(
+                            RegistrySet.keySetFromValues(RegistryKey.BLOCK, Registry.BLOCK),
+                            null,
+                            TriState.TRUE
+                    ))
+                    .build())
+            .build();
+    static {
+        RebarItem.register(HandheldElectricDrill.class, HANDHELD_ELECTRIC_DRILL, PylonKeys.HANDHELD_ELECTRIC_DRILL);
+        PylonPages.TOOLS.addItem(HANDHELD_ELECTRIC_DRILL);
     }
     // </editor-fold>
 
