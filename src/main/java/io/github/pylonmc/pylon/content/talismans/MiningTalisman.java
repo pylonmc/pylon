@@ -98,8 +98,9 @@ public class MiningTalisman extends Talisman {
             }
 
             for (Item drop : drops) {
-                event.getItems().add(
-                        event.getBlock().getWorld().dropItemNaturally(event.getBlock().getLocation(), drop.getItemStack()));
+                ItemStack stack = drop.getItemStack();
+                stack.setAmount(Math.min(stack.getAmount() * 2, stack.getMaxStackSize()));
+                drop.setItemStack(stack);
             }
 
             PylonConfig.MINING_TALISMAN_TRIGGER_SOUND.play(event.getBlock());
