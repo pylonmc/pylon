@@ -27,7 +27,7 @@ public class SodiumItem extends RebarItem implements InventoryTickerRebarItem {
     }
 
     @Override
-    public void onTick(@NotNull Player player) {
+    public void onTick(@NotNull Player player, int slot) {
         if (player.getGameMode().isInvulnerable()) return;
         PlayerInventory playerInv = player.getInventory();
         if (RebarItem.isRebarItem(playerInv.getItemInMainHand(), PylonKeys.TONGS) || RebarItem.isRebarItem(playerInv.getItemInOffHand(), PylonKeys.TONGS))
