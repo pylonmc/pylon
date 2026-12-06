@@ -21,8 +21,13 @@ import org.bukkit.entity.TextDisplay;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.HashMap;
+import java.util.Map;
+
 
 public class LargeFluidBoiler extends AbstractFluidFuelBoiler {
+
+    private static final Map<BlockFace, MultiblockStructure> STRUCTURE_CACHE = new HashMap<>();
 
     public ItemStackBuilder panelStack = ItemStackBuilder.of(Material.YELLOW_TERRACOTTA)
             .addCustomModelDataString(getKey() + ":panel");
@@ -31,63 +36,6 @@ public class LargeFluidBoiler extends AbstractFluidFuelBoiler {
 
     public final double minFuelConsumption = getSettingOrThrow("min-fuel-consumption", ConfigAdapter.DOUBLE);
     public final double maxFuelConsumption = getSettingOrThrow("max-fuel-consumption", ConfigAdapter.DOUBLE);
-
-    private static final BlockData STAIRS_1 = Material.BRICK_STAIRS.createBlockData("[half=top,facing=north]");
-    private static final BlockData STAIRS_2 = Material.BRICK_STAIRS.createBlockData("[half=top,facing=south]");
-    private static final BlockData STAIRS_3 = Material.BRICK_STAIRS.createBlockData("[facing=north]");
-    private static final BlockData STAIRS_4 = Material.BRICK_STAIRS.createBlockData("[facing=south]");
-
-    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
-            .add(0, -1, 1, STAIRS_1)
-            .add(0, -1, 0, STAIRS_2)
-            .add(0, 0, 1, STAIRS_3)
-
-            .add(1, -1, 1, STAIRS_1)
-            .add(1, -1, 0, STAIRS_2)
-            .add(1, 0, 1, STAIRS_3)
-            .add(1, 0, 0, STAIRS_4)
-
-            .add(2, -1, 1, Material.BRICKS)
-            .add(2, -1, 0, Material.BRICKS)
-            .add(2, 0, 1, STAIRS_3)
-            .add(2, 0, 0, STAIRS_4)
-
-            .add(3, -1, 1, Material.BRICKS)
-            .add(3, -1, 0, Material.BRICKS)
-            .add(3, 0, 1, STAIRS_3)
-            .add(3, 0, 0, STAIRS_4)
-
-            .add(4, -1, 1, Material.BRICKS)
-            .add(4, -1, 0, Material.BRICKS)
-            .add(4, 0, 1, STAIRS_3)
-            .add(4, 0, 0, STAIRS_4)
-
-            .add(5, -1, 1, STAIRS_1)
-            .add(5, -1, 0, STAIRS_2)
-            .add(5, 0, 1, STAIRS_3)
-            .add(5, 0, 0, STAIRS_4)
-
-            .add(6, -1, 1, STAIRS_1)
-            .add(6, -1, 0, STAIRS_2)
-            .add(6, 0, 1, STAIRS_3)
-            .add(6, 0, 0, STAIRS_4)
-
-            .add(2, -1, 2, PylonKeys.SMOKESTACK_RING)
-            .add(2, 0, 2, PylonKeys.SMOKESTACK_RING)
-            .add(2, 1, 2, PylonKeys.SMOKESTACK_RING)
-            .add(2, 2, 2, PylonKeys.SMOKESTACK_RING)
-            .add("smokestack_cap_1", 2, 3, 2, PylonKeys.SMOKESTACK_CAP)
-
-            .add(4, -1, 2, PylonKeys.SMOKESTACK_RING)
-            .add(4, 0, 2, PylonKeys.SMOKESTACK_RING)
-            .add(4, 1, 2, PylonKeys.SMOKESTACK_RING)
-            .add(4, 2, 2, PylonKeys.SMOKESTACK_RING)
-            .add(4, 3, 2, PylonKeys.SMOKESTACK_RING)
-            .add("smokestack_cap_2", 4, 4, 2, PylonKeys.SMOKESTACK_CAP)
-
-            .add("water_input", 3, -1, -1, PylonKeys.FLUID_INPUT_HATCH)
-            .add("steam_output", 4, -1, -1, PylonKeys.FLUID_OUTPUT_HATCH)
-            .add("fuel_input", 2, -1, -1, PylonKeys.FLUID_INPUT_HATCH);
 
     @SuppressWarnings("unused")
     public LargeFluidBoiler(@NotNull Block block, @NotNull BlockCreateContext context) {
@@ -146,7 +94,66 @@ public class LargeFluidBoiler extends AbstractFluidFuelBoiler {
 
     @Override
     public @NotNull MultiblockStructure getStructure() {
-        return STRUCTURE;
+        return STRUCTURE_CACHE.computeIfAbsent(getFacing(), LargeFluidBoiler::createStructure);
+    }
+
+    private static MultiblockStructure createStructure(BlockFace face) {
+        BlockData stairs1 = Material.BRICK_STAIRS.createBlockData("[half=top,facing=" + face.name().toLowerCase() + "]");
+        BlockData stairs2 = Material.BRICK_STAIRS.createBlockData("[half=top,facing=" + face.getOppositeFace().name().toLowerCase() + "]");
+        BlockData stairs3 = Material.BRICK_STAIRS.createBlockData("[facing=" + face.name().toLowerCase() + "]");
+        BlockData stairs4 = Material.BRICK_STAIRS.createBlockData("[facing=" + face.getOppositeFace().name().toLowerCase() + "]");
+
+        return new MultiblockStructure()
+                .add(0, -1, 1, stairs1)
+                .add(0, -1, 0, stairs2)
+                .add(0, 0, 1, stairs3)
+
+                .add(1, -1, 1, stairs1)
+                .add(1, -1, 0, stairs2)
+                .add(1, 0, 1, stairs3)
+                .add(1, 0, 0, stairs4)
+
+                .add(2, -1, 1, Material.BRICKS)
+                .add(2, -1, 0, Material.BRICKS)
+                .add(2, 0, 1, stairs3)
+                .add(2, 0, 0, stairs4)
+
+                .add(3, -1, 1, Material.BRICKS)
+                .add(3, -1, 0, Material.BRICKS)
+                .add(3, 0, 1, stairs3)
+                .add(3, 0, 0, stairs4)
+
+                .add(4, -1, 1, Material.BRICKS)
+                .add(4, -1, 0, Material.BRICKS)
+                .add(4, 0, 1, stairs3)
+                .add(4, 0, 0, stairs4)
+
+                .add(5, -1, 1, stairs1)
+                .add(5, -1, 0, stairs2)
+                .add(5, 0, 1, stairs3)
+                .add(5, 0, 0, stairs4)
+
+                .add(6, -1, 1, stairs1)
+                .add(6, -1, 0, stairs2)
+                .add(6, 0, 1, stairs3)
+                .add(6, 0, 0, stairs4)
+
+                .add(2, -1, 2, PylonKeys.SMOKESTACK_RING)
+                .add(2, 0, 2, PylonKeys.SMOKESTACK_RING)
+                .add(2, 1, 2, PylonKeys.SMOKESTACK_RING)
+                .add(2, 2, 2, PylonKeys.SMOKESTACK_RING)
+                .add("smokestack_cap_1", 2, 3, 2, PylonKeys.SMOKESTACK_CAP)
+
+                .add(4, -1, 2, PylonKeys.SMOKESTACK_RING)
+                .add(4, 0, 2, PylonKeys.SMOKESTACK_RING)
+                .add(4, 1, 2, PylonKeys.SMOKESTACK_RING)
+                .add(4, 2, 2, PylonKeys.SMOKESTACK_RING)
+                .add(4, 3, 2, PylonKeys.SMOKESTACK_RING)
+                .add("smokestack_cap_2", 4, 4, 2, PylonKeys.SMOKESTACK_CAP)
+
+                .add("water_input", 3, -1, -1, PylonKeys.FLUID_INPUT_HATCH)
+                .add("steam_output", 4, -1, -1, PylonKeys.FLUID_OUTPUT_HATCH)
+                .add("fuel_input", 2, -1, -1, PylonKeys.FLUID_INPUT_HATCH);
     }
 
     @Override

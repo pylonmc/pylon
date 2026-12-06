@@ -120,6 +120,7 @@ public class Fermenter extends RebarBlock implements
         SimpleRebarMultiblock.super.onMultiblockFormed();
         onMultiblockRefreshed();
         getHeldEntityOrThrow(ItemDisplay.class, "sugarcane").setItemStack(PylonFluids.SUGARCANE.getItem());
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output").setFluidType(PylonFluids.ETHANOL);
     }
 
     @Override

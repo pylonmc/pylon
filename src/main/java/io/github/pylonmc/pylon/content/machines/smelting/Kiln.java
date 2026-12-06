@@ -81,7 +81,7 @@ public class Kiln extends RebarBlock implements
 
             .add(0, 2, 1,  Material.MUD_BRICKS)
             .add(0, 2, -1,  Material.MUD_BRICKS)
-            .add(-1, 2, 0,  Material.MUD_BRICKS)
+            .add(1, 2, 0,  Material.MUD_BRICKS)
 
             .add("item_input_1", 1, 0, 0, PylonKeys.ITEM_INPUT_HATCH)
             .add("item_output", -1, 0, 0, PylonKeys.ITEM_OUTPUT_HATCH)

@@ -186,6 +186,8 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
         SimpleRebarMultiblock.super.onMultiblockFormed();
         getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input")
                 .setAllowedFluid(PylonFluids.DIRTY_HYDRAULIC_FLUID);
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output")
+                .setFluidType(PylonFluids.HYDRAULIC_FLUID);
     }
 
     @Override

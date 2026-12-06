@@ -117,5 +117,7 @@ public class HydraulicCoreDrill extends CoreDrill {
         super.onMultiblockFormed();
         getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input")
                 .setAllowedFluid(PylonFluids.HYDRAULIC_FLUID);
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output")
+                .setFluidType(PylonFluids.DIRTY_HYDRAULIC_FLUID);
     }
 }
