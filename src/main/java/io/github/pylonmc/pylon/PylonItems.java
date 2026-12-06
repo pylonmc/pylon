@@ -4364,6 +4364,22 @@ public final class PylonItems {
     // </editor-fold>
 
     // <editor-fold desc="Electric Tools">
+    public static final ItemStack POWER_BANK = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.POWER_BANK)
+            .set(DataComponentTypes.ITEM_MODEL, Material.COMMAND_BLOCK_MINECART.getKey())
+            .build();
+    static {
+        RebarItem.register(PowerBank.class, POWER_BANK, PylonKeys.POWER_BANK);
+        PylonPages.TOOLS.addItem(POWER_BANK);
+    }
+
+    public static final ItemStack SOLAR_POWER_BANK = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SOLAR_POWER_BANK)
+            .set(DataComponentTypes.ITEM_MODEL, Material.COMMAND_BLOCK_MINECART.getKey())
+            .build();
+    static {
+        RebarItem.register(SolarPowerBank.class, SOLAR_POWER_BANK, PylonKeys.SOLAR_POWER_BANK);
+        PylonPages.TOOLS.addItem(SOLAR_POWER_BANK);
+    }
+    
     public static final ItemStack HANDHELD_ELECTRIC_DRILL = ItemStackBuilder.rebar(Material.NETHERITE_PICKAXE, PylonKeys.HANDHELD_ELECTRIC_DRILL)
             .set(DataComponentTypes.ENCHANTABLE, Enchantable.enchantable(ConfigSection.fromSettings(PylonKeys.HANDHELD_ELECTRIC_DRILL).getOrThrow("enchantability", ConfigAdapter.INTEGER)))
             .set(DataComponentTypes.TOOL, Tool.tool()

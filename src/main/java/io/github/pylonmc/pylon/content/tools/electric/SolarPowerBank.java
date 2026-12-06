@@ -1,0 +1,38 @@
+package io.github.pylonmc.pylon.content.tools.electric;
+
+import io.github.pylonmc.rebar.config.RebarConfig;
+import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
+import io.github.pylonmc.rebar.i18n.RebarArgument;
+import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
+import java.util.ArrayList;
+import java.util.List;
+import lombok.Getter;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
+
+public class SolarPowerBank extends PowerBank {
+
+    @Getter
+    private final double rechargeRate = getSettingOrThrow("recharge-rate", ConfigAdapter.DOUBLE);
+
+    public SolarPowerBank(@NotNull ItemStack stack) {
+        super(stack);
+    }
+
+    @Override
+    public void onTick(@NotNull Player player, int slot) {
+        super.onTick(player, slot);
+
+        if (player.getWorld().isDayTime()) {
+            charge(rechargeRate * (getBaseTickInterval() * RebarConfig.INVENTORY_TICKER_BASE_RATE / 20.0));
+        }
+    }
+
+    @Override
+    public @NotNull List<@NotNull RebarArgument> getPlaceholders() {
+        List<RebarArgument> placeholders = new ArrayList<>(super.getPlaceholders());
+        placeholders.add(RebarArgument.of("recharge", UnitFormat.WATTS.format(rechargeRate).decimalPlaces(2).selectPrefixAndRescale()));
+        return placeholders;
+    }
+}

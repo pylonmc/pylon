@@ -3053,6 +3053,22 @@ item:
       <arrow> <attr>Power usage:</attr> %multiplier%
       <arrow> <attr>Charge:</attr> %charge%
 
+  power_bank:
+    name: "Power Bank"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Distributes power at a rate of %rate% among items that need it
+      <arrow> <attr>Charge:</attr> %charge%
+
+  solar_power_bank:
+    name: "Solar Power Bank"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Distributes power at a rate of %rate% among items that need it
+      <arrow> Charges itself during the day
+      <arrow> <attr>Solar recharge rate:</attr> %recharge%
+      <arrow> <attr>Charge:</attr> %charge%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"

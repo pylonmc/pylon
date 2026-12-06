@@ -3828,3 +3828,25 @@ pylon:handheld_electric_drill:
     M: pylon:electric_motor
   result: pylon:handheld_electric_drill
   category: equipment
+
+pylon:power_bank:
+  pattern:
+    - "   "
+    - " A "
+    - " H "
+  key:
+    A: pylon:antenna
+    H: pylon:battery_holder
+  result: pylon:power_bank
+  category: misc
+
+pylon:solar_power_bank:
+  pattern:
+    - "   "
+    - " C "
+    - " B "
+  key:
+    C: pylon:solar_cell
+    B: pylon:power_bank
+  result: pylon:solar_power_bank
+  category: misc
