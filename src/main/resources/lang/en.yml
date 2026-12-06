@@ -2324,7 +2324,7 @@ item:
   oil_sample_drill:
     name: "Oil Sample Drill"
     lore: |-
-      <arrow> Samples the maximum oil yield at the block where it's built
+      <arrow> Samples the oil yield at the block where it's built
       <arrow> Requires fuel to operate
       <arrow> Gives a reading of <#8f2121>none<gray>, <#e06100>low<gray>, <#efae15>medium<gray>, or <#5ea918>high<gray>
       <arrow> <attr>Time to sample:</attr> %sample-time%
@@ -2334,7 +2334,8 @@ item:
     name: "Hydraulic Fracturing Drill"
     lore: |-
       <arrow> Uses steam, hydraulic fluid, and sand to create a hydraulic fracture from which oil can be pumped
-      <arrow> The created fracture has a yield between zero and the maximum yield (which you can find out with a <white><item:pylon:oil_sample_drill/></white>)
+      <arrow> The yield of the fracture can be checked in advance using the <white><item:pylon:oil_sample_drill/></white>
+      <arrow> The yield will be decreased by fractures within %oil-fracture-usage-range%
       <arrow> The fracture will be created in place of the <item:pylon:hydraulic_fracture_cap/>
       <arrow> <attr>Time to create hydraulic fracture:</attr> %time-to-create-fracture%
       <arrow> <attr>Steam per fracture:</attr> %steam-per-fracture%
