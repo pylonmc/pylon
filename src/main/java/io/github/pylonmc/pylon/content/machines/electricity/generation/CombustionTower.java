@@ -2,6 +2,7 @@ package io.github.pylonmc.pylon.content.machines.electricity.generation;
 
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonKeys;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.FluidBufferRebarBlock;
@@ -14,24 +15,26 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
-import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 public class CombustionTower extends RebarBlock implements
         TickingRebarBlock,
         FluidBufferRebarBlock,
         SimpleRebarMultiblock {
+
+
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 1, 0, PylonKeys.SMOKESTACK_RING)
+            .add(0, 2, 0, PylonKeys.SMOKESTACK_RING)
+            .add("cap", 0, 3, 0, PylonKeys.SMOKESTACK_CAP);
 
     private final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
     private final double dieselUsage = getSettingOrThrow("diesel-usage", ConfigAdapter.DOUBLE);
@@ -77,6 +80,11 @@ public class CombustionTower extends RebarBlock implements
     }
 
     @Override
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
+    }
+
+    @Override
     public void tick() {
         if (!isFormedAndFullyLoaded()) return;
 
@@ -88,7 +96,7 @@ public class CombustionTower extends RebarBlock implements
         addFluid(PylonFluids.VERY_HOT_EXHAUST, exhaustProduction * ratio);
 
         Particle.CAMPFIRE_SIGNAL_SMOKE.builder()
-                .location(getBlock().getLocation().add(Vector.fromJOML(SMOKESTACK_POS)).toCenterLocation())
+                .location(getMultiblockComponentOrThrow("cap").getBlock().getLocation())
                 .offset(0, 1, 0)
                 .count(0)
                 .speed(0.03)
@@ -108,18 +116,5 @@ public class CombustionTower extends RebarBlock implements
                         fluidCapacity(PylonFluids.VERY_HOT_EXHAUST),
                         fluidAmount(PylonFluids.VERY_HOT_EXHAUST)
                 ));
-    }
-
-    private static final Vector3i SMOKESTACK_POS = new Vector3i(0, 3, 0);
-
-    @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(0, 2, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(SMOKESTACK_POS, MultiblockComponent.of(PylonKeys.SMOKESTACK_CAP));
-
-        return components;
     }
 }

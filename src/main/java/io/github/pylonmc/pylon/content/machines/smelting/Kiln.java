@@ -66,7 +66,7 @@ public class Kiln extends RebarBlock implements
     public static final NamespacedKey FUEL_TICKS_TOTAL_KEY = pylonKey("fuel_ticks_total");
     public static final NamespacedKey FUEL_TICKS_REMAINING_KEY = pylonKey("fuel_ticks_remaining");
 
-    private static final MultiblockStructure structure = new MultiblockStructure()
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
             .setOrigin(0, 0, 1)
 
             .add(0, 0, 0, Material.MUD_BRICKS)
@@ -167,7 +167,7 @@ public class Kiln extends RebarBlock implements
 
     @Override
     public @NotNull MultiblockStructure getStructure() {
-        return structure;
+        return STRUCTURE;
     }
 
     @Override

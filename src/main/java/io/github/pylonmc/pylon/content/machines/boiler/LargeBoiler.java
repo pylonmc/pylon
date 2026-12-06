@@ -2,6 +2,7 @@ package io.github.pylonmc.pylon.content.machines.boiler;
 
 import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.PylonKeys;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
@@ -19,10 +20,6 @@ import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3i;
-
-import java.util.HashMap;
-import java.util.Map;
 
 
 public class LargeBoiler extends AbstractSolidFuelBoiler {
@@ -35,11 +32,62 @@ public class LargeBoiler extends AbstractSolidFuelBoiler {
     public final double minFuelConsumption = getSettingOrThrow("min-fuel-consumption", ConfigAdapter.DOUBLE);
     public final double maxFuelConsumption = getSettingOrThrow("max-fuel-consumption", ConfigAdapter.DOUBLE);
 
-    public static final Vector3i FUEL_INPUT = new Vector3i(2, -1, -1);
-    public static final Vector3i WATER_INPUT = new Vector3i(3, -1, -1);
-    public static final Vector3i STEAM_OUTPUT = new Vector3i(4, -1, -1);
-    public static final Vector3i SMOKESTACK_CAP_1 = new Vector3i(2, 3, 2);
-    public static final Vector3i SMOKESTACK_CAP_2 = new Vector3i(4, 4, 2);
+    private static final BlockData STAIRS_1 = Material.BRICK_STAIRS.createBlockData("[half=top,facing=north]");
+    private static final BlockData STAIRS_2 = Material.BRICK_STAIRS.createBlockData("[half=top,facing=south]");
+    private static final BlockData STAIRS_3 = Material.BRICK_STAIRS.createBlockData("[facing=north]");
+    private static final BlockData STAIRS_4 = Material.BRICK_STAIRS.createBlockData("[facing=south]");
+
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, -1, 1, STAIRS_1)
+            .add(0, -1, 0, STAIRS_2)
+            .add(0, 0, 1, STAIRS_3)
+
+            .add(1, -1, 1, STAIRS_1)
+            .add(1, -1, 0, STAIRS_2)
+            .add(1, 0, 1, STAIRS_3)
+            .add(1, 0, 0, STAIRS_4)
+
+            .add(2, -1, 1, Material.BRICKS)
+            .add(2, -1, 0, Material.BRICKS)
+            .add(2, 0, 1, STAIRS_3)
+            .add(2, 0, 0, STAIRS_4)
+
+            .add(3, -1, 1, Material.BRICKS)
+            .add(3, -1, 0, Material.BRICKS)
+            .add(3, 0, 1, STAIRS_3)
+            .add(3, 0, 0, STAIRS_4)
+
+            .add(4, -1, 1, Material.BRICKS)
+            .add(4, -1, 0, Material.BRICKS)
+            .add(4, 0, 1, STAIRS_3)
+            .add(4, 0, 0, STAIRS_4)
+
+            .add(5, -1, 1, STAIRS_1)
+            .add(5, -1, 0, STAIRS_2)
+            .add(5, 0, 1, STAIRS_3)
+            .add(5, 0, 0, STAIRS_4)
+
+            .add(6, -1, 1, STAIRS_1)
+            .add(6, -1, 0, STAIRS_2)
+            .add(6, 0, 1, STAIRS_3)
+            .add(6, 0, 0, STAIRS_4)
+
+            .add(2, -1, 2, PylonKeys.SMOKESTACK_RING)
+            .add(2, 0, 2, PylonKeys.SMOKESTACK_RING)
+            .add(2, 1, 2, PylonKeys.SMOKESTACK_RING)
+            .add(2, 2, 2, PylonKeys.SMOKESTACK_RING)
+            .add("smokestack_cap_1", 2, 3, 2, PylonKeys.SMOKESTACK_CAP)
+
+            .add(4, -1, 2, PylonKeys.SMOKESTACK_RING)
+            .add(4, 0, 2, PylonKeys.SMOKESTACK_RING)
+            .add(4, 1, 2, PylonKeys.SMOKESTACK_RING)
+            .add(4, 2, 2, PylonKeys.SMOKESTACK_RING)
+            .add(4, 3, 2, PylonKeys.SMOKESTACK_RING)
+            .add("smokestack_cap_2", 4, 4, 2, PylonKeys.SMOKESTACK_CAP)
+
+            .add("water_input", 3, -1, -1, PylonKeys.FLUID_INPUT_HATCH)
+            .add("steam_output", 4, -1, -1, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add("fuel_input", 2, -1, -1, PylonKeys.ITEM_INPUT_HATCH);
 
     @SuppressWarnings("unused")
     public LargeBoiler(@NotNull Block block, @NotNull BlockCreateContext context) {
@@ -97,81 +145,8 @@ public class LargeBoiler extends AbstractSolidFuelBoiler {
     }
 
     @Override
-    public Vector3i waterInputPosition() {
-        return WATER_INPUT;
-    }
-
-    @Override
-    public Vector3i steamOutputPosition() {
-        return STEAM_OUTPUT;
-    }
-
-    @Override
-    public Vector3i fuelInputPosition() {
-        return FUEL_INPUT;
-    }
-
-    @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        BlockData stairs1 = Material.BRICK_STAIRS.createBlockData("[half=top,facing=" + getFacing().name().toLowerCase() + "]");
-        BlockData stairs2 = Material.BRICK_STAIRS.createBlockData("[half=top,facing=" + getFacing().getOppositeFace().name().toLowerCase() + "]");
-        BlockData stairs3 = Material.BRICK_STAIRS.createBlockData("[facing=" + getFacing().name().toLowerCase() + "]");
-        BlockData stairs4 = Material.BRICK_STAIRS.createBlockData("[facing=" + getFacing().getOppositeFace().name().toLowerCase() + "]");
-
-        components.put(new Vector3i(0, -1, 1), MultiblockComponent.of(stairs1));
-        components.put(new Vector3i(0, -1, 0), MultiblockComponent.of(stairs2));
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(stairs3));
-
-        components.put(new Vector3i(1, -1, 1), MultiblockComponent.of(stairs1));
-        components.put(new Vector3i(1, -1, 0), MultiblockComponent.of(stairs2));
-        components.put(new Vector3i(1, 0, 1), MultiblockComponent.of(stairs3));
-        components.put(new Vector3i(1, 0, 0), MultiblockComponent.of(stairs4));
-
-        components.put(new Vector3i(2, -1, 1), MultiblockComponent.of(Material.BRICKS));
-        components.put(new Vector3i(2, -1, 0), MultiblockComponent.of(Material.BRICKS));
-        components.put(new Vector3i(2, 0, 1), MultiblockComponent.of(stairs3));
-        components.put(new Vector3i(2, 0, 0), MultiblockComponent.of(stairs4));
-
-        components.put(new Vector3i(3, -1, 1), MultiblockComponent.of(Material.BRICKS));
-        components.put(new Vector3i(3, -1, 0), MultiblockComponent.of(Material.BRICKS));
-        components.put(new Vector3i(3, 0, 1), MultiblockComponent.of(stairs3));
-        components.put(new Vector3i(3, 0, 0), MultiblockComponent.of(stairs4));
-
-        components.put(new Vector3i(4, -1, 1), MultiblockComponent.of(Material.BRICKS));
-        components.put(new Vector3i(4, -1, 0), MultiblockComponent.of(Material.BRICKS));
-        components.put(new Vector3i(4, 0, 1), MultiblockComponent.of(stairs3));
-        components.put(new Vector3i(4, 0, 0), MultiblockComponent.of(stairs4));
-
-        components.put(new Vector3i(5, -1, 1), MultiblockComponent.of(stairs1));
-        components.put(new Vector3i(5, -1, 0), MultiblockComponent.of(stairs2));
-        components.put(new Vector3i(5, 0, 1), MultiblockComponent.of(stairs3));
-        components.put(new Vector3i(5, 0, 0), MultiblockComponent.of(stairs4));
-
-        components.put(new Vector3i(6, -1, 1), MultiblockComponent.of(stairs1));
-        components.put(new Vector3i(6, -1, 0), MultiblockComponent.of(stairs2));
-        components.put(new Vector3i(6, 0, 1), MultiblockComponent.of(stairs3));
-        components.put(new Vector3i(6, 0, 0), MultiblockComponent.of(stairs4));
-
-        components.put(new Vector3i(2, -1, 2), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(2, 0, 2), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(2, 1, 2), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(2, 2, 2), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(SMOKESTACK_CAP_1, MultiblockComponent.of(PylonKeys.SMOKESTACK_CAP));
-
-        components.put(new Vector3i(4, -1, 2), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(4, 0, 2), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(4, 1, 2), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(4, 2, 2), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(4, 3, 2), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(SMOKESTACK_CAP_2, MultiblockComponent.of(PylonKeys.SMOKESTACK_CAP));
-
-        components.put(WATER_INPUT, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(STEAM_OUTPUT, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        components.put(FUEL_INPUT, MultiblockComponent.of(PylonKeys.ITEM_INPUT_HATCH));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -180,7 +155,7 @@ public class LargeBoiler extends AbstractSolidFuelBoiler {
             return;
         }
 
-        super.update(minFuelConsumption, maxFuelConsumption, WATER_INPUT, STEAM_OUTPUT);
+        super.update(minFuelConsumption, maxFuelConsumption);
 
         if (fuelBurntLastUpdate > 0.01) {
             int count = RANDOM.nextInt(2 + (int) (10 * fuelBurntLastUpdate / maxFuelConsumption));
@@ -190,7 +165,7 @@ public class LargeBoiler extends AbstractSolidFuelBoiler {
                         .offset(0, 1, 0)
                         .count(0)
                         .speed(0.04)
-                        .location(getMultiblockBlock(SMOKESTACK_CAP_1).getLocation().toCenterLocation().add(0, offset, 0))
+                        .location(getMultiblockBlock("smokestack_cap_1").getLocation().toCenterLocation().add(0, offset, 0))
                         .spawn();
             }
 
@@ -201,7 +176,7 @@ public class LargeBoiler extends AbstractSolidFuelBoiler {
                         .offset(0, 1, 0)
                         .count(0)
                         .speed(0.04)
-                        .location(getMultiblockBlock(SMOKESTACK_CAP_2).getLocation().toCenterLocation().add(0, offset, 0))
+                        .location(getMultiblockBlock("smokestack_cap_2").getLocation().toCenterLocation().add(0, offset, 0))
                         .spawn();
             }
         }

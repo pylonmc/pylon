@@ -2,7 +2,7 @@ package io.github.pylonmc.pylon.content.machines.experience;
 
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonKeys;
-import io.github.pylonmc.pylon.util.PylonUtils;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.FluidBufferRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
@@ -15,22 +15,22 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 import java.util.List;
-import java.util.Map;
 
 public class ExperienceFountain extends RebarBlock implements TickingRebarBlock, FluidBufferRebarBlock, SimpleRebarMultiblock {
+
+    public static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 1, 0, PylonKeys.EXPERIENCE_FOUNTAIN_SPOUT);
+
     public final int amountToConvert = getSettingOrThrow("amount-to-convert", ConfigAdapter.INTEGER);
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
     public final int liquidXpCapacity = getSettingOrThrow("liquid-xp-capacity", ConfigAdapter.INTEGER);
@@ -61,6 +61,11 @@ public class ExperienceFountain extends RebarBlock implements TickingRebarBlock,
     }
 
     @Override
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
+    }
+
+    @Override
     public void tick() {
         if (!isFormedAndFullyLoaded()) {
             return;
@@ -81,10 +86,5 @@ public class ExperienceFountain extends RebarBlock implements TickingRebarBlock,
                         fluidCapacity(PylonFluids.LIQUID_XP),
                         fluidAmount(PylonFluids.LIQUID_XP)
                 ));
-    }
-
-    @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        return Map.of(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.EXPERIENCE_FOUNTAIN_SPOUT));
     }
 }

@@ -17,7 +17,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -42,11 +41,11 @@ public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
     @Override
     public void onMultiblockFormed() {
         super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, waterInputPosition())
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "water_input")
                 .setAllowedFluid(PylonFluids.WATER);
-        getMultiblockComponentOrThrow(FluidOutputHatch.class, steamOutputPosition())
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "steam_output")
                 .setFluidType(PylonFluids.STEAM);
-        getMultiblockComponentOrThrow(FluidInputHatch.class, fuelInputPosition())
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "fuel_input")
                 .setAllowedFluids(getFlammableFluids());
     }
 
@@ -59,7 +58,7 @@ public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
         double fuelLeft = getFuelLeft();
         double actualFuelConsumedSeconds = Math.min(fuelLeft, fuelToConsumeSeconds);
 
-        FluidInputHatch fuelInput = getMultiblockComponentOrThrow(FluidInputHatch.class, fuelInputPosition());
+        FluidInputHatch fuelInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "fuel_input");
         if (fuelLeft != 0.0) {
             Preconditions.checkState(fuelInput.getFluidType() != null);
             Preconditions.checkState(fuelInput.getFluidType().hasProperty(FlammableProperty.class));
@@ -93,7 +92,7 @@ public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
         );
         double maxFuelLeft = getMaxFuelLeft();
         if (maxFuelLeft != 0) {
-            RebarFluid fuel = getMultiblockComponentOrThrow(FluidInputHatch.class, fuelInputPosition()).getFluidType();
+            RebarFluid fuel = getMultiblockComponentOrThrow(FluidInputHatch.class, "fuel_input").getFluidType();
             double fluidBurnRate = fuelBurnRate * 1000.0 / fuel.getProperty(FlammableProperty.class).secondsPerBucket();
             display.add(UnitFormat.MILLIBUCKETS_PER_SECOND.format(fluidBurnRate).decimalPlaces(2).asComponent()
                     .append(Component.text(" "))
@@ -104,14 +103,14 @@ public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
     }
 
     public double getMaxFuelLeft() {
-        FluidInputHatch fuelInput = getMultiblockComponentOrThrow(FluidInputHatch.class, fuelInputPosition());
+        FluidInputHatch fuelInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "fuel_input");
         return fuelInput.getFluidType() == null
                 ? 0
                 : fuelInput.getFluidType().getProperty(FlammableProperty.class).secondsPerBucket() * fuelInput.getFluidCapacity();
     }
 
     public double getFuelLeft() {
-        FluidInputHatch fuelInput = getMultiblockComponentOrThrow(FluidInputHatch.class, fuelInputPosition());
+        FluidInputHatch fuelInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "fuel_input");
         return fuelInput.getFluidType() == null
                 ? 0
                 : fuelInput.getFluidType().getProperty(FlammableProperty.class).secondsPerBucket() * fuelInput.getFluidAmount() / 1000.0;
@@ -126,8 +125,4 @@ public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
         }
         return fluids;
     }
-
-    public abstract Vector3i waterInputPosition();
-    public abstract Vector3i steamOutputPosition();
-    public abstract Vector3i fuelInputPosition();
 }

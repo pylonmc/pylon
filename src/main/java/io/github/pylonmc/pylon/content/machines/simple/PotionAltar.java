@@ -7,8 +7,7 @@ import io.github.pylonmc.pylon.content.building.Altar;
 import io.github.pylonmc.pylon.content.building.Pedestal;
 import io.github.pylonmc.pylon.content.tools.base.PotionCatalyst;
 import io.github.pylonmc.pylon.util.HslColor;
-import io.github.pylonmc.pylon.util.PylonUtils;
-import io.github.pylonmc.rebar.block.BlockStorage;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.BlockBreakRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
@@ -50,7 +49,8 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
+
+import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
 /**
  * @author balugaq
@@ -58,10 +58,15 @@ import org.joml.Vector3i;
 public class PotionAltar extends RebarBlock
         implements SimpleRebarMultiblock, InteractRebarBlockHandler, TickingRebarBlock, DirectionalRebarBlock, BlockBreakRebarBlockHandler, Altar {
 
-    private static final NamespacedKey RECIPE_TICKS_REMAINING_KEY = PylonUtils.pylonKey("potion_altar_recipe_ticks_remaining");
-    private static final MultiblockComponent SHIMMER_PEDESTAL_COMPONENT = MultiblockComponent.of(PylonKeys.SHIMMER_PEDESTAL);
-    private static final MultiblockComponent POTION_PEDESTAL_COMPONENT = MultiblockComponent.of(PylonKeys.POTION_PEDESTAL);
-    private static final MultiblockComponent LIT_ORANGE_CANDLE_COMPONENT = MultiblockComponent.of(Material.ORANGE_CANDLE.createBlockData("[lit=true]"));
+    private static final NamespacedKey RECIPE_TICKS_REMAINING_KEY = pylonKey("potion_altar_recipe_ticks_remaining");
+
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add("candle_1", 1, 0, 0, Material.ORANGE_CANDLE.createBlockData("[lit=true]"))
+            .add("potion_pedestal_1", 2, 0, 0, PylonKeys.POTION_PEDESTAL)
+            .add("candle_2", -1, 0, 0, Material.ORANGE_CANDLE.createBlockData("[lit=true]"))
+            .add("potion_pedestal_2", -2, 0, 0, PylonKeys.POTION_PEDESTAL)
+            .add("shimmer_pedestal", 0, 0, 2, PylonKeys.SHIMMER_PEDESTAL);
+
     private final Sound START_SOUND = getSettingOrThrow("sound.start", ConfigAdapter.SOUND);
     private final Sound FINISH_SOUND = getSettingOrThrow("sound.finish", ConfigAdapter.SOUND);
     private final Sound CANCEL_SOUND = getSettingOrThrow("sound.cancel", ConfigAdapter.SOUND);
@@ -129,14 +134,8 @@ public class PotionAltar extends RebarBlock
     }
 
     @Override
-    public @NotNull Map<Vector3i, MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> map = new LinkedHashMap<>();
-        map.put(new Vector3i(1, 0, 0), LIT_ORANGE_CANDLE_COMPONENT);
-        map.put(new Vector3i(2, 0, 0), POTION_PEDESTAL_COMPONENT);
-        map.put(new Vector3i(-1, 0, 0), LIT_ORANGE_CANDLE_COMPONENT);
-        map.put(new Vector3i(-2, 0, 0), POTION_PEDESTAL_COMPONENT);
-        map.put(new Vector3i(0, 0, 2), SHIMMER_PEDESTAL_COMPONENT);
-        return map;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     private boolean isInvalidRecipe(@NotNull ItemStack potion1, @NotNull ItemStack potion2, @Nullable PotionCatalyst catalyst, @Nullable Player interactor) {
@@ -403,37 +402,22 @@ public class PotionAltar extends RebarBlock
 
     @Nullable
     private Pedestal getPotionPedestal1() {
-        Vector3i offset = getBlockOffsets(POTION_PEDESTAL_COMPONENT).get(0);
-        return BlockStorage.getAs(Pedestal.class, getBlock().getRelative(offset.x(), offset.y(), offset.z()));
+        return getMultiblockComponent(Pedestal.class, "potion_pedestal_1");
     }
 
     @Nullable
     private Pedestal getPotionPedestal2() {
-        Vector3i offset = getBlockOffsets(POTION_PEDESTAL_COMPONENT).get(1);
-        return BlockStorage.getAs(Pedestal.class, getBlock().getRelative(offset.x(), offset.y(), offset.z()));
+        return getMultiblockComponent(Pedestal.class, "potion_pedestal_2");
     }
 
     @Nullable
     private Pedestal getCatalystPedestal() {
-        Vector3i offset = getBlockOffsets(SHIMMER_PEDESTAL_COMPONENT).getFirst();
-        return BlockStorage.getAs(Pedestal.class, getBlock().getRelative(offset.x(), offset.y(), offset.z()));
-    }
-
-    @NotNull
-    private List<Vector3i> getBlockOffsets(@NotNull MultiblockComponent component) {
-        return SimpleRebarMultiblock.rotateComponentsToFace(getComponents(), getFacing()).entrySet().stream()
-                .filter(entry -> entry.getValue() == component)
-                .map(Map.Entry::getKey)
-                .toList();
+        return getMultiblockComponent(Pedestal.class, "shimmer_pedestal");
     }
 
     @NotNull
     private List<Block> getCandles() {
-        List<Block> candles = new ArrayList<>();
-        for (Vector3i offset : getBlockOffsets(LIT_ORANGE_CANDLE_COMPONENT)) {
-            candles.add(getBlock().getRelative(offset.x(), offset.y(), offset.z()));
-        }
-        return candles;
+        return List.of(getMultiblockBlock("candle_1"), getMultiblockBlock("candle_2"));
     }
 
     private void onRecipeFinished(@NotNull final AltarProgress recipe) {

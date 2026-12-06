@@ -5,6 +5,7 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.content.components.ItemInputHatch;
 import io.github.pylonmc.pylon.content.components.ReinforcedGlassCasing;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
@@ -17,15 +18,11 @@ import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.RebarItemSchema;
-import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -43,13 +40,36 @@ public class Fermenter extends RebarBlock implements
         TickingRebarBlock,
         FluidBufferRebarBlock {
 
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(-1, 0, 0, PylonKeys.BRONZE_FOUNDATION)
+            .add(1, 0, 0, PylonKeys.BRONZE_FOUNDATION)
+            .add("item_input", 0, 0, -1, PylonKeys.ITEM_INPUT_HATCH)
+            .add("fluid_output", 0, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add(-1, 0, -1, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(-1, 0, 1, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, 0, -1, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, 0, 1, PylonKeys.STEEL_SUPPORT_BEAM);
+
+    static {
+        for (int x = -1; x <= 1; x++) {
+            for (int y = 1; y <= 4; y++) {
+                for (int z = -1; z <= 1; z++) {
+                    if (x == 0 && z == 0) {
+                        STRUCTURE.add(x, y, z, PylonKeys.REINFORCED_GLASS);
+                    } else {
+                        STRUCTURE.add(x, y, z, PylonKeys.REINFORCED_GLASS_CASING);
+                    }
+                }
+            }
+        }
+
+        STRUCTURE.remove(0, 1, 1);
+    }
+
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
     public final double ethanolPerSugarcane = getSettingOrThrow("ethanol-per-sugarcane", ConfigAdapter.DOUBLE);
     public final int sugarcaneCapacity = getSettingOrThrow("sugarcane-capacity", ConfigAdapter.INTEGER);
     public final double maxEthanolOutputRate = getSettingOrThrow("max-ethanol-output-rate", ConfigAdapter.DOUBLE);
-
-    public static final Vector3i INPUT_HATCH = new Vector3i(0, 0, -1);
-    public static final Vector3i OUTPUT_HATCH = new Vector3i(0, 0, 1);
 
     public static class Item extends RebarItem {
 
@@ -91,34 +111,8 @@ public class Fermenter extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(new Vector3i(-1, 0, 0), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(new Vector3i(1, 0, 0), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(INPUT_HATCH, MultiblockComponent.of(PylonKeys.ITEM_INPUT_HATCH));
-        components.put(OUTPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        components.put(new Vector3i(-1, 0, -1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 0, 1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 0, -1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 0, 1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-
-        for (int x = -1; x <= 1; x++) {
-            for (int y = 1 ; y <= 4; y++) {
-                for (int z = -1; z <= 1; z++) {
-                    Vector3i position = new Vector3i(x, y, z);
-                    if (x == 0 && z == 0) {
-                        components.put(position, MultiblockComponent.of(PylonKeys.REINFORCED_GLASS));
-                    } else {
-                        components.put(position, MultiblockComponent.of(PylonKeys.REINFORCED_GLASS_CASING));
-                    }
-                }
-            }
-        }
-
-        components.remove(new Vector3i(0, 1, 1));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -166,8 +160,8 @@ public class Fermenter extends RebarBlock implements
             return;
         }
 
-        ItemInputHatch inputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, INPUT_HATCH);
-        FluidOutputHatch outputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, OUTPUT_HATCH);
+        ItemInputHatch inputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, "item_input");
+        FluidOutputHatch outputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
 
         ItemStack sugarcane = inputHatch.inventory.getUnsafeItem(0);
         if (sugarcane != null

@@ -4,6 +4,7 @@ import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonItems;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.util.PylonUtils;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.FluidTankRebarBlock;
@@ -48,6 +49,11 @@ public class Collimator extends RebarBlock implements
         TickingRebarBlock,
         SimpleRebarMultiblock,
         VirtualInventoryRebarBlock {
+
+    public static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(1, 0, 0, PylonKeys.COLLIMATOR_PILLAR)
+            .add(-1, 0, 0, PylonKeys.COLLIMATOR_PILLAR)
+            .add(0, 0, 1, PylonKeys.COLLIMATOR_PILLAR);
 
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
     public final int obscyraPerCohesiveUnit = getSettingOrThrow("obscyra-per-cohesive-unit", ConfigAdapter.INTEGER);
@@ -139,12 +145,8 @@ public class Collimator extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        return Map.of(
-                new Vector3i(1, 0, 0), MultiblockComponent.of(PylonKeys.COLLIMATOR_PILLAR),
-                new Vector3i(-1, 0, 0), MultiblockComponent.of(PylonKeys.COLLIMATOR_PILLAR),
-                new Vector3i(0, 0, 1), MultiblockComponent.of(PylonKeys.COLLIMATOR_PILLAR)
-        );
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
