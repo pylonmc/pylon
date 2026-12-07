@@ -2597,6 +2597,9 @@ item:
 
   blisk:
     name: "Blisk"
+
+  fan:
+    name: "Fan"
     
   printed_circuit_board:
     name: "Printed Circuit Board"
@@ -3067,6 +3070,15 @@ item:
       <arrow> Distributes power at a rate of %rate% among items that need it
       <arrow> Charges itself during the day
       <arrow> <attr>Solar recharge rate:</attr> %recharge%
+      <arrow> <attr>Charge:</attr> %charge%
+      
+  electric_booster:
+    name: "Electric Booster"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Boosts elytra flight while active every %interval%
+      <arrow> <attr>Status:</attr> %status%
+      <arrow> <attr>Power usage while active:</attr> %usage%
       <arrow> <attr>Charge:</attr> %charge%
 
 fluid:

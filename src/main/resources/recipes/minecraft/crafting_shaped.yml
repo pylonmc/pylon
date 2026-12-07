@@ -3850,3 +3850,26 @@ pylon:solar_power_bank:
     B: pylon:power_bank
   result: pylon:solar_power_bank
   category: misc
+  
+pylon:fan:
+  pattern:
+    - " B "
+    - " R "
+    - " M "
+  key:
+    B: pylon:blisk
+    R: pylon:rotor
+    M: pylon:electric_motor
+  result: pylon:fan
+  category: misc
+  
+pylon:electric_booster:
+  pattern:
+    - "   "
+    - " H "
+    - " F "
+  key:
+    H: pylon:battery_holder
+    F: pylon:fan
+  result: pylon:electric_booster
+  category: equipment

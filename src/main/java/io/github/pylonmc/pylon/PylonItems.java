@@ -3886,6 +3886,14 @@ public final class PylonItems {
         PylonPages.COMPONENTS.addItem(BLISK);
     }
 
+    public static final ItemStack FAN = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FAN)
+            .set(DataComponentTypes.ITEM_MODEL, Material.LIGHT_GRAY_CUSHION.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, FAN, PylonKeys.FAN);
+        PylonPages.COMPONENTS.addItem(FAN);
+    }
+
     public static final ItemStack WIRE_HUB = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.WIRE_HUB)
             .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_BULB.key())
             .build();
@@ -4395,6 +4403,15 @@ public final class PylonItems {
     static {
         RebarItem.register(HandheldElectricDrill.class, HANDHELD_ELECTRIC_DRILL, PylonKeys.HANDHELD_ELECTRIC_DRILL);
         PylonPages.TOOLS.addItem(HANDHELD_ELECTRIC_DRILL);
+    }
+
+    public static final ItemStack ELECTRIC_BOOSTER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.ELECTRIC_BOOSTER)
+            .set(DataComponentTypes.MAX_STACK_SIZE, 1)
+            .set(DataComponentTypes.ITEM_MODEL, Material.FIREWORK_ROCKET.getKey())
+            .build();
+    static {
+        RebarItem.register(ElectricBooster.class, ELECTRIC_BOOSTER, PylonKeys.ELECTRIC_BOOSTER);
+        PylonPages.TOOLS.addItem(ELECTRIC_BOOSTER);
     }
     // </editor-fold>
 

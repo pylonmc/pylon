@@ -541,6 +541,7 @@ public class PylonKeys {
     public static final NamespacedKey HEATING_ELEMENT = pylonKey("heating_element");
 
     public static final NamespacedKey BLISK = pylonKey("blisk");
+    public static final NamespacedKey FAN = pylonKey("fan");
 
     public static final NamespacedKey PRINTED_CIRCUIT_BOARD = pylonKey("printed_circuit_board");
     public static final NamespacedKey HIGH_VOLTAGE_CIRCUIT = pylonKey("high_voltage_circuit");
@@ -602,4 +603,5 @@ public class PylonKeys {
     public static final NamespacedKey POWER_BANK = pylonKey("power_bank");
     public static final NamespacedKey SOLAR_POWER_BANK = pylonKey("solar_power_bank");
     public static final NamespacedKey HANDHELD_ELECTRIC_DRILL = pylonKey("handheld_electric_drill");
+    public static final NamespacedKey ELECTRIC_BOOSTER = pylonKey("electric_booster");
 }
