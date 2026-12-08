@@ -3873,3 +3873,13 @@ pylon:electric_booster:
     F: pylon:fan
   result: pylon:electric_booster
   category: equipment
+
+pylon:copper_coil:
+  pattern:
+    - "WWW"
+    - "W W"
+    - "WWW"
+  key:
+    W: pylon:copper_wire
+  result: pylon:copper_coil
+  category: building

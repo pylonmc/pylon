@@ -3878,6 +3878,13 @@ public final class PylonItems {
         PylonPages.COMPONENTS.addItem(HEATING_ELEMENT);
     }
 
+    public static final ItemStack COPPER_COIL = ItemStackBuilder.rebar(Material.WAXED_CUT_COPPER, PylonKeys.COPPER_COIL)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, COPPER_COIL, PylonKeys.COPPER_COIL);
+        PylonPages.COMPONENTS.addItem(COPPER_COIL);
+    }
+
     public static final ItemStack BLISK = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BLISK)
             .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CUSHION.getKey())
             .build();

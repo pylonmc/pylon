@@ -768,6 +768,7 @@ electric_components:
     - pylon:fuse
     - pylon:battery_holder
     - pylon:capacitor
+    - pylon:copper_coil
     - pylon:antenna
 
 printed_circuit_boards:

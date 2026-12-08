@@ -539,6 +539,7 @@ public class PylonKeys {
 
     public static final NamespacedKey RESISTOR = pylonKey("resistor");
     public static final NamespacedKey HEATING_ELEMENT = pylonKey("heating_element");
+    public static final NamespacedKey COPPER_COIL = pylonKey("copper_coil");
 
     public static final NamespacedKey BLISK = pylonKey("blisk");
     public static final NamespacedKey FAN = pylonKey("fan");

@@ -232,6 +232,7 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.FLARE_STACK, Material.NETHER_BRICKS, FlareStack.class);
         RebarBlock.register(PylonKeys.LATHE, Material.STRUCTURE_VOID, Lathe.class);
         // RebarBlock.register(PylonKeys.SLEEPING_BAG, Material.RED_BED, SleepingBag.class);
+        RebarBlock.register(PylonKeys.COPPER_COIL, Material.WAXED_CUT_COPPER, RebarBlock.class);
         RebarBlock.register(PylonKeys.WIRE_HUB, Material.STRUCTURE_VOID, WireHub.class);
         RebarBlock.register(PylonKeys.CREATIVE_POWER_SOURCE, Material.PINK_STAINED_GLASS, CreativePowerSource.class);
         RebarBlock.register(PylonKeys.ELECTRICITY_INPUT_HATCH, Material.GREEN_CONCRETE, ElectricityInputHatch.class);

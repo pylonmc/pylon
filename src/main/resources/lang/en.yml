@@ -2708,6 +2708,9 @@ item:
 
   dynamo:
     name: "Dynamo"
+
+  copper_coil:
+    name: "Copper Coil"
       
   copper_wire:
     name: "Copper Wire"
