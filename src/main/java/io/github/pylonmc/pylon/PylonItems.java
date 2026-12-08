@@ -3776,7 +3776,7 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE, PylonKeys.HYDRAULIC_FRACTURE);
     }
 
-    public static final ItemStack CHEMICAL_PLANT = ItemStackBuilder.rebar(Material.HONEYCOMB_BLOCK, PylonKeys.CHEMICAL_PLANT)
+    public static final ItemStack CHEMICAL_PLANT = ItemStackBuilder.rebar(Material.CRIMSON_HYPHAE, PylonKeys.CHEMICAL_PLANT)
             .build();
     static {
         RebarItem.register(ChemicalPlant.Item.class, CHEMICAL_PLANT, PylonKeys.CHEMICAL_PLANT);

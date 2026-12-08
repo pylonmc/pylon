@@ -256,7 +256,7 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.CHARGING_STATION, Material.CRAFTING_TABLE, ChargingStation.class);
         RebarBlock.register(PylonKeys.SOLDERING_TABLE, Material.SMITHING_TABLE, SolderingTable.class);
         RebarBlock.register(PylonKeys.BATTERY_BANK, Material.CHISELED_BOOKSHELF, BatteryBank.class);
-        RebarBlock.register(PylonKeys.CHEMICAL_PLANT, Material.HONEYCOMB_BLOCK, ChemicalPlant.class);
+        RebarBlock.register(PylonKeys.CHEMICAL_PLANT, Material.CRIMSON_HYPHAE, ChemicalPlant.class);
         RebarBlock.register(PylonKeys.ELECTROLYSIS_MODULE, Material.WAXED_CHISELED_COPPER, ElectrolysisModule.class);
         RebarBlock.register(PylonKeys.GEOTHERMAL_PIPE, Material.POLISHED_BASALT, RebarBlock.class);
         RebarBlock.register(PylonKeys.GEOTHERMAL_PLANT, Material.SMOOTH_BASALT, GeothermalPlant.class);

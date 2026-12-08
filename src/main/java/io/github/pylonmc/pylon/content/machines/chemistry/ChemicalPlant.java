@@ -24,6 +24,7 @@ import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidChoice;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidWithAmount;
 import io.github.pylonmc.rebar.recipe.ingredient.ItemChoice;
+import io.github.pylonmc.rebar.registry.RebarRegistry;
 import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
@@ -31,10 +32,12 @@ import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import io.papermc.paper.persistence.PersistentDataKey;
 import java.util.*;
+import java.util.stream.Collectors;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -105,14 +108,14 @@ public class ChemicalPlant extends RebarBlock implements
     public void setRecipe(@Nullable ChemicalPlantRecipe recipe) {
         this.recipe = recipe;
         List<FluidChoice> inputFluids = recipe == null ? Collections.emptyList() : recipe.inputFluids();
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 2; i++) {
             FluidChoice choice = Iterables.get(inputFluids, i, null);
             List<RebarFluid> fluids = choice == null ? Collections.emptyList() : new ArrayList<>(choice.getFluids());
             getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_INPUTS[i]).setAllowedFluids(fluids);
         }
 
         List<ItemChoice> inputItems = recipe == null ? Collections.emptyList() : recipe.inputItems();
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 2; i++) {
             ItemChoice choice = Iterables.get(inputItems, i, null);
             Set<ItemTypeWrapper> items = new HashSet<>();
             if (choice != null) {
@@ -279,23 +282,19 @@ public class ChemicalPlant extends RebarBlock implements
 
     private static final Vector3i[] FLUID_INPUTS = {
             new Vector3i(-1, 1, 0),
-            new Vector3i(-2, 1, 0),
-            new Vector3i(-3, 1, 0),
+            new Vector3i(-1, 1, 1)
     };
     private static final Vector3i[] FLUID_OUTPUTS = {
             new Vector3i(1, 1, 0),
-            new Vector3i(2, 1, 0),
-            new Vector3i(3, 1, 0),
+            new Vector3i(1, 1, 1)
     };
     private static final Vector3i[] ITEM_INPUTS = {
             new Vector3i(-1, 0, 0),
-            new Vector3i(-2, 0, 0),
-            new Vector3i(-3, 0, 0),
+            new Vector3i(-1, 0, 1)
     };
     private static final Vector3i[] ITEM_OUTPUTS = {
             new Vector3i(1, 0, 0),
-            new Vector3i(2, 0, 0),
-            new Vector3i(3, 0, 0),
+            new Vector3i(1, 0, 1)
     };
 
     @Override
@@ -312,6 +311,19 @@ public class ChemicalPlant extends RebarBlock implements
         }
         for (Vector3i output : ITEM_OUTPUTS) {
             components.put(output, MultiblockComponent.of(PylonKeys.ITEM_OUTPUT_HATCH));
+        }
+        for (int y = 0; y <= 3; y++) {
+            components.put(new Vector3i(0, y, 1), MultiblockComponent.of(PylonKeys.DISTILLATION_TOWER_RING));
+        }
+        for (int x = -1; x <= 1; x++) {
+            for (int y = 0; y <= 2; y++) {
+                components.put(new Vector3i(x, y, 2), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
+            }
+        }
+        Tag<BlockTypeWrapper> modulesTag = RebarRegistry.BLOCK_TAGS.getOrThrow(pylonKey("chemical_plant_modules"));
+        Set<NamespacedKey> modules = modulesTag.getValues().stream().map(BlockTypeWrapper::getKey).collect(Collectors.toSet());
+        for (int y = 1; y <= 2; y++) {
+            components.put(new Vector3i(0, y, 0), MultiblockComponent.of(modules));
         }
         return components;
     }
