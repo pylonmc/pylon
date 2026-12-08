@@ -580,8 +580,7 @@ public class PylonKeys {
     public static final NamespacedKey BATTERY_1_MJ = pylonKey("battery_1_mj");
     public static final NamespacedKey BATTERY_BANK = pylonKey("battery_bank");
 
-    public static final NamespacedKey CHEMICAL_PLANT = pylonKey("chemical_plant");
-    public static final NamespacedKey ELECTROLYSIS_MODULE = pylonKey("electrolysis_module");
+    public static final NamespacedKey ELECTROLYZER = pylonKey("electrolyzer");
     public static final NamespacedKey SOLDERING_TABLE = pylonKey("soldering_table");
 
     public static final NamespacedKey ELECTRO_BOOM = pylonKey("electro_boom");

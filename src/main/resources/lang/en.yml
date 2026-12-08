@@ -822,8 +822,6 @@ item:
   electric_smeltery_heater:
     name: "Electric Smeltery Heater"
     lore: |-
-      <star> <item:pylon:chemical_plant> module
-      <arrow> Place on top of the <item:pylon:chemical_plant> to enable the required recipes
       <arrow> Consumes electricity to heat the smeltery
       <arrow> <attr>Power usage:</attr> %power%
       <arrow> <attr>Temperature:</attr> %temperature%
@@ -2986,19 +2984,17 @@ item:
       <arrow> <insn>Right Click</insn> to open the charging GUI
       <arrow> <attr>Charge rate:</attr> %rate%
 
-  chemical_plant:
-    name: "Chemical Plant"
+  electrolyzer:
+    name: "Electrolyzer"
     lore: |-
-      <arrow> Does various chemical reactions
-      <arrow> <insn>Right Click</insn> to select a recipe
-      <arrow> <attr>Power consumption:</attr> %power%
-
-  electrolysis_module:
-    name: "Electrolysis Module"
-    lore: |-
-      <star> <item:pylon:chemical_plant> module
-      <arrow> Place on top of the <item:pylon:chemical_plant> to enable the required recipes
+      <arrow> Passes large currents through fluids to separate them into their constituents
       <arrow> <attr>Power usage:</attr> %power%
+      <arrow> <attr>Processing speed:</attr> %speed%
+      
+      <u>Components</u>
+      <diamond> 17x <yellow><item:pylon:copper_coil/></yellow>
+      <diamond> 2x <yellow><item:pylon:fluid_output_hatch/></yellow>
+      <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>
 
   bearing:
     name: "Bearing"

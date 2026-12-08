@@ -14,8 +14,6 @@ import io.github.pylonmc.pylon.content.combat.ReactivatedWitherSkull;
 import io.github.pylonmc.pylon.content.combat.RecoilArrow;
 import io.github.pylonmc.pylon.content.machines.boiler.AbstractBoiler;
 import io.github.pylonmc.pylon.content.machines.cargo.*;
-import io.github.pylonmc.pylon.content.machines.chemistry.ChemicalPlant;
-import io.github.pylonmc.pylon.content.machines.chemistry.ElectrolysisModule;
 import io.github.pylonmc.pylon.content.machines.diesel.machines.*;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
@@ -3776,20 +3774,6 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE, PylonKeys.HYDRAULIC_FRACTURE);
     }
 
-    public static final ItemStack CHEMICAL_PLANT = ItemStackBuilder.rebar(Material.CRIMSON_HYPHAE, PylonKeys.CHEMICAL_PLANT)
-            .build();
-    static {
-        RebarItem.register(ChemicalPlant.Item.class, CHEMICAL_PLANT, PylonKeys.CHEMICAL_PLANT);
-        PylonPages.ELECTRIC_MACHINES.addItem(CHEMICAL_PLANT);
-    }
-
-    public static final ItemStack ELECTROLYSIS_MODULE = ItemStackBuilder.rebar(Material.WAXED_CHISELED_COPPER, PylonKeys.ELECTROLYSIS_MODULE)
-            .build();
-    static {
-        RebarItem.register(ElectrolysisModule.Item.class, ELECTROLYSIS_MODULE, PylonKeys.ELECTROLYSIS_MODULE);
-        PylonPages.COMPONENTS.addItem(ELECTROLYSIS_MODULE);
-    }
-
     public static final ItemStack BEARING = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.BEARING)
             .build();
     static {
@@ -3989,6 +3973,13 @@ public final class PylonItems {
     static {
         RebarItem.register(PylonWire.class, WIRE_3_GAUGE, PylonKeys.WIRE_3_GAUGE);
         PylonPages.TOOLS.addItem(WIRE_3_GAUGE);
+    }
+
+    public static final ItemStack ELECTROLYZER = ItemStackBuilder.rebar(Material.WAXED_CHISELED_COPPER, PylonKeys.ELECTROLYZER)
+            .build();
+    static {
+        RebarItem.register(Electrolyzer.Item.class, ELECTROLYZER, PylonKeys.ELECTROLYZER);
+        PylonPages.ELECTRIC_MACHINES.addItem(ELECTROLYZER);
     }
 
     public static final ItemStack CREATIVE_POWER_SOURCE = ItemStackBuilder.rebar(Material.PINK_STAINED_GLASS, PylonKeys.CREATIVE_POWER_SOURCE)

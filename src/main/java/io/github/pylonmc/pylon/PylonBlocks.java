@@ -8,8 +8,6 @@ import io.github.pylonmc.pylon.content.machines.boiler.LargeFluidBoiler;
 import io.github.pylonmc.pylon.content.machines.boiler.SmallBoiler;
 import io.github.pylonmc.pylon.content.machines.boiler.SmallFluidBoiler;
 import io.github.pylonmc.pylon.content.machines.cargo.*;
-import io.github.pylonmc.pylon.content.machines.chemistry.ChemicalPlant;
-import io.github.pylonmc.pylon.content.machines.chemistry.ElectrolysisModule;
 import io.github.pylonmc.pylon.content.machines.diesel.machines.*;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
@@ -257,8 +255,7 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.CHARGING_STATION, Material.CRAFTING_TABLE, ChargingStation.class);
         RebarBlock.register(PylonKeys.SOLDERING_TABLE, Material.SMITHING_TABLE, SolderingTable.class);
         RebarBlock.register(PylonKeys.BATTERY_BANK, Material.CHISELED_BOOKSHELF, BatteryBank.class);
-        RebarBlock.register(PylonKeys.CHEMICAL_PLANT, Material.CRIMSON_HYPHAE, ChemicalPlant.class);
-        RebarBlock.register(PylonKeys.ELECTROLYSIS_MODULE, Material.WAXED_CHISELED_COPPER, ElectrolysisModule.class);
+        RebarBlock.register(PylonKeys.ELECTROLYZER, Material.WAXED_CHISELED_COPPER, Electrolyzer.class);
         RebarBlock.register(PylonKeys.GEOTHERMAL_PIPE, Material.POLISHED_BASALT, RebarBlock.class);
         RebarBlock.register(PylonKeys.GEOTHERMAL_PLANT, Material.SMOOTH_BASALT, GeothermalPlant.class);
         RebarBlock.register(PylonKeys.WIND_TURBINE, Material.IRON_BLOCK, WindTurbine.class);

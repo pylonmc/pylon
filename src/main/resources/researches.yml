@@ -747,11 +747,10 @@ electrochemistry:
     - pylon:electrolytic_powder
 
 advanced_electrochemistry:
-  item: pylon:electrolysis_module
+  item: pylon:electrolyzer
   cost: 80
   unlocks:
-    - pylon:electrolysis_module
-    - pylon:chemical_plant
+    - pylon:electrolyzer
     - pylon:sodium_nugget
     - pylon:sodium_ingot
     - pylon:sodium_block
