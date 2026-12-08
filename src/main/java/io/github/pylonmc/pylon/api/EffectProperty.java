@@ -34,7 +34,7 @@ public record EffectProperty(PotionEffect effect) implements RebarFluidProperty 
     @Override
     public @NotNull Component getDisplayText() {
         return Component.translatable(
-                "pylon.fluid.tag.effect",
+                "pylon.fluid.property.effect",
                 RebarArgument.of("effect", Component.translatable(effect.getType().translationKey())),
                 RebarArgument.of("maybe-strength", effect.getAmplifier() == 0 ? Component.empty() : Component.text(" " + romanNumeral(effect.getAmplifier() + 1)))
         );
