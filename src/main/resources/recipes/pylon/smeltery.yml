@@ -93,4 +93,4 @@ pylon:silicon:
     pylon:chlorine: 1
   outputs:
     pylon:silicon: 1
-  temperature: 600
+  temperature: 1250
