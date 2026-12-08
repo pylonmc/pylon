@@ -226,6 +226,24 @@ public final class PylonFluids {
         NICKEL.register();
     }
 
+    public static final RebarFluid SODIUM = new RebarFluid(
+            pylonKey("sodium"),
+            TextColor.fromHexString("#9ad4ed"),
+            Material.LIGHT_GRAY_CONCRETE
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(97.8));
+    static {
+        SODIUM.register();
+    }
+
+    public static final RebarFluid SALT = new RebarFluid(
+            pylonKey("salt"),
+            TextColor.fromHexString("#edea87"),
+            Material.YELLOW_CONCRETE
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(801));
+    static {
+        SALT.register();
+    }
+
     public static final RebarFluid SLURRY = new RebarFluid(
             pylonKey("slurry"),
             TextColor.fromHexString("#bcbcbc"),

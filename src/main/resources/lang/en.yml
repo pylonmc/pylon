@@ -3112,6 +3112,8 @@ fluid:
   gold: "Liquid Gold"
   steel: "Liquid Steel"
   nickel: "Liquid Nickel"
+  salt: "Liquid Salt"
+  sodium: "Liquid Sodium"
   slurry: "Slurry"
   slurry_coal: "Coal Slurry"
   slurry_carbon: "Carbon Slurry"

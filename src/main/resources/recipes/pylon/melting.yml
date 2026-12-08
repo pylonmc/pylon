@@ -248,3 +248,39 @@ pylon:nickel_from_sheet:
   result: pylon:nickel
   amount: 144
   priority: -1
+  
+pylon:sodium_from_ingot:
+  input: pylon:sodium_ingot
+  result: pylon:sodium
+  amount: 144
+  priority: -1
+
+pylon:sodium_from_nugget:
+  input: pylon:sodium_nugget
+  result: pylon:sodium
+  amount: 16
+  priority: -1
+
+pylon:sodium_from_block:
+  input: pylon:sodium_block
+  result: pylon:sodium
+  amount: 1296
+  priority: -1
+
+pylon:sodium_from_sheet:
+  input: pylon:sodium_sheet
+  result: pylon:sodium
+  amount: 144
+  priority: -1
+  
+pylon:salt_from_salt:
+  input: pylon:salt
+  result: pylon:salt
+  amount: 144
+  priority: -1
+
+pylon:salt_from_block:
+  input: pylon:salt_block
+  result: pylon:salt
+  amount: 1296
+  priority: -1
