@@ -86,3 +86,11 @@ pylon:redstone_decomposition:
     pylon:mercury: 0.25
     pylon:slurry: 0.5
   temperature: 345
+
+pylon:silicon:
+  inputs:
+    pylon:silica: 1
+    pylon:chlorine: 1
+  outputs:
+    pylon:silicon: 1
+  temperature: 600

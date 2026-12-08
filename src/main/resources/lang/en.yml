@@ -3110,6 +3110,8 @@ fluid:
   nickel: "Liquid Nickel"
   salt: "Liquid Salt"
   sodium: "Liquid Sodium"
+  silicon: "Liquid Silicon"
+  silica: "Liquid Silica"
   slurry: "Slurry"
   slurry_coal: "Coal Slurry"
   slurry_carbon: "Carbon Slurry"

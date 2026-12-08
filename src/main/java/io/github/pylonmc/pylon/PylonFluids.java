@@ -235,6 +235,15 @@ public final class PylonFluids {
         SODIUM.register();
     }
 
+    public static final RebarFluid SILICON = new RebarFluid(
+            pylonKey("silicon"),
+            TextColor.fromHexString("#edcbcc"),
+            Material.LIGHT_GRAY_CONCRETE
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(1414));
+    static {
+        SILICON.register();
+    }
+
     public static final RebarFluid SALT = new RebarFluid(
             pylonKey("salt"),
             TextColor.fromHexString("#edea87"),
@@ -242,6 +251,15 @@ public final class PylonFluids {
     ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(801));
     static {
         SALT.register();
+    }
+
+    public static final RebarFluid SILICA = new RebarFluid(
+            pylonKey("silica"),
+            TextColor.fromHexString("#ede6eb"),
+            Material.WHITE_CONCRETE
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(1713));
+    static {
+        SILICA.register();
     }
 
     public static final RebarFluid SLURRY = new RebarFluid(
