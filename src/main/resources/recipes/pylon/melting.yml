@@ -291,8 +291,26 @@ pylon:silica_from_quartz:
   amount: 144
   priority: -1
 
+pylon:silica_from_quartz_dust:
+  input: pylon:quartz_dust
+  result: pylon:silica
+  amount: 144
+  priority: -1
+
 pylon:silica_from_quartz_block:
   input: minecraft:quartz_block
+  result: pylon:silica
+  amount: 576
+  priority: -1
+  
+pylon:silica_from_amethyst:
+  input: minecraft:amethyst_shard
+  result: pylon:silica
+  amount: 144
+  priority: -1
+
+pylon:silica_from_amethyst_block:
+  input: minecraft:amethyst_block
   result: pylon:silica
   amount: 576
   priority: -1

@@ -271,6 +271,12 @@ fluid_machines_3:
     - pylon:fluid_accumulator
     - pylon:flare_stack
 
+crystal_growing:
+  item: minecraft:quartz
+  cost: 20
+  unlocks:
+    - pylon:crystallizer
+
 bronze_equipment:
   item: pylon:bronze_pickaxe
   cost: 10

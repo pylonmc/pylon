@@ -3080,6 +3080,15 @@ item:
       <arrow> <attr>Power usage while active:</attr> %usage%
       <arrow> <attr>Charge:</attr> %charge%
 
+  crystallizer:
+    name: "Crystallizer"
+    lore: |-
+      <arrow> Grows flawless crystals
+      <arrow> Allows the inclusion of impurities to influence crystal growth
+      <arrow> <insn>Right click</insn> to insert an impurity
+      <arrow> <insn>Right click again</insn> to remove an impuruty or result
+      <arrow> Must be supplied with %amount% of the correct fluid over the course of a recipe to complete it
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"
@@ -3179,6 +3188,7 @@ research:
   fluid_machines_1: "<#2a47d6>Fluid Machines I"
   fluid_machines_2: "<#2a47d6>Fluid Machines II"
   fluid_machines_3: "<#2a47d6>Fluid Machines III"
+  crystal_growing: "<#77bdff>Crystal Growing"
   pumps: "<#54abbc>Pumps"
   fluid_handling_1: "<#58e2d2>Fluid handling I"
   fluid_handling_2: "<#58e2d2>Fluid handling II"

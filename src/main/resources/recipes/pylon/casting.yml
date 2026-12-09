@@ -263,13 +263,6 @@ pylon:sodium_sheet:
     pylon:sodium: 144
   result: pylon:sodium_sheet
   priority: -1
-  
-pylon:salt:
-  mold: pylon:mold_ingot
-  input:
-    pylon:salt: 144
-  result: pylon:salt
-  priority: -1
 
 pylon:salt_block:
   mold: pylon:mold_block

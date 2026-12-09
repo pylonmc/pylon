@@ -2991,6 +2991,15 @@ public final class PylonItems {
         PylonPages.FLUID_MACHINES.addItem(FLARE_STACK);
     }
 
+    public static final ItemStack CRYSTALLIZER = ItemStackBuilder.rebar(Material.TINTED_GLASS, PylonKeys.CRYSTALLIZER)
+            .build();
+    static {
+        RebarItem.register(Crystallizer.Item.class, CRYSTALLIZER, PylonKeys.CRYSTALLIZER);
+        PylonPages.FLUID_MACHINES.addItem(CRYSTALLIZER);
+        RebarGuide.getOrCreateInfoPage(PylonKeys.CRYSTALLIZER)
+                .addButton(new MachineRecipesButton(CrystallizationRecipe.RECIPE_TYPE));
+    }
+
     //</editor-fold>
 
     //<editor-fold desc="Machines - Hydraulic Machines" defaultstate=collapsed>

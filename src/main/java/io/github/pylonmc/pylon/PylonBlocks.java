@@ -65,6 +65,7 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.MIXING_POT, Material.CAULDRON, MixingPot.class);
         RebarBlock.register(PylonKeys.PIPED_CAULDRON, Material.CAULDRON, PipedCauldron.class);
         RebarBlock.register(PylonKeys.CRUCIBLE, Material.CAULDRON, Crucible.class);
+        RebarBlock.register(PylonKeys.CRYSTALLIZER, Material.TINTED_GLASS, Crystallizer.class);
         RebarBlock.register(PylonKeys.IGNEOUS_COMPOSITE, Material.OBSIDIAN, WitherProofBlock.class);
         RebarBlock.register(PylonKeys.PORTABLE_FLUID_TANK_WOOD, Material.BROWN_STAINED_GLASS, PortableFluidTank.class);
         RebarBlock.register(PylonKeys.PORTABLE_FLUID_TANK_COPPER, Material.ORANGE_STAINED_GLASS, PortableFluidTank.class);

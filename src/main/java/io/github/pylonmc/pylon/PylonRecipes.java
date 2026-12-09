@@ -60,6 +60,7 @@ public class PylonRecipes {
         BottlingRecipe.RECIPE_TYPE.register();
         SolderingTableRecipe.RECIPE_TYPE.register();
         ElectrolysisRecipe.RECIPE_TYPE.register();
+        CrystallizationRecipe.RECIPE_TYPE.register();
 
         //hardcoded
         initCollimator();

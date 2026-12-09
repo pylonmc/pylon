@@ -3871,3 +3871,14 @@ pylon:copper_coil:
     W: pylon:copper_wire
   result: pylon:copper_coil
   category: building
+
+pylon:crystallizer:
+  pattern:
+    - "TTT"
+    - "B B"
+    - "BBB"
+  key:
+    T: minecraft:tinted_glass
+    B: pylon:refractory_brick
+  result: pylon:crystallizer
+  category: building
