@@ -3089,6 +3089,11 @@ item:
       <arrow> <insn>Right click again</insn> to remove an impuruty or result
       <arrow> Must be supplied with %amount% of the correct fluid over the course of a recipe to complete it
 
+  led:
+    name: "Light Emitting Diode"
+    lore: |-
+      <arrow> Emits light when powered with %power%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"

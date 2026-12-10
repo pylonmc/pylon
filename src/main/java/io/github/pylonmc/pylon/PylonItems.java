@@ -20,6 +20,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
+import io.github.pylonmc.pylon.content.machines.electricity.logic.LED;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.Relay;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
@@ -4375,6 +4376,13 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, REDSTONE_RELAY, PylonKeys.REDSTONE_RELAY);
         PylonPages.LOGIC.addItem(REDSTONE_RELAY);
+    }
+
+    public static final ItemStack LED = ItemStackBuilder.rebar(Material.COPPER_BULB, PylonKeys.LED)
+            .build();
+    static {
+        RebarItem.register(LED.Item.class, LED, PylonKeys.LED);
+        PylonPages.LOGIC.addItem(LED);
     }
     // </editor-fold>
 

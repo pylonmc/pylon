@@ -223,3 +223,9 @@ pylon:solder:
     - pylon:tin_dust
   result:
     pylon:solder: 2
+
+pylon:led:
+  ingredients:
+    - pylon:diode
+    - minecraft:copper_bulb
+  result: pylon:led

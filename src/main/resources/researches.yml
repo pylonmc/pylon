@@ -848,6 +848,7 @@ semiconductors:
   unlocks:
     - pylon:transistor
     - pylon:diode
+    - pylon:led
     - pylon:silicon_type_p
     - pylon:silicon_type_n
 
