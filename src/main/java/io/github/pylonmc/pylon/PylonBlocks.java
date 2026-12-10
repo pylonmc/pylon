@@ -265,7 +265,7 @@ public final class PylonBlocks {
         RebarBlock.register(PylonKeys.SOLAR_PANEL_2, Material.DAYLIGHT_DETECTOR, SolarPanel.class);
         RebarBlock.register(PylonKeys.PHANTOM_GENERATOR, Material.STRUCTURE_VOID, PhantomGenerator.class);
         RebarBlock.register(PylonKeys.RELAY, Material.STRUCTURE_VOID, Relay.class);
-        RebarBlock.register(PylonKeys.REDSTONE_RELAY, Material.REDSTONE_LAMP, RedstoneRelay.class);
+        RebarBlock.register(PylonKeys.REDSTONE_RELAY, Material.NOTE_BLOCK, RedstoneRelay.class);
         RebarBlock.register(PylonKeys.LED, Material.COPPER_BULB, LED.class);
     }
 }

@@ -4371,7 +4371,7 @@ public final class PylonItems {
         PylonPages.LOGIC.addItem(RELAY);
     }
 
-    public static final ItemStack REDSTONE_RELAY = ItemStackBuilder.rebar(Material.REDSTONE_LAMP, PylonKeys.REDSTONE_RELAY)
+    public static final ItemStack REDSTONE_RELAY = ItemStackBuilder.rebar(Material.NOTE_BLOCK, PylonKeys.REDSTONE_RELAY)
             .build();
     static {
         RebarItem.register(RebarItem.class, REDSTONE_RELAY, PylonKeys.REDSTONE_RELAY);
