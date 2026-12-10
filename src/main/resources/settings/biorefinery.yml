@@ -1,4 +1,4 @@
 tick-interval: 10
-diesel-per-second: 30
+diesel-per-second: 10
 ethanol-per-mb-of-diesel: 0.8
 plant-oil-per-mb-of-diesel: 0.2

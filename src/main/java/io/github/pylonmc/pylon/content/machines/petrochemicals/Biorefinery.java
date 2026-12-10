@@ -159,7 +159,7 @@ public class Biorefinery extends RebarBlock implements
             progressProcess(getTickInterval());
             FluidInputHatch ethanolInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "ethanol_input");
             FluidInputHatch plantOilInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "plant_oil_input");
-            FluidOutputHatch dieselOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "odiesel_output");
+            FluidOutputHatch dieselOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "diesel_output");
 
             double dieselToProduce = Math.min(
                     dieselOutputHatch.getFluidSpaceRemaining(),

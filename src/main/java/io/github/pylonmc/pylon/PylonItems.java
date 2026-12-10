@@ -3593,7 +3593,7 @@ public final class PylonItems {
 
     //<editor-fold desc="Petrochemicals - Oil Refining" defaultstate=collapsed>
 
-    public static final ItemStack CONDENSATION_SEPARATOR = ItemStackBuilder.rebar(Material.PINK_TERRACOTTA, PylonKeys.CONDENSATION_SEPARATOR)
+    public static final ItemStack CONDENSATION_SEPARATOR = ItemStackBuilder.rebar(Material.MAGENTA_TERRACOTTA, PylonKeys.CONDENSATION_SEPARATOR)
             .build();
 
     static {
