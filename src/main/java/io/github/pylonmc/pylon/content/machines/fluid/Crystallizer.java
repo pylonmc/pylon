@@ -27,7 +27,6 @@ import io.papermc.paper.persistence.PersistentDataKey;
 import java.util.List;
 import lombok.Getter;
 import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -85,7 +84,7 @@ public class Crystallizer extends RebarBlock implements
         setFacing(context.getFacing());
         setTickIntervalFromConfig();
         setRecipeType(CrystallizationRecipe.RECIPE_TYPE);
-        createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH);
+        createFluidPoint(FluidPointType.INPUT, getFacing());
         addEntity("item", new ItemDisplayBuilder()
                 .transformation(new TransformBuilder()
                         .scale(0.7))
