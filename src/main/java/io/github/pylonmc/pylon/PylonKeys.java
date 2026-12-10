@@ -500,4 +500,7 @@ public class PylonKeys {
     public static final NamespacedKey ELECTRIC_PIPE_BENDER = pylonKey("electric_pipe_bender");
     public static final NamespacedKey ELECTRIC_BREAKER = pylonKey("electric_breaker");
     public static final NamespacedKey ELECTRIC_FURNACE = pylonKey("electric_furnace");
+
+    public static final NamespacedKey REDSTONE_LINK = pylonKey("redstone_link");
+    public static final NamespacedKey REDSTONE_LINK_RECEIVER = pylonKey("redstone_link_receiver");
 }

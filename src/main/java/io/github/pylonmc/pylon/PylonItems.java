@@ -53,6 +53,8 @@ import io.github.pylonmc.pylon.content.machines.smelting.SmelteryInputHatch;
 import io.github.pylonmc.pylon.content.machines.smelting.SmelteryOutputHatch;
 import io.github.pylonmc.pylon.content.machines.storage.Silo;
 import io.github.pylonmc.pylon.content.machines.storage.SiloConverter;
+import io.github.pylonmc.pylon.content.redstone.RedstoneLink;
+import io.github.pylonmc.pylon.content.redstone.RedstoneLinkReceiver;
 import io.github.pylonmc.pylon.content.resources.CharcoalBlock;
 import io.github.pylonmc.pylon.content.resources.IronBloom;
 import io.github.pylonmc.pylon.content.resources.RefractoryMix;
@@ -2179,6 +2181,22 @@ public final class PylonItems {
     static {
         RebarItem.register(Immobilizer.Item.class, IMMOBILIZER)
                 .withBlock(Immobilizer.class)
+                .withGuidePage(PylonPages.BUILDING);
+    }
+
+    public static final ItemStack REDSTONE_LINK = ItemStackBuilder.rebar(Material.POPLAR_SHELF, PylonKeys.REDSTONE_LINK)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, REDSTONE_LINK)
+                .withBlock(RedstoneLink.class)
+                .withGuidePage(PylonPages.BUILDING);
+    }
+
+    public static final ItemStack REDSTONE_LINK_RECEIVER = ItemStackBuilder.rebar(Material.REDSTONE_TORCH, PylonKeys.REDSTONE_LINK_RECEIVER)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, REDSTONE_LINK_RECEIVER)
+                .withBlock(RedstoneLinkReceiver.class)
                 .withGuidePage(PylonPages.BUILDING);
     }
 

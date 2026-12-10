@@ -10,6 +10,7 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.PotionContents;
+import io.papermc.paper.persistence.PersistentDataKey;
 import lombok.experimental.UtilityClass;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -24,6 +25,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.BlockInventoryHolder;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionType;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
@@ -40,6 +42,10 @@ public class PylonUtils {
 
     public static @NotNull NamespacedKey pylonKey(@NotNull String key) {
         return new NamespacedKey(Pylon.getInstance(), key);
+    }
+
+    public static <C> @NotNull PersistentDataKey<C> pylonKey(@NotNull String key, @NotNull PersistentDataType<?, C> type) {
+        return PersistentDataKey.of(pylonKey(key), type);
     }
 
     public final Color METAL_GRAY = Color.fromRGB(0xaaaaaa);
