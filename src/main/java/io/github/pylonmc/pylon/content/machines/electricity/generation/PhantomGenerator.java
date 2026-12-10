@@ -54,7 +54,7 @@ public class PhantomGenerator extends RebarBlock implements
             createSimpleElectricPort(ElectricNodeType.PRODUCER, face, 0.25);
         }
 
-        setPowerProduced(getSettingOrThrow("power-produced", ConfigAdapter.DOUBLE));
+        setPowerProduced(getSettingOrThrow("power-production", ConfigAdapter.DOUBLE));
     }
 
     @SuppressWarnings("unused")
