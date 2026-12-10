@@ -102,7 +102,7 @@ public class DieselFurnace extends GenericMachine<SmeltingRebarRecipe> implement
                         .scale(1.1, 0.8, 0.8))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
+        createFluidBuffer(PylonFluids.DIESEL, dieselBuffer, true, false);
         setRecipeType(SmeltingRecipeType.INSTANCE);
     }
 
@@ -129,11 +129,11 @@ public class DieselFurnace extends GenericMachine<SmeltingRebarRecipe> implement
 
     @Override
     public void tick() {
-        if (!isProcessingRecipe() || fluidAmount(PylonFluids.BIODIESEL) < dieselPerSecond / getTicksPerSecond()) {
+        if (!isProcessingRecipe() || fluidAmount(PylonFluids.DIESEL) < dieselPerSecond / getTicksPerSecond()) {
             return;
         }
 
-        removeFluid(PylonFluids.BIODIESEL, dieselPerSecond / getTicksPerSecond());
+        removeFluid(PylonFluids.DIESEL, dieselPerSecond / getTicksPerSecond());
         Vector smokePosition = Vector.fromJOML(RebarUtils.rotateVectorToFace(
                 new Vector3d(0.4, 0.7, -0.4),
                 getFacing().getOppositeFace()
@@ -151,9 +151,9 @@ public class DieselFurnace extends GenericMachine<SmeltingRebarRecipe> implement
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(ProgressBar.fluidContents(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
+                        PylonFluids.DIESEL,
+                        fluidCapacity(PylonFluids.DIESEL),
+                        fluidAmount(PylonFluids.DIESEL)
                 ))
                 .add(isProcessingRecipe()
                         ? ProgressBar.recipeProgress(getRecipeProgress())

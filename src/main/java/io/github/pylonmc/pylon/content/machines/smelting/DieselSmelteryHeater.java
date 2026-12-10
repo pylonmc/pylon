@@ -66,7 +66,7 @@ public class DieselSmelteryHeater extends SmelteryComponent implements
         setTickInterval(tickInterval);
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false);
         setFacing(context.getFacing());
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
+        createFluidBuffer(PylonFluids.DIESEL, dieselBuffer, true, false);
     }
 
     @SuppressWarnings("unused")
@@ -77,13 +77,13 @@ public class DieselSmelteryHeater extends SmelteryComponent implements
     @Override
     public void tick() {
         SmelteryController controller = getController();
-        if (controller == null || !controller.isRunning() || fluidAmount(PylonFluids.BIODIESEL) < dieselPerSecond * tickInterval / 20) {
+        if (controller == null || !controller.isRunning() || fluidAmount(PylonFluids.DIESEL) < dieselPerSecond * tickInterval / 20) {
             setLit(false);
             return;
         }
 
         setLit(true);
-        removeFluid(PylonFluids.BIODIESEL, dieselPerSecond * tickInterval / 20);
+        removeFluid(PylonFluids.DIESEL, dieselPerSecond * tickInterval / 20);
         controller.heatAsymptotically(temperature);
     }
 
@@ -105,9 +105,9 @@ public class DieselSmelteryHeater extends SmelteryComponent implements
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(ProgressBar.fluidContents(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
+                        PylonFluids.DIESEL,
+                        fluidCapacity(PylonFluids.DIESEL),
+                        fluidAmount(PylonFluids.DIESEL)
                 ));
     }
 }

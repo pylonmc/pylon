@@ -11,7 +11,6 @@ import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidChoice;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItem;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidWithAmount;
-import io.github.pylonmc.rebar.recipe.ingredient.FluidWithAmount;
 import io.github.pylonmc.rebar.recipe.ingredient.ItemChoice;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
 import java.util.List;
@@ -55,6 +54,7 @@ public class PylonRecipes {
         BoilerDisplayRecipe.RECIPE_TYPE.register();
         GasTurbineRecipe.RECIPE_TYPE.register();
         HeatExchangerRecipe.RECIPE_TYPE.register();
+        CondensationSeparatorRecipe.RECIPE_TYPE.register();
 
         //hardcoded
         initCollimator();
@@ -93,14 +93,14 @@ public class PylonRecipes {
         NamespacedKey key = PylonKeys.BIOREFINERY;
         ConfigSection setting = ConfigSection.fromSettings(key);
 
-        double ethanolPerMbOfBiodiesel = setting.getOrThrow("ethanol-per-mb-of-biodiesel", ConfigAdapter.DOUBLE);
-        double plantOilPerMbOfBiodiesel = setting.getOrThrow("plant-oil-per-mb-of-biodiesel", ConfigAdapter.DOUBLE);
+        double ethanolPerMbOfDiesel = setting.getOrThrow("ethanol-per-mb-of-diesel", ConfigAdapter.DOUBLE);
+        double plantOilPerMbOfDiesel = setting.getOrThrow("plant-oil-per-mb-of-diesel", ConfigAdapter.DOUBLE);
 
 
-        FluidChoice ethanol = FluidChoice.of(PylonFluids.ETHANOL, ethanolPerMbOfBiodiesel);
-        FluidChoice plantOil = FluidChoice.of(PylonFluids.PLANT_OIL, plantOilPerMbOfBiodiesel);
+        FluidChoice ethanol = FluidChoice.of(PylonFluids.ETHANOL, ethanolPerMbOfDiesel);
+        FluidChoice plantOil = FluidChoice.of(PylonFluids.PLANT_OIL, plantOilPerMbOfDiesel);
 
-        FluidOrItem output = FluidOrItem.of(PylonFluids.BIODIESEL, 1);
+        FluidOrItem output = FluidOrItem.of(PylonFluids.DIESEL, 1);
 
         new SingleRecipe(
                 key,
@@ -116,9 +116,9 @@ public class PylonRecipes {
                         )
                         .addIngredient('#', GuiItems.backgroundBlack())
                         .addIngredient('x', ItemButton.of(PylonItems.BIOREFINERY))
-                        .addIngredient('o', FluidButton.of(1.0, PylonFluids.BIODIESEL))
-                        .addIngredient('p', FluidButton.of(plantOilPerMbOfBiodiesel, PylonFluids.PLANT_OIL))
-                        .addIngredient('e', FluidButton.of(ethanolPerMbOfBiodiesel, PylonFluids.ETHANOL))
+                        .addIngredient('o', FluidButton.of(1.0, PylonFluids.DIESEL))
+                        .addIngredient('p', FluidButton.of(plantOilPerMbOfDiesel, PylonFluids.PLANT_OIL))
+                        .addIngredient('e', FluidButton.of(ethanolPerMbOfDiesel, PylonFluids.ETHANOL))
                         .build()
         ).register();
     }
@@ -159,7 +159,7 @@ public class PylonRecipes {
         double dieselUsage = setting.getOrThrow("diesel-usage", ConfigAdapter.DOUBLE);
         double exhaustProduction = setting.getOrThrow("exhaust-production", ConfigAdapter.DOUBLE);
 
-        FluidChoice input = FluidChoice.of(PylonFluids.BIODIESEL, dieselUsage);
+        FluidChoice input = FluidChoice.of(PylonFluids.DIESEL, dieselUsage);
         FluidWithAmount output = new FluidWithAmount(PylonFluids.VERY_HOT_EXHAUST, exhaustProduction);
 
         new SingleRecipe(

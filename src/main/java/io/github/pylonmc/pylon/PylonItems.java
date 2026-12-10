@@ -14,12 +14,7 @@ import io.github.pylonmc.pylon.content.combat.BeheadingSword;
 import io.github.pylonmc.pylon.content.combat.IceArrow;
 import io.github.pylonmc.pylon.content.combat.ReactivatedWitherSkull;
 import io.github.pylonmc.pylon.content.combat.RecoilArrow;
-import io.github.pylonmc.pylon.content.components.FluidInputHatch;
-import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
-import io.github.pylonmc.pylon.content.components.ItemInputHatch;
-import io.github.pylonmc.pylon.content.components.ItemOutputHatch;
-import io.github.pylonmc.pylon.content.components.LiseletteCollector;
-import io.github.pylonmc.pylon.content.components.ReinforcedGlassCasing;
+import io.github.pylonmc.pylon.content.components.*;
 import io.github.pylonmc.pylon.content.machines.boiler.*;
 import io.github.pylonmc.pylon.content.machines.cargo.*;
 import io.github.pylonmc.pylon.content.machines.diesel.machines.*;
@@ -1105,7 +1100,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(RebarItem.class, SMOKESTACK_RING)
-                .withBlock(RebarBlock.class)
+                .withBlock(SmokestackCap.class)
                 .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
     }
 
@@ -1120,6 +1115,7 @@ public final class PylonItems {
 
     public static final ItemStack FLARE_STACK_STRUCTURE = ItemStackBuilder.rebar(Material.NETHER_BRICK_FENCE, PylonKeys.FLARE_STACK_STRUCTURE)
             .build();
+
     static {
         RebarItem.register(RebarItem.class, FLARE_STACK_STRUCTURE)
                 .withBlock(RebarBlock.class)
@@ -1128,6 +1124,7 @@ public final class PylonItems {
 
     public static final ItemStack INJECTION_PIPE = ItemStackBuilder.rebar(Material.IRON_CHAIN, PylonKeys.INJECTION_PIPE)
             .build();
+
     static {
         RebarItem.register(RebarItem.class, INJECTION_PIPE)
                 .withBlock(RebarBlock.class)
@@ -1136,8 +1133,27 @@ public final class PylonItems {
 
     public static final ItemStack HYDRAULIC_FRACTURE_CAP = ItemStackBuilder.rebar(Material.POLISHED_ANDESITE, PylonKeys.HYDRAULIC_FRACTURE_CAP)
             .build();
+
     static {
         RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE_CAP)
+                .withBlock(RebarBlock.class)
+                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
+    }
+
+    public static final ItemStack CONDENSATION_CHAMBER = ItemStackBuilder.rebar(Material.QUARTZ_SLAB, PylonKeys.CONDENSATION_CHAMBER)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, CONDENSATION_CHAMBER)
+                .withBlock(CondensationChamber.class)
+                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
+    }
+
+    public static final ItemStack THERMAL_CONTROLLER = ItemStackBuilder.rebar(Material.POLISHED_BLACKSTONE_BUTTON, PylonKeys.THERMAL_CONTROLLER)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, THERMAL_CONTROLLER)
                 .withBlock(RebarBlock.class)
                 .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
     }
@@ -1466,7 +1482,7 @@ public final class PylonItems {
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .set(DataComponentTypes.ITEM_MODEL, Material.FIREWORK_ROCKET.getKey())
             .editPdc(pdc -> {
-                pdc.set(PylonFluids.BIODIESEL.getKey(), RebarSerializers.DOUBLE, 0.0);
+                pdc.set(PylonFluids.DIESEL.getKey(), RebarSerializers.DOUBLE, 0.0);
             })
             .build();
 
@@ -3527,6 +3543,15 @@ public final class PylonItems {
 
     //<editor-fold desc="Petrochemicals - Oil Extraction" defaultstate=collapsed>
 
+    public static final ItemStack HYDRAULIC_FRACTURE = ItemStackBuilder.rebar(Material.LIGHT_BLUE_CONCRETE_POWDER, PylonKeys.HYDRAULIC_FRACTURE)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE)
+                .withBlock(HydraulicFracture.class)
+                .hideFromGuide();
+    }
+
     public static final ItemStack OIL_SAMPLE_DRILL = ItemStackBuilder.rebar(Material.CHISELED_DEEPSLATE, PylonKeys.OIL_SAMPLE_DRILL)
             .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_BULB.getKey())
             .build();
@@ -3567,6 +3592,15 @@ public final class PylonItems {
     //</editor-fold>
 
     //<editor-fold desc="Petrochemicals - Oil Refining" defaultstate=collapsed>
+
+    public static final ItemStack CONDENSATION_SEPARATOR = ItemStackBuilder.rebar(Material.PINK_TERRACOTTA, PylonKeys.CONDENSATION_SEPARATOR)
+            .build();
+
+    static {
+        RebarItem.register(CondensationSeparator.Item.class, CONDENSATION_SEPARATOR)
+                .withBlock(CondensationSeparator.class)
+                .withGuidePage(PylonPages.OIL_REFINING);
+    }
 
     public static final ItemStack FERMENTER = ItemStackBuilder.rebar(Material.PINK_TERRACOTTA, PylonKeys.FERMENTER)
             .build();
@@ -3967,16 +4001,6 @@ public final class PylonItems {
     }
 
     //</editor-fold>
-
-    // Only used for displaying ghost blocks; unobtainable
-    public static final ItemStack HYDRAULIC_FRACTURE = ItemStackBuilder.rebar(Material.LIGHT_BLUE_CONCRETE_POWDER, PylonKeys.HYDRAULIC_FRACTURE)
-            .build();
-
-    static {
-        RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE)
-                .withBlock(HydraulicFracture.class)
-                .hideFromGuide();
-    }
 
     /**
      * PLEASE ADD ITEMS UNDER THE CORRECT CATEGORY ABOVE INSTEAD

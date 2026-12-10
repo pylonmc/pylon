@@ -27,7 +27,10 @@ import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 public class FluidInputHatch extends FluidHatch {
     private static final NamespacedKey ALLOWED_FLUIDS_KEY = pylonKey("allowed_fluids");
 
-    @Getter @Setter private List<RebarFluid> allowedFluids;
+    /**
+     * If null, any fluid allowed
+     */
+    @Getter @Setter private List<RebarFluid> allowedFluids = List.of();
 
     public FluidInputHatch(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
@@ -46,7 +49,7 @@ public class FluidInputHatch extends FluidHatch {
 
     @Override
     public boolean isAllowedFluid(@NotNull RebarFluid fluid) {
-        return allowedFluids != null && allowedFluids.contains(fluid);
+        return allowedFluids == null || allowedFluids.contains(fluid);
     }
 
     @Override
@@ -63,7 +66,13 @@ public class FluidInputHatch extends FluidHatch {
 
         if (!isFormedAndFullyLoaded()) {
             display.add(Component.translatable("pylon.message.fluid_hatch.no_casing"));
-        } else if (allowedFluids == null || allowedFluids.isEmpty()) {
+        } else if (allowedFluids == null) {
+            display.add(ProgressBar.fluidContents(
+                    null,
+                    getFluidCapacity(),
+                    getFluidAmount()
+            ));
+        } else if (allowedFluids.isEmpty()) {
             display.add(Component.translatable("pylon.message.fluid_hatch.no_fluid"));
         } else if (getFluidType() == null) {
             int fluidIndex = (int) (Bukkit.getCurrentTick() / wailaFluidCycleIntervalTicks) % allowedFluids.size();

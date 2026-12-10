@@ -41,13 +41,13 @@ public class Biorefinery extends RebarBlock implements
         TickingRebarBlock {
 
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
-    public final double biodieselPerSecond = getSettingOrThrow("biodiesel-per-second", ConfigAdapter.DOUBLE);
-    public final double ethanolPerMbOfBiodiesel = getSettingOrThrow("ethanol-per-mb-of-biodiesel", ConfigAdapter.DOUBLE);
-    public final double plantOilPerMbOfBiodiesel = getSettingOrThrow("plant-oil-per-mb-of-biodiesel", ConfigAdapter.DOUBLE);
+    public final double dieselPerSecond = getSettingOrThrow("diesel-per-second", ConfigAdapter.DOUBLE);
+    public final double ethanolPerMbOfDiesel = getSettingOrThrow("ethanol-per-mb-of-diesel", ConfigAdapter.DOUBLE);
+    public final double plantOilPerMbOfDiesel = getSettingOrThrow("plant-oil-per-mb-of-diesel", ConfigAdapter.DOUBLE);
 
     private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
             // foundation
-            .add("biodiesel_output", 0, 0, -1, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add("diesel_output", 0, 0, -1, PylonKeys.FLUID_OUTPUT_HATCH)
             .add("ethanol_input", -1, 0, 0, PylonKeys.FLUID_INPUT_HATCH)
             .add(1, 0, 0, PylonKeys.BRONZE_FOUNDATION)
             .add("plant_oil_input", 2, 0, 0, PylonKeys.FLUID_INPUT_HATCH)
@@ -107,9 +107,9 @@ public class Biorefinery extends RebarBlock implements
 
     public static class Item extends RebarItem {
 
-        public final double biodieselPerSecond = getSettingOrThrow("biodiesel-per-second", ConfigAdapter.DOUBLE);
-        public final double ethanolPerMbOfBiodiesel = getSettingOrThrow("ethanol-per-mb-of-biodiesel", ConfigAdapter.DOUBLE);
-        public final double plantOilPerMbOfBiodiesel = getSettingOrThrow("plant-oil-per-mb-of-biodiesel", ConfigAdapter.DOUBLE);
+        public final double dieselPerSecond = getSettingOrThrow("diesel-per-second", ConfigAdapter.DOUBLE);
+        public final double ethanolPerMbOfDiesel = getSettingOrThrow("ethanol-per-mb-of-diesel", ConfigAdapter.DOUBLE);
+        public final double plantOilPerMbOfDiesel = getSettingOrThrow("plant-oil-per-mb-of-diesel", ConfigAdapter.DOUBLE);
 
         public Item(@NotNull ItemStack stack) {
             super(stack);
@@ -118,9 +118,9 @@ public class Biorefinery extends RebarBlock implements
         @Override
         public @NotNull List<@NotNull RebarArgument> getPlaceholders() {
             return List.of(
-                    RebarArgument.of("biodiesel-per-second", UnitFormat.MILLIBUCKETS_PER_SECOND.format(biodieselPerSecond)),
-                    RebarArgument.of("ethanol-per-mb-of-biodiesel", UnitFormat.MILLIBUCKETS.format(ethanolPerMbOfBiodiesel)),
-                    RebarArgument.of("plant-oil-per-mb-of-biodiesel", UnitFormat.MILLIBUCKETS.format(plantOilPerMbOfBiodiesel))
+                    RebarArgument.of("diesel-per-second", UnitFormat.MILLIBUCKETS_PER_SECOND.format(dieselPerSecond)),
+                    RebarArgument.of("ethanol-per-mb-of-diesel", UnitFormat.MILLIBUCKETS.format(ethanolPerMbOfDiesel)),
+                    RebarArgument.of("plant-oil-per-mb-of-diesel", UnitFormat.MILLIBUCKETS.format(plantOilPerMbOfDiesel))
             );
         }
     }
@@ -145,7 +145,7 @@ public class Biorefinery extends RebarBlock implements
         SimpleRebarMultiblock.super.onMultiblockFormed();
         getMultiblockComponentOrThrow(FluidInputHatch.class, "ethanol_input").setAllowedFluid(PylonFluids.ETHANOL);
         getMultiblockComponentOrThrow(FluidInputHatch.class, "plant_oil_input").setAllowedFluid(PylonFluids.PLANT_OIL);
-        getMultiblockComponentOrThrow(FluidOutputHatch.class, "biodiesel_output").setFluidType(PylonFluids.BIODIESEL);
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "diesel_output").setFluidType(PylonFluids.DIESEL);
     }
 
     @Override
@@ -159,23 +159,23 @@ public class Biorefinery extends RebarBlock implements
             progressProcess(getTickInterval());
             FluidInputHatch ethanolInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "ethanol_input");
             FluidInputHatch plantOilInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "plant_oil_input");
-            FluidOutputHatch biodieselOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "biodiesel_output");
+            FluidOutputHatch dieselOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "odiesel_output");
 
-            double biodieselToProduce = Math.min(
-                    biodieselOutputHatch.getFluidSpaceRemaining(),
+            double dieselToProduce = Math.min(
+                    dieselOutputHatch.getFluidSpaceRemaining(),
                     Math.min(
-                            biodieselPerSecond * getTickInterval() / 20.0,
+                            dieselPerSecond * getTickInterval() / 20.0,
                             Math.min(
-                                    ethanolInputHatch.getFluidAmount() / ethanolPerMbOfBiodiesel,
-                                    plantOilInputHatch.getFluidAmount() / plantOilPerMbOfBiodiesel
+                                    ethanolInputHatch.getFluidAmount() / ethanolPerMbOfDiesel,
+                                    plantOilInputHatch.getFluidAmount() / plantOilPerMbOfDiesel
                             )
                     )
             );
 
-            if (biodieselToProduce > RebarUtils.FLUID_EPSILON) {
-                ethanolInputHatch.removeFluid(biodieselToProduce * ethanolPerMbOfBiodiesel);
-                plantOilInputHatch.removeFluid(biodieselToProduce * plantOilPerMbOfBiodiesel);
-                biodieselOutputHatch.addFluid(biodieselToProduce);
+            if (dieselToProduce > RebarUtils.FLUID_EPSILON) {
+                ethanolInputHatch.removeFluid(dieselToProduce * ethanolPerMbOfDiesel);
+                plantOilInputHatch.removeFluid(dieselToProduce * plantOilPerMbOfDiesel);
+                dieselOutputHatch.addFluid(dieselToProduce);
             }
 
             new ParticleBuilder(Particle.CAMPFIRE_COSY_SMOKE)

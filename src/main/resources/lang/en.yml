@@ -1642,12 +1642,12 @@ item:
     name: "Biorefinery"
     lore: |-
       <star> Multiblock
-      <arrow> Refines plant oil and ethanol into biodiesel
+      <arrow> Refines plant oil and ethanol into diesel
       <arrow> Requires coal type fuel to run
-      <arrow> Constantly consumes fuel even if not producing biodiesel
-      <arrow> <attr>Biodiesel production rate:</attr> %biodiesel-per-second%
-      <arrow> <attr>Ethanol per mb of biodiesel:</attr> %ethanol-per-mb-of-biodiesel%
-      <arrow> <attr>Plant oil per mb of biodiesel:</attr> %plant-oil-per-mb-of-biodiesel%
+      <arrow> Constantly consumes fuel even if not producing diesel
+      <arrow> <attr>Diesel production rate:</attr> %diesel-per-second%
+      <arrow> <attr>Ethanol per mb of diesel:</attr> %ethanol-per-mb-of-diesel%
+      <arrow> <attr>Plant oil per mb of diesel:</attr> %plant-oil-per-mb-of-diesel%
       
       <u>Components</u>
       <diamond> 1x <yellow><item:pylon:item_input_hatch/></yellow>
@@ -2362,6 +2362,12 @@ item:
   hydraulic_fracture_cap:
     name: "Hydraulic Fracture Cap"
 
+  condensation_chamber:
+    name: "Condensation Chamber"
+
+  thermal_controller:
+    name: "Thermal Controller"
+
   injection_pipe:
     name: "Injection Pipe"
 
@@ -2387,6 +2393,27 @@ item:
       <diamond> 2x <yellow><item:pylon:flare_stack_structure/></yellow>
       <diamond> 7x <yellow><item:pylon:steel_support_beam/></yellow>
       <diamond> 11x <yellow><item:pylon:steel_foundation/></yellow>
+
+  condensation_separator:
+    name: "Condensation Separator"
+    lore: |-
+      <arrow> Separates a fluid into several constituent fluids
+      <arrow> Slowly consumes <white>steam</white> and a <white>coolant</white> (like water)
+      <arrow> Better coolants result in faster operation
+      <arrow> <attr>Steam usage:</attr> %steam-usage%
+      <arrow> <attr>Coolant usage:</attr> %coolant-usage%
+      <u>Components</u>
+      <diamond> 3x <yellow><item:pylon:fluid_input_hatch/></yellow>
+      <diamond> 3x <yellow><item:pylon:fluid_output_hatch/></yellow>
+      <diamond> 3x <yellow><item:pylon:smokestack_cap/></yellow>
+      <diamond> 3x <yellow><item:pylon:steel_foundation/></yellow>
+      <diamond> 3x <yellow><item:pylon:condensation_chamber/></yellow>
+      <diamond> 3x <yellow><item:pylon:thermal_controller/></yellow>
+      <diamond> 4x <yellow><item:pylon:reinforced_glass_casing/></yellow>
+      <diamond> 4x <yellow><item:pylon:steel_support_beam/></yellow>
+      <diamond> 8x <yellow><item:pylon:bronze_foundation/></yellow>
+      <diamond> 8x <yellow><item:pylon:reinforced_plating/></yellow>
+      <diamond> 9x <yellow><item:pylon:iron_support_beam/></yellow>
 
   steel_foundation:
     name: "Steel Foundation"
@@ -2656,6 +2683,7 @@ fluid:
     melting-point: "<arrow> Melting point: %temperature%"
     gas: "<arrow> <#b0abce>Gas</#b0abce>"
     flammable: "<arrow> <#ff6702>Flammable</#ff6702> (%burn-time% per bucket)"
+    coolant: "<arrow> <#22c2e2>Coolant</#22c2e2> (%multiplier%x)"
   water: "Water"
   lava: "Lava"
   powder_snow: "Powder Snow"
@@ -2667,7 +2695,7 @@ fluid:
   sugarcane: "Sugarcane"
   oil: "Oil"
   ethanol: "Ethanol"
-  biodiesel: "Biodiesel"
+  diesel: "Diesel"
   obscyra: "Obscyra"
   sulfur: "Sulfur"
   mercury: "Mercury"
@@ -2689,6 +2717,7 @@ fluid:
   liquid_xp: "Liquid Experience"
   very_hot_exhaust: "<#ff2b0f>Very Hot Exhaust"
   hot_exhaust: "<#ff6b0f>Hot Exhaust"
+  sticky_residue: "<#68584c>Sticky Residue"
 
 research:
   baking: "<#e2b42b>Baking"
@@ -2977,6 +3006,7 @@ message:
   producing-power: "Producing %power%"
 
 gui:
+  not_applicable: "<red>N/A"
   fluid-selector-title: "Select Fluid"
   hammer: "Hammer"
   material: "Material"
