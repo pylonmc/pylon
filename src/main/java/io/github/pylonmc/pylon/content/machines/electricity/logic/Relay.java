@@ -53,7 +53,7 @@ public class Relay extends RebarBlock implements
     @SuppressWarnings("unused")
     public Relay(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
-        setFacing(context.getFacingVertical());
+        setFacing(context.getFacing());
         addEntity("base", new ItemDisplayBuilder()
                 .itemStack(offItem)
                 .transformation(new TransformBuilder()
