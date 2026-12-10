@@ -502,4 +502,5 @@ public class PylonKeys {
     public static final NamespacedKey ELECTRIC_FURNACE = pylonKey("electric_furnace");
 
     public static final NamespacedKey REDSTONE_LINK = pylonKey("redstone_link");
+    public static final NamespacedKey REDSTONE_LINK_RECEIVER = pylonKey("redstone_link_receiver");
 }

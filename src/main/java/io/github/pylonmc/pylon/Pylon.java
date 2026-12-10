@@ -64,7 +64,6 @@ public class Pylon extends JavaPlugin implements RebarAddon {
         pm.registerEvents(new HuntingTalisman.HuntingTalismanListener(), this);
         pm.registerEvents(new ExperienceTalisman.XPTalismanListener(), this);
         pm.registerEvents(new TapeMeasure.TapeMeasureListener(), this);
-        pm.registerEvents(new RedstoneLink.OutputListener(), this);
 
         RebarRegistry.RESEARCHES.mapKey(pylonKey("simple_components"), pylonKey("components_1"));
         RebarRegistry.RESEARCHES.mapKey(pylonKey("scientific_revolution_4"), pylonKey("scientific_revolution_3"));

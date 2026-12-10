@@ -2654,7 +2654,11 @@ item:
     name: "Redstone Link"
     lore: |-
       <arrow> TBD
-    waila: "Redstone Link | %direction%"
+
+  redstone_link_receiver:
+    name: "Redstone Link Receiver"
+    lore: |-
+      <arrow> TBD
 
 fluid:
   property:
@@ -2980,6 +2984,9 @@ message:
     medium: "<#efae15>Medium"
     high: "<#5ea918>High"
   producing-power: "Producing %power%"
+  redstone-link:
+    receiver: "<green>Receiver"
+    transmitter: "<red>Transmitter"
 
 gui:
   fluid-selector-title: "Select Fluid"

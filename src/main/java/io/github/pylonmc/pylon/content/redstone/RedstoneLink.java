@@ -2,7 +2,6 @@ package io.github.pylonmc.pylon.content.redstone;
 
 import io.github.pylonmc.pylon.Pylon;
 import io.github.pylonmc.pylon.PylonKeys;
-import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockBreakContext;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
@@ -19,19 +18,19 @@ import io.github.pylonmc.rebar.datatypes.RebarSerializers;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.event.RebarBlockUnloadEvent;
 import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
-import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.ItemTypeWrapper;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
+import io.github.pylonmc.rebar.util.Octree;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import io.papermc.paper.block.TileStateInventoryHolder;
+import io.papermc.paper.persistence.PersistentDataKey;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.type.RedstoneWallTorch;
@@ -39,24 +38,21 @@ import org.bukkit.block.data.type.Shelf;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.BlockRedstoneEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.util.BoundingBox;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
+import java.util.UUID;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 import static io.github.pylonmc.rebar.util.RebarUtils.rotateVectorToFace;
@@ -65,16 +61,12 @@ import static io.github.pylonmc.rebar.util.RebarUtils.rotateVectorToFace;
  * TODO:
  * - organize this class some more currently pretty messy
  * - proper lang entries for redstone link
- * - 1 redstone link for every wood type?
- * - maaaaaybe abstract this concept of transmitters & receivers
  * - more code polish & content polish
  */
 public class RedstoneLink extends RebarBlock implements RedstoneRebarBlockHandler, InteractRebarBlockHandler, UnloadRebarBlockHandler, BlockBreakRebarBlockHandler, DirectionalRebarBlock, GhostBlockHolderRebarBlock, NoVanillaInventoryRebarBlock {
 
-    private static final Channel NO_CHANNEL = new Channel(ItemTypeWrapper.of(Material.AIR), ItemTypeWrapper.of(Material.AIR), ItemTypeWrapper.of(Material.AIR));
-
-    private static final NamespacedKey receiverKey = pylonKey("receiver");
-    private static final Vector3i OUTPUT_POSITION = new Vector3i(0, 0, -1);
+    private static final Map<UUID, Map<Channel, Octree<RedstoneLink>>> TRANSMITTERS = new HashMap<>();
+    private static final Map<UUID, Map<Channel, Octree<RedstoneLink>>> RECEIVERS = new HashMap<>();
 
     private static final ItemStack ANTENNA = ItemStackBuilder.of(Material.EXPOSED_LIGHTNING_ROD)
             .addCustomModelDataString(PylonKeys.REDSTONE_LINK + ":antenna_broadcast")
@@ -93,16 +85,17 @@ public class RedstoneLink extends RebarBlock implements RedstoneRebarBlockHandle
             .addCustomModelDataString("powered=true")
             .build();
 
-    private final double signalRadius = getSetting("signal-radius", ConfigAdapter.DOUBLE);
+    private static final PersistentDataKey<Boolean> receiverKey = pylonKey("receiver", RebarSerializers.BOOLEAN);
+    private static final Vector3i OUTPUT_POSITION = new Vector3i(0, 0, -1);
 
-    private static final Map<Channel, Set<RedstoneLink>> CHANNEL_CACHE = new HashMap<>();
-    private static final Set<Block> LINK_OUTPUTS = new HashSet<>();
+    private final double signalRadius = getSettingOrThrow("signal-radius", ConfigAdapter.DOUBLE);
+    private final BoundingBox signalBox = BoundingBox.of(getBlock().getLocation(), signalRadius, signalRadius, signalRadius);
 
     private SimpleRebarMultiblock.MultiblockComponent outputComponent;
 
-    private Channel channel = NO_CHANNEL;
-    @Getter
-    private boolean receiver = false;
+    private Channel channel = Channel.NO_CHANNEL;
+    @Getter private boolean receiver = false;
+    private RedstoneLinkReceiver linkReceiver = null;
 
     @SuppressWarnings("unused")
     public RedstoneLink(@NotNull Block block, @NotNull BlockCreateContext context) {
@@ -125,70 +118,94 @@ public class RedstoneLink extends RebarBlock implements RedstoneRebarBlockHandle
     @SuppressWarnings("unused")
     public RedstoneLink(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
         super(block, pdc);
-        this.receiver = pdc.getOrDefault(receiverKey, RebarSerializers.BOOLEAN, false);
+        this.receiver = pdc.getOrDefault(receiverKey, false);
+    }
+
+    public void setLinkReceiver(RedstoneLinkReceiver linkReceiver) {
+        this.linkReceiver = linkReceiver;
+        if (this.linkReceiver != null) {
+            this.removeGhostBlock(getOutputOffset());
+        } else {
+            this.spawnGhostBlock();
+        }
+        this.updatePowered();
     }
 
     @Override
     public void write(@NotNull PersistentDataContainer pdc) {
-        pdc.set(receiverKey, RebarSerializers.BOOLEAN, this.receiver);
+        pdc.set(receiverKey, this.receiver);
     }
 
     @Override
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
-        return new WailaDisplay(getDefaultWailaTranslationKey().arguments(
-                RebarArgument.of("direction", Component.text(this.receiver ? "Receiver" : "Transmitter").color(this.receiver ? NamedTextColor.GREEN : NamedTextColor.RED))));
+        return WailaDisplay.of(this, player)
+                .add(Component.translatable("pylon.message.redstone-link." + (receiver ? "receiver" : "transmitter")));
     }
 
-    public Vector3i getOutputPosition() {
+    public Vector3i getOutputOffset() {
         return rotateVectorToFace(OUTPUT_POSITION, getFacing());
     }
 
     @Override
     public void postInitialise() {
-        RedstoneWallTorch outputData = (RedstoneWallTorch) Material.REDSTONE_WALL_TORCH.createBlockData();
-        outputData.setFacing(getFacing());
-        this.outputComponent = SimpleRebarMultiblock.MultiblockComponent.of(outputData);
+        // TODO: introduce a way to do a rebar multiblock component with specific block data
+        this.outputComponent = SimpleRebarMultiblock.MultiblockComponent.of(PylonKeys.REDSTONE_LINK_RECEIVER);
+        updateChannel();
+    }
 
-        if (receiver) {
-            LINK_OUTPUTS.add(getRawOutput());
+    public void spawnGhostBlock() {
+        if (!hasGhostBlockAt(getOutputOffset())) {
+            this.outputComponent.spawnGhostBlock(this, getOutputOffset());
         }
-        // talk to idra about funny edge case where I can't do BlockStorage.getByKey because it doesn't add the blocks to the set until all of
-        // those blocks have loaded so because this is at load time they dont exist and it fails to update
-        Bukkit.getScheduler().runTask(Pylon.getInstance(), this::updateChannel);
     }
 
     private void updateReceivers(Channel channel) {
-        Set<RedstoneLink> otherLinks = CHANNEL_CACHE.get(channel);
-        if (otherLinks != null) {
-            for (RedstoneLink otherLink : otherLinks) {
-                if (otherLink != this && otherLink.receivesSignal(getBlock(), channel)) {
-                    otherLink.updatePowered();
-                }
+        Octree<RedstoneLink> otherLinks = getOctree(getBlock().getWorld(), channel, true, false);
+        if (otherLinks == null) {
+            return;
+        }
+
+        boolean isPowered = this.channel == channel && isInputPowered();
+        for (RedstoneLink otherLink : otherLinks.query(this.signalBox)) {
+            if (isPowered) {
+                otherLink.setOutputPowered(true);
+            } else {
+                otherLink.updatePowered();
             }
         }
     }
 
     public void updatePowered() {
-        Set<RedstoneLink> otherLinks = CHANNEL_CACHE.get(channel);
-        for (RedstoneLink otherLink : otherLinks) {
-            if (otherLink != this && otherLink.broadcastsSignal(getBlock(), channel) && otherLink.isInputPowered()) {
-                setOutputPowered(true, false);
+        Octree<RedstoneLink> transmitters = getOctree(getBlock().getWorld(), channel, false, false);
+        if (transmitters == null) {
+            setOutputPowered(false);
+            return;
+        }
+
+        for (RedstoneLink otherLink : transmitters.query(this.signalBox)) {
+            if (otherLink != this && otherLink.isInputPowered()) {
+                setOutputPowered(true);
                 return;
             }
         }
-        setOutputPowered(false, false);
+        setOutputPowered(false);
     }
 
     @Override @MultiHandler(priorities = EventPriority.MONITOR)
     public void onRedstoneCurrentChange(@NotNull BlockRedstoneEvent event, @NotNull EventPriority priority) {
         if (receiver) {
             event.setNewCurrent(isOutputPowered() ? 15 : 0);
-        } else {
-            Bukkit.getScheduler().runTask(Pylon.getInstance(), () -> {
+            return;
+        }
+
+        boolean wasPowered = isInputPowered();
+        Bukkit.getScheduler().runTask(Pylon.getInstance(), () -> {
+            boolean isPowered = isInputPowered();
+            if (wasPowered != isPowered) {
                 updateItemStack();
                 updateReceivers(channel);
-            });
-        }
+            }
+        });
     }
 
     @Override @MultiHandler(priorities = EventPriority.MONITOR)
@@ -201,18 +218,17 @@ public class RedstoneLink extends RebarBlock implements RedstoneRebarBlockHandle
         if (player.isSneaking()) {
             if (event.getHand() == EquipmentSlot.HAND) {
                 event.setUseInteractedBlock(Event.Result.DENY);
+                event.setUseItemInHand(Event.Result.DENY);
                 if (this.receiver) {
                     this.receiver = false;
-                    LINK_OUTPUTS.remove(getRawOutput());
-                    removeGhostBlock(getOutputPosition());
-                    setOutputPowered(true, true);
-                    updateReceivers(channel);
+                    removeGhostBlock(getOutputOffset());
+                    setOutputPowered(RebarUtils.hasNeighborRedstoneSignal(getBlock()));
                 } else {
                     this.receiver = true;
-                    LINK_OUTPUTS.add(getRawOutput());
-                    updateReceivers(channel);
                     updatePowered();
                 }
+                updateReceivers(channel);
+                updateCache(null);
                 player.swingMainHand();
             }
             return;
@@ -223,18 +239,21 @@ public class RedstoneLink extends RebarBlock implements RedstoneRebarBlockHandle
 
     @Override
     public void onPostBlockBreak(@NotNull BlockBreakContext context) {
-        Channel oldChannel = channel;
-        channel = NO_CHANNEL;
-        updateCache(oldChannel);
-        if (!receiver) updateReceivers(oldChannel);
+        cleanup();
     }
 
     @Override
     public void onUnload(@NotNull RebarBlockUnloadEvent event, @NotNull EventPriority priority) {
+        cleanup();
+    }
+
+    private void cleanup() {
         Channel oldChannel = channel;
-        channel = NO_CHANNEL;
+        channel = Channel.NO_CHANNEL;
         updateCache(oldChannel);
-        if (!receiver) updateReceivers(oldChannel);
+        if (!receiver) {
+            updateReceivers(oldChannel);
+        }
     }
 
     private void updateItemStack() {
@@ -249,160 +268,118 @@ public class RedstoneLink extends RebarBlock implements RedstoneRebarBlockHandle
     }
 
     private void updateCache(Channel oldChannel) {
+        World world = getBlock().getWorld();
         if (oldChannel != null) {
-            Set<RedstoneLink> links = CHANNEL_CACHE.get(oldChannel);
-            if (links != null) {
-                links.remove(this);
-                if (links.isEmpty()) {
-                    CHANNEL_CACHE.remove(oldChannel);
-                }
+            Octree<RedstoneLink> oldTransmitters = getOctree(world, oldChannel, false, false);
+            if (oldTransmitters != null) {
+                oldTransmitters.remove(this);
+                tryCleanupOctree(world, oldChannel, false);
+            }
+            Octree<RedstoneLink> oldReceivers = getOctree(world, oldChannel, true, false);
+            if (oldReceivers != null) {
+                oldReceivers.remove(this);
+                tryCleanupOctree(world, oldChannel, true);
             }
         }
-        if (channel != NO_CHANNEL) {
-            Set<RedstoneLink> links = CHANNEL_CACHE.get(channel);
-            if (links == null) {
-                links = new HashSet<>();
-            }
-            links.add(this);
-            CHANNEL_CACHE.put(channel, links);
+
+        if (channel == Channel.NO_CHANNEL) {
+            return;
         }
+
+        Octree<RedstoneLink> otherLinks = getOctree(world, channel, !receiver, false);
+        if (otherLinks != null) {
+            otherLinks.remove(this);
+            tryCleanupOctree(world, channel, !receiver);
+        }
+        getOctree(world, channel, receiver, true).insert(this);
     }
 
     private void updateChannel() {
         Channel oldChannel = channel;
         if (!(getBlock().getState(false) instanceof TileStateInventoryHolder shelf) || !Tag.WOODEN_SHELVES.isTagged(getBlock().getType())) {
-            channel = NO_CHANNEL;
+            channel = Channel.NO_CHANNEL;
             updateCache(oldChannel);
-            updateItemStack();
-            updateReceivers(oldChannel);
+            if (receiver) {
+                updatePowered();
+            } else {
+                updateReceivers(oldChannel);
+                updateItemStack();
+            }
             return;
         }
 
         ItemTypeWrapper[] frequencies = new ItemTypeWrapper[3];
         for (int i = 0; i < frequencies.length; i++) {
             ItemStack itemStack = shelf.getInventory().getItem(i);
-            frequencies[i] = itemStack == null || itemStack.isEmpty() ? ItemTypeWrapper.of(Material.AIR) : ItemTypeWrapper.of(itemStack);
+            frequencies[i] = itemStack == null || itemStack.isEmpty() ? ItemTypeWrapper.AIR : ItemTypeWrapper.of(itemStack);
         }
         this.channel = new Channel(frequencies[0], frequencies[1], frequencies[2]);
         updateCache(oldChannel);
 
-        if (!receiver) {
+        if (receiver) {
+            updatePowered();
+        } else {
             updateReceivers(oldChannel);
             updateReceivers(channel);
-        } else {
-            updatePowered();
+            updateItemStack();
         }
-        updateItemStack();
     }
 
-    public boolean broadcastsSignal(Block otherLink, Channel otherSignal) {
-        return !receiver && onChannel(otherLink, otherSignal);
-    }
-    
-    public boolean receivesSignal(Block otherLink, Channel otherSignal) {
-        return receiver && onChannel(otherLink, otherSignal);
-    }
-
-    public boolean onChannel(Block otherLink, Channel otherChannel) {
-        if (!this.channel.equals(otherChannel)) return false;
-        double distSqr = distanceSquared(getBlock(), otherLink);
-        return distSqr != -1 && distSqr < signalRadius * signalRadius;
-    }
-    
     private boolean isInputPowered() {
-        return getBlock().getBlockData() instanceof Shelf shelfData && shelfData.isPowered();
+        return getBlockData() instanceof Shelf shelf && shelf.isPowered();
     }
 
     private boolean isOutputPowered() {
-        Block output = getOutput(false);
-        return output != null && output.getBlockData() instanceof RedstoneWallTorch outputData && outputData.isLit();
+        return linkReceiver != null && linkReceiver.getBlockData() instanceof RedstoneWallTorch outputData && outputData.isLit();
     }
 
-    private void setOutputPowered(boolean powered, boolean force) {
-        Block output = getOutput(force);
-        if (output != null && output.getBlockData() instanceof RedstoneWallTorch outputData) {
+    private void setOutputPowered(boolean powered) {
+        if (linkReceiver != null && linkReceiver.getBlockData() instanceof RedstoneWallTorch outputData) {
             outputData.setLit(powered);
-            output.setBlockData(outputData);
-        } else if (receiver && output == null && getVanillaGhostBlockDisplay(getOutputPosition()) == null) {
-            this.outputComponent.spawnGhostBlock(this, getOutputPosition());
+            linkReceiver.getBlock().setBlockData(outputData);
+        } else if (receiver && linkReceiver == null) {
+            spawnGhostBlock();
         }
-        if (getBlock().getBlockData() instanceof Shelf shelfData) {
-            shelfData.setPowered(powered);
-            getBlock().setBlockData(shelfData);
-        }
+        editBlockDataAs(Shelf.class, shelfData -> shelfData.setPowered(powered));
         updateItemStack();
     }
 
-    private Block getRawOutput() {
-        Vector3i outputPosition = getOutputPosition();
-        return getBlock().getRelative(outputPosition.x, outputPosition.y, outputPosition.z);
+    public record Channel(ItemTypeWrapper frequency1, ItemTypeWrapper frequency2, ItemTypeWrapper frequency3) {
+        private static final Channel NO_CHANNEL = new Channel(ItemTypeWrapper.AIR, ItemTypeWrapper.AIR, ItemTypeWrapper.AIR);
     }
 
-    private Block getOutput(boolean force) {
-        if (!receiver && !force) return null;
-        Block block = getRawOutput();
-        if (block.getBlockData() instanceof RedstoneWallTorch outputData && outputData.getFacing() == getFacing() && !BlockStorage.isRebarBlock(block)) {
-            return block;
+    @Contract("_, _, _, true -> !null")
+    private static Octree<RedstoneLink> getOctree(World world, Channel channel, boolean receiver, boolean createIfAbsent) {
+        Map<UUID, Map<Channel, Octree<RedstoneLink>>> worldTrees = receiver ? RECEIVERS : TRANSMITTERS;
+        Map<Channel, Octree<RedstoneLink>> channelTrees = createIfAbsent ? worldTrees.computeIfAbsent(world.getUID(), _ -> new HashMap<>()) : worldTrees.get(world.getUID());
+        if (channelTrees == null) {
+            return null;
         }
-        return null;
+
+        return createIfAbsent ? channelTrees.computeIfAbsent(channel, _ -> new Octree<>(
+                Octree.DEFAULT_MAX_DEPTH,
+                Octree.DEFAULT_MAX_ENTRIES,
+                Octree.getOctreeBounds(world),
+                0,
+                entry -> BoundingBox.of(entry.getBlock()),
+                false,
+                true
+        )) : channelTrees.get(channel);
     }
 
-    private double distanceSquared(Block block, Block otherBlock) {
-        if (block.getWorld() != otherBlock.getWorld()) {
-            return -1;
+    private static void tryCleanupOctree(World world, Channel channel, boolean receiver) {
+        Map<UUID, Map<Channel, Octree<RedstoneLink>>> worldTrees = receiver ? RECEIVERS : TRANSMITTERS;
+        Map<Channel, Octree<RedstoneLink>> channelTrees = worldTrees.get(world.getUID());
+        if (channelTrees == null) {
+            return;
         }
 
-        int dx = block.getX() - otherBlock.getX();
-        int dy = block.getY() - otherBlock.getY();
-        int dz = block.getZ() - otherBlock.getZ();
-        return dx * dx + dy * dy + dz * dz;
-    }
-
-    public record Channel(ItemTypeWrapper frequency1, ItemTypeWrapper frequency2, ItemTypeWrapper frequency3) {}
-
-    public static final class OutputListener implements Listener {
-
-        @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-        public void onPlaceOutput(BlockPlaceEvent event) {
-            Block block = event.getBlock();
-            if (!LINK_OUTPUTS.contains(block) || !(block.getBlockData() instanceof RedstoneWallTorch outputData)) {
-                return;
-            }
-
-            RedstoneLink link = BlockStorage.getAs(RedstoneLink.class, block.getRelative(outputData.getFacing().getOppositeFace()));
-            if (link != null && link.receiver) {
-                Bukkit.getScheduler().runTask(Pylon.getInstance(), () -> {
-                    link.removeGhostBlock(link.getOutputPosition());
-                    link.updatePowered();
-                });
+        Octree<RedstoneLink> octree = channelTrees.get(channel);
+        if (octree != null && !octree.iterator().hasNext()) {
+            channelTrees.remove(channel);
+            if (channelTrees.isEmpty()) {
+                worldTrees.remove(world.getUID());
             }
         }
-
-        @EventHandler(priority = EventPriority.LOWEST)
-        public void onOutputRedstone(BlockRedstoneEvent event) {
-            Block block = event.getBlock();
-            if (!LINK_OUTPUTS.contains(block) || !(block.getBlockData() instanceof RedstoneWallTorch outputData)) {
-                return;
-            }
-
-            RedstoneLink link = BlockStorage.getAs(RedstoneLink.class, block.getRelative(outputData.getFacing().getOppositeFace()));
-            if (link != null && link.receiver) {
-                event.setNewCurrent(event.getOldCurrent());
-            }
-        }
-
-        @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-        public void onBreakOutput(BlockBreakEvent event) {
-            Block block = event.getBlock();
-            if (!LINK_OUTPUTS.contains(block) || !(block.getBlockData() instanceof RedstoneWallTorch outputData)) {
-                return;
-            }
-
-            RedstoneLink link = BlockStorage.getAs(RedstoneLink.class, block.getRelative(outputData.getFacing().getOppositeFace()));
-            if (link != null && link.receiver) {
-                Bukkit.getScheduler().runTask(Pylon.getInstance(), link::updatePowered);
-            }
-        }
-
     }
 }
