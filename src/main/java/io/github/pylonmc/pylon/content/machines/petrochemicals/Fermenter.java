@@ -1,10 +1,11 @@
-package io.github.pylonmc.pylon.content.machines.diesel.production;
+package io.github.pylonmc.pylon.content.machines.petrochemicals;
 
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.content.components.ItemInputHatch;
 import io.github.pylonmc.pylon.content.components.ReinforcedGlassCasing;
+import io.github.pylonmc.pylon.content.machines.electricity.ElectricityInputHatch;
 import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
@@ -42,7 +43,7 @@ public class Fermenter extends RebarBlock implements
 
     private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
             .add(-1, 0, 0, PylonKeys.BRONZE_FOUNDATION)
-            .add(1, 0, 0, PylonKeys.BRONZE_FOUNDATION)
+            .add("electricity_input", 1, 0, 0, PylonKeys.ELECTRICITY_INPUT_HATCH)
             .add("item_input", 0, 0, -1, PylonKeys.ITEM_INPUT_HATCH)
             .add("fluid_output", 0, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH)
             .add(-1, 0, -1, PylonKeys.STEEL_SUPPORT_BEAM)
@@ -67,14 +68,16 @@ public class Fermenter extends RebarBlock implements
     }
 
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
-    public final double ethanolPerSugarcane = getSettingOrThrow("ethanol-per-sugarcane", ConfigAdapter.DOUBLE);
-    public final int sugarcaneCapacity = getSettingOrThrow("sugarcane-capacity", ConfigAdapter.INTEGER);
+    public final double electricityUsage = getSettingOrThrow("electricity-usage", ConfigAdapter.DOUBLE);
+    public final double ethanolPerSugar = getSettingOrThrow("ethanol-per-sugar", ConfigAdapter.DOUBLE);
+    public final int sugarCapacity = getSettingOrThrow("sugar-capacity", ConfigAdapter.INTEGER);
     public final double maxEthanolOutputRate = getSettingOrThrow("max-ethanol-output-rate", ConfigAdapter.DOUBLE);
 
     public static class Item extends RebarItem {
 
-        public final double ethanolPerSugarcane = getSettingOrThrow("ethanol-per-sugarcane", ConfigAdapter.DOUBLE);
-        public final int sugarcaneCapacity = getSettingOrThrow("sugarcane-capacity", ConfigAdapter.INTEGER);
+        public final double electricityUsage = getSettingOrThrow("electricity-usage", ConfigAdapter.DOUBLE);
+        public final double ethanolPerSugar = getSettingOrThrow("ethanol-per-sugar", ConfigAdapter.DOUBLE);
+        public final int sugarCapacity = getSettingOrThrow("sugar-capacity", ConfigAdapter.INTEGER);
         public final double maxEthanolOutputRate = getSettingOrThrow("max-ethanol-output-rate", ConfigAdapter.DOUBLE);
 
         public Item(@NotNull ItemStack stack) {
@@ -84,8 +87,9 @@ public class Fermenter extends RebarBlock implements
         @Override
         public @NotNull List<@NotNull RebarArgument> getPlaceholders() {
             return List.of(
-                    RebarArgument.of("ethanol-per-sugarcane", UnitFormat.MILLIBUCKETS.format(ethanolPerSugarcane)),
-                    RebarArgument.of("sugarcane-capacity", UnitFormat.ITEMS.format(sugarcaneCapacity)),
+                    RebarArgument.of("ethanol-per-sugar", UnitFormat.MILLIBUCKETS.format(ethanolPerSugar)),
+                    RebarArgument.of("electricity-usage", UnitFormat.WATTS.format(electricityUsage)),
+                    RebarArgument.of("sugar-capacity", UnitFormat.ITEMS.format(sugarCapacity)),
                     RebarArgument.of("max-ethanol-output-rate", UnitFormat.MILLIBUCKETS_PER_SECOND.format(maxEthanolOutputRate))
             );
         }
@@ -96,9 +100,9 @@ public class Fermenter extends RebarBlock implements
         super(block, context);
         setFacing(context.getFacing());
         setTickInterval(tickInterval);
-        createFluidBuffer(PylonFluids.SUGARCANE, ethanolPerSugarcane * sugarcaneCapacity, false, false);
-        addEntity("sugarcane", new ItemDisplayBuilder()
-                .itemStack(PylonFluids.SUGARCANE.getItem())
+        createFluidBuffer(PylonFluids.SUGAR, ethanolPerSugar * sugarCapacity, false, false);
+        addEntity("sugar", new ItemDisplayBuilder()
+                .itemStack(PylonFluids.SUGAR.getItem())
                 .transformation(new TransformBuilder()
                         .scale(0, 0, 0))
                 .build(getBlock().getLocation().toCenterLocation().add(0, 0.5, 0))
@@ -119,8 +123,12 @@ public class Fermenter extends RebarBlock implements
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
         onMultiblockRefreshed();
-        getHeldEntityOrThrow(ItemDisplay.class, "sugarcane").setItemStack(PylonFluids.SUGARCANE.getItem());
-        getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output").setFluidType(PylonFluids.ETHANOL);
+        getHeldEntityOrThrow(ItemDisplay.class, "sugar")
+                .setItemStack(PylonFluids.SUGAR.getItem());
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output")
+                .setFluidType(PylonFluids.ETHANOL);
+        getMultiblockComponentOrThrow(ElectricityInputHatch.class, "electricity_input")
+                .setRequiredPower(electricityUsage);
     }
 
     @Override
@@ -152,7 +160,10 @@ public class Fermenter extends RebarBlock implements
             }
         }
 
-        getHeldEntityOrThrow(ItemDisplay.class, "sugarcane").setItemStack(null);
+        getHeldEntityOrThrow(ItemDisplay.class, "sugar")
+                .setItemStack(null);
+        getMultiblockComponentOrThrow(ElectricityInputHatch.class, "electricity_input")
+                .setRequiredPower(0);
     }
 
     @Override
@@ -161,26 +172,30 @@ public class Fermenter extends RebarBlock implements
             return;
         }
 
+        if (!getMultiblockComponentOrThrow(ElectricityInputHatch.class, "electricity_input").isPowered()) {
+            return;
+        }
+
         ItemInputHatch inputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, "item_input");
         FluidOutputHatch outputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
 
-        ItemStack sugarcane = inputHatch.inventory.getUnsafeItem(0);
-        if (sugarcane != null
-                && sugarcane.getType() == Material.SUGAR_CANE
-                && !RebarItem.isRebarItem(sugarcane)
-                && fluidSpaceRemaining(PylonFluids.SUGARCANE) > ethanolPerSugarcane
+        ItemStack sugar = inputHatch.inventory.getUnsafeItem(0);
+        if (sugar != null
+                && sugar.getType() == Material.SUGAR
+                && !RebarItem.isRebarItem(sugar)
+                && fluidSpaceRemaining(PylonFluids.SUGAR) > ethanolPerSugar
         ) {
-            int max = (int) (fluidSpaceRemaining(PylonFluids.SUGARCANE) / ethanolPerSugarcane);
-            int sugarcaneToConsume = Math.min(max, sugarcane.getAmount());
-            addFluid(PylonFluids.SUGARCANE, sugarcaneToConsume * ethanolPerSugarcane);
-            RebarUtils.unsafeSubtract(inputHatch.inventory, 0, sugarcaneToConsume);
+            int max = (int) (fluidSpaceRemaining(PylonFluids.SUGAR) / ethanolPerSugar);
+            int sugarToConsume = Math.min(max, sugar.getAmount());
+            addFluid(PylonFluids.SUGAR, sugarToConsume * ethanolPerSugar);
+            RebarUtils.unsafeSubtract(inputHatch.inventory, 0, sugarToConsume);
         }
 
-        double sugarcaneProportion = fluidAmount(PylonFluids.SUGARCANE) / fluidCapacity(PylonFluids.SUGARCANE);
+        double sugarProportion = fluidAmount(PylonFluids.SUGAR) / fluidCapacity(PylonFluids.SUGAR);
         double outputSpaceRemaining = outputHatch.getFluidSpaceRemaining();
-        double ethanolToOutput = Math.min(outputSpaceRemaining, sugarcaneProportion * maxEthanolOutputRate * getTickInterval() / 20);
+        double ethanolToOutput = Math.min(outputSpaceRemaining, sugarProportion * maxEthanolOutputRate * getTickInterval() / 20);
         if (ethanolToOutput > RebarUtils.FLUID_EPSILON) {
-            removeFluid(PylonFluids.SUGARCANE, ethanolToOutput);
+            removeFluid(PylonFluids.SUGAR, ethanolToOutput);
             outputHatch.addFluid(ethanolToOutput);
         }
     }
@@ -189,10 +204,10 @@ public class Fermenter extends RebarBlock implements
     public boolean setFluid(@NotNull RebarFluid fluid, double amount) {
         boolean wasSet = FluidBufferRebarBlock.super.setFluid(fluid, amount);
         if (wasSet) {
-            double sugarcaneProportion = fluidAmount(PylonFluids.SUGARCANE) / fluidCapacity(PylonFluids.SUGARCANE);
-            getHeldEntityOrThrow(ItemDisplay.class, "sugarcane").setTransformationMatrix(
+            double sugarProportion = fluidAmount(PylonFluids.SUGAR) / fluidCapacity(PylonFluids.SUGAR);
+            getHeldEntityOrThrow(ItemDisplay.class, "sugar").setTransformationMatrix(
                     new TransformBuilder()
-                            .scale(0.7, 4 * sugarcaneProportion, 0.7)
+                            .scale(0.7, 4 * sugarProportion, 0.7)
                             .translate(0, 0.5, 0)
                             .buildForItemDisplay()
             );
@@ -206,18 +221,18 @@ public class Fermenter extends RebarBlock implements
             return WailaDisplay.of(this, player);
         }
 
-        double sugarcaneProportion = fluidAmount(PylonFluids.SUGARCANE) / fluidCapacity(PylonFluids.SUGARCANE);
-        int sugarcaneAmount = sugarcaneProportion < RebarUtils.FLUID_EPSILON
+        double sugarProportion = fluidAmount(PylonFluids.SUGAR) / fluidCapacity(PylonFluids.SUGAR);
+        int sugarAmount = sugarProportion < RebarUtils.FLUID_EPSILON
                 ? 0
-                : Math.min(sugarcaneCapacity, (int) (sugarcaneProportion * sugarcaneCapacity) + 1);
+                : Math.min(sugarCapacity, (int) (sugarProportion * sugarCapacity) + 1);
         return WailaDisplay.of(this, player)
                 .add(new ProgressBar()
-                        .proportion(sugarcaneProportion)
-                        .barColor(PylonFluids.SUGARCANE)
+                        .proportion(sugarProportion)
+                        .barColor(PylonFluids.SUGAR)
                         .suffix(Component.text(" ")
-                                .append(Component.text(sugarcaneAmount))
+                                .append(Component.text(sugarAmount))
                                 .append(Component.text("/"))
-                                .append(Component.text(sugarcaneCapacity))
+                                .append(Component.text(sugarCapacity))
                         )
                 );
     }

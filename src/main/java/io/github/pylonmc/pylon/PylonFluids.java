@@ -97,14 +97,14 @@ public final class PylonFluids {
         LIQUID_XP.register();
     }
 
-    public static final RebarFluid SUGARCANE = new RebarFluid(
-            pylonKey("sugarcane"),
-            TextColor.fromHexString("#a3ed2d"),
-            Material.LIME_CONCRETE
+    public static final RebarFluid SUGAR = new RebarFluid(
+            pylonKey("sugar"),
+            TextColor.fromHexString("#ffffff"),
+            Material.WHITE_CONCRETE
     ).addProperty(FluidTemperature.NORMAL);
     static {
-        SUGARCANE.register();
-        RebarGuide.hideFluid(SUGARCANE.getKey());
+        SUGAR.register();
+        RebarGuide.hideFluid(SUGAR.getKey());
     }
 
     public static final RebarFluid OIL = new RebarFluid(

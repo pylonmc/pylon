@@ -1616,10 +1616,11 @@ item:
     name: "Fermenter"
     lore: |-
       <star> Multiblock
-      <arrow> Ferments sugarcane into ethanol
-      <arrow> Fermentation speed is proportional to the amount of sugarcane inside
-      <arrow> <attr>Ethanol per sugarcane:</attr> %ethanol-per-sugarcane%
-      <arrow> <attr>Sugarcane capacity:</attr> %sugarcane-capacity%
+      <arrow> Ferments sugar into ethanol using a trickle of electricity
+      <arrow> Fermentation speed is proportional to the amount of sugar inside
+      <arrow> <attr>Electricity usage:</attr> %electricity-usage%
+      <arrow> <attr>Ethanol per sugar:</attr> %ethanol-per-sugar%
+      <arrow> <attr>Sugar capacity:</attr> %sugar-capacity%
       <arrow> <attr>Maximum ethanol output rate:</attr> %max-ethanol-output-rate%
       
       <u>Components</u>
@@ -2692,7 +2693,7 @@ fluid:
   hydraulic_fluid: "Hydraulic Fluid"
   dirty_hydraulic_fluid: "Dirty Hydraulic Fluid"
   reflector_fluid: "Reflector Fluid"
-  sugarcane: "Sugarcane"
+  sugar: "Sugar"
   oil: "Oil"
   ethanol: "Ethanol"
   diesel: "Diesel"

@@ -1,4 +1,5 @@
 tick-interval: 10
+electricity-usage: 5
 ethanol-per-sugarcane: 200
 sugarcane-capacity: 64
 max-ethanol-output-rate: 15
