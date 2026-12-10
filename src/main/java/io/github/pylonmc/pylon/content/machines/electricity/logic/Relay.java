@@ -6,8 +6,6 @@ import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.ElectricRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.EntityHolderRebarBlock;
-import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
-import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricConnectorNode;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricConsumerNode;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricPortSpec;
@@ -31,8 +29,7 @@ import org.jetbrains.annotations.NotNull;
 public class Relay extends RebarBlock implements
         ElectricRebarBlock,
         EntityHolderRebarBlock,
-        DirectionalRebarBlock,
-        TickingRebarBlock {
+        DirectionalRebarBlock {
 
     public static final class Item extends RebarItem {
 
@@ -57,7 +54,6 @@ public class Relay extends RebarBlock implements
     public Relay(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         setFacing(context.getFacingVertical());
-        setTickInterval(getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER));
         addEntity("base", new ItemDisplayBuilder()
                 .itemStack(offItem)
                 .transformation(new TransformBuilder()
@@ -91,16 +87,15 @@ public class Relay extends RebarBlock implements
         input = getElectricNodeOrThrow("input", ElectricConsumerNode.class);
         connector1 = getElectricNodeOrThrow("connector1", ElectricConnectorNode.class);
         connector2 = getElectricNodeOrThrow("connector2", ElectricConnectorNode.class);
-    }
 
-    @Override
-    public void tick() {
-        if (input.isPowered()) {
-            connector1.connect(connector2);
-            getHeldEntityOrThrow(ItemDisplay.class, "base").setItemStack(onItem);
-        } else {
-            connector1.disconnectFrom(connector2);
-            getHeldEntityOrThrow(ItemDisplay.class, "base").setItemStack(offItem);
-        }
+        input.onPowerChange(powered -> {
+            if (powered) {
+                connector1.connect(connector2);
+                getHeldEntityOrThrow(ItemDisplay.class, "base").setItemStack(onItem);
+            } else {
+                connector1.disconnectFrom(connector2);
+                getHeldEntityOrThrow(ItemDisplay.class, "base").setItemStack(offItem);
+            }
+        });
     }
 }
