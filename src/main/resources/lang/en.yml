@@ -945,7 +945,6 @@ item:
       <arrow> <attr>Time per item:</attr> %time-per-item%
       <arrow> <attr>Capacity:</attr> %capacity%
 
-
   hydraulic_grindstone_turner:
     name: "Hydraulic Grindstone Turner"
     lore: |-
@@ -2790,7 +2789,8 @@ research:
   cargo_3: "<#e89888>Cargo III"
   tea_brewing: "<#cc9b6e>Tea brewing"
   advanced_tea_brewing: "<#cc9b6e>Advanced tea brewing"
-  oil_drilling: "<#404040>Oil drilling"
+  petrochemicals_1: "<#404040>Petrochemicals I"
+  petrochemicals_2: "<#404040>Petrochemicals II"
   diesel_machines: "<#e8c888>Diesel machines"
   diesel_production: "<#ce8c77>Diesel production"
   diesel_booster: "<#e8c888>Diesel booster"

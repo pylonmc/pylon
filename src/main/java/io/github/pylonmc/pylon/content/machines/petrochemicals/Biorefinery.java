@@ -1,4 +1,4 @@
-package io.github.pylonmc.pylon.content.machines.diesel.production;
+package io.github.pylonmc.pylon.content.machines.petrochemicals;
 
 import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.PylonFluids;

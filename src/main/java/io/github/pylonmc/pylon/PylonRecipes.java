@@ -127,7 +127,7 @@ public class PylonRecipes {
         NamespacedKey key = PylonKeys.FERMENTER;
         ConfigSection setting = ConfigSection.fromSettings(key);
 
-        double ethanolPerSugarcane = setting.getOrThrow("ethanol-per-sugarcane", ConfigAdapter.DOUBLE);
+        double ethanolPerSugarcane = setting.getOrThrow("ethanol-per-sugar", ConfigAdapter.DOUBLE);
 
         ItemChoice input = ItemChoice.fuzzy(ItemTypeWrapper.of(Material.SUGAR_CANE));
         FluidOrItem output = FluidOrItem.of(PylonFluids.ETHANOL, ethanolPerSugarcane);
