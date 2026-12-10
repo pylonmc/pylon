@@ -3985,6 +3985,15 @@ public final class PylonItems {
         PylonPages.TOOLS.addItem(WIRE_3_GAUGE);
     }
 
+    public static final ItemStack WIRE_4_GAUGE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_4_GAUGE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.STRING.key())
+            .build();
+
+    static {
+        RebarItem.register(PylonWire.class, WIRE_4_GAUGE, PylonKeys.WIRE_4_GAUGE);
+        PylonPages.TOOLS.addItem(WIRE_4_GAUGE);
+    }
+
     public static final ItemStack ELECTROLYZER = ItemStackBuilder.rebar(Material.WAXED_CHISELED_COPPER, PylonKeys.ELECTROLYZER)
             .build();
     static {

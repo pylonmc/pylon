@@ -801,6 +801,7 @@ grid_scale_power:
     - pylon:heat_exchanger
     - pylon:gas_turbine
     - pylon:wire_3_gauge
+    - pylon:wire_4_gauge
     - pylon:battery_5_kj
 
 green_energy:

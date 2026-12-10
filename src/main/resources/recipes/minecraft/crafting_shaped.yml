@@ -3177,12 +3177,23 @@ pylon:wire_2_gauge:
 pylon:wire_3_gauge:
   pattern:
     - "   "
-    - "WCW"
+    - "WFW"
     - "   "
   key:
     W: pylon:wire_2_gauge
-    C: "#minecraft:wool_carpets"
+    F: pylon:fuse
   result: pylon:wire_3_gauge
+  category: building
+
+pylon:wire_4_gauge:
+  pattern:
+    - "   "
+    - "WDW"
+    - "   "
+  key:
+    W: pylon:wire_3_gauge
+    D: pylon:diode
+  result: pylon:wire_4_gauge
   category: building
 
 pylon:printed_circuit_board:
