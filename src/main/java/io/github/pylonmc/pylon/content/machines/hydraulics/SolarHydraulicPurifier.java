@@ -2,7 +2,7 @@ package io.github.pylonmc.pylon.content.machines.hydraulics;
 
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonKeys;
-import io.github.pylonmc.pylon.util.PylonUtils;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.FluidBufferRebarBlock;
@@ -16,7 +16,6 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
@@ -24,7 +23,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 import java.util.HashMap;
 import java.util.List;
@@ -83,45 +81,51 @@ public class SolarHydraulicPurifier extends RebarBlock implements
         super(block, pdc);
     }
 
-    @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
+    private static final Map<Integer, MultiblockStructure> STRUCTURE_CACHE = new HashMap<>();
 
-        components.put(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.COPPER_FRAMED_GLASS));
-        components.put(new Vector3i(0, 2, 0), MultiblockComponent.of(PylonKeys.COPPER_FRAMED_GLASS));
+    @Override
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE_CACHE.computeIfAbsent(lensLayers, SolarHydraulicPurifier::createMultiblockStructure);
+    }
+
+    private static @NotNull MultiblockStructure createMultiblockStructure(int layers) {
+        MultiblockStructure structure = new MultiblockStructure();
+
+        structure.add(0, 1, 0, PylonKeys.COPPER_FRAMED_GLASS);
+        structure.add(0, 2, 0, PylonKeys.COPPER_FRAMED_GLASS);
         int k = 0;
-        while (k < lensLayers) {
-            components.put(new Vector3i(0, 3 + k, 0), MultiblockComponent.of(PylonKeys.COPPER_FRAMED_GLASS));
+        while (k < layers) {
+            structure.add(0, 3 + k, 0, PylonKeys.COPPER_FRAMED_GLASS);
             k += 1;
         }
-        components.put(new Vector3i(0, 3 + k, 0), MultiblockComponent.of(PylonKeys.QUARTZ_CAP));
+        structure.add(0, 3 + k, 0, PylonKeys.QUARTZ_CAP);
 
-        for (int j = 1; j < lensLayers + 1; j++) {
+        for (int j = 1; j < layers + 1; j++) {
             // straight
             for (int i = -j; i <= j; i++) {
-                components.put(new Vector3i(i, 1, j*2), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
-                components.put(new Vector3i(i, 1, -j*2), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
-                components.put(new Vector3i(j*2, 1, i), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
-                components.put(new Vector3i(-j*2, 1, i), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
+                structure.add(i, 1, j*2, PylonKeys.SOLAR_LENS);
+                structure.add(i, 1, -j*2, PylonKeys.SOLAR_LENS);
+                structure.add(j*2, 1, i, PylonKeys.SOLAR_LENS);
+                structure.add(-j*2, 1, i, PylonKeys.SOLAR_LENS);
             }
 
             // diagonal
             for (int i = 1; i <= j; i++) {
-                components.put(new Vector3i(j + i - 1, 1, j*2 - i), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
-                components.put(new Vector3i(j + i, 1, j*2 - i), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
+                structure.add(j + i - 1, 1, j*2 - i, PylonKeys.SOLAR_LENS);
+                structure.add(j + i, 1, j*2 - i, PylonKeys.SOLAR_LENS);
 
-                components.put(new Vector3i(-(j + i - 1), 1, j*2 - i), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
-                components.put(new Vector3i(-(j + i), 1, j*2 - i), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
+                structure.add(-(j + i - 1), 1, j*2 - i, PylonKeys.SOLAR_LENS);
+                structure.add(-(j + i), 1, j*2 - i, PylonKeys.SOLAR_LENS);
 
-                components.put(new Vector3i(j + i - 1, 1, -(j*2 - i)), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
-                components.put(new Vector3i(j + i, 1, -(j*2 - i)), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
+                structure.add(j + i - 1, 1, -(j*2 - i), PylonKeys.SOLAR_LENS);
+                structure.add(j + i, 1, -(j*2 - i), PylonKeys.SOLAR_LENS);
 
-                components.put(new Vector3i(-(j + i - 1), 1, -(j*2 - i)), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
-                components.put(new Vector3i(-(j + i), 1, -(j*2 - i)), MultiblockComponent.of(PylonKeys.SOLAR_LENS));
+                structure.add(-(j + i - 1), 1, -(j*2 - i), PylonKeys.SOLAR_LENS);
+                structure.add(-(j + i), 1, -(j*2 - i), PylonKeys.SOLAR_LENS);
             }
         }
 
-        return components;
+        return structure;
     }
 
     @Override

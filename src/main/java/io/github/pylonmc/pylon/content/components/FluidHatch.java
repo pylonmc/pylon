@@ -5,6 +5,7 @@ import io.github.pylonmc.pylon.content.machines.fluid.FluidTankCasing;
 import io.github.pylonmc.pylon.content.machines.fluid.FluidTankWithDisplayEntity;
 import io.github.pylonmc.pylon.content.machines.fluid.multiblock.FluidTankCasingComponent;
 import io.github.pylonmc.rebar.block.BlockStorage;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
@@ -16,16 +17,15 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
-import org.joml.Vector3i;
-
-import java.util.HashMap;
-import java.util.Map;
 
 
 public abstract class FluidHatch extends RebarBlock implements
         FluidTankWithDisplayEntity,
         SimpleRebarMultiblock,
         DirectionalRebarBlock {
+
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 1, 0, FluidTankCasingComponent.INSTANCE);
 
     public double wailaFluidCycleIntervalTicks = getSettingOrThrow("waila-fluid-cycle-interval-ticks", ConfigAdapter.DOUBLE);
 
@@ -40,10 +40,8 @@ public abstract class FluidHatch extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<Vector3i, MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-        components.put(new Vector3i(0, 1, 0), FluidTankCasingComponent.INSTANCE);
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override

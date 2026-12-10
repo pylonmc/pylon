@@ -7,7 +7,7 @@ import io.github.pylonmc.pylon.content.building.Altar;
 import io.github.pylonmc.pylon.content.building.Pedestal;
 import io.github.pylonmc.pylon.recipes.ShimmerAltarRecipe;
 import io.github.pylonmc.pylon.util.PylonUtils;
-import io.github.pylonmc.rebar.block.BlockStorage;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.BlockBreakRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.InteractRebarBlockHandler;
@@ -20,7 +20,6 @@ import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
-import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import org.bukkit.Color;
@@ -38,7 +37,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -50,7 +48,15 @@ public class ShimmerAltar extends RebarBlock
 
     private static final Random random = new Random();
 
-    private static final MultiblockComponent SHIMMER_PEDESTAL_COMPONENT = MultiblockComponent.of(PylonKeys.SHIMMER_PEDESTAL);
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add("pedestal_1", 3, 0, 0, PylonKeys.SHIMMER_PEDESTAL)
+            .add("pedestal_2", 2, 0, 2, PylonKeys.SHIMMER_PEDESTAL)
+            .add("pedestal_3", 0, 0, 3, PylonKeys.SHIMMER_PEDESTAL)
+            .add("pedestal_4", -2, 0, 2, PylonKeys.SHIMMER_PEDESTAL)
+            .add("pedestal_5", -3, 0, 0, PylonKeys.SHIMMER_PEDESTAL)
+            .add("pedestal_6", -2, 0, -2, PylonKeys.SHIMMER_PEDESTAL)
+            .add("pedestal_7", 0, 0, -3, PylonKeys.SHIMMER_PEDESTAL)
+            .add("pedestal_8", 2, 0, -2, PylonKeys.SHIMMER_PEDESTAL);
 
     private final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
 
@@ -78,18 +84,8 @@ public class ShimmerAltar extends RebarBlock
     }
 
     @Override
-    public @NotNull Map<Vector3i, MultiblockComponent> getComponents() {
-        // use linked to retain order of pedestals - important for recipes
-        Map<Vector3i, MultiblockComponent> map = new LinkedHashMap<>();
-        map.put(new Vector3i(3, 0, 0), SHIMMER_PEDESTAL_COMPONENT);
-        map.put(new Vector3i(2, 0, 2), SHIMMER_PEDESTAL_COMPONENT);
-        map.put(new Vector3i(0, 0, 3), SHIMMER_PEDESTAL_COMPONENT);
-        map.put(new Vector3i(-2, 0, 2), SHIMMER_PEDESTAL_COMPONENT);
-        map.put(new Vector3i(-3, 0, 0), SHIMMER_PEDESTAL_COMPONENT);
-        map.put(new Vector3i(-2, 0, -2), SHIMMER_PEDESTAL_COMPONENT);
-        map.put(new Vector3i(0, 0, -3), SHIMMER_PEDESTAL_COMPONENT);
-        map.put(new Vector3i(2, 0, -2), SHIMMER_PEDESTAL_COMPONENT);
-        return map;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override @MultiHandler(priorities = { EventPriority.NORMAL, EventPriority.MONITOR })
@@ -202,9 +198,8 @@ public class ShimmerAltar extends RebarBlock
     @Override
     public List<@Nullable Pedestal> getAllPedestals() {
         List<@Nullable Pedestal> pedestals = new ArrayList<>();
-        for (Vector3i vector : getComponents().keySet()) {
-            Block block = getBlock().getRelative(vector.x, vector.y, vector.z);
-            pedestals.add(BlockStorage.getAs(Pedestal.class, block));
+        for (int i = 1; i <= PEDESTAL_COUNT; i++) {
+            pedestals.add(getMultiblockComponent(Pedestal.class, "pedestal_" + i));
         }
         return pedestals;
     }

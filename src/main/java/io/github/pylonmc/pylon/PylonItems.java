@@ -37,10 +37,7 @@ import io.github.pylonmc.pylon.content.machines.experience.FluidExperienceBottle
 import io.github.pylonmc.pylon.content.machines.experience.LiquidXPBottle;
 import io.github.pylonmc.pylon.content.machines.fluid.*;
 import io.github.pylonmc.pylon.content.machines.hydraulics.*;
-import io.github.pylonmc.pylon.content.machines.petrochemicals.HydraulicFractureSeal;
-import io.github.pylonmc.pylon.content.machines.petrochemicals.HydraulicFracturingDrill;
-import io.github.pylonmc.pylon.content.machines.petrochemicals.HydraulicPumpjack;
-import io.github.pylonmc.pylon.content.machines.petrochemicals.OilSampleDrill;
+import io.github.pylonmc.pylon.content.machines.petrochemicals.*;
 import io.github.pylonmc.pylon.content.machines.simple.*;
 import io.github.pylonmc.pylon.content.machines.smelting.Bloomery;
 import io.github.pylonmc.pylon.content.machines.smelting.BronzeAnvil;
@@ -864,6 +861,38 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.MECHANICAL_COMPONENTS);
     }
 
+    public static final ItemStack COPPER_PIPE_ASSEMBLY = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COPPER_PIPE_ASSEMBLY)
+            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_CHAIN.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, COPPER_PIPE_ASSEMBLY)
+                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
+    }
+
+    public static final ItemStack LARGE_COPPER_PIPE_ASSEMBLY = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.LARGE_COPPER_PIPE_ASSEMBLY)
+            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_CHAIN.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, LARGE_COPPER_PIPE_ASSEMBLY)
+                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
+    }
+
+    public static final ItemStack FIREBOX = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FIREBOX)
+            .set(DataComponentTypes.ITEM_MODEL, Material.BLAST_FURNACE.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, FIREBOX)
+                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
+    }
+
+    public static final ItemStack FLUID_FIREBOX = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FLUID_FIREBOX)
+            .set(DataComponentTypes.ITEM_MODEL, Material.BLAST_FURNACE.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, FLUID_FIREBOX)
+                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
+    }
+
     public static final ItemStack ROTOR = ItemStackBuilder.rebar(Material.IRON_TRAPDOOR, PylonKeys.ROTOR)
             .build();
 
@@ -1004,6 +1033,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(RebarItem.class, REINFORCED_PLATING)
+                .withBlock(RebarBlock.class)
                 .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
     }
 
@@ -1058,38 +1088,6 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, BRONZE_GRATING)
                 .withBlock(RebarBlock.class)
-                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
-    }
-
-    public static final ItemStack COPPER_PIPE_ASSEMBLY = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COPPER_PIPE_ASSEMBLY)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_CHAIN.getKey())
-            .build();
-    static {
-        RebarItem.register(RebarItem.class, COPPER_PIPE_ASSEMBLY)
-                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
-    }
-
-    public static final ItemStack LARGE_COPPER_PIPE_ASSEMBLY = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.LARGE_COPPER_PIPE_ASSEMBLY)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_CHAIN.getKey())
-            .build();
-    static {
-        RebarItem.register(RebarItem.class, LARGE_COPPER_PIPE_ASSEMBLY)
-                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
-    }
-
-    public static final ItemStack FIREBOX = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FIREBOX)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BLAST_FURNACE.getKey())
-            .build();
-    static {
-        RebarItem.register(RebarItem.class, FIREBOX)
-                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
-    }
-
-    public static final ItemStack FLUID_FIREBOX = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FLUID_FIREBOX)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BLAST_FURNACE.getKey())
-            .build();
-    static {
-        RebarItem.register(RebarItem.class, FLUID_FIREBOX)
                 .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
     }
 
@@ -2479,6 +2477,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(RebarItem.class, POTION_PEDESTAL)
+                .withBlock(PotionPedestal.class)
                 .withGuidePage(PylonPages.SIMPLE_MACHINES);
     }
 
@@ -2487,6 +2486,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(PotionAltar.Item.class, POTION_ALTAR)
+                .withBlock(PotionAltar.class)
                 .withGuidePage(PylonPages.SIMPLE_MACHINES);
     }
 
@@ -3519,7 +3519,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(LiseletteHydraulicPurifier.Item.class, LISELETTE_HYDRAULIC_PURIFIER)
-                .withBlock(LiseletteCollector.class)
+                .withBlock(LiseletteHydraulicPurifier.class)
                 .withGuidePage(PylonPages.HYDRAULIC_PURIFICATION);
     }
 
@@ -3699,7 +3699,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(DieselCoreDrill.Item.class, DIESEL_CORE_DRILL)
-                .withBlock(DieselBrickMolder.class)
+                .withBlock(DieselCoreDrill.class)
                 .withGuidePage(PylonPages.DIESEL_MACHINES);
     }
 
@@ -3973,7 +3973,9 @@ public final class PylonItems {
             .build();
 
     static {
-        RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE);
+        RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE)
+                .withBlock(HydraulicFracture.class)
+                .hideFromGuide();
     }
 
     /**

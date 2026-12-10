@@ -19,7 +19,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 import java.util.Random;
 
@@ -56,9 +55,9 @@ public abstract class AbstractSolidFuelBoiler extends AbstractBoiler {
     @Override
     public void onMultiblockFormed() {
         super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, waterInputPosition())
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "water_input")
                 .setAllowedFluid(PylonFluids.WATER);
-        getMultiblockComponentOrThrow(FluidOutputHatch.class, steamOutputPosition())
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "steam_output")
                 .setFluidType(PylonFluids.STEAM);
     }
 
@@ -70,7 +69,7 @@ public abstract class AbstractSolidFuelBoiler extends AbstractBoiler {
 
         // Consume new piece of fuel if not enough fuel left
         if (fuelLeft < fuelToConsumeSeconds) {
-            ItemInputHatch inputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, fuelInputPosition());
+            ItemInputHatch inputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, "fuel_input");
 
             ItemStack fuel = inputHatch.inventory.getItem(0);
             if (fuel != null && fuel.getType().isFuel()) {
@@ -113,8 +112,4 @@ public abstract class AbstractSolidFuelBoiler extends AbstractBoiler {
         }
         return display;
     }
-
-    public abstract Vector3i waterInputPosition();
-    public abstract Vector3i steamOutputPosition();
-    public abstract Vector3i fuelInputPosition();
 }
