@@ -40,6 +40,12 @@ pylon:copper_from_pipe:
   amount: 72
   priority: -1
 
+pylon:copper_from_wire:
+  input: pylon:copper_wire
+  result: pylon:copper
+  amount: 18
+  priority: -1
+
 pylon:gold_from_ingot:
   input: minecraft:gold_ingot
   result: pylon:gold
@@ -211,4 +217,112 @@ pylon:steel_from_pipe:
   input: pylon:fluid_pipe_steel
   result: pylon:steel
   amount: 72
+  priority: -1
+
+pylon:nickel_from_ingot:
+  input: pylon:nickel_ingot
+  result: pylon:nickel
+  amount: 144
+  priority: -1
+
+pylon:nickel_from_dust:
+  input: pylon:nickel_dust
+  result: pylon:nickel
+  amount: 144
+  priority: -1
+
+pylon:nickel_from_nugget:
+  input: pylon:nickel_nugget
+  result: pylon:nickel
+  amount: 16
+  priority: -1
+
+pylon:nickel_from_block:
+  input: pylon:nickel_block
+  result: pylon:nickel
+  amount: 1296
+  priority: -1
+
+pylon:nickel_from_sheet:
+  input: pylon:nickel_sheet
+  result: pylon:nickel
+  amount: 144
+  priority: -1
+  
+pylon:sodium_from_ingot:
+  input: pylon:sodium_ingot
+  result: pylon:sodium
+  amount: 144
+  priority: -1
+
+pylon:sodium_from_nugget:
+  input: pylon:sodium_nugget
+  result: pylon:sodium
+  amount: 16
+  priority: -1
+
+pylon:sodium_from_block:
+  input: pylon:sodium_block
+  result: pylon:sodium
+  amount: 1296
+  priority: -1
+
+pylon:sodium_from_sheet:
+  input: pylon:sodium_sheet
+  result: pylon:sodium
+  amount: 144
+  priority: -1
+  
+pylon:salt_from_salt:
+  input: pylon:salt
+  result: pylon:salt
+  amount: 144
+  priority: -1
+
+pylon:salt_from_block:
+  input: pylon:salt_block
+  result: pylon:salt
+  amount: 1296
+  priority: -1
+
+pylon:silica_from_quartz:
+  input: minecraft:quartz
+  result: pylon:silica
+  amount: 144
+  priority: -1
+
+pylon:silica_from_quartz_dust:
+  input: pylon:quartz_dust
+  result: pylon:silica
+  amount: 144
+  priority: -1
+
+pylon:silica_from_quartz_block:
+  input: minecraft:quartz_block
+  result: pylon:silica
+  amount: 576
+  priority: -1
+  
+pylon:silica_from_amethyst:
+  input: minecraft:amethyst_shard
+  result: pylon:silica
+  amount: 144
+  priority: -1
+
+pylon:silica_from_amethyst_block:
+  input: minecraft:amethyst_block
+  result: pylon:silica
+  amount: 576
+  priority: -1
+
+pylon:silicon_from_type_p:
+  input: pylon:silicon_type_p
+  result: pylon:silicon
+  amount: 144
+  priority: -1
+
+pylon:silicon_from_type_n:
+  input: pylon:silicon_type_n
+  result: pylon:silicon
+  amount: 144
   priority: -1

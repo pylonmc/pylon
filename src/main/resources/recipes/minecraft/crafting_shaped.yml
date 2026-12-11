@@ -6,7 +6,7 @@ pylon:raw_tin_block_from_raw_tin:
   key:
     N: pylon:raw_tin
   result: pylon:raw_tin_block
-  category: misc
+  category: building
 
 pylon:tin_ingot_from_tin_nuggets:
   pattern:
@@ -27,7 +27,7 @@ pylon:tin_block_from_tin_ingots:
   key:
     N: pylon:tin_ingot
   result: pylon:tin_block
-  category: misc
+  category: building
 
 pylon:bronze_ingot_from_bronze_nuggets:
   pattern:
@@ -48,7 +48,7 @@ pylon:bronze_block_from_bronze_ingots:
   key:
     N: pylon:bronze_ingot
   result: pylon:bronze_block
-  category: misc
+  category: building
 
 pylon:steel_ingot_from_steel_nuggets:
   pattern:
@@ -69,7 +69,49 @@ pylon:steel_block_from_steel_ingots:
   key:
     N: pylon:steel_ingot
   result: pylon:steel_block
+  category: building
+
+pylon:nickel_ingot_from_nickel_nuggets:
+  pattern:
+    - "NNN"
+    - "NNN"
+    - "NNN"
+  key:
+    N: pylon:nickel_nugget
+  result: pylon:nickel_ingot
   category: misc
+  priority: -2
+
+pylon:nickel_block_from_nickel_ingots:
+  pattern:
+    - "NNN"
+    - "NNN"
+    - "NNN"
+  key:
+    N: pylon:nickel_ingot
+  result: pylon:nickel_block
+  category: misc
+  
+pylon:sodium_ingot_from_sodium_nuggets:
+  pattern:
+    - "NNN"
+    - "NNN"
+    - "NNN"
+  key:
+    N: pylon:sodium_nugget
+  result: pylon:sodium_ingot
+  category: misc
+  priority: -2
+
+pylon:sodium_block_from_sodium_ingots:
+  pattern:
+    - "NNN"
+    - "NNN"
+    - "NNN"
+  key:
+    N: pylon:sodium_ingot
+  result: pylon:sodium_block
+  category: building
 
 pylon:charcoal_block_from_charcoal:
   pattern:
@@ -100,6 +142,28 @@ pylon:gypsum_block_from_gypsum:
     N: pylon:gypsum
   result: pylon:gypsum_block
   category: building
+
+pylon:salt_block_from_salt:
+  pattern:
+    - "NNN"
+    - "NNN"
+    - "NNN"
+  key:
+    N: pylon:salt
+  result: pylon:salt_block
+  category: building
+  priority: -2
+
+pylon:carbon_block_from_carbon:
+  pattern:
+    - "NNN"
+    - "NNN"
+    - "NNN"
+  key:
+    N: pylon:carbon
+  result: pylon:carbon_block
+  category: building
+  priority: -2
 
 pylon:bronze_sword:
   pattern:
@@ -519,6 +583,18 @@ pylon:fluid_pipe_steel:
     C: pylon:steel_sheet
   result:
     pylon:fluid_pipe_steel: 8
+  category: building
+
+pylon:fluid_pipe_high_volume:
+  pattern:
+    - "CSC"
+    - "S S"
+    - "CSC"
+  key:
+    C: "#minecraft:wool_carpets"
+    S: pylon:steel_sheet
+  result:
+    pylon:fluid_pipe_high_volume: 4
   category: building
 
 pylon:portable_fluid_tank_wood:
@@ -1521,19 +1597,6 @@ pylon:diesel_core_drill:
   result: pylon:diesel_core_drill
   category: building
 
-pylon:hydraulic_experience_bottler:
-  pattern:
-    - "BPB"
-    - "PSP"
-    - "BHB"
-  key:
-    B: pylon:bronze_sheet
-    H: pylon:hydraulic_motor
-    S: minecraft:brewing_stand
-    P: minecraft:piston
-  result: pylon:hydraulic_experience_bottler
-  category: building
-
 pylon:climbing_pick:
   pattern:
     - "H H"
@@ -1669,6 +1732,30 @@ pylon:tin_projectile:
     S: minecraft:stick
   result:
     pylon:tin_projectile: 16
+  category: equipment
+
+pylon:sodium_projectile:
+  pattern:
+    - "N  "
+    - "S  "
+    - "N  "
+  key:
+    N: pylon:sodium_nugget
+    S: minecraft:stick
+  result:
+    pylon:sodium_projectile: 16
+  category: equipment
+
+pylon:sheathed_sodium_projectile:
+  pattern:
+    - "PPP"
+    - "PSP"
+    - "PPP"
+  key:
+    P: pylon:sodium_projectile
+    S: pylon:tin_sheet
+  result:
+    pylon:sheathed_sodium_projectile: 8
   category: equipment
 
 pylon:hydraulic_refueling_station:
@@ -2089,7 +2176,7 @@ pylon:diesel_refueling_station:
   result: pylon:diesel_refueling_station
   category: building
 
-pylon:diesel_experience_bottler:
+pylon:bottler:
   pattern:
     - "SPS"
     - "PBP"
@@ -2100,7 +2187,7 @@ pylon:diesel_experience_bottler:
     I: minecraft:iron_bars
     E: pylon:internal_combustion_engine
     B: minecraft:brewing_stand
-  result: pylon:diesel_experience_bottler
+  result: pylon:bottler
   category: building
 
 pylon:fermenter:
@@ -2981,4 +3068,828 @@ pylon:flare_stack_structure:
     B: minecraft:nether_brick
   result:
     pylon:flare_stack_structure: 2
+  category: building
+
+pylon:disposable_battery_500_j:
+  pattern:
+    - " C "
+    - "SSS"
+    - " C "
+  key:
+    C: pylon:copper_sheet
+    S: pylon:salt
+  result: pylon:disposable_battery_500_j
+  category: equipment
+
+pylon:disposable_battery_1_kj:
+  pattern:
+    - " C "
+    - "SRS"
+    - " C "
+  key:
+    C: pylon:copper_sheet
+    S: pylon:salt
+    R: pylon:carbon
+  result: pylon:disposable_battery_1_kj
+  category: equipment
+
+pylon:electromagnet:
+  pattern:
+    - "WWW"
+    - "WBW"
+    - "WWW"
+  key:
+    W: pylon:copper_wire
+    B: pylon:magnetic_bar
+  result: pylon:electromagnet
+  category: equipment
+
+pylon:electric_motor:
+  pattern:
+    - "WMW"
+    - "REW"
+    - "WMW"
+  key:
+    W: pylon:copper_wire
+    M: pylon:magnetic_bar
+    E: pylon:electromagnet
+    R: pylon:rotor
+  result: pylon:electric_motor
+  category: equipment
+
+pylon:dynamo:
+  pattern:
+    - "WEW"
+    - "RMW"
+    - "WEW"
+  key:
+    W: pylon:copper_wire
+    M: pylon:magnetic_bar
+    E: pylon:electromagnet
+    R: pylon:rotor
+  result: pylon:dynamo
+  category: equipment
+
+pylon:resistor:
+  pattern:
+    - " C "
+    - "WRW"
+    - "   "
+  key:
+    C: "#minecraft:wool_carpets"
+    W: pylon:copper_wire
+    R: pylon:carbon_rod
+  result: pylon:resistor
+  category: misc
+
+pylon:heating_element:
+  pattern:
+    - "WRW"
+    - "R R"
+    - "WRW"
+  key:
+    W: pylon:copper_wire
+    R: pylon:resistor
+  result: pylon:heating_element
+  category: misc
+
+pylon:wire_1_gauge:
+  pattern:
+    - "   "
+    - "WWW"
+    - "   "
+  key:
+    W: pylon:copper_wire
+  result: pylon:wire_1_gauge
+  category: building
+
+pylon:wire_2_gauge:
+  pattern:
+    - "   "
+    - "WCW"
+    - "   "
+  key:
+    W: pylon:wire_1_gauge
+    C: "#minecraft:wool_carpets"
+  result: pylon:wire_2_gauge
+  category: building
+
+pylon:wire_3_gauge:
+  pattern:
+    - "   "
+    - "WFW"
+    - "   "
+  key:
+    W: pylon:wire_2_gauge
+    F: pylon:fuse
+  result: pylon:wire_3_gauge
+  category: building
+
+pylon:wire_4_gauge:
+  pattern:
+    - "   "
+    - "WDW"
+    - "   "
+  key:
+    W: pylon:wire_3_gauge
+    D: pylon:diode
+  result: pylon:wire_4_gauge
+  category: building
+
+pylon:printed_circuit_board:
+  pattern:
+    - " W "
+    - " C "
+    - " S "
+  key:
+    W: pylon:copper_wire
+    S: pylon:copper_sheet
+    C: "#minecraft:wool_carpets"
+  result: pylon:printed_circuit_board
+  category: misc
+  
+pylon:steam_engine:
+  pattern:
+    - "SNL"
+    - "PDC"
+    - "SSY"
+  key:
+    S: pylon:steel_sheet
+    N: pylon:nozzle
+    L: pylon:leaf_valve
+    P: pylon:fluid_pipe_steel
+    D: pylon:dynamo
+    C: pylon:steel_crankshaft
+    Y: pylon:steel_cylinder
+  result: pylon:steam_engine
+  category: building
+  
+pylon:lathe:
+  pattern:
+    - "DAS"
+    - "KIP"
+    - " S "
+  key:
+    D: minecraft:diamond
+    A: pylon:axle
+    S: pylon:steel_sheet
+    K: pylon:kinetic_control_mechanism
+    I: pylon:internal_combustion_engine
+    P: pylon:analogue_display
+  result: pylon:lathe
+  category: equipment
+
+pylon:wire_hub:
+  pattern:
+    - "CWC"
+    - "WWW"
+    - "CWC"
+  key:
+    C: pylon:copper_wire
+    W: "#minecraft:wool_carpets"
+  result:
+    pylon:wire_hub: 4
+  category: building
+
+pylon:electric_grindstone:
+  pattern:
+    - "SHS"
+    - "WEW"
+    - "SSS"
+  key:
+    W: pylon:copper_wire
+    E: pylon:electric_motor
+    S: minecraft:smooth_stone
+    H: pylon:grindstone_handle
+  result: pylon:electric_grindstone
+  category: building
+
+pylon:electric_brick_molder:
+  pattern:
+    - "SBS"
+    - "WEW"
+    - "SSS"
+  key:
+    W: pylon:copper_wire
+    E: pylon:electric_motor
+    S: pylon:iron_sheet
+    B: pylon:brick_mold
+  result: pylon:electric_brick_molder
+  category: building
+
+pylon:electric_compressor:
+  pattern:
+    - "EHE"
+    - "SCS"
+    - "SBS"
+  key:
+    E: pylon:electric_motor
+    H: pylon:hydraulic_motor
+    S: pylon:steel_sheet
+    C: pylon:hydraulic_cannon_chamber
+    B: pylon:steel_block
+  result: pylon:electric_compressor
+  category: building
+
+pylon:electric_mixer:
+  pattern:
+    - "ER "
+    - "WMP"
+    - "SLS"
+  key:
+    W: pylon:copper_wire
+    E: pylon:electric_motor
+    R: pylon:rotor
+    M: pylon:mixing_pot
+    P: pylon:fluid_pipe_steel
+    S: pylon:steel_sheet
+    L: pylon:enriched_soul_soil
+  result: pylon:electric_mixer
+  category: building
+
+pylon:electric_press:
+  pattern:
+    - "IRI"
+    - "WEP"
+    - "SSS"
+  key:
+    W: pylon:copper_wire
+    E: pylon:electric_motor
+    P: pylon:fluid_pipe_iron
+    I: minecraft:piston
+    S: pylon:iron_sheet
+    R: pylon:press
+  result: pylon:electric_press
+  category: building
+
+pylon:electric_table_saw:
+  pattern:
+    - "SAS"
+    - "WEW"
+    - "SSS"
+  key:
+    W: pylon:copper_wire
+    E: pylon:electric_motor
+    A: pylon:sawblade
+    S: pylon:iron_sheet
+  result: pylon:electric_table_saw
+  category: building
+
+pylon:electric_quarry:
+  pattern:
+    - "BDB"
+    - "WEW"
+    - "BSB"
+  key:
+    W: pylon:copper_wire
+    E: pylon:electric_motor
+    D: pylon:steel_drill_bit
+    S: pylon:iron_sheet
+    B: minecraft:iron_ingot
+  result: pylon:electric_quarry
+  category: building
+
+pylon:electric_pipe_bender:
+  pattern:
+    - "LSL"
+    - "WEW"
+    - "SSS"
+  key:
+    W: pylon:copper_wire
+    E: pylon:electric_motor
+    L: minecraft:lever
+    S: pylon:iron_sheet
+  result: pylon:electric_pipe_bender
+  category: building
+
+pylon:electric_breaker:
+  pattern:
+    - "SSS"
+    - "WEW"
+    - "BDB"
+  key:
+    W: pylon:copper_wire
+    E: pylon:electric_motor
+    D: pylon:steel_drill_bit
+    S: pylon:iron_sheet
+    B: minecraft:iron_ingot
+  result: pylon:electric_breaker
+  category: building
+
+pylon:electric_furnace:
+  pattern:
+    - "SSS"
+    - "HFH"
+    - "SSS"
+  key:
+    H: pylon:heating_element
+    S: pylon:iron_sheet
+    F: minecraft:furnace
+  result: pylon:electric_furnace
+  category: building
+  
+pylon:electric_smeltery_heater:
+  pattern:
+    - "HHH"
+    - "FCS"
+    - "HHH"
+  key:
+    H: pylon:heating_element
+    F: pylon:fuse
+    C: pylon:copper_wire
+    S: pylon:refractory_brick
+  result: pylon:electric_smeltery_heater
+  category: building
+  
+pylon:charging_station:
+  pattern:
+    - "HHH"
+    - "WCW"
+    - "PPP"
+  key:
+    H: pylon:battery_holder
+    W: pylon:copper_wire
+    C: pylon:capacitor
+    P: "#minecraft:planks"
+  result: pylon:charging_station
+  category: building
+  
+pylon:battery_bank:
+  pattern:
+    - "HHH"
+    - "WBF"
+    - "PPP"
+  key:
+    H: pylon:battery_holder
+    W: pylon:copper_wire
+    B: minecraft:chiseled_bookshelf
+    F: pylon:fuse
+    P: "#minecraft:planks"
+  result: pylon:battery_bank
+  category: building
+
+pylon:fuse:
+  pattern:
+    - "   "
+    - "INI"
+    - "   "
+  key:
+    I: minecraft:copper_ingot
+    N: pylon:tin_nugget
+  result: pylon:fuse
+  category: misc
+
+pylon:battery_holder:
+  pattern:
+    - "   "
+    - "N H"
+    - "WIW"
+  key:
+    N: minecraft:iron_nugget
+    H: minecraft:tripwire_hook
+    W: pylon:copper_wire
+    I: pylon:iron_sheet
+  result: pylon:battery_holder
+  category: misc
+
+pylon:capacitor:
+  pattern:
+    - " C "
+    - " P "
+    - " C "
+  key:
+    C: pylon:copper_sheet
+    P: pylon:electrolytic_powder
+  result: pylon:capacitor
+  category: misc
+
+pylon:electro_boom:
+  pattern:
+    - "   "
+    - "WHW"
+    - "WWW"
+  key:
+    W: pylon:copper_wire
+    H: pylon:battery_holder
+  result: pylon:electro_boom
+  category: equipment
+  
+pylon:electrolyzer:
+  pattern:
+    - " W "
+    - "VOV"
+    - "RCR"
+  key:
+    W: pylon:copper_wire
+    V: pylon:high_voltage_circuit
+    O: "#minecraft:wool"
+    R: pylon:carbon_rod
+    C: pylon:crucible
+  result: pylon:electrolyzer
+  category: building
+  
+pylon:battery_500_j:
+  pattern:
+    - "TWT"
+    - "EEE"
+    - "FAC"
+  key:
+    T: pylon:copper_sheet
+    W: minecraft:water_bucket
+    E: pylon:electrolytic_powder
+    F: pylon:fuse
+    C: pylon:nimh_cathode
+    A: pylon:carbon_rod
+  result: pylon:battery_500_j
+  category: equipment
+
+pylon:battery_1_kj:
+  pattern:
+    - "   "
+    - "BCB"
+    - "   "
+  key:
+    B: pylon:battery_500_j
+    C: pylon:copper_wire
+  result: pylon:battery_1_kj
+  category: equipment
+
+pylon:battery_5_kj:
+  pattern:
+    - "BCB"
+    - "CBC"
+    - "BCB"
+  key:
+    B: pylon:battery_1_kj
+    C: pylon:copper_wire
+  result: pylon:battery_5_kj
+  category: equipment
+
+pylon:battery_20_kj:
+  pattern:
+    - "TRT"
+    - "NES"
+    - "CVC"
+  key:
+    T: pylon:copper_sheet
+    R: pylon:resistor
+    N: pylon:sodium_sheet
+    E: pylon:electrolytic_powder
+    S: pylon:sulfur
+    C: "#minecraft:wool_carpets"
+    V: pylon:high_voltage_circuit
+  result: pylon:battery_20_kj
+  category: equipment
+  
+pylon:combustion_tower:
+  pattern:
+    - "BCB"
+    - "PFB"
+    - "BSB"
+  key:
+    B: minecraft:bricks
+    C: pylon:copper_pipe_assembly
+    P: pylon:fluid_pipe_steel
+    F: pylon:fluid_firebox
+    S: pylon:steel_sheet
+  result: pylon:combustion_tower
+  category: building
+
+pylon:heat_exchanger:
+  pattern:
+    - "BCB"
+    - "CSC"
+    - "BCB"
+  key:
+    B: minecraft:bricks
+    C: pylon:large_copper_pipe_assembly
+    S: pylon:steel_block
+  result: pylon:heat_exchanger
+  category: building
+
+pylon:gas_turbine:
+  pattern:
+    - "SES"
+    - "BWB"
+    - "SDS"
+  key:
+    S: pylon:steel_sheet
+    B: pylon:blisk
+    W: pylon:weighted_shaft
+    D: pylon:dynamo
+    E: pylon:oiled_bearing
+  result: pylon:gas_turbine
+  category: building
+
+pylon:geothermal_pipe:
+  pattern:
+    - "WIW"
+    - "WIW"
+    - "WIW"
+  key:
+    W: "#minecraft:wool_carpets"
+    I: pylon:injection_pipe
+  result:
+    pylon:geothermal_pipe: 3
+  category: building
+  
+pylon:geothermal_plant:
+  pattern:
+    - "SUS"
+    - "INI"
+    - "SPS"
+  key:
+    S: pylon:steel_sheet
+    U: pylon:water_pump
+    I: pylon:fluid_pipe_steel
+    N: pylon:injection_pipe
+    P: pylon:geothermal_pipe
+  result: pylon:geothermal_plant
+  category: building
+
+pylon:injection_pipe:
+  pattern:
+    - "   "
+    - "PSP"
+    - "   "
+  key:
+    P: pylon:fluid_pipe_bronze
+    S: pylon:bronze_sheet
+  result: pylon:injection_pipe
+  category: building
+  
+pylon:steel_foundation:
+  pattern:
+    - "   "
+    - "SSS"
+    - "CIC"
+  key:
+    S: pylon:steel_sheet
+    C: "#minecraft:concrete"
+    I: pylon:bronze_ingot
+  result:
+    pylon:steel_foundation: 3
+  category: building
+
+pylon:hydraulic_fracture_cap:
+  pattern:
+    - " P "
+    - " P"
+    - " B "
+  key:
+    P: pylon:fluid_pipe_bronze
+    B: pylon:bronze_drill_bit
+  result: pylon:hydraulic_fracture_cap
+  category: building
+
+pylon:bearing:
+  pattern:
+    - "NNN"
+    - "NIN"
+    - "NNN"
+  key:
+    N: minecraft:iron_nugget
+    I: minecraft:iron_ingot
+  result: pylon:bearing
+  category: misc
+  
+pylon:wind_turbine:
+  pattern:
+    - " S "
+    - "EBE"
+    - "WDW"
+  key:
+    S: pylon:weighted_shaft
+    E: pylon:steel_sheet
+    B: pylon:oiled_bearing
+    D: pylon:dynamo
+    W: pylon:copper_wire
+  result: pylon:wind_turbine
+  category: building
+  
+pylon:solar_cell:
+  pattern:
+    - "GPG"
+    - "GNG"
+    - "WNW"
+  key:
+    G: minecraft:glass
+    P: pylon:silicon_type_p
+    N: pylon:silicon_type_n
+    W: pylon:copper_wire
+  result: pylon:solar_cell
+  category: misc
+  
+pylon:solar_panel_1:
+  pattern:
+    - "GGG"
+    - "CCC"
+    - "WRW"
+  key:
+    G: minecraft:glass
+    C: pylon:solar_cell
+    W: pylon:copper_wire
+    R: pylon:resistor
+  result: pylon:solar_panel_1
+  category: building
+
+pylon:solar_panel_2:
+  pattern:
+    - "GGG"
+    - "CCC"
+    - "WRW"
+  key:
+    G: minecraft:glass
+    C: pylon:solar_panel_1
+    W: pylon:copper_wire
+    R: pylon:resistor
+  result: pylon:solar_panel_2
+  category: building
+  
+pylon:transistor:
+  pattern:
+    - "W W"
+    - "NPN"
+    - " W "
+  key:
+    W: pylon:copper_wire
+    N: pylon:silicon_type_n
+    P: pylon:silicon_type_p
+  result: pylon:transistor
+  category: misc
+
+pylon:diode:
+  pattern:
+    - "   "
+    - "WPN"
+    - "   "
+  key:
+    W: pylon:copper_wire
+    N: pylon:silicon_type_n
+    P: pylon:silicon_type_p
+  result: pylon:diode
+  category: misc
+
+pylon:block_sensor:
+  pattern:
+    - " O "
+    - "WCW"
+    - "SSS"
+  key:
+    O: minecraft:observer
+    W: pylon:copper_wire
+    C: pylon:sensor
+    S: pylon:bronze_sheet
+  result: pylon:block_sensor
+  category: building
+  
+pylon:entity_sensor:
+  pattern:
+    - " H "
+    - "WCW"
+    - "SSS"
+  key:
+    H: "#minecraft:skulls"
+    W: pylon:copper_wire
+    C: pylon:sensor
+    S: pylon:bronze_sheet
+  result: pylon:entity_sensor
+  category: building
+
+pylon:tezla_tower:
+  pattern:
+    - "   "
+    - " L "
+    - " C "
+  key:
+    L: minecraft:lightning_rod
+    C: pylon:high_voltage_circuit
+  result: pylon:tezla_tower
+  category: building
+
+pylon:antenna:
+  pattern:
+    - "W W"
+    - "WRW"
+    - "W W"
+  key:
+    W: pylon:copper_wire
+    R: minecraft:lightning_rod
+  result: pylon:antenna
+  category: misc
+
+pylon:soldering_table:
+  pattern:
+    - " S "
+    - " T "
+    - "   "
+  key:
+    S: pylon:solder
+    T: minecraft:smithing_table
+  result: pylon:soldering_table
+  category: building
+  
+pylon:relay:
+  pattern:
+    - "WSW"
+    - "C C"
+    - "WMW"
+  key:
+    W: "#minecraft:planks"
+    S: pylon:iron_sheet
+    C: pylon:copper_wire
+    M: pylon:electromagnet
+  result: pylon:relay
+  category: building
+
+pylon:redstone_relay:
+  pattern:
+    - "WSW"
+    - "C C"
+    - "WPW"
+  key:
+    W: "#minecraft:planks"
+    S: pylon:iron_sheet
+    C: pylon:copper_wire
+    P: minecraft:sticky_piston
+  result: pylon:redstone_relay
+  category: building
+
+pylon:handheld_electric_drill:
+  pattern:
+    - " D "
+    - " B "
+    - "HM "
+  key:
+    D: minecraft:diamond
+    B: pylon:steel_drill_bit
+    H: pylon:battery_holder
+    M: pylon:electric_motor
+  result: pylon:handheld_electric_drill
+  category: equipment
+
+pylon:power_bank:
+  pattern:
+    - "   "
+    - " A "
+    - " H "
+  key:
+    A: pylon:antenna
+    H: pylon:battery_holder
+  result: pylon:power_bank
+  category: misc
+
+pylon:solar_power_bank:
+  pattern:
+    - "   "
+    - " C "
+    - " B "
+  key:
+    C: pylon:solar_cell
+    B: pylon:power_bank
+  result: pylon:solar_power_bank
+  category: misc
+  
+pylon:fan:
+  pattern:
+    - " B "
+    - " R "
+    - " M "
+  key:
+    B: pylon:blisk
+    R: pylon:rotor
+    M: pylon:electric_motor
+  result: pylon:fan
+  category: misc
+  
+pylon:electric_booster:
+  pattern:
+    - "   "
+    - " H "
+    - " F "
+  key:
+    H: pylon:battery_holder
+    F: pylon:fan
+  result: pylon:electric_booster
+  category: equipment
+
+pylon:copper_coil:
+  pattern:
+    - "WWW"
+    - "W W"
+    - "WWW"
+  key:
+    W: pylon:copper_wire
+  result: pylon:copper_coil
+  category: building
+
+pylon:crystallizer:
+  pattern:
+    - "TTT"
+    - "B B"
+    - "BBB"
+  key:
+    T: minecraft:tinted_glass
+    B: pylon:refractory_brick
+  result: pylon:crystallizer
   category: building

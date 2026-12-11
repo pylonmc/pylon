@@ -1,0 +1,42 @@
+pylon:high_voltage_circuit:
+  pattern:
+    - "G G  "
+    - "W W  "
+    - "C WII"
+    - "WWW  "
+    - "I    "
+  key:
+    G: minecraft:gold_nugget
+    W: pylon:copper_wire
+    C: pylon:capacitor
+    I: minecraft:copper_ingot
+  result: pylon:high_voltage_circuit
+
+pylon:sensor:
+  pattern:
+    - " APC "
+    - " W D "
+    - " W R "
+    - "WW WR"
+    - " WWTW"
+  key:
+    W: pylon:copper_wire
+    A: pylon:liselette_anode
+    C: pylon:liselette_cathode
+    D: pylon:diode
+    R: pylon:resistor
+    T: pylon:transistor
+    P: pylon:silicon_type_p
+  result: pylon:sensor
+
+pylon:phantom_generator:
+  pattern:
+    - "     "
+    - "     "
+    - "WWA  "
+    - "     "
+    - "     "
+  key:
+    W: pylon:copper_wire
+    A: pylon:antenna
+  result: pylon:phantom_generator

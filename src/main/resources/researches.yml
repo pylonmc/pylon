@@ -102,6 +102,7 @@ smelting_2:
   unlocks:
     - pylon:kiln
     - pylon:carbon
+    - pylon:carbon_block
     - pylon:sulfur
     - pylon:sulfur_block
 
@@ -144,6 +145,18 @@ smelting_4:
     - pylon:smeltery_hopper
     - pylon:smeltery_input_hatch
     - pylon:smeltery_output_hatch
+
+smelting_5:
+  item: pylon:smeltery_controller
+  cost: 60
+  unlocks:
+    - pylon:mold_wire
+    - pylon:copper_wire
+    - pylon:nickel_dust
+    - pylon:nickel_ingot
+    - pylon:nickel_nugget
+    - pylon:nickel_block
+    - pylon:nickel_sheet
 
 pressing:
   item: pylon:press
@@ -232,6 +245,7 @@ fluid_handling_4:
     - pylon:fluid_pipe_steel
     - pylon:portable_fluid_tank_steel
     - pylon:fluid_tank_casing_steel
+    - pylon:fluid_pipe_high_volume
 
 fluid_machines_1:
   item: pylon:fluid_filter
@@ -256,6 +270,12 @@ fluid_machines_3:
     - pylon:fluid_meter
     - pylon:fluid_accumulator
     - pylon:flare_stack
+
+crystal_growing:
+  item: minecraft:quartz
+  cost: 20
+  unlocks:
+    - pylon:crystallizer
 
 bronze_equipment:
   item: pylon:bronze_pickaxe
@@ -326,7 +346,6 @@ hydraulic_machines:
     - pylon:hydraulic_breaker
     - pylon:hydraulic_farmer
     - pylon:hydraulic_refueling_station
-    - pylon:hydraulic_experience_bottler
 
 manual_hydraulic_purification:
   item: pylon:manual_hydraulic_purifier
@@ -510,7 +529,8 @@ diesel_machines:
     - pylon:diesel_furnace
     - pylon:diesel_brick_molder
     - pylon:diesel_refueling_station
-    - pylon:diesel_experience_bottler
+    - pylon:bottler
+    - pylon:lathe
 
 diesel_production:
   item: pylon:biorefinery
@@ -597,6 +617,16 @@ components_2:
     - pylon:smokestack_cap
     - pylon:steel_drill_bit
 
+components_3:
+  item: pylon:electricity_input_hatch
+  cost: 20
+  unlocks:
+    - pylon:electricity_input_hatch
+    - pylon:electricity_output_hatch
+    - pylon:bearing
+    - pylon:oiled_bearing
+    - pylon:blisk
+
 straining:
   item: pylon:fluid_strainer
   cost: 10
@@ -676,3 +706,164 @@ experience_liquefaction:
     - pylon:liquid_xp_bottle_1
     - pylon:liquid_xp_bottle_2
     - pylon:liquid_xp_bottle_3
+
+electromagnetic_theory:
+  item: pylon:electric_motor
+  cost: 30
+  unlocks:
+    - pylon:magnetic_bar
+    - pylon:electromagnet
+    - pylon:electric_motor
+    - pylon:dynamo
+
+power_grids:
+  item: pylon:wire_1_gauge
+  cost: 40
+  unlocks:
+    - pylon:steam_engine
+    - pylon:wire_1_gauge
+    - pylon:wire_2_gauge
+    - pylon:wire_hub
+    - pylon:battery_bank
+    - pylon:relay
+    - pylon:redstone_relay
+
+electric_machines:
+  item: pylon:electric_mixer
+  cost: 60
+  unlocks:
+    - pylon:electric_grindstone
+    - pylon:electric_brick_molder
+    - pylon:electric_compressor
+    - pylon:electric_mixer
+    - pylon:electric_press
+    - pylon:electric_table_saw
+    - pylon:electric_quarry
+    - pylon:electric_pipe_bender
+    - pylon:electric_breaker
+    - pylon:electric_furnace
+    - pylon:charging_station
+    - pylon:electric_smeltery_heater
+
+electrochemistry:
+  item: pylon:electrolytic_powder
+  cost: 20
+  unlocks:
+    - pylon:carbon_rod
+    - pylon:electrolytic_powder
+
+advanced_electrochemistry:
+  item: pylon:electrolyzer
+  cost: 80
+  unlocks:
+    - pylon:electrolyzer
+    - pylon:sodium_nugget
+    - pylon:sodium_ingot
+    - pylon:sodium_block
+    - pylon:sodium_sheet
+    - pylon:sodium_projectile
+    - pylon:sheathed_sodium_projectile
+
+electric_components:
+  item: pylon:resistor
+  cost: 50
+  unlocks:
+    - pylon:resistor
+    - pylon:heating_element
+    - pylon:fuse
+    - pylon:battery_holder
+    - pylon:capacitor
+    - pylon:copper_coil
+    - pylon:antenna
+
+printed_circuit_boards:
+  item: pylon:printed_circuit_board
+  cost: 30
+  unlocks:
+    - pylon:printed_circuit_board
+    - pylon:high_voltage_circuit
+    - pylon:sensor
+    - pylon:soldering_table
+
+voltaic_cells:
+  item: pylon:disposable_battery_1_kj
+  cost: 50
+  unlocks:
+    - pylon:disposable_battery_100_j
+    - pylon:disposable_battery_500_j
+    - pylon:disposable_battery_1_kj
+
+grid_scale_power:
+  item: pylon:wire_3_gauge
+  cost: 100
+  unlocks:
+    - pylon:combustion_tower
+    - pylon:heat_exchanger
+    - pylon:gas_turbine
+    - pylon:wire_3_gauge
+    - pylon:wire_4_gauge
+    - pylon:battery_5_kj
+
+green_energy:
+  item: pylon:wind_turbine
+  cost: 100
+  unlocks:
+    - pylon:wind_turbine
+    - pylon:geothermal_plant
+    - pylon:geothermal_pipe
+
+nickel_metal_hydrides:
+  item: pylon:nimh_mix
+  cost: 80
+  unlocks:
+    - pylon:nimh_mix
+    - pylon:nimh_cathode
+    - pylon:battery_500_j
+    - pylon:battery_1_kj
+
+sodium_sulfur_chemistry:
+  item: pylon:battery_20_kj
+  cost: 100
+  unlocks:
+    - pylon:battery_20_kj
+    - pylon:battery_100_kj
+    - pylon:battery_1_mj
+
+drilling:
+  item: pylon:handheld_electric_drill
+  cost: 50
+  unlocks:
+    - pylon:handheld_electric_drill
+
+logic:
+  item: pylon:transistor
+  cost: 50
+  unlocks:
+    - pylon:entity_sensor
+    - pylon:block_sensor
+    - pylon:phantom_generator
+
+semiconductors:
+  item: pylon:transistor
+  cost: 80
+  unlocks:
+    - pylon:transistor
+    - pylon:diode
+    - pylon:led
+    - pylon:silicon_type_p
+    - pylon:silicon_type_n
+
+solar_power:
+  item: pylon:solar_panel_1
+  cost: 50
+  unlocks:
+    - pylon:solar_cell
+    - pylon:solar_panel_1
+    - pylon:solar_panel_2
+
+electrocution:
+  item: pylon:tezla_tower
+  cost: 100
+  unlocks:
+    - pylon:electro_boom
+    - pylon:tezla_tower

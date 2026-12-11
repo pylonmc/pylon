@@ -207,3 +207,72 @@ pylon:bronze_pipe:
     pylon:bronze: 72
   result: pylon:fluid_pipe_bronze
   priority: -1
+
+pylon:nickel_nugget:
+  mold: pylon:mold_nugget
+  input:
+    pylon:nickel: 16
+  result: pylon:nickel_nugget
+  priority: -1
+
+pylon:nickel_ingot:
+  mold: pylon:mold_ingot
+  input:
+    pylon:nickel: 144
+  result: pylon:nickel_ingot
+  priority: -1
+
+pylon:nickel_block:
+  mold: pylon:mold_block
+  input:
+    pylon:nickel: 1296
+  result: pylon:nickel_block
+  priority: -1
+
+pylon:nickel_sheet:
+  mold: pylon:mold_sheet
+  input:
+    pylon:nickel: 144
+  result: pylon:nickel_sheet
+  priority: -1
+
+pylon:sodium_nugget:
+  mold: pylon:mold_nugget
+  input:
+    pylon:sodium: 16
+  result: pylon:sodium_nugget
+  priority: -1
+
+pylon:sodium_ingot:
+  mold: pylon:mold_ingot
+  input:
+    pylon:sodium: 144
+  result: pylon:sodium_ingot
+  priority: -1
+
+pylon:sodium_block:
+  mold: pylon:mold_block
+  input:
+    pylon:sodium: 1296
+  result: pylon:sodium_block
+  priority: -1
+
+pylon:sodium_sheet:
+  mold: pylon:mold_sheet
+  input:
+    pylon:sodium: 144
+  result: pylon:sodium_sheet
+  priority: -1
+
+pylon:salt_block:
+  mold: pylon:mold_block
+  input:
+    pylon:salt: 1296
+  result: pylon:salt_block
+  priority: -1
+
+pylon:copper_wire:
+  mold: pylon:mold_wire
+  input:
+    pylon:copper: 18
+  result: pylon:copper_wire

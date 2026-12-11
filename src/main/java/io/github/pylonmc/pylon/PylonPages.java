@@ -18,6 +18,7 @@ public class PylonPages {
     public static final SimpleStaticGuidePage RESOURCES = new SimpleStaticGuidePage(pylonKey("resources"));
     public static final SimpleStaticGuidePage SIMPLE_COMPONENTS = new SimpleStaticGuidePage(pylonKey("simple_components"));
     public static final SimpleStaticGuidePage MECHANICAL_COMPONENTS = new SimpleStaticGuidePage(pylonKey("mechanical_components"));
+    public static final SimpleStaticGuidePage ELECTRICAL_COMPONENTS = new SimpleStaticGuidePage(pylonKey("electrical_components"));
     public static final SimpleStaticGuidePage MAGIC_COMPONENTS = new SimpleStaticGuidePage(pylonKey("magic_components"));
     public static final SimpleStaticGuidePage CONSTRUCTION_COMPONENTS = new SimpleStaticGuidePage(pylonKey("construction_components"));
     public static final SimpleStaticGuidePage HATCHES = new SimpleStaticGuidePage(pylonKey("hatches"));
@@ -49,6 +50,7 @@ public class PylonPages {
     public static final SimpleStaticGuidePage ELECTRICITY_ELECTRIC_UTILITIES = new SimpleStaticGuidePage(pylonKey("electricity_electric_utilities"));
     public static final SimpleStaticGuidePage ELECTRICITY_ELECTRIC_GENERATORS = new SimpleStaticGuidePage(pylonKey("electricity_electric_generators"));
     public static final SimpleStaticGuidePage ELECTRICITY_ELECTRIC_MACHINES = new SimpleStaticGuidePage(pylonKey("electricity_electric_machines"));
+    public static final SimpleStaticGuidePage LOGIC = new SimpleStaticGuidePage(pylonKey("logic"));
     public static final SimpleStaticGuidePage CREATIVE_ITEMS = new SimpleStaticGuidePage(pylonKey("creative_items")) {
         @Override
         public boolean shouldDisplay(@NotNull Player player) {
@@ -67,6 +69,7 @@ public class PylonPages {
 
         COMPONENTS.addPage(PylonItems.IRON_SHEET, SIMPLE_COMPONENTS);
         COMPONENTS.addPage(PylonItems.ELECTRIC_GRINDSTONE, MECHANICAL_COMPONENTS);
+        COMPONENTS.addPage(PylonItems.PRINTED_CIRCUIT_BOARD, ELECTRICAL_COMPONENTS);
         COMPONENTS.addPage(PylonItems.PORTABILITY_CATALYST, MAGIC_COMPONENTS);
         COMPONENTS.addPage(PylonItems.BRONZE_FOUNDATION, CONSTRUCTION_COMPONENTS);
         COMPONENTS.addPage(PylonItems.FLUID_INPUT_HATCH, HATCHES);
@@ -113,6 +116,8 @@ public class PylonPages {
         ELECTRICITY.addPage(PylonItems.ELECTRIC_GRINDSTONE, ELECTRICITY_ELECTRIC_MACHINES);
         ELECTRICITY.addPage(PylonItems.WIRE_HUB, ELECTRICITY_ELECTRIC_UTILITIES);
         RebarGuide.getRootPage().addPage(PylonItems.WIRE_1_GAUGE, ELECTRICITY); // TODO change to battery when added?
+
+        RebarGuide.getRootPage().addPage(PylonItems.RELAY, LOGIC);
 
         RebarGuide.getRootPage().addPage(PylonItems.FLUID_PIPE_CREATIVE, CREATIVE_ITEMS);
     }

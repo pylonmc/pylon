@@ -6,13 +6,28 @@ import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
 
 public class PylonKeys {
+
+    // Entities
+    public static final NamespacedKey DISPLAY_PROJECTILE = pylonKey("display_projectile");
+    public static final NamespacedKey LATHE_BUTTON = pylonKey("lathe_button");
+    public static final NamespacedKey SODIUM_ENTITY = pylonKey("sodium_entity");
+
+    // Items
     public static final NamespacedKey ROCK_DUST = pylonKey("rock_dust");
 
     public static final NamespacedKey OBSIDIAN_CHIP = pylonKey("obsidian_chip");
 
     public static final NamespacedKey COAL_DUST = pylonKey("coal_dust");
+    public static final NamespacedKey CARBON_BLOCK = pylonKey("carbon_block");
+    public static final NamespacedKey CARBON_ROD = pylonKey("carbon_rod");
     public static final NamespacedKey CARBON = pylonKey("carbon");
     public static final NamespacedKey CHARCOAL_BLOCK = pylonKey("charcoal_block");
+
+    public static final NamespacedKey SILICON_TYPE_N = pylonKey("silicon_type_n");
+    public static final NamespacedKey SILICON_TYPE_P = pylonKey("silicon_type_p");
+
+    public static final NamespacedKey SALT_BLOCK = pylonKey("salt_block");
+    public static final NamespacedKey SALT = pylonKey("salt");
 
     public static final NamespacedKey SULFUR = pylonKey("sulfur");
     public static final NamespacedKey SULFUR_BLOCK = pylonKey("sulfur_block");
@@ -35,6 +50,8 @@ public class PylonKeys {
     public static final NamespacedKey DIAMOND_DUST = pylonKey("diamond_dust");
 
     public static final NamespacedKey EMERALD_DUST = pylonKey("emerald_dust");
+
+    public static final NamespacedKey SOLDER = pylonKey("solder");
 
     public static final NamespacedKey RAW_TIN = pylonKey("raw_tin");
     public static final NamespacedKey RAW_TIN_BLOCK = pylonKey("raw_tin_block");
@@ -59,12 +76,24 @@ public class PylonKeys {
     public static final NamespacedKey STEEL_NUGGET = pylonKey("steel_nugget");
     public static final NamespacedKey STEEL_BLOCK = pylonKey("steel_block");
 
+    public static final NamespacedKey NICKEL_DUST = pylonKey("nickel_dust");
+    public static final NamespacedKey NICKEL_INGOT = pylonKey("nickel_ingot");
+    public static final NamespacedKey NICKEL_NUGGET = pylonKey("nickel_nugget");
+    public static final NamespacedKey NICKEL_BLOCK = pylonKey("nickel_block");
+
+    public static final NamespacedKey SODIUM_DUST = pylonKey("sodium_dust");
+    public static final NamespacedKey SODIUM_INGOT = pylonKey("sodium_ingot");
+    public static final NamespacedKey SODIUM_NUGGET = pylonKey("sodium_nugget");
+    public static final NamespacedKey SODIUM_BLOCK = pylonKey("sodium_block");
+
     public static final NamespacedKey COPPER_SHEET = pylonKey("copper_sheet");
     public static final NamespacedKey IRON_SHEET = pylonKey("iron_sheet");
     public static final NamespacedKey GOLD_SHEET = pylonKey("gold_sheet");
     public static final NamespacedKey TIN_SHEET = pylonKey("tin_sheet");
     public static final NamespacedKey BRONZE_SHEET = pylonKey("bronze_sheet");
     public static final NamespacedKey STEEL_SHEET = pylonKey("steel_sheet");
+    public static final NamespacedKey NICKEL_SHEET = pylonKey("nickel_sheet");
+    public static final NamespacedKey SODIUM_SHEET = pylonKey("sodium_sheet");
 
     public static final NamespacedKey ROTOR = pylonKey("rotor");
     public static final NamespacedKey BACKFLOW_VALVE = pylonKey("backflow_valve");
@@ -168,6 +197,7 @@ public class PylonKeys {
     public static final NamespacedKey FLUID_PIPE_OBSIDIAN = pylonKey("fluid_pipe_obsidian");
     public static final NamespacedKey FLUID_PIPE_IGNEOUS_COMPOSITE = pylonKey("fluid_pipe_igneous_composite");
     public static final NamespacedKey FLUID_PIPE_STEEL = pylonKey("fluid_pipe_steel");
+    public static final NamespacedKey FLUID_PIPE_HIGH_VOLUME = pylonKey("fluid_pipe_high_volume");
     public static final NamespacedKey FLUID_PIPE_CREATIVE = pylonKey("fluid_pipe_creative");
 
     public static final NamespacedKey PORTABLE_FLUID_TANK_WOOD =  pylonKey("portable_fluid_tank_wood");
@@ -243,12 +273,14 @@ public class PylonKeys {
     public static final NamespacedKey SMELTERY_BURNER = pylonKey("smeltery_burner");
     public static final NamespacedKey CASTING_UNIT = pylonKey("casting_unit");
     public static final NamespacedKey FORMING_TABLE = pylonKey("forming_table");
+    public static final NamespacedKey ELECTRIC_SMELTERY_HEATER = pylonKey("electric_smeltery_heater");
 
     public static final NamespacedKey NUGGET_MOLD = pylonKey("mold_nugget");
     public static final NamespacedKey INGOT_MOLD = pylonKey("mold_ingot");
     public static final NamespacedKey BLOCK_MOLD = pylonKey("mold_block");
     public static final NamespacedKey SHEET_MOLD = pylonKey("mold_sheet");
     public static final NamespacedKey PIPE_MOLD = pylonKey("mold_pipe");
+    public static final NamespacedKey WIRE_MOLD = pylonKey("mold_wire");
 
     public static final NamespacedKey EXPLOSIVE_TARGET = pylonKey("explosive_target");
     public static final NamespacedKey EXPLOSIVE_TARGET_FIERY = pylonKey("explosive_target_fiery");
@@ -307,6 +339,8 @@ public class PylonKeys {
     public static final NamespacedKey HYDRAULIC_CANNON_CHAMBER = pylonKey("hydraulic_cannon_chamber");
     public static final NamespacedKey HYDRAULIC_CANNON = pylonKey("hydraulic_cannon");
     public static final NamespacedKey TIN_PROJECTILE = pylonKey("tin_projectile");
+    public static final NamespacedKey SODIUM_PROJECTILE = pylonKey("sodium_projectile");
+    public static final NamespacedKey SHEATHED_SODIUM_PROJECTILE = pylonKey("sheathed_sodium_projectile");
     public static final NamespacedKey HYDRAULIC_REFUELING_STATION = pylonKey("hydraulic_refueling_station");
 
     public static final NamespacedKey HYDRAULIC_FARMER = pylonKey("hydraulic_farmer");
@@ -430,8 +464,6 @@ public class PylonKeys {
     public static final NamespacedKey HYDRAULIC_FRACTURE = pylonKey("hydraulic_fracture");
     public static final NamespacedKey HYDRAULIC_FRACTURE_SEAL = pylonKey("hydraulic_fracture_seal");
 
-    public static final NamespacedKey DISPLAY_PROJECTILE = pylonKey("display_projectile");
-
     public static final NamespacedKey SCREWDRIVER = pylonKey("screwdriver");
 
     public static final NamespacedKey STEEL_HELMET = pylonKey("steel_helmet");
@@ -464,8 +496,6 @@ public class PylonKeys {
     public static final NamespacedKey EXPERIENCE_DRAIN = pylonKey("experience_drain");
     public static final NamespacedKey EXPERIENCE_FOUNTAIN =  pylonKey("experience_fountain");
     public static final NamespacedKey EXPERIENCE_FOUNTAIN_SPOUT = pylonKey("experience_fountain_spout");
-    public static final NamespacedKey HYDRAULIC_EXPERIENCE_BOTTLER = pylonKey("hydraulic_experience_bottler");
-    public static final NamespacedKey DIESEL_EXPERIENCE_BOTTLER = pylonKey("diesel_experience_bottler");
 
     public static final NamespacedKey LIQUID_XP_BOTTLE_1 = pylonKey("liquid_xp_bottle_1");
     public static final NamespacedKey LIQUID_XP_BOTTLE_2 = pylonKey("liquid_xp_bottle_2");
@@ -477,12 +507,20 @@ public class PylonKeys {
     public static final NamespacedKey HYDRAULIC_FRACTURING_DRILL = pylonKey("hydraulic_fracturing_drill");
     public static final NamespacedKey HYDRAULIC_PUMPJACK = pylonKey("hydraulic_pumpjack");
 
+    public static final NamespacedKey BOTTLER = pylonKey("bottler");
+
     public static final NamespacedKey SMOKESTACK = pylonKey("smokestack");
     public static final NamespacedKey FLARE_STACK = pylonKey("flare_stack");
 
+    public static final NamespacedKey LATHE = pylonKey("lathe");
+
     public static final NamespacedKey WIRE_HUB = pylonKey("wire_hub");
-    public static final NamespacedKey CAPACITOR_1_KJ = pylonKey("capacitor_1_kj");
+    public static final NamespacedKey CREATIVE_WIRE = pylonKey("creative_wire");
     public static final NamespacedKey WIRE_1_GAUGE = pylonKey("wire_1_gauge");
+    public static final NamespacedKey WIRE_2_GAUGE = pylonKey("wire_2_gauge");
+    public static final NamespacedKey WIRE_3_GAUGE = pylonKey("wire_3_gauge");
+    public static final NamespacedKey WIRE_4_GAUGE = pylonKey("wire_4_gauge");
+
     public static final NamespacedKey CREATIVE_POWER_SOURCE = pylonKey("creative_power_source");
     public static final NamespacedKey ELECTRICITY_INPUT_HATCH = pylonKey("electricity_input_hatch");
     public static final NamespacedKey ELECTRICITY_OUTPUT_HATCH = pylonKey("electricity_output_hatch");
@@ -500,4 +538,74 @@ public class PylonKeys {
     public static final NamespacedKey ELECTRIC_PIPE_BENDER = pylonKey("electric_pipe_bender");
     public static final NamespacedKey ELECTRIC_BREAKER = pylonKey("electric_breaker");
     public static final NamespacedKey ELECTRIC_FURNACE = pylonKey("electric_furnace");
+
+    public static final NamespacedKey RESISTOR = pylonKey("resistor");
+    public static final NamespacedKey HEATING_ELEMENT = pylonKey("heating_element");
+    public static final NamespacedKey COPPER_COIL = pylonKey("copper_coil");
+
+    public static final NamespacedKey BLISK = pylonKey("blisk");
+    public static final NamespacedKey FAN = pylonKey("fan");
+
+    public static final NamespacedKey PRINTED_CIRCUIT_BOARD = pylonKey("printed_circuit_board");
+    public static final NamespacedKey HIGH_VOLTAGE_CIRCUIT = pylonKey("high_voltage_circuit");
+    public static final NamespacedKey SENSOR = pylonKey("sensor");
+
+    public static final NamespacedKey DISPOSABLE_BATTERY_100_J = pylonKey("disposable_battery_100_j");
+    public static final NamespacedKey DISPOSABLE_BATTERY_500_J = pylonKey("disposable_battery_500_j");
+    public static final NamespacedKey DISPOSABLE_BATTERY_1_KJ = pylonKey("disposable_battery_1_kj");
+
+    public static final NamespacedKey COPPER_WIRE = pylonKey("copper_wire");
+    public static final NamespacedKey MAGNETIC_BAR = pylonKey("magnetic_bar");
+    public static final NamespacedKey ELECTROMAGNET = pylonKey("electromagnet");
+    public static final NamespacedKey ELECTRIC_MOTOR = pylonKey("electric_motor");
+    public static final NamespacedKey DYNAMO = pylonKey("dynamo");
+
+    public static final NamespacedKey ELECTROLYTIC_POWDER = pylonKey("electrolytic_powder");
+    public static final NamespacedKey NIMH_MIX = pylonKey("nimh_mix");
+    public static final NamespacedKey NIMH_CATHODE = pylonKey("nimh_cathode");
+    public static final NamespacedKey FUSE = pylonKey("fuse");
+    public static final NamespacedKey BATTERY_HOLDER = pylonKey("battery_holder");
+    public static final NamespacedKey CAPACITOR = pylonKey("capacitor");
+    public static final NamespacedKey TRANSISTOR = pylonKey("transistor");
+    public static final NamespacedKey DIODE = pylonKey("diode");
+    public static final NamespacedKey ANTENNA = pylonKey("antenna");
+    public static final NamespacedKey BEARING = pylonKey("bearing");
+    public static final NamespacedKey OILED_BEARING = pylonKey("oiled_bearing");
+    public static final NamespacedKey SOLAR_CELL = pylonKey("solar_cell");
+
+    public static final NamespacedKey CREATIVE_BATTERY = pylonKey("creative_battery");
+    public static final NamespacedKey BATTERY_500_J = pylonKey("battery_500_j");
+    public static final NamespacedKey BATTERY_1_KJ = pylonKey("battery_1_kj");
+    public static final NamespacedKey BATTERY_5_KJ = pylonKey("battery_5_kj");
+    public static final NamespacedKey BATTERY_20_KJ = pylonKey("battery_20_kj");
+    public static final NamespacedKey BATTERY_100_KJ = pylonKey("battery_100_kj");
+    public static final NamespacedKey BATTERY_1_MJ = pylonKey("battery_1_mj");
+    public static final NamespacedKey BATTERY_BANK = pylonKey("battery_bank");
+
+    public static final NamespacedKey ELECTROLYZER = pylonKey("electrolyzer");
+    public static final NamespacedKey SOLDERING_TABLE = pylonKey("soldering_table");
+    public static final NamespacedKey CRYSTALLIZER = pylonKey("crystallizer");
+
+    public static final NamespacedKey ELECTRO_BOOM = pylonKey("electro_boom");
+    public static final NamespacedKey ENTITY_SENSOR = pylonKey("entity_sensor");
+    public static final NamespacedKey BLOCK_SENSOR = pylonKey("block_sensor");
+    public static final NamespacedKey TEZLA_TOWER = pylonKey("tezla_tower");
+    public static final NamespacedKey CHARGING_STATION = pylonKey("charging_station");
+
+    public static final NamespacedKey GEOTHERMAL_PIPE = pylonKey("geothermal_pipe");
+    public static final NamespacedKey GEOTHERMAL_PLANT = pylonKey("geothermal_plant");
+
+    public static final NamespacedKey WIND_TURBINE = pylonKey("wind_turbine");
+    public static final NamespacedKey SOLAR_PANEL_1 = pylonKey("solar_panel_1");
+    public static final NamespacedKey SOLAR_PANEL_2 = pylonKey("solar_panel_2");
+    public static final NamespacedKey PHANTOM_GENERATOR = pylonKey("phantom_generator");
+
+    public static final NamespacedKey RELAY = pylonKey("relay");
+    public static final NamespacedKey REDSTONE_RELAY = pylonKey("redstone_relay");
+    public static final NamespacedKey LED = pylonKey("led");
+
+    public static final NamespacedKey POWER_BANK = pylonKey("power_bank");
+    public static final NamespacedKey SOLAR_POWER_BANK = pylonKey("solar_power_bank");
+    public static final NamespacedKey HANDHELD_ELECTRIC_DRILL = pylonKey("handheld_electric_drill");
+    public static final NamespacedKey ELECTRIC_BOOSTER = pylonKey("electric_booster");
 }

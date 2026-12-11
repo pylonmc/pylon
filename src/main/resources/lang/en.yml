@@ -49,8 +49,26 @@ item:
   coal_dust:
     name: "Coal Dust"
 
+  carbon_block:
+    name: "Block of Carbon"
+
+  carbon_rod:
+    name: "Carbon Rod"
+
   carbon:
     name: "Carbon"
+
+  silicon_type_n:
+    name: "Silicon (<i>n</i>-type)"
+
+  silicon_type_p:
+    name: "Silicon (<i>p</i>-type)"
+
+  salt_block:
+    name: "Block of Salt"
+
+  salt:
+    name: "Salt"
 
   compressed_obsidian:
     name: "Compressed Obsidian"
@@ -80,12 +98,6 @@ item:
 
   crushed_raw_tin:
     name: "Crushed Raw Tin"
-
-  dimensional_barrel:
-    name: "Dimensional Barrel"
-    lore: |-
-      <arrow> Uses the power of extra dimensions to store more items
-      <arrow> <attr>Size:</attr> %size%
 
   disinfectant:
     name: "Disinfectant"
@@ -269,6 +281,16 @@ item:
       <arrow> You can only connect pipes of the same type
       <arrow> <attr>Fluid:</attr> %fluid_per_second%
       <arrow> <attr>Temperatures:</attr> %temperatures%
+
+  fluid_pipe_high_volume:
+    name: "High-Volume Fluid Pipe"
+    lore: |-
+      <arrow> Can carry a large amount of specific fluids
+      <arrow> <insn>Right click</insn> a connection point, another pipe, or a block to start placing
+      <arrow> <insn>Right click</insn> a placed pipe with a block to make it look like that block
+      <arrow> You can only connect pipes of the same type
+      <arrow> <attr>Fluid:</attr> %fluid_per_second%
+      <arrow> <attr>Allowed fluids:</attr> %fluids%
 
   fluid_pipe_creative:
     name: "<#ff00ff>Creative Fluid Pipe"
@@ -797,6 +819,12 @@ item:
       <arrow> <attr>Diesel buffer:</attr> %diesel-buffer%
       <arrow> <attr>Temperature:</attr> %temperature%
 
+  electric_smeltery_heater:
+    name: "Electric Smeltery Heater"
+    lore: |-
+      <arrow> Consumes electricity to heat the smeltery
+      <arrow> <attr>Power usage:</attr> %power%
+      <arrow> <attr>Temperature:</attr> %temperature%
 
   smeltery_controller:
     name: "Smeltery Controller"
@@ -890,6 +918,69 @@ item:
 
   tin_sheet:
     name: "Tin Sheet"
+
+  nickel_dust:
+    name: "Nickel Dust"
+
+  nickel_ingot:
+    name: "Nickel Ingot"
+
+  nickel_nugget:
+    name: "Nickel Nugget"
+
+  nickel_block:
+    name: "Block of Nickel"
+
+  nickel_sheet:
+    name: "Nickel Sheet"
+
+  sodium_ingot:
+    name: "Sodium Ingot"
+    lore: |-
+      <arrow> Extremely explosive on contact with water
+      <arrow> Hold <item:pylon:tongs> in your main or off hand to prevent it from exploding in your inventory
+      <arrow> <attr>Explosion power:</attr> %power%
+
+  sodium_nugget:
+    name: "Sodium Nugget"
+    lore: |-
+      <arrow> Extremely explosive on contact with water
+      <arrow> Hold <item:pylon:tongs> in your main or off hand to prevent it from exploding in your inventory
+      <arrow> <attr>Explosion power:</attr> %power%
+
+  sodium_block:
+    name: "Block of Sodium"
+    lore: |-
+      <arrow> Extremely explosive on contact with water
+      <arrow> Hold <item:pylon:tongs> in your main or off hand to prevent it from exploding in your inventory
+      <arrow> <attr>Explosion power:</attr> %power%
+
+  sodium_sheet:
+    name: "Sodium Sheet"
+    lore: |-
+      <arrow> Extremely explosive on contact with water
+      <arrow> Hold <item:pylon:tongs> in your main or off hand to prevent it from exploding in your inventory
+      <arrow> <attr>Explosion power:</attr> %power%
+
+  sodium_projectile:
+    name: "Sodium Projectile"
+    lore: |-
+      <arrow> Can be used in cannons
+      <arrow> Extremely explosive on contact with water
+      <arrow> Hold <item:pylon:tongs> in your main or off hand to prevent it from exploding in your inventory
+      <arrow> Explodes when shot and hit an entity
+      <arrow> <attr>Explosion power:</attr> %power%
+
+  sheathed_sodium_projectile:
+    name: "Sheathed Sodium Projectile"
+    lore: |-
+      <arrow> Can be used in cannons
+      <arrow> Does not explode in your inventory
+      <arrow> Explodes when shot and hit an entity
+      <arrow> <attr>Explosion power:</attr> %power%
+
+  solder:
+    name: "Solder"
 
   watering_can:
     name: "Watering Can"
@@ -1439,6 +1530,12 @@ item:
   gypsum_dust:
     name: "Gypsum Dust"
 
+  resistor:
+    name: "Resistor"
+
+  heating_element:
+    name: "Heating Element"
+
   brick_mold:
     name: "Brick Mold"
     lore: |- 
@@ -1484,7 +1581,7 @@ item:
   hydraulic_cannon:
     name: "Hydraulic Cannon"
     lore: |-
-      <arrow> Uses hydraulic fluid to fire tin projectiles
+      <arrow> Uses hydraulic fluid to fire projectiles
       <arrow> Refuel using the <white>Hydraulic Refueling Station
       <arrow> <insn>Right click</insn> to fire
       <arrow> <attr>Cooldown:</attr> %cooldown%
@@ -1497,6 +1594,8 @@ item:
 
   tin_projectile:
     name: "Tin Projectile"
+    lore: |-
+      <arrow> Can be used in cannons
 
   hydraulic_refueling_station:
     name: "Hydraulic Refueling Station"
@@ -2216,28 +2315,32 @@ item:
   mold_nugget:
     name: "Nugget Mold"
     lore: |-
-      <arrow> Used in a <item:pylon:casting_unit/> to cast a nugget
-      <arrow> <attr>Fluid used:</attr> <unit:milli:buckets>16</unit>
+      <arrow> Used in a <item:pylon:casting_unit/> to cast nuggets
 
   mold_ingot:
     name: "Ingot Mold"
     lore: |-
-      <arrow> Used in a <item:pylon:casting_unit/> to cast an ingot
+      <arrow> Used in a <item:pylon:casting_unit/> to cast ingots
 
   mold_block:
     name: "Block Mold"
     lore: |-
-      <arrow> Used in a <item:pylon:casting_unit/> to cast a block
+      <arrow> Used in a <item:pylon:casting_unit/> to cast blocks
 
   mold_sheet:
     name: "Sheet Mold"
     lore: |-
-      <arrow> Used in a <item:pylon:casting_unit/> to cast a sheet
+      <arrow> Used in a <item:pylon:casting_unit/> to cast metal sheets
 
   mold_pipe:
     name: "Pipe Mold"
     lore: |-
-      <arrow> Used in a <item:pylon:casting_unit/> to cast a pipe
+      <arrow> Used in a <item:pylon:casting_unit/> to cast pipes
+
+  mold_wire:
+    name: "Wire Mold"
+    lore: |-
+      <arrow> Used in a <item:pylon:casting_unit/> to cast wires
 
   forming_table:
     name: "Forming Table"
@@ -2282,18 +2385,20 @@ item:
       <arrow> Throw using <insn>right click</insn> to release stored XP
       <arrow> <attr>Stored XP:</attr> %experience-amount%
 
-  hydraulic_experience_bottler:
-    name: "Hydraulic Experience Bottler"
+  bottler:
+    name: "Bottler"
     lore: |-
-      <arrow> Bottles <#1dc420>Liquid XP</#1dc420> into <item:pylon:liquid_xp_bottle_1/>s from empty glass bottles
-      <arrow> <attr>Seconds per bottle:</attr> %time-per-bottle%
-      <arrow> <attr>Hydraulic fluid usage:</attr> %fluid-input-consumption%
+      <arrow> Fills bottles with fluids
+      <arrow> See this machine's recipes for the full list
+      <arrow> <attr>Diesel consumption:</attr> %diesel%
       
       <u>Components</u>
-      <diamond> 2x <yellow><item:pylon:fluid_input_hatch/></yellow>
+      <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>
       <diamond> 1x <yellow><item:pylon:fluid_output_hatch/></yellow>
-      <diamond> 1x <yellow>Lapis Block</yellow>
-      <diamond> 3x <yellow>Polished Deepslate Wall</yellow>
+      <diamond> 1x <yellow><item:minecraft:iron_block/></yellow>
+
+  mercury_splash_potion: "Splash Potion of Withering"
+  chlorine_lingering_potion: "Lingering Potion of Poison"
 
   diesel_experience_bottler:
     name: "Diesel Experience Bottler"
@@ -2483,11 +2588,45 @@ item:
   fluid_firebox:
     name: "Fluid Firebox"
 
+  lathe:
+    name: "Lathe"
+    lore: |-
+      <arrow> Allows cutting things while rotating them
+      <arrow> <insn>Right Click</insn> to insert an item and select a recipe
+      <arrow> <insn>Right Click again</insn> to remove it
+      <arrow> <insn>Right Click</insn> the lodestone button to start the lathe
+      <arrow> Once the pointer reaches green, <insn>right click</insn> the button again to stop it
+      <arrow> If you stop on red, or yellow, or you don't stop it at all, the item may get destroyed!
+      <arrow> <attr>Diesel usage:</attr> %usage%
+
   copper_pipe_assembly:
     name: "Copper Pipe Assembly"
 
   large_copper_pipe_assembly:
     name: "Large Copper Pipe Assembly"
+
+  blisk:
+    name: "Blisk"
+
+  fan:
+    name: "Fan"
+
+  printed_circuit_board:
+    name: "Printed Circuit Board"
+
+  high_voltage_circuit:
+    name: "High Voltage Circuit"
+
+  sensor:
+    name: "Sensor"
+    story: <story>After Waxwell's equations revealed a connection between the shimmer and electric fields, Nikorela Tezla put it into practice, creating his first prototype <item:pylon:sensor>. With his eponymous Tower finally being viable, Tezla disappeared. His legacy did not however, as it kickstarted the field now known as shimmerelectronics.
+
+  transistor:
+    name: "Transistor"
+    story: <story>The discovery of the transistor is still widely considered to be one of the greatest achievements in history, finally realizing Allay Turning's and Alpodzol Church's dream of practical computation as outlined in the now-famous Turning-Church thesis.
+
+  diode:
+    name: "Diode"
 
   wire_hub:
     name: "Wire Hub"
@@ -2499,7 +2638,7 @@ item:
     name: "<#ff00ff>Creative Power Source"
     lore: |-
       <arrow> Produces <unit:zetta:watts>1</unit> of power
-    story: An ancient and mysterious device, the <item:pylon:creative_power_source> is a limitless font of energy. The black hole at the center of the device which it is powering seems to be unstable, but the device is keeping it contained... for now.
+    story: <story>An ancient and mysterious device, the <item:pylon:creative_power_source> is a limitless font of energy. The black hole at the center of the device which it is powering seems to be unstable, but the device is keeping it contained... for now.
 
   electricity_input_hatch:
     name: "Electricity Input Hatch"
@@ -2542,14 +2681,15 @@ item:
   combustion_tower:
     name: "Combustion Tower"
     lore: |-
-      <arrow> Burns diesel to produce very hot exhaust
-      <arrow> <attr>Diesel usage:</attr> %diesel-usage%
-      <arrow> <attr>Very hot exhaust production:</attr> %exhaust-production%
+      <arrow> Burns flammable fluids to produce <fluid:pylon:very_hot_exhaust>
+      <arrow> <attr><fluid:pylon:very_hot_exhaust> production:</attr> %exhaust-production%
      
       <u>Components</u>
       <diamond> 1x <yellow><item:pylon:combustion_tower/></yellow>
       <diamond> 2x <yellow><item:pylon:smokestack_ring/></yellow>
       <diamond> 1x <yellow><item:pylon:smokestack_cap/></yellow>
+      <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>
+      <diamond> 1x <yellow><item:pylon:fluid_output_hatch/></yellow>
 
   heat_exchanger:
     name: "Heat Exchanger"
@@ -2562,22 +2702,60 @@ item:
       <diamond> 2x <yellow><item:pylon:fluid_input_hatch/></yellow>
       <diamond> 2x <yellow><item:pylon:fluid_output_hatch/></yellow>
 
+  creative_wire:
+    name: "<#ff00ff>Creative Wire"
+    lore: |-
+      <arrow> Has absolutely zero resistance, allowing infinite power to flow through it per tick
+
+  magnetic_bar:
+    name: "Magnetic Bar"
+
+  electromagnet:
+    name: "Electromagnet"
+
+  electric_motor:
+    name: "Electric Motor"
+
+  dynamo:
+    name: "Dynamo"
+
+  copper_coil:
+    name: "Copper Coil"
+
+  copper_wire:
+    name: "Copper Wire"
+
   wire_1_gauge:
     name: "1-Gauge Wire"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
-      <arrow> <attr>Max power:</attr> %max-power%
+      <arrow> <attr>Max power throughput:</attr> %max-power%
 
-  capacitor_1_kj:
-    name: "1 kJ Capacitor"
+  wire_2_gauge:
+    name: "2-Gauge Wire"
     lore: |-
-      <arrow> Stores electricity
-      <arrow> Capacitors will only take excess power that other blocks can't use
-      <arrow> <insn>Right click the block</insn> to display the stored power on that block face
-      <arrow> <insn>Right click again</insn> to stop displaying the power
-      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> Transmits electricity
+      <arrow> <insn>Right click</insn> on an electric port to start connecting
+      <arrow> <insn>Right click</insn> on another electric port to connect the two ports
+      <arrow> <attr>Max power throughput:</attr> %max-power%
+
+  wire_3_gauge:
+    name: "3-Gauge Wire"
+    lore: |-
+      <arrow> Transmits electricity
+      <arrow> <insn>Right click</insn> on an electric port to start connecting
+      <arrow> <insn>Right click</insn> on another electric port to connect the two ports
+      <arrow> <attr>Max power throughput:</attr> %max-power%
+
+  wire_4_gauge:
+    name: "4-Gauge Wire"
+    lore: |-
+      <arrow> Transmits electricity
+      <arrow> <insn>Right click</insn> on an electric port to start connecting
+      <arrow> <insn>Right click</insn> on another electric port to connect the two ports
+      <arrow> <attr>Max power throughput:</attr> %max-power%
 
   electric_grindstone:
     name: "Electric Grindstone"
@@ -2650,11 +2828,298 @@ item:
       <arrow> <attr>Power usage:</attr> %power-usage%
       <arrow> <attr>Smelting speed:</attr> %speed%
 
+  electrolytic_powder:
+    name: "Electrolytic Powder"
+
+  nimh_mix:
+    name: "NiMH Mix"
+
+  nimh_cathode:
+    name: "NiMH Cathode"
+
+  fuse:
+    name: "Fuse"
+
+  battery_holder:
+    name: "Battery Holder"
+
+  capacitor:
+    name: "Capacitor"
+
+  antenna:
+    name: "Antenna"
+
+  phantom_generator:
+    name: "Phantom Generator"
+    lore: |-
+      <arrow> Produces a minuscule amount of power from ambient radio waves
+      <arrow> Useful for powering logic circuits
+      <arrow> <attr>Power production:</attr> %power%
+
+  solar_cell:
+    name: "Solar Cell"
+
+  solar_panel_1:
+    name: "Solar Panel I"
+    lore: |-
+      <arrow> Produces power during the day
+      <arrow> <attr>Power production:</attr> %power%
+
+  solar_panel_2:
+    name: "Solar Panel II"
+    lore: |-
+      <arrow> Produces power during the day
+      <arrow> <attr>Power production:</attr> %power%
+
+  creative_battery:
+    name: "<#ff00ff>Creative Battery"
+    lore: |-
+      <arrow> Stores energy to be used in compatible items
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+    story: <story>The power of the gods themselves, compressed into a single cubic centimeter. Handle with care.
+
+  disposable_battery_100_j:
+    name: "100 J Disposable Battery"
+    lore: |-
+      <arrow> Stores energy to be used in compatible items
+      <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  disposable_battery_500_j:
+    name: "500 J Disposable Battery"
+    lore: |-
+      <arrow> Stores energy to be used in compatible items
+      <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  disposable_battery_1_kj:
+    name: "1 kJ Disposable Battery"
+    lore: |-
+      <arrow> Stores energy to be used in compatible items
+      <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  battery_500_j:
+    name: "500 J NiMH Battery"
+    lore: |-
+      <star> Rechargeable
+      <arrow> Stores energy to be used in compatible items
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  battery_1_kj:
+    name: "1 kJ NiMH Battery"
+    lore: |-
+      <star> Rechargeable
+      <arrow> Stores energy to be used in compatible items
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  battery_5_kj:
+    name: "5 kJ NiMH Battery"
+    lore: |-
+      <star> Rechargeable
+      <arrow> Stores energy to be used in compatible items
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  battery_20_kj:
+    name: "20 kJ NaS Battery"
+    lore: |-
+      <star> Rechargeable
+      <arrow> Stores energy to be used in compatible items
+      <arrow> <b>Intentionally does not have a recipe yet</b>
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  battery_100_kj:
+    name: "100 kJ NaS Battery"
+    lore: |-
+      <star> Rechargeable
+      <arrow> Stores energy to be used in compatible items
+      <arrow> <b>Intentionally does not have a recipe yet</b>
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  battery_1_mj:
+    name: "1 MJ Liquid NaS Battery"
+    lore: |-
+      <star> Rechargeable
+      <arrow> Stores energy to be used in compatible items
+      <arrow> <attr>Capacity:</attr> %capacity%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  battery_bank:
+    name: "Battery Bank"
+    lore: |-
+      <arrow> Allows up to six batteries to connect to the power grid
+      <arrow> Place them in like books into a chiseled bookshelf
+      <arrow> The Battery Bank has low priority, so it will only take surplus power and supply power only when needed
+
+  electro_boom:
+    name: "ElectroBOOM"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Creates an electric explosion when thrown
+      <arrow> <insn>Right click to throw</insn>
+      <arrow> <attr>Charge:</attr> %charge%
+    story: <story>Ever wanted to know what happens when you short three megajoules of battery? Now you can with our patented ElectroBOOM™ system! Recommended for all ages 3000+.
+
+  block_sensor:
+    name: "Block Sensor"
+    lore: |-
+      <arrow> Outputs %power% when a block of the specified type is in front of the block
+      <arrow> <insn>Right click</insn> to configure block selectors
+      <arrow> Selectors may be separated by pipes (the | character) to add multiple different selectors together
+
+  entity_sensor:
+    name: "Entity Sensor"
+    lore: |-
+      <arrow> Useless on its own, it is used in various multiblocks to provide entity sensing capabilities
+      <arrow> <insn>Right click</insn> to configure range and target selectors
+      <arrow> Target selectors may be separated by pipes (the | character) to add multiple different selectors together
+      <arrow> Consumes power proportional to the volume of the sphere it is sensing
+      <arrow> <attr>Power consumption:</attr> %power%
+
+  tezla_tower:
+    name: "Tezla Tower"
+    lore: |-
+      <arrow> Zaps selected entities with electricity. It will only zap entities that are sensed by the entity sensor
+      <arrow> <bold><red>Make sure to exclude yourself from the sensor if you don't want to get zapped</red></bold>
+      <arrow> Maximum output is determined by the capacity of the capacitor
+      <arrow> <insn>Right Click</insn> to configure
+      
+      <u>Components</u>
+      <diamond> 1x <yellow><item:pylon:entity_sensor/></yellow>
+      <diamond> 1x <yellow><item:pylon:battery_bank/></yellow>
+
+  charging_station:
+    name: "Charging Station"
+    lore: |-
+      <arrow> Charges batteries and items that use batteries
+      <arrow> <insn>Right Click</insn> to open the charging GUI
+      <arrow> <attr>Charge rate:</attr> %rate%
+
+  electrolyzer:
+    name: "Electrolyzer"
+    lore: |-
+      <arrow> Passes large currents through fluids to separate them into their constituents
+      <arrow> <attr>Power usage:</attr> %power%
+      <arrow> <attr>Processing speed:</attr> %speed%
+      
+      <u>Components</u>
+      <diamond> 17x <yellow><item:pylon:copper_coil/></yellow>
+      <diamond> 2x <yellow><item:pylon:fluid_output_hatch/></yellow>
+      <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>
+
+  bearing:
+    name: "Bearing"
+
+  oiled_bearing:
+    name: "Oiled Bearing"
+
+  geothermal_pipe:
+    name: "Geothermal Pipe"
+
+  geothermal_plant:
+    name: "Geothermal Power Plant"
+    lore: |-
+      <arrow> Produces steam using the heat from the Overworld's core
+      <arrow> The amount of steam depends on the temperature difference between the Plant and the bottom of a stack of <item:pylon:geothermal_pipe> under the Plant
+      <arrow> Temperature decreases as y increases, stopping at the surface, and also may vary by biome
+      <arrow> See the info page for biome specific temperature adjustments
+      
+      <u>Components</u>
+      <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>
+      <diamond> 1x <yellow><item:pylon:fluid_output_hatch/></yellow>
+      <diamond> 1 or more <yellow><item:pylon:geothermal_pipe/></yellow>
+
+  wind_turbine:
+    name: "Wind Turbine"
+    lore: |-
+      <arrow> Produces power from the wind
+      <arrow> More efficient at higher altitudes
+      <arrow> <attr>Power production at world bottom:</attr> %base%
+      <arrow> <attr>Extra power for every additional block in height:</attr> %extra%
+      
+      <u>Components</u>
+      <diamond> 1x <yellow><item:pylon:steel_foundation/></yellow>
+      <diamond> 4x <yellow><item:pylon:steel_support_beam/></yellow>
+      <diamond> 16x <yellow><item:minecraft:iron_bars/></yellow>      
+
+  soldering_table:
+    name: "Soldering Table"
+    lore: |-
+      <arrow> Allows for the proper soldering of Printed Circuit Boards
+    story: "<story>True story: I only made this block a separate thing because I was too tired of making a unique display entity animation for every PCB recipe in the assembly table"
+
+  relay:
+    name: "Relay"
+    lore: |-
+      <arrow> Connects the two gray nodes if the cyan node is receiving %power%
+
+  redstone_relay:
+    name: "Redstone Relay"
+    lore: |-
+      <arrow> Connects the two gray nodes when powered by redstone
+
+  handheld_electric_drill:
+    name: "Handheld Electric Drill"
+    lore: |-
+      <arrow> Breaks blocks using energy proportional to the block's hardness
+      <arrow> Can be enchanted
+      <arrow> <attr>Power usage:</attr> %multiplier%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  power_bank:
+    name: "Power Bank"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Distributes power at a rate of %rate% among items that need it
+      <arrow> <attr>Charge:</attr> %charge%
+
+  solar_power_bank:
+    name: "Solar Power Bank"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Distributes power at a rate of %rate% among items that need it
+      <arrow> Charges itself during the day
+      <arrow> <attr>Solar recharge rate:</attr> %recharge%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  electric_booster:
+    name: "Electric Booster"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Boosts elytra flight while active every %interval%
+      <arrow> <attr>Status:</attr> %status%
+      <arrow> <attr>Power usage while active:</attr> %usage%
+      <arrow> <attr>Charge:</attr> %charge%
+
+  crystallizer:
+    name: "Crystallizer"
+    lore: |-
+      <arrow> Grows flawless crystals
+      <arrow> Allows the inclusion of impurities to influence crystal growth
+      <arrow> <insn>Right click</insn> to insert an impurity
+      <arrow> <insn>Right click again</insn> to remove an impurity or result
+      <arrow> Must be supplied with %amount% of the correct fluid over the course of a recipe to complete it
+
+  led:
+    name: "Light Emitting Diode"
+    lore: |-
+      <arrow> Emits light when powered with %power%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"
     gas: "<arrow> <#b0abce>Gas</#b0abce>"
     flammable: "<arrow> <#ff6702>Flammable</#ff6702> (%burn-time% per bucket)"
+    effect: "<arrow> Effect: %effect%%maybe-strength%"
   water: "Water"
   lava: "Lava"
   powder_snow: "Powder Snow"
@@ -2668,7 +3133,7 @@ fluid:
   ethanol: "Ethanol"
   biodiesel: "Biodiesel"
   obscyra: "Obscyra"
-  sulfur: "Sulfur"
+  sulfur: "Liquid Sulfur"
   mercury: "Mercury"
   tin: "Liquid Tin"
   copper: "Liquid Copper"
@@ -2676,6 +3141,11 @@ fluid:
   bronze: "Liquid Bronze"
   gold: "Liquid Gold"
   steel: "Liquid Steel"
+  nickel: "Liquid Nickel"
+  salt: "Liquid Salt"
+  sodium: "Liquid Sodium"
+  silicon: "Liquid Silicon"
+  silica: "Liquid Silica"
   slurry: "Slurry"
   slurry_coal: "Coal Slurry"
   slurry_carbon: "Carbon Slurry"
@@ -2686,8 +3156,9 @@ fluid:
   slurry_redstone: "Redstone Slurry"
   slurry_sponge_iron: "Sponge Iron Slurry"
   liquid_xp: "Liquid Experience"
-  very_hot_exhaust: "<#ff2b0f>Very Hot Exhaust"
-  hot_exhaust: "<#ff6b0f>Hot Exhaust"
+  very_hot_exhaust: "Very Hot Exhaust"
+  hot_exhaust: "Hot Exhaust"
+  chlorine: "Chlorine"
 
 research:
   baking: "<#e2b42b>Baking"
@@ -2723,6 +3194,7 @@ research:
   smelting_2: "<#ff6b0f>Smelting II"
   smelting_3: "<#ff6b0f>Smelting III"
   smelting_4: "<#ff6b0f>Smelting IV"
+  smelting_5: "<#ff6b0f>Smelting V"
   drilling_1: "<#4f4641>Drilling I"
   drilling_2: "<#4f4641>Drilling II"
   drilling_3: "<#4f4641>Drilling III"
@@ -2741,6 +3213,7 @@ research:
   fluid_machines_1: "<#2a47d6>Fluid Machines I"
   fluid_machines_2: "<#2a47d6>Fluid Machines II"
   fluid_machines_3: "<#2a47d6>Fluid Machines III"
+  crystal_growing: "<#77bdff>Crystal Growing"
   pumps: "<#54abbc>Pumps"
   fluid_handling_1: "<#58e2d2>Fluid handling I"
   fluid_handling_2: "<#58e2d2>Fluid handling II"
@@ -2771,6 +3244,23 @@ research:
   silos_3: "<#ea9335>Silos III"
   potion_magic: "<#e5c4ef>Potion magic"
   experience_liquefaction: "<#1dc420>Experience Liquefaction"
+  electromagnetic_theory: "<#f3c600>Electromagnetic Theory"
+  power_grids: "<#f3c600>Power Grids"
+  electric_machines: "<#f3c600>Electric Machines"
+  voltaic_cells: "<#f3c600>Voltaic Cells"
+  electrochemistry: "<#f3c600>Electrochemistry"
+  advanced_electrochemistry: "<#f3c600>Advanced Electrochemistry"
+  sodium_sulfur_chemistry: "<#f3c600>Sodium-Sulfur Chemistry"
+  electric_components: "<#f3c600>Electric Components"
+  nickel_metal_hydrides: "<#f3c600>Nickel-Metal Hydrides"
+  grid_scale_power: "<#f3c600>Grid-Scale Power"
+  green_energy: "<#befe00>Green Energy"
+  printed_circuit_boards: "<green>Printed Circuit Boards"
+  drilling: "<gray>Drilling"
+  logic: "Logic"
+  semiconductors: "<gray>Semiconductors"
+  solar_power: "<#fef600>Solar Power"
+  electrocution: "<#f3c600>Electrocution"
 
 guide:
   pressable_items: "<arrow> %plant-oil%"
@@ -2786,6 +3276,7 @@ guide:
     resources: "<white>Resources"
     simple_components: "<white>Simple Components"
     mechanical_components: "<white>Mechanical Components"
+    electrical_components: "<white>Electrical Components"
     magic_components: "<white>Magic Components"
     construction_components: "<white>Construction Components"
     hatches: "<white>Hatches"
@@ -2816,6 +3307,7 @@ guide:
     electricity_electric_utilities: "<white>Electric Utilities"
     electricity_electric_generators: "<white>Electric Generators"
     electricity_electric_machines: "<white>Electric Machines"
+    logic: "<white>Logic"
     electricity: "<white>Electricity"
     creative_items: "<light_purple>Creative Items <#ff0000>(admin only)</#ff0000>"
 
@@ -2832,6 +3324,7 @@ guide:
     liquid_fuels: "Liquid fuels"
     smeltery_burner_fuels: "Smeltery burner fuels"
     hydraulic_refuelable_items: "Hydraulic refuelable items"
+    geothermal_biomes: "Biome Temperatures"
   recipe:
     grindstone:
       time: "<attr>Grinding time:</attr> %time%"
@@ -2844,6 +3337,8 @@ guide:
     kiln: "<attr>Melting time:</attr> %time%"
     hammer: "<attr>Uses:</attr> %uses%"
   button:
+    geothermal_biomes:
+      temperature: "Temperature: %temperature%"
     info:
       loupe:
         name: "Researching with the Loupe"
@@ -2887,7 +3382,8 @@ message:
   idle: "<#f9e981>Idle"
   invalid_recipe: "<red>Invalid recipe"
   no_fuel: "<red>No fuel"
-  no_power: "<red>No power"
+  no_power: "<red>No power (requires %power%)"
+  no_battery: "<red>No battery installed"
   assembly_table:
     full: "<red>Output full!"
   breaker:
@@ -2974,6 +3470,7 @@ message:
     medium: "<#efae15>Medium"
     high: "<#5ea918>High"
   producing-power: "Producing %power%"
+  no-solder: "<red>You need some <item:pylon:solder> to use the <item:pylon:redstone_soldering_iron>"
 
 gui:
   fluid-selector-title: "Select Fluid"
@@ -3035,6 +3532,7 @@ gui:
       name: "Contents"
       fluid: "%amount% of %fluid%"
       empty: "Empty"
+    temperature: "<attr>Temperature:</attr> %temperature%"
   burning:
     burning: "<green>Burning"
     not_burning: "<yellow>Not burning"
@@ -3055,7 +3553,7 @@ gui:
       redstone_soldering_iron: "Redstone Soldering Iron"
   fuel-left: "Fuel left"
   no-fuel-left: "<white>No fuel"
-  no-recipe: "<white>No recipe"
+  no-recipe: "<red>No recipe"
   temperature: "Temperature"
   kiln:
     temperature: "<arrow> Temperature: %temperature%"
@@ -3086,6 +3584,25 @@ gui:
   item-threshold: "Item threshold"
   fluid-threshold: "Fluid threshold"
   joules-per-mb: "Produces %power%"
+  entity-sensor:
+    selector-hint: "Target selectors"
+    range-hint: "Detection radius"
+  invalid-selector: "<red>At least one of the selectors you have inputted is invalid"
+  block-sensor:
+    selector-hint: "Selectors"
+  tezla-tower:
+    power-per-discharge: "Power use per discharge (J)"
+  select-recipe: "Select recipe"
+  lathe:
+    no-fuel: "<red>There is not enough diesel in the lathe"
+  outputs: "Outputs:"
+  chemical-plant:
+    recipe: "Recipe: %name%"
+    click-to-select: "<insn>Click</insn> to select recipe"
+    missing-modules: "<red>Modules required for recipe are missing or inactive"
+  logic:
+    "true": "Outputting <green>true"
+    "false": "Outputting <red>false"
 
 inventory:
   fuel: "Fuel"
@@ -3098,12 +3615,23 @@ inventory:
   right: "Right"
   filtered: "Filtered"
   unfiltered: "Unfiltered"
+  solder: "Solder"
+  soldering-iron: "Redstone Soldering Iron"
+  pcb: "Printed Circuit Board"
   input1: "Input 1"
   input2: "Input 2"
   input3: "Input 3"
 
+recipe:
+  salt-electrolysis: "Salt Electrolysis"
+
 unit:
+  # Only used by the gas turbine recipe
   joules-per-millibucket:
     one: "joule per millibucket"
     other: "joules per millibucket"
     abbr: "J/mB"
+  # Only used in the entity sensor lore
+  watts-per-block-encompassed:
+    one: "watt per block encompassed"
+    other: "watts per block encompassed"

@@ -1,9 +1,11 @@
 package io.github.pylonmc.pylon;
 
+import io.github.pylonmc.pylon.api.FlammableProperty;
 import io.github.pylonmc.pylon.content.machines.hydraulics.HydraulicPurifier;
 import io.github.pylonmc.pylon.recipes.*;
 import io.github.pylonmc.rebar.config.ConfigSection;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
+import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.guide.button.FluidButton;
 import io.github.pylonmc.rebar.guide.button.ItemButton;
 import io.github.pylonmc.rebar.item.ItemTypeWrapper;
@@ -11,11 +13,10 @@ import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidChoice;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItem;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidWithAmount;
-import io.github.pylonmc.rebar.recipe.ingredient.FluidWithAmount;
 import io.github.pylonmc.rebar.recipe.ingredient.ItemChoice;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
+import java.util.ArrayList;
 import java.util.List;
-
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -55,6 +56,11 @@ public class PylonRecipes {
         BoilerDisplayRecipe.RECIPE_TYPE.register();
         GasTurbineRecipe.RECIPE_TYPE.register();
         HeatExchangerRecipe.RECIPE_TYPE.register();
+        LatheRecipe.RECIPE_TYPE.register();
+        BottlingRecipe.RECIPE_TYPE.register();
+        SolderingTableRecipe.RECIPE_TYPE.register();
+        ElectrolysisRecipe.RECIPE_TYPE.register();
+        CrystallizationRecipe.RECIPE_TYPE.register();
 
         //hardcoded
         initCollimator();
@@ -156,16 +162,18 @@ public class PylonRecipes {
         NamespacedKey key = PylonKeys.COMBUSTION_TOWER;
         ConfigSection setting = ConfigSection.fromSettings(key);
 
-        double dieselUsage = setting.getOrThrow("diesel-usage", ConfigAdapter.DOUBLE);
         double exhaustProduction = setting.getOrThrow("exhaust-production", ConfigAdapter.DOUBLE);
 
-        FluidChoice input = FluidChoice.of(PylonFluids.BIODIESEL, dieselUsage);
+        List<FluidWithAmount> fluids = new ArrayList<>();
+        for (RebarFluid flammable : FlammableProperty.getFlammableFluids()) {
+            fluids.add(new FluidWithAmount(flammable, 1 / flammable.getProperty(FlammableProperty.class).secondsPerBucket() * 1000));
+        }
         FluidWithAmount output = new FluidWithAmount(PylonFluids.VERY_HOT_EXHAUST, exhaustProduction);
 
         new SingleRecipe(
                 key,
-                input,
-                output,
+                fluids.stream().map(FluidChoice::of).toList(),
+                List.of(output),
                 () -> Gui.builder()
                         .setStructure(
                                 "# # # # # # # # #",
@@ -175,7 +183,7 @@ public class PylonRecipes {
                                 "# # # # # # # # #"
                         )
                         .addIngredient('#', GuiItems.backgroundBlack())
-                        .addIngredient('d', FluidButton.of(input))
+                        .addIngredient('d', FluidButton.of(fluids))
                         .addIngredient('x', ItemButton.of(PylonItems.COMBUSTION_TOWER))
                         .addIngredient('e', FluidButton.of(output))
                         .build()

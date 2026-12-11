@@ -2,23 +2,23 @@ package io.github.pylonmc.pylon.content.machines.electricity.generation;
 
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonKeys;
+import io.github.pylonmc.pylon.api.FlammableProperty;
+import io.github.pylonmc.pylon.content.components.FluidInputHatch;
+import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
-import io.github.pylonmc.rebar.block.interfaces.FluidBufferRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
 import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
-import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
+import lombok.Getter;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -27,24 +27,21 @@ import org.jetbrains.annotations.Nullable;
 
 public class CombustionTower extends RebarBlock implements
         TickingRebarBlock,
-        FluidBufferRebarBlock,
         SimpleRebarMultiblock {
 
-
     private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add("input", 0, 0, -1, PylonKeys.FLUID_INPUT_HATCH)
+            .add("output", 0, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH)
             .add(0, 1, 0, PylonKeys.SMOKESTACK_RING)
             .add(0, 2, 0, PylonKeys.SMOKESTACK_RING)
             .add("cap", 0, 3, 0, PylonKeys.SMOKESTACK_CAP);
 
-    private final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
-    private final double dieselUsage = getSettingOrThrow("diesel-usage", ConfigAdapter.DOUBLE);
-    private final double dieselBuffer = getSettingOrThrow("diesel-buffer", ConfigAdapter.DOUBLE);
+    @Getter
     private final double exhaustProduction = getSettingOrThrow("exhaust-production", ConfigAdapter.DOUBLE);
-    private final double exhaustBuffer = getSettingOrThrow("exhaust-buffer", ConfigAdapter.DOUBLE);
 
     public static class Item extends RebarItem {
 
-        private final double dieselUsage = getSettingOrThrow("diesel-usage", ConfigAdapter.DOUBLE);
+        @Getter
         private final double exhaustProduction = getSettingOrThrow("exhaust-production", ConfigAdapter.DOUBLE);
 
         @SuppressWarnings("unused")
@@ -55,7 +52,6 @@ public class CombustionTower extends RebarBlock implements
         @Override
         public @NotNull List<@NotNull RebarArgument> getPlaceholders() {
             return List.of(
-                    RebarArgument.of("diesel-usage", UnitFormat.MILLIBUCKETS_PER_SECOND.format(dieselUsage)),
                     RebarArgument.of("exhaust-production", UnitFormat.MILLIBUCKETS_PER_SECOND.format(exhaustProduction))
             );
         }
@@ -65,13 +61,7 @@ public class CombustionTower extends RebarBlock implements
     public CombustionTower(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         setFacing(context.getFacing());
-        setTickInterval(tickInterval);
-
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
-        createFluidBuffer(PylonFluids.VERY_HOT_EXHAUST, exhaustBuffer, false, true);
-
-        createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH);
-        createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH);
+        setTickInterval(getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER));
     }
 
     @SuppressWarnings("unused")
@@ -88,12 +78,19 @@ public class CombustionTower extends RebarBlock implements
     public void tick() {
         if (!isFormedAndFullyLoaded()) return;
 
-        double ratio = Math.min(1, fluidAmount(PylonFluids.BIODIESEL) / dieselUsage);
-        ratio = Math.min(ratio, fluidSpaceRemaining(PylonFluids.VERY_HOT_EXHAUST) / exhaustProduction);
-        if (ratio <= 0) return;
+        FluidInputHatch inputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "input");
+        if (inputHatch.getFluidType() == null) return;
 
-        removeFluid(PylonFluids.BIODIESEL, dieselUsage * ratio);
-        addFluid(PylonFluids.VERY_HOT_EXHAUST, exhaustProduction * ratio);
+        FluidOutputHatch outputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "output");
+
+        double secondsPassed = getTickInterval() / 20.0;
+        double outputRatio = Math.min(outputHatch.getFluidSpaceRemaining() / (exhaustProduction * secondsPassed), 1);
+        double theoreticalMaxFuel = secondsPassed / inputHatch.getFluidType().getProperty(FlammableProperty.class).secondsPerBucket() * 1000;
+        double inputRatio = Math.min(inputHatch.getFluidAmount() / theoreticalMaxFuel, 1);
+        double finalRatio = Math.min(outputRatio, inputRatio);
+
+        inputHatch.removeFluid(theoreticalMaxFuel * finalRatio);
+        outputHatch.addFluid(PylonFluids.VERY_HOT_EXHAUST, exhaustProduction * secondsPassed * finalRatio);
 
         Particle.CAMPFIRE_SIGNAL_SMOKE.builder()
                 .location(getMultiblockComponentOrThrow("cap").getBlock().getLocation())
@@ -105,16 +102,6 @@ public class CombustionTower extends RebarBlock implements
 
     @Override
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
-        return WailaDisplay.of(this, player)
-                .add(ProgressBar.fluidContentsWithName(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
-                ))
-                .add(ProgressBar.fluidContentsWithName(
-                        PylonFluids.VERY_HOT_EXHAUST,
-                        fluidCapacity(PylonFluids.VERY_HOT_EXHAUST),
-                        fluidAmount(PylonFluids.VERY_HOT_EXHAUST)
-                ));
+        return WailaDisplay.of(this, player);
     }
 }

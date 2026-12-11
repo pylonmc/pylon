@@ -1,0 +1,7 @@
+pylon:salt:
+  input:
+    pylon:salt: 1
+  result1:
+    pylon:sodium: 0.5
+  result2:
+    pylon:chlorine: 0.5
