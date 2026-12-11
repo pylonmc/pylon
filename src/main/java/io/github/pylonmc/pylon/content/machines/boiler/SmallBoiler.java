@@ -2,6 +2,7 @@ package io.github.pylonmc.pylon.content.machines.boiler;
 
 import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.PylonKeys;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
@@ -16,10 +17,6 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.TextDisplay;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3i;
-
-import java.util.HashMap;
-import java.util.Map;
 
 
 public class SmallBoiler extends AbstractSolidFuelBoiler {
@@ -29,13 +26,21 @@ public class SmallBoiler extends AbstractSolidFuelBoiler {
     public ItemStackBuilder gratingStack = ItemStackBuilder.of(Material.COPPER_BARS)
             .addCustomModelDataString(getKey() + ":grating");
 
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add("water_input", -1, 0, 0, PylonKeys.FLUID_INPUT_HATCH)
+            .add("steam_output", -1, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add("fuel_input", 1, 0, 1, PylonKeys.ITEM_INPUT_HATCH)
+            .add(1, 1, 1, PylonKeys.SMOKESTACK_RING)
+            .add(1, 2, 1, PylonKeys.SMOKESTACK_RING)
+            .add(1, 3, 1, PylonKeys.SMOKESTACK_RING)
+            .add("smokestack_cap", 1, 4, 1, PylonKeys.SMOKESTACK_CAP)
+            .add(0, 0, 1, Material.BRICKS)
+            .add(0, 0, 2, Material.BRICKS)
+            .add(0, 0, 3, Material.BRICKS)
+            .add(0, 0, 4, Material.BRICKS);
+
     public final double minFuelConsumption = getSettingOrThrow("min-fuel-consumption", ConfigAdapter.DOUBLE);
     public final double maxFuelConsumption = getSettingOrThrow("max-fuel-consumption", ConfigAdapter.DOUBLE);
-
-    public static final Vector3i WATER_INPUT = new Vector3i(-1, 0, 0);
-    public static final Vector3i STEAM_OUTPUT = new Vector3i(-1, 0, 1);
-    public static final Vector3i FUEL_INPUT = new Vector3i(1, 0, 1);
-    public static final Vector3i SMOKESTACK_CAP = new Vector3i(1, 4, 1);
 
     @SuppressWarnings("unused")
     public SmallBoiler(@NotNull Block block, @NotNull BlockCreateContext context) {
@@ -102,37 +107,8 @@ public class SmallBoiler extends AbstractSolidFuelBoiler {
     }
 
     @Override
-    public Vector3i waterInputPosition() {
-        return WATER_INPUT;
-    }
-
-    @Override
-    public Vector3i steamOutputPosition() {
-        return STEAM_OUTPUT;
-    }
-
-    @Override
-    public Vector3i fuelInputPosition() {
-        return FUEL_INPUT;
-    }
-
-    @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(WATER_INPUT, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(STEAM_OUTPUT, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        components.put(FUEL_INPUT, MultiblockComponent.of(PylonKeys.ITEM_INPUT_HATCH));
-        components.put(new Vector3i(1, 1, 1), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(1, 2, 1), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(1, 3, 1), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(SMOKESTACK_CAP, MultiblockComponent.of(PylonKeys.SMOKESTACK_CAP));
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(Material.BRICKS));
-        components.put(new Vector3i(0, 0, 2), MultiblockComponent.of(Material.BRICKS));
-        components.put(new Vector3i(0, 0, 3), MultiblockComponent.of(Material.BRICKS));
-        components.put(new Vector3i(0, 0, 4), MultiblockComponent.of(Material.BRICKS));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -141,7 +117,7 @@ public class SmallBoiler extends AbstractSolidFuelBoiler {
             return;
         }
 
-        super.update(minFuelConsumption, maxFuelConsumption, WATER_INPUT, STEAM_OUTPUT);
+        super.update(minFuelConsumption, maxFuelConsumption);
 
         if (fuelBurntLastUpdate > 0.01) {
             int count = RANDOM.nextInt(2 + (int) (10 * fuelBurntLastUpdate / maxFuelConsumption));
@@ -151,7 +127,7 @@ public class SmallBoiler extends AbstractSolidFuelBoiler {
                         .offset(0, 1, 0)
                         .count(0)
                         .speed(0.04)
-                        .location(getMultiblockBlock(SMOKESTACK_CAP).getLocation().toCenterLocation().add(0, offset, 0))
+                        .location(getMultiblockBlock("smokestack_cap").getLocation().toCenterLocation().add(0, offset, 0))
                         .spawn();
             }
         }

@@ -4,6 +4,7 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.machines.electricity.BatteryBank;
 import io.github.pylonmc.pylon.content.tools.EntitySensor;
 import io.github.pylonmc.pylon.util.ElectricBolt;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.ConfirmationDialogGuiRebarBlock;
@@ -16,7 +17,6 @@ import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
@@ -29,7 +29,6 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3i;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
@@ -37,6 +36,10 @@ public class TezlaTower extends RebarBlock implements
         SimpleRebarMultiblock,
         TickingRebarBlock,
         ConfirmationDialogGuiRebarBlock {
+
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add("capacitor", 0, -2, 0, PylonKeys.BATTERY_BANK)
+            .add("sensor", 0, -2, 0, PylonKeys.ENTITY_SENSOR);
 
     private static final NamespacedKey POWER_KEY = pylonKey("power");
     @Getter
@@ -70,9 +73,9 @@ public class TezlaTower extends RebarBlock implements
     @Override
     public void tick() {
         if (!isFormedAndFullyLoaded() || power == 0 || !on) return;
-        BatteryBank bank = getMultiblockComponentOrThrow(BatteryBank.class, CAPACITOR_POSITION);
+        BatteryBank bank = getMultiblockComponentOrThrow(BatteryBank.class, "capacitor");
         if (bank.getStoredEnergy() < power) return;
-        EntitySensor sensor = getMultiblockComponentOrThrow(EntitySensor.class, SENSOR_POSITION);
+        EntitySensor sensor = getMultiblockComponentOrThrow(EntitySensor.class, "sensor");
 
         Set<Entity> sensed = sensor.getSensedEntities();
         Set<LivingEntity> sensedLiving = new HashSet<>();
@@ -93,20 +96,14 @@ public class TezlaTower extends RebarBlock implements
         );
     }
 
-    private static final Vector3i CAPACITOR_POSITION = new Vector3i(0, -2, 0);
-    private static final Vector3i SENSOR_POSITION = new Vector3i(0, -1, 0);
-
     @Override
     public boolean overrideComponentWailas() {
         return false;
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        return Map.of(
-                CAPACITOR_POSITION, MultiblockComponent.of(PylonKeys.BATTERY_BANK),
-                SENSOR_POSITION, MultiblockComponent.of(PylonKeys.ENTITY_SENSOR)
-        );
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -134,7 +131,7 @@ public class TezlaTower extends RebarBlock implements
                                         "power",
                                         Component.translatable("pylon.gui.tezla-tower.power-per-discharge"),
                                         0,
-                                        (float) getMultiblockComponentOrThrow(BatteryBank.class, CAPACITOR_POSITION).getCapacity()
+                                        (float) getMultiblockComponentOrThrow(BatteryBank.class, "capacitor").getCapacity()
                                 )
                                 .initial(power)
                                 .step(1f)

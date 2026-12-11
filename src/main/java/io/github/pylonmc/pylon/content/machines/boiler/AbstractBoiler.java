@@ -19,7 +19,6 @@ import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3i;
 
 import java.util.List;
 
@@ -97,9 +96,7 @@ public abstract class AbstractBoiler extends RebarBlock implements SimpleRebarMu
 
     protected void update(
             double minFuelConsumption,
-            double maxFuelConsumption,
-            Vector3i waterInputHatchPosition,
-            Vector3i steamOutputHatchPosition
+            double maxFuelConsumption
     ) {
         double deltaTime = getTickInterval() / 20.0;
         fuelBurntLastUpdate = 0.0;
@@ -122,8 +119,8 @@ public abstract class AbstractBoiler extends RebarBlock implements SimpleRebarMu
         temperature += heatToMaxTemperatureProportion * heatingSpeed * (1.0 - boilingTemperatureProportion) * deltaTime;
 
         // K E T T L E
-        FluidInputHatch waterHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, waterInputHatchPosition);
-        FluidOutputHatch steamHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, steamOutputHatchPosition);
+        FluidInputHatch waterHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "water_input");
+        FluidOutputHatch steamHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "steam_output");
 
         double maxWaterProportion = waterHatch.getFluidAmount() / (waterInput * deltaTime);
         double maxSteamProportion = steamHatch.getFluidSpaceRemaining() / (steamOutput * deltaTime);

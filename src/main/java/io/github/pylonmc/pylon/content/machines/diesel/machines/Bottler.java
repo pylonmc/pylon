@@ -5,6 +5,7 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.machines.generic.GenericMachine;
 import io.github.pylonmc.pylon.recipes.BottlingRecipe;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.NoJobRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
@@ -16,7 +17,7 @@ import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
-import java.util.Map;
+
 import lombok.Getter;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -25,12 +26,16 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 import org.jspecify.annotations.NonNull;
 
 public class Bottler extends GenericMachine<BottlingRecipe> implements
         SimpleRebarMultiblock,
         NoJobRebarBlock {
+
+    public static MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add("diesel_hatch", 1, -1, 0, PylonKeys.FLUID_INPUT_HATCH)
+            .add("fluid_hatch", -1, -1, 0, PylonKeys.FLUID_INPUT_HATCH)
+            .add(0, -1, 0, Material.IRON_BLOCK);
 
     @Getter
     private final double dieselPerSecond = getSettingOrThrow("diesel-per-second", ConfigAdapter.DOUBLE);
@@ -73,7 +78,7 @@ public class Bottler extends GenericMachine<BottlingRecipe> implements
 
     @Override
     protected boolean tryStartRecipe(BottlingRecipe recipe, ItemStack stack) {
-        FluidInputHatch fluidHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_HATCH);
+        FluidInputHatch fluidHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_hatch");
         if (!recipe.inputFluid().matches(fluidHatch.getFluidWithAmount())) return false;
         boolean started = super.tryStartRecipe(recipe, stack);
         if (started) {
@@ -85,7 +90,7 @@ public class Bottler extends GenericMachine<BottlingRecipe> implements
     @Override
     public void tick() {
         if (!isFormedAndFullyLoaded() || !isProcessingRecipe()) return;
-        if (!getMultiblockComponentOrThrow(FluidInputHatch.class, DIESEL_HATCH).removeFluid(dieselPerSecond / getTicksPerSecond())) return;
+        if (!getMultiblockComponentOrThrow(FluidInputHatch.class, "diesel_hatch").removeFluid(dieselPerSecond / getTicksPerSecond())) return;
         progressRecipe(getTickInterval());
     }
 
@@ -98,22 +103,15 @@ public class Bottler extends GenericMachine<BottlingRecipe> implements
         return display;
     }
 
-    private static final Vector3i DIESEL_HATCH = new Vector3i(1, -1, 0);
-    private static final Vector3i FLUID_HATCH = new Vector3i(-1, -1, 0);
-
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        return Map.of(
-                DIESEL_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH),
-                FLUID_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH),
-                new Vector3i(0, -1, 0), MultiblockComponent.of(Material.IRON_BLOCK)
-        );
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, DIESEL_HATCH).setAllowedFluid(PylonFluids.BIODIESEL);
-        getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_HATCH).setAllowedFluids(RebarRegistry.FLUIDS.stream().toList());
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "diesel_hatch").setAllowedFluid(PylonFluids.BIODIESEL);
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_hatch").setAllowedFluids(RebarRegistry.FLUIDS.stream().toList());
     }
 }

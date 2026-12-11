@@ -7,6 +7,7 @@ import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.ItemInputHatch;
 import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.BlockStorage;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
@@ -27,9 +28,7 @@ import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.time.Duration;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -42,7 +41,6 @@ import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
-import org.joml.Vector3i;
 
 
 public class HydraulicFracturingDrill extends RebarBlock implements
@@ -75,9 +73,42 @@ public class HydraulicFracturingDrill extends RebarBlock implements
 
     public static final NamespacedKey PROCESSOR = PylonUtils.pylonKey("processor");
 
-    public static final Vector3i SAND_INPUT_HATCH = new Vector3i(0, -1, -1);
-    public static final Vector3i HYDRAULIC_FLUID_INPUT_HATCH = new Vector3i(-1, -1, 0);
-    public static final Vector3i STEAM_FLUID_INPUT_HATCH = new Vector3i(1, -1, 0);
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, -1, 1, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(0, -1, 2, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(0, 1, 1, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(0, 1, -1, PylonKeys.STEEL_SUPPORT_BEAM)
+
+            .add(0, 0, -1, PylonKeys.REINFORCED_GLASS_CASING)
+            .add(0, 0, 1, PylonKeys.REINFORCED_PLATING)
+
+            .add(0, 0, 2, PylonKeys.FLARE_STACK_STRUCTURE)
+            .add(0, 1, 2, PylonKeys.FLARE_STACK_STRUCTURE)
+
+            .add(0, 1, 0, PylonKeys.INJECTION_PIPE)
+            .add(0, 2, 0, PylonKeys.INJECTION_PIPE)
+            .add(0, 3, 0, PylonKeys.INJECTION_PIPE)
+            .add(0, 4, 0, PylonKeys.INJECTION_PIPE)
+            .add(0, 5, 0, PylonKeys.INJECTION_PIPE)
+            .add(0, 6, 0, PylonKeys.STEEL_SUPPORT_BEAM)
+
+            .add(0, -1, 0, PylonKeys.STEEL_FOUNDATION)
+
+            .enableSymmetryX()
+            .add(1, -1, 1, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, -1, -1, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, -1, 2, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, 1, 0, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, 0, 1, PylonKeys.REINFORCED_PLATING)
+            .add(1, 0, -1, PylonKeys.REINFORCED_PLATING)
+            .add(1, 1, 1, PylonKeys.REINFORCED_PLATING)
+            .add(1, 1, -1, PylonKeys.REINFORCED_PLATING)
+            .disableSymmetryX()
+
+            .add("fracture_cap", 0, -2, 0, PylonKeys.HYDRAULIC_FRACTURE_CAP)
+            .add("sand_input", 0, -1, -1, PylonKeys.ITEM_INPUT_HATCH)
+            .add("hydraulic_fluid_input", -1, -1, 0, PylonKeys.FLUID_INPUT_HATCH)
+            .add("steam_fluid_input", 1, -1, 0, PylonKeys.FLUID_INPUT_HATCH);
 
     private static final Random RANDOM = new Random();
 
@@ -158,7 +189,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
     @Override
     public void postInitialise() {
         processor.onFinish(() -> {
-            Block block = getMultiblockBlock(new Vector3i(0, -2, 0));
+            Block block = getMultiblockBlock("fracture_cap");
             if (BlockStorage.breakBlock(block) != null && BlockStorage.placeBlock(block, PylonKeys.HYDRAULIC_FRACTURE) != null) {
                 Double maxYield = OilService.getOilYield(block);
                 BlockStorage.getAs(HydraulicFracture.class, block).setYield(RANDOM.nextDouble() * (maxYield == null ? 0.0 : maxYield));
@@ -167,61 +198,15 @@ public class HydraulicFracturingDrill extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(SAND_INPUT_HATCH, MultiblockComponent.of(PylonKeys.ITEM_INPUT_HATCH));
-        components.put(HYDRAULIC_FLUID_INPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(STEAM_FLUID_INPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(new Vector3i(0, -1, 1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-
-        components.put(new Vector3i(1, -1, 1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(1, -1, -1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, -1, 1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, -1, -1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(1, -1, 2), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, -1, 2), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(0, -1, 2), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-
-        components.put(new Vector3i(0, 1, 1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 1, 0), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(0, 1, -1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 1, 0), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-
-        components.put(new Vector3i(0, 0, -1), MultiblockComponent.of(PylonKeys.REINFORCED_GLASS_CASING));
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-
-        components.put(new Vector3i(1, 0, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(1, 0, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 0, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 0, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-
-        components.put(new Vector3i(1, 1, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(1, 1, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 1, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 1, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-
-        components.put(new Vector3i(0, 0, 2), MultiblockComponent.of(PylonKeys.FLARE_STACK_STRUCTURE));
-        components.put(new Vector3i(0, 1, 2), MultiblockComponent.of(PylonKeys.FLARE_STACK_STRUCTURE));
-
-        components.put(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.INJECTION_PIPE));
-        components.put(new Vector3i(0, 2, 0), MultiblockComponent.of(PylonKeys.INJECTION_PIPE));
-        components.put(new Vector3i(0, 3, 0), MultiblockComponent.of(PylonKeys.INJECTION_PIPE));
-        components.put(new Vector3i(0, 4, 0), MultiblockComponent.of(PylonKeys.INJECTION_PIPE));
-        components.put(new Vector3i(0, 5, 0), MultiblockComponent.of(PylonKeys.INJECTION_PIPE));
-        components.put(new Vector3i(0, 6, 0), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-
-        components.put(new Vector3i(0, -1, 0), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(0, -2, 0), MultiblockComponent.of(PylonKeys.HYDRAULIC_FRACTURE_CAP));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, HYDRAULIC_FLUID_INPUT_HATCH).setAllowedFluid(PylonFluids.HYDRAULIC_FLUID);
-        getMultiblockComponentOrThrow(FluidInputHatch.class, STEAM_FLUID_INPUT_HATCH).setAllowedFluid(PylonFluids.STEAM);
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "hydraulic_fluid_input").setAllowedFluid(PylonFluids.HYDRAULIC_FLUID);
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "steam_fluid_input").setAllowedFluid(PylonFluids.STEAM);
     }
 
     @Override
@@ -230,9 +215,9 @@ public class HydraulicFracturingDrill extends RebarBlock implements
             return;
         }
 
-        FluidInputHatch hydraulicFluidInput = getMultiblockComponentOrThrow(FluidInputHatch.class, HYDRAULIC_FLUID_INPUT_HATCH);
-        FluidInputHatch steamInput = getMultiblockComponentOrThrow(FluidInputHatch.class, STEAM_FLUID_INPUT_HATCH);
-        ItemInputHatch sandInput = getMultiblockComponentOrThrow(ItemInputHatch.class, SAND_INPUT_HATCH);
+        FluidInputHatch hydraulicFluidInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "hydraulic_fluid_input");
+        FluidInputHatch steamInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "steam_fluid_input");
+        ItemInputHatch sandInput = getMultiblockComponentOrThrow(ItemInputHatch.class, "sand_input");
         ItemStack sand = sandInput.inventory.getItem(0);
 
         boolean shouldTakeSand = (processor.getElapsedTicks() / getTickInterval()) % machineTicksPerSand == 0;

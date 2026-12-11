@@ -81,7 +81,7 @@ pylon:deep_core_chunk:
   priority: 1
 
 pylon:rock_dust:
-  input: "#rebar:rocks"
+  input: "#pylon:rocks"
   results: pylon:rock_dust
   cycles: 2
 

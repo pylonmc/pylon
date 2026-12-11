@@ -76,7 +76,7 @@ pylon:nickel_sheet:
   uses: 2
 
 pylon:gravel_from_rocks:
-  input: "#rebar:rocks"
+  input: "#pylon:rocks"
   result: minecraft:gravel
   mining-level: stone
   uses: 1

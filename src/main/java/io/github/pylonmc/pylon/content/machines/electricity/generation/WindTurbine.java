@@ -2,6 +2,7 @@ package io.github.pylonmc.pylon.content.machines.electricity.generation;
 
 import io.github.pylonmc.pylon.Pylon;
 import io.github.pylonmc.pylon.PylonKeys;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockBreakContext;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
@@ -16,9 +17,7 @@ import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -40,6 +39,33 @@ public class WindTurbine extends RebarBlock implements
         BlockBreakRebarBlockHandler,
         TickingRebarBlock,
         UnloadRebarBlockHandler {
+
+    private static final Vector2i[] VANES = {
+            new Vector2i(0, 1),
+            new Vector2i(0, -1),
+            new Vector2i(1, 0),
+            new Vector2i(-1, 0)
+    };
+
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, -1, 0, PylonKeys.STEEL_FOUNDATION);
+
+    private static void addStack(MultiblockComponent component, Vector2i offset) {
+        for (int y = 1; y <= 4; y++) {
+            STRUCTURE.add(offset.x(), y, offset.y(), component);
+        }
+    }
+
+    static {
+        addStack(MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM), new Vector2i(0, 0));
+        for (Vector2i vane : VANES) {
+            addStack(MultiblockComponent.of(Material.IRON_BARS), vane);
+        }
+        addStack(MultiblockComponent.AIR, new Vector2i(-1, -1));
+        addStack(MultiblockComponent.AIR, new Vector2i(1, -1));
+        addStack(MultiblockComponent.AIR, new Vector2i(1, 1));
+        addStack(MultiblockComponent.AIR, new Vector2i(-1, 1));
+    }
 
     @Getter
     private final double basePower = getSettingOrThrow("base-power", ConfigAdapter.DOUBLE);
@@ -181,32 +207,9 @@ public class WindTurbine extends RebarBlock implements
         }
     }
 
-    private static final Vector2i[] VANES = {
-            new Vector2i(0, 1),
-            new Vector2i(0, -1),
-            new Vector2i(1, 0),
-            new Vector2i(-1, 0)
-    };
-
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-        addStack(components, MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM), new Vector2i(0, 0));
-        for (Vector2i vane : VANES) {
-            addStack(components, MultiblockComponent.of(Material.IRON_BARS), vane);
-        }
-        addStack(components, MultiblockComponent.AIR, new Vector2i(-1, -1));
-        addStack(components, MultiblockComponent.AIR, new Vector2i(1, -1));
-        addStack(components, MultiblockComponent.AIR, new Vector2i(1, 1));
-        addStack(components, MultiblockComponent.AIR, new Vector2i(-1, 1));
-        components.put(new Vector3i(0, -1, 0), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        return components;
-    }
-
-    private static void addStack(Map<Vector3i, MultiblockComponent> components, MultiblockComponent component, Vector2i offset) {
-        for (int y = 1; y <= 4; y++) {
-            components.put(new Vector3i(offset.x(), y, offset.y()), component);
-        }
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override

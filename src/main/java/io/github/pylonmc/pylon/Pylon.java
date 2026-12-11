@@ -2,7 +2,6 @@ package io.github.pylonmc.pylon;
 
 import io.github.pylonmc.pylon.api.item.BatteryHoldingRebarItem;
 import io.github.pylonmc.pylon.command.PylonCommand;
-import io.github.pylonmc.pylon.content.blocks.SleepingBag;
 import io.github.pylonmc.pylon.content.building.Immobilizer;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.GeothermalPlant;
 import io.github.pylonmc.pylon.content.machines.fluid.Sprinkler;
@@ -52,7 +51,6 @@ public class Pylon extends JavaPlugin implements RebarAddon {
         GeothermalPlant.BiomeSettings.load();
 
         PylonItems.initialize();
-        PylonBlocks.initialize();
         PylonEntities.initialize();
         PylonFluids.initialize();
         PylonRecipes.initialize();
@@ -69,7 +67,6 @@ public class Pylon extends JavaPlugin implements RebarAddon {
         pm.registerEvents(new EnchantingTalisman.EnchantingListener(), this);
         pm.registerEvents(new HuntingTalisman.HuntingTalismanListener(), this);
         pm.registerEvents(new ExperienceTalisman.XPTalismanListener(), this);
-        pm.registerEvents(new SleepingBag.PlaceListener(), this);
         pm.registerEvents(new TapeMeasure.TapeMeasureListener(), this);
         pm.registerEvents(new BatteryHoldingRebarItem.CraftListener(), this);
         pm.registerEvents(new SaltRecipeListener(), this);

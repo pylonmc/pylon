@@ -6,6 +6,7 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.rebar.block.BlockStorage;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
@@ -33,7 +34,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 public class GeothermalPlant extends RebarBlock implements
         SimpleRebarMultiblock,
@@ -76,6 +76,11 @@ public class GeothermalPlant extends RebarBlock implements
         }
     }
 
+    public static MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add("input", 0, 0, 1, PylonKeys.FLUID_INPUT_HATCH)
+            .add("output", 0, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add(0, -1, 0, PylonKeys.GEOTHERMAL_PIPE);
+
     @Getter
     private double efficiency = 0;
 
@@ -103,9 +108,9 @@ public class GeothermalPlant extends RebarBlock implements
         Location location = getBlock().getLocation();
         if (location.getWorld().getEnvironment() != World.Environment.NORMAL) return;
 
-        FluidInputHatch inputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, INPUT_HATCH);
+        FluidInputHatch inputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "input");
         if (inputHatch.getFluidType() == null) return;
-        FluidOutputHatch outputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, OUTPUT_HATCH);
+        FluidOutputHatch outputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "output");
 
         double secondsPassed = getTickInterval() / 20.0;
         double consumption = Math.min(baseRate * efficiency * secondsPassed, inputHatch.getFluidAmount());
@@ -116,16 +121,9 @@ public class GeothermalPlant extends RebarBlock implements
         outputHatch.addFluid(PylonFluids.STEAM, production);
     }
 
-    private static final Vector3i INPUT_HATCH = new Vector3i(0, 0, 1);
-    private static final Vector3i OUTPUT_HATCH = new Vector3i(0, 0, -1);
-
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        return Map.of(
-                INPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH),
-                OUTPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH),
-                new Vector3i(0, -1, 0), MultiblockComponent.of(PylonKeys.GEOTHERMAL_PIPE)
-        );
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -137,7 +135,7 @@ public class GeothermalPlant extends RebarBlock implements
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, INPUT_HATCH).setAllowedFluid(PylonFluids.WATER);
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "input").setAllowedFluid(PylonFluids.WATER);
         onMultiblockRefreshed();
     }
 

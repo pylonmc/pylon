@@ -2821,26 +2821,26 @@ pylon:liselette_hydraulic_purifier:
   category: building
 
 
-pylon:liquid_xp_bottle_super:
+pylon:liquid_xp_bottle_2:
   pattern:
     - "BBB"
     - "BBB"
     - "BBB"
   key:
-    B: pylon:liquid_xp_bottle
+    B: pylon:liquid_xp_bottle_1
   result:
-    pylon:liquid_xp_bottle_super: 1
+    pylon:liquid_xp_bottle_2: 1
   category: misc
 
-pylon:liquid_xp_bottle_ultra:
+pylon:liquid_xp_bottle_3:
   pattern:
     - "SSS"
     - "SSS"
     - "SSS"
   key:
-    S: pylon:liquid_xp_bottle_super
+    S: pylon:liquid_xp_bottle_2
   result:
-    pylon:liquid_xp_bottle_ultra: 1
+    pylon:liquid_xp_bottle_3: 1
   category: misc
 
 pylon:experience_fountain_spout:

@@ -6,6 +6,7 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.content.components.ItemInputHatch;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.*;
@@ -17,9 +18,7 @@ import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Particle;
@@ -34,7 +33,6 @@ import org.bukkit.inventory.ItemType;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 
 public class BurnerHydraulicPurifier extends RebarBlock implements
@@ -46,9 +44,33 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
         NoJobRebarBlock,
         HydraulicPurifier {
 
-    public static final Vector3i ITEM_INPUT = new Vector3i(0, 0, 2);
-    public static final Vector3i FLUID_INPUT = new Vector3i(1, 0, 1);
-    public static final Vector3i FLUID_OUTPUT = new Vector3i(-1, 0, 1);
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 0, 1, PylonKeys.BRONZE_FOUNDATION)
+            .add(0, 1, 0, PylonKeys.COPPER_FRAMED_GLASS)
+            .add(0, 1, 2, PylonKeys.COPPER_FRAMED_GLASS)
+            .add(0, 2, 0, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(0, 2, 2, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(1, 2, 1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(-1, 2, 1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(0, 3, 0, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(0, 3, 2, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(1, 3, 1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(-1, 3, 1, PylonKeys.IRON_SUPPORT_BEAM)
+
+            .enableSymmetryX()
+            .add(1, 0, 0, PylonKeys.BRONZE_GRATING)
+            .add(1, 0, 2, PylonKeys.BRONZE_GRATING)
+            .add(1, 1, 0, PylonKeys.BRONZE_GRATING)
+            .add(1, 1, 2, PylonKeys.BRONZE_GRATING)
+            .add(1, 2, 0, PylonKeys.BRONZE_GRATING)
+            .add(1, 2, 2, PylonKeys.BRONZE_GRATING)
+            .add(1, 3, 0, PylonKeys.BRONZE_GRATING)
+            .add(1, 3, 2, PylonKeys.BRONZE_GRATING)
+            .disableSymmetryX()
+
+            .add("item_input", 0, 0, 2, PylonKeys.ITEM_INPUT_HATCH)
+            .add("fluid_input", 1, 0, 1, PylonKeys.FLUID_INPUT_HATCH)
+            .add("fluid_output", -1, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH);
 
     public final double purificationSpeed = getSettingOrThrow("purification-speed", ConfigAdapter.INTEGER);
     public final double purificationEfficiency = getSettingOrThrow("purification-efficiency", ConfigAdapter.DOUBLE);
@@ -94,44 +116,8 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(ITEM_INPUT, MultiblockComponent.of(PylonKeys.ITEM_INPUT_HATCH));
-        components.put(FLUID_INPUT, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(FLUID_OUTPUT, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-
-        components.put(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.COPPER_FRAMED_GLASS));
-        components.put(new Vector3i(0, 1, 2), MultiblockComponent.of(PylonKeys.COPPER_FRAMED_GLASS));
-
-        components.put(new Vector3i(0, 2, 0), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(0, 2, 2), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 2, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 2, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(0, 3, 0), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(0, 3, 2), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 3, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 3, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-
-        components.put(new Vector3i(1, 0, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 0, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 0, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 0, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 1, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 1, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 1, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 1, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 2, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 2, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 2, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 2, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 3, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 3, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 3, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 3, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -143,8 +129,8 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
         editBlockDataAs(Lightable.class, lightable -> lightable.setLit(false));
         if (getProcessTimeTicks() != null) {
 
-            FluidInputHatch fluidInput = getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_INPUT);
-            FluidOutputHatch fluidOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, FLUID_OUTPUT);
+            FluidInputHatch fluidInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input");
+            FluidOutputHatch fluidOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
             double fluidToPurify = Math.min(
                     hydraulicFluidPerMachineTick,
                     Math.min(
@@ -180,7 +166,7 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
     }
 
     public void tryConsumeFuel() {
-        ItemInputHatch inputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, ITEM_INPUT);
+        ItemInputHatch inputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, "item_input");
         ItemStack stack = inputHatch.inventory.getUnsafeItem(0);
         if (stack == null || RebarItem.isRebarItemAndIsNot(stack, VanillaFurnaceFuel.class)) {
             return;
@@ -198,8 +184,10 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_INPUT)
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input")
                 .setAllowedFluid(PylonFluids.DIRTY_HYDRAULIC_FLUID);
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output")
+                .setFluidType(PylonFluids.HYDRAULIC_FLUID);
     }
 
     @Override

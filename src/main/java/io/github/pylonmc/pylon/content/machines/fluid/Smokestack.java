@@ -4,6 +4,7 @@ import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.api.EffectProperty;
 import io.github.pylonmc.pylon.api.GasProperty;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
@@ -23,7 +24,8 @@ import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3i;
+
+import java.util.List;
 
 
 public class Smokestack extends RebarBlock implements SimpleRebarMultiblock, DirectionalRebarBlock, FluidRebarBlock {
@@ -41,6 +43,12 @@ public class Smokestack extends RebarBlock implements SimpleRebarMultiblock, Dir
             return List.of(RebarArgument.of("gas-per-second", gasPerSecond));
         }
     }
+
+    public static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 1, 0, PylonKeys.SMOKESTACK_RING)
+            .add(0, 2, 0, PylonKeys.SMOKESTACK_RING)
+            .add(0, 3, 0, PylonKeys.SMOKESTACK_RING)
+            .add(0, 4, 0, PylonKeys.SMOKESTACK_CAP);
 
     public double gasPerSecond = getSettingOrThrow("gas-per-second", ConfigAdapter.DOUBLE);
     public int smokeAmount = getSettingOrThrow("smoke-amount", ConfigAdapter.INTEGER);
@@ -83,13 +91,8 @@ public class Smokestack extends RebarBlock implements SimpleRebarMultiblock, Dir
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        return Map.of(
-                new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING),
-                new Vector3i(0, 2, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING),
-                new Vector3i(0, 3, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING),
-                new Vector3i(0, 4, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_CAP)
-        );
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     private double gasPerFluidTick() {

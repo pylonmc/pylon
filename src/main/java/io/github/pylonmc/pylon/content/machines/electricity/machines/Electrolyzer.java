@@ -4,6 +4,7 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.recipes.ElectrolysisRecipe;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
@@ -17,9 +18,9 @@ import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import java.util.HashMap;
+
 import java.util.List;
-import java.util.Map;
+
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.block.Block;
@@ -28,13 +29,29 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
+import org.jspecify.annotations.NonNull;
 
 public class Electrolyzer extends RebarBlock implements
         TickingRebarBlock,
         DirectionalRebarBlock,
         SimpleElectricRebarBlock,
         SimpleRebarMultiblock {
+
+    public static MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add("input", 0, -1, 2, PylonKeys.FLUID_INPUT_HATCH)
+            .add("output1", -1, -1, 2, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add("output1", 1, -1, 2, PylonKeys.FLUID_OUTPUT_HATCH);
+
+    static {
+        for (int x = -1; x <= 1; x++) {
+            for (int y = -1; y <= 1; y++) {
+                for (int z = 0; z <= 1; z++) {
+                    if (x == 0 && y == 0 && z == 0) continue;
+                    STRUCTURE.add(x, y, z, PylonKeys.COPPER_COIL);
+                }
+            }
+        }
+    }
 
     @Getter
     private final double fluidPerSecond = getSettingOrThrow("fluid-per-second", ConfigAdapter.DOUBLE);
@@ -79,7 +96,7 @@ public class Electrolyzer extends RebarBlock implements
     public void tick() {
         if (!isFormedAndFullyLoaded() || !isPowered()) return;
 
-        FluidInputHatch inputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, INPUT_HATCH);
+        FluidInputHatch inputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "input");
 
         ElectrolysisRecipe recipe = null;
         for (ElectrolysisRecipe candidate : ElectrolysisRecipe.RECIPE_TYPE) {
@@ -90,9 +107,9 @@ public class Electrolyzer extends RebarBlock implements
         }
         if (recipe == null) return;
 
-        FluidOutputHatch outputHatch1 = getMultiblockComponentOrThrow(FluidOutputHatch.class, OUTPUT_HATCH_1);
+        FluidOutputHatch outputHatch1 = getMultiblockComponentOrThrow(FluidOutputHatch.class, "output1");
         if (!outputHatch1.canAddFluid(recipe.result1().fluid(), 0)) return;
-        FluidOutputHatch outputHatch2 = getMultiblockComponentOrThrow(FluidOutputHatch.class, OUTPUT_HATCH_2);
+        FluidOutputHatch outputHatch2 = getMultiblockComponentOrThrow(FluidOutputHatch.class, "output2");
         if (!outputHatch2.canAddFluid(recipe.result2().fluid(), 0)) return;
 
         double inputFluidAmount = Math.min(fluidPerSecond / getTicksPerSecond(), inputHatch.getFluidAmount());
@@ -106,25 +123,9 @@ public class Electrolyzer extends RebarBlock implements
         outputHatch2.addFluid(recipe.result2().fluid(), recipe.result2().amount() * ratio);
     }
 
-    private static final Vector3i INPUT_HATCH = new Vector3i(0, -1, 2);
-    private static final Vector3i OUTPUT_HATCH_1 = new Vector3i(-1, -1, 2);
-    private static final Vector3i OUTPUT_HATCH_2 = new Vector3i(1, -1, 2);
-
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-        components.put(INPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(OUTPUT_HATCH_1, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        components.put(OUTPUT_HATCH_2, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        for (int x = -1; x <= 1; x++) {
-            for (int y = -1; y <= 1; y++) {
-                for (int z = 0; z <= 1; z++) {
-                    if (x == 0 && y == 0 && z == 0) continue;
-                    components.put(new Vector3i(x, y, z), MultiblockComponent.of(PylonKeys.COPPER_COIL));
-                }
-            }
-        }
-        return components;
+    public @NonNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -134,7 +135,7 @@ public class Electrolyzer extends RebarBlock implements
                 .flatMap(recipe -> recipe.input().getFluids().stream())
                 .distinct()
                 .toList();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, INPUT_HATCH).setAllowedFluids(allowedFluids);
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "input").setAllowedFluids(allowedFluids);
     }
 
     @Override

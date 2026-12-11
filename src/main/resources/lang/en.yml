@@ -2367,20 +2367,20 @@ item:
   experience_fountain_spout:
     name: "Experience Fountain Spout"
 
-  liquid_xp_bottle:
-    name: "Liquid XP Bottle"
+  liquid_xp_bottle_1:
+    name: "Liquid XP Bottle I"
     lore: |-
       <arrow> Throw using <insn>right click</insn> to release stored XP
       <arrow> <attr>Stored XP:</attr> %experience-amount%
 
-  liquid_xp_bottle_super:
-    name: "Super Liquid XP Bottle"
+  liquid_xp_bottle_2:
+    name: "Liquid XP Bottle II"
     lore: |-
       <arrow> Throw using <insn>right click</insn> to release stored XP
       <arrow> <attr>Stored XP:</attr> %experience-amount%
 
-  liquid_xp_bottle_ultra:
-    name: "Ultra Liquid XP Bottle"
+  liquid_xp_bottle_3:
+    name: "Liquid XP Bottle III"
     lore: |-
       <arrow> Throw using <insn>right click</insn> to release stored XP
       <arrow> <attr>Stored XP:</attr> %experience-amount%
@@ -2399,6 +2399,18 @@ item:
 
   mercury_splash_potion: "Splash Potion of Withering"
   chlorine_lingering_potion: "Lingering Potion of Poison"
+
+  diesel_experience_bottler:
+    name: "Diesel Experience Bottler"
+    lore: |-
+      <arrow> Bottles <#1dc420>Liquid XP</#1dc420> into <item:pylon:liquid_xp_bottle_1/>s from empty glass bottles
+      <arrow> <attr>Seconds per bottle:</attr> %time-per-bottle%
+      <arrow> <attr>Diesel usage:</attr> %fluid-input-consumption%
+
+      <u>Components</u>
+      <diamond> 2x <yellow><item:pylon:fluid_input_hatch/></yellow>
+      <diamond> 1x <yellow>Lapis Block</yellow>
+      <diamond> 3x <yellow>Polished Deepslate Wall</yellow>
 
   piped_cauldron:
     name: "Piped Cauldron"
@@ -2575,7 +2587,7 @@ item:
 
   fluid_firebox:
     name: "Fluid Firebox"
-    
+
   lathe:
     name: "Lathe"
     lore: |-
@@ -2598,7 +2610,7 @@ item:
 
   fan:
     name: "Fan"
-    
+
   printed_circuit_board:
     name: "Printed Circuit Board"
 
@@ -2709,7 +2721,7 @@ item:
 
   copper_coil:
     name: "Copper Coil"
-      
+
   copper_wire:
     name: "Copper Wire"
 
@@ -3078,7 +3090,7 @@ item:
       <arrow> Charges itself during the day
       <arrow> <attr>Solar recharge rate:</attr> %recharge%
       <arrow> <attr>Charge:</attr> %charge%
-      
+
   electric_booster:
     name: "Electric Booster"
     lore: |-
@@ -3262,32 +3274,43 @@ guide:
     resources_magic: "<white>Magic"
     resources_miscellaneous: "<white>Miscellaneous"
     resources: "<white>Resources"
+    simple_components: "<white>Simple Components"
+    mechanical_components: "<white>Mechanical Components"
+    electrical_components: "<white>Electrical Components"
+    magic_components: "<white>Magic Components"
+    construction_components: "<white>Construction Components"
+    hatches: "<white>Hatches"
     components: "<white>Components"
     tools: "<white>Tools"
-    food: "<white>Food"
     combat: "<white>Combat"
     talismans: "<white>Talismans"
     armour: "<white>Armour"
-    machines_simple_machines: "<white>Simple machines"
-    machines_storage: "<white>Storage"
-    machines_fluid_pipes_and_tanks: "<white>Fluid Pipes and Tanks"
-    machines_fluid_machines: "<white>Fluid Machines"
-    machines_hydraulic_machines: "<white>Hydraulic Machines"
-    machines_hydraulic_purification: "<white>Hydraulic Purification"
-    machines_cargo: "<white>Cargo"
-    machines_boilers: "<white>Boilers"
-    machines_petrochemicals: "<white>Petrochemicals"
-    machines_diesel_machines: "<white>Diesel Machines"
-    machines_diesel_production: "<white>Diesel Production"
-    machines_smelting: "<white>Smelting"
-    machines_electricity_production: "Electricity Production"
-    machines_electric_machines: "Electric Machines"
-    machines: "<white>Machines"
-    assembling: "<white>Assembling"
+    food: "<white>Food"
     building: "<white>Building"
+    assembling: "<white>Assembling"
+    simple_machines: "<white>Simple machines"
+    smelting: "<white>Smelting"
+    logistics_silos: "<white>Silos"
+    logistics_cargo: "<white>Cargo"
+    logistics: "<white>Logistics"
+    fluid_handling_pipes_and_tanks: "<white>Pipes and Tanks"
+    fluid_handling_fluid_machines: "<white>Fluid Machines"
+    fluid_handling: "<white>Fluid Handling"
+    boilers: "<white>Boilers"
+    hydraulics_hydraulic_machines: "<white>Hydraulic Machines"
+    hydraulics_hydraulic_purification: "<white>Hydraulic Purification"
+    hydraulics: "<white>Hydraulics"
+    petrochemicals_oil_extraction: "<white>Oil Extraction"
+    petrochemicals_oil_refining: "<white>Oil Refining"
+    petrochemicals: "<white>Petrochemicals"
+    diesel_machines: "<white>Diesel Machines"
+    electricity_electric_utilities: "<white>Electric Utilities"
+    electricity_electric_generators: "<white>Electric Generators"
+    electricity_electric_machines: "<white>Electric Machines"
     logic: "<white>Logic"
+    electricity: "<white>Electricity"
     creative_items: "<light_purple>Creative Items <#ff0000>(admin only)</#ff0000>"
-    magic: "<white>Magic"
+
     help: "<white>Pylon Help"
     help_progression: "<white>Pylon Progression"
     help_pit_kiln: "<white>Pit Kiln 101"
