@@ -6,6 +6,7 @@ import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.content.machines.electricity.ElectricityOutputHatch;
 import io.github.pylonmc.pylon.recipes.GasTurbineRecipe;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
@@ -19,8 +20,6 @@ import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import net.kyori.adventure.text.Component;
 import org.bukkit.*;
@@ -35,11 +34,32 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
-import org.joml.Vector3i;
 
 public class GasTurbine extends RebarBlock implements
         SimpleRebarMultiblock,
         TickingRebarBlock {
+
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, -1, -2, PylonKeys.BRONZE_FOUNDATION)
+
+            .enableSymmetryX()
+            .enableSymmetryZ()
+            .add(0, 1, 0, PylonKeys.REINFORCED_GLASS)
+            .add(0, 1, 1, PylonKeys.REINFORCED_GLASS)
+            .add(1, 0, 0, PylonKeys.REINFORCED_GLASS)
+            .add(1, 0, 1, PylonKeys.REINFORCED_GLASS)
+            .add(0, -1, 0, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(0, -1, 1, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(0, -2, 0, PylonKeys.BRONZE_FOUNDATION)
+            .add(0, -2, 1, PylonKeys.BRONZE_FOUNDATION)
+            .add(1, -1, 0, PylonKeys.BRONZE_FOUNDATION)
+            .add(1, -1, 1, PylonKeys.BRONZE_FOUNDATION)
+            .disableSymmetryX()
+            .disableSymmetryZ()
+
+            .add("fluid_input", 0, 0, -2, PylonKeys.FLUID_INPUT_HATCH)
+            .add("fluid_output", 0, 0, 2, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add("electricity_output", 0, -1, 2, PylonKeys.ELECTRICITY_OUTPUT_HATCH);
 
     private final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
 
@@ -60,10 +80,10 @@ public class GasTurbine extends RebarBlock implements
     public void tick() {
         if (!isFormedAndFullyLoaded()) return;
 
-        ElectricityOutputHatch electricityOutputHatch = getMultiblockComponentOrThrow(ElectricityOutputHatch.class, ELECTRICITY_OUTPUT_HATCH);
+        ElectricityOutputHatch electricityOutputHatch = getMultiblockComponentOrThrow(ElectricityOutputHatch.class, "electricity_output");
         electricityOutputHatch.setPowerProduced(0);
 
-        FluidInputHatch inputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_INPUT_HATCH);
+        FluidInputHatch inputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input");
         RebarFluid inputFluid = inputHatch.getFluidType();
         if (inputFluid == null) return;
         double inputAmount = inputHatch.getFluidAmount();
@@ -74,7 +94,7 @@ public class GasTurbine extends RebarBlock implements
                 .orElse(null);
         if (matchingRecipe == null) return;
 
-        FluidOutputHatch outputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, FLUID_OUTPUT_HATCH);
+        FluidOutputHatch outputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
 
         double recipeInputAmount = matchingRecipe.input().getAmount();
         double recipeOutputAmount = matchingRecipe.output().amount();
@@ -120,7 +140,7 @@ public class GasTurbine extends RebarBlock implements
                 Particle.POOF.builder()
                         .count(0)
                         .offset(direction.x, direction.y, direction.z)
-                        .extra(0.5)
+                        .speed(0.5)
                         .location(spawnLocation)
                         .spawn();
             }, ThreadLocalRandom.current().nextInt(tickInterval));
@@ -130,7 +150,7 @@ public class GasTurbine extends RebarBlock implements
     @Override
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         WailaDisplay display = WailaDisplay.of(this, player);
-        ElectricityOutputHatch outputHatch = getMultiblockComponent(ElectricityOutputHatch.class, ELECTRICITY_OUTPUT_HATCH);
+        ElectricityOutputHatch outputHatch = getMultiblockComponent(ElectricityOutputHatch.class, "electricity_output");
         if (outputHatch != null) {
             display.add(Component.translatable("pylon.message.producing-power",
                     RebarArgument.of("power", UnitFormat.WATTS.format(outputHatch.getPowerProduced())
@@ -142,37 +162,9 @@ public class GasTurbine extends RebarBlock implements
         return display;
     }
 
-    private static final Vector3i FLUID_INPUT_HATCH = new Vector3i(0, 0, -2);
-    private static final Vector3i FLUID_OUTPUT_HATCH = new Vector3i(0, 0, 2);
-    private static final Vector3i ELECTRICITY_OUTPUT_HATCH = new Vector3i(0, -1, 2);
-
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        lineOfThree(0, 1, PylonKeys.REINFORCED_GLASS, components);
-        lineOfThree(-1, 0, PylonKeys.REINFORCED_GLASS, components);
-        lineOfThree(1, 0, PylonKeys.REINFORCED_GLASS, components);
-
-        lineOfThree(0, -1, PylonKeys.STEEL_SUPPORT_BEAM, components);
-
-        lineOfThree(0, -2, PylonKeys.BRONZE_FOUNDATION, components);
-        lineOfThree(-1, -1, PylonKeys.BRONZE_FOUNDATION, components);
-        lineOfThree(1, -1, PylonKeys.BRONZE_FOUNDATION, components);
-
-        components.put(new Vector3i(0, -1, -2), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-
-        components.put(FLUID_INPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(FLUID_OUTPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        components.put(ELECTRICITY_OUTPUT_HATCH, MultiblockComponent.of(PylonKeys.ELECTRICITY_OUTPUT_HATCH));
-
-        return components;
-    }
-
-    private static void lineOfThree(int x, int y, NamespacedKey key, Map<Vector3i, MultiblockComponent> components) {
-        components.put(new Vector3i(x, y, 0), MultiblockComponent.of(key));
-        components.put(new Vector3i(x, y, 1), MultiblockComponent.of(key));
-        components.put(new Vector3i(x, y, -1), MultiblockComponent.of(key));
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -183,7 +175,7 @@ public class GasTurbine extends RebarBlock implements
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_INPUT_HATCH)
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input")
                 .setAllowedFluids(GasTurbineRecipe.RECIPE_TYPE.stream().flatMap(r -> r.input().getFluids().stream()).distinct().toList());
 
         if (getHeldEntity("turbine_shaft") == null) {
@@ -208,7 +200,7 @@ public class GasTurbine extends RebarBlock implements
             refreshBlockTextureItem();
         }
 
-        ElectricityOutputHatch electricityOutputHatch = getMultiblockComponent(ElectricityOutputHatch.class, ELECTRICITY_OUTPUT_HATCH);
+        ElectricityOutputHatch electricityOutputHatch = getMultiblockComponent(ElectricityOutputHatch.class, "electricity_output");
         if (electricityOutputHatch != null) {
             electricityOutputHatch.setPowerProduced(0);
         }

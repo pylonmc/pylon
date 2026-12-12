@@ -587,7 +587,7 @@ components_2:
     - pylon:steel_crankshaft
     - pylon:kinetic_control_mechanism
     - pylon:internal_combustion_engine
-    - pylon:cargo_controller
+    - pylon:cargo_circuit
     - pylon:steel_support_beam
     - pylon:reinforced_glass
     - pylon:reinforced_glass_casing
@@ -673,6 +673,6 @@ experience_liquefaction:
     - pylon:experience_fountain
     - pylon:experience_fountain_spout
     - pylon:experience_drain
-    - pylon:liquid_xp_bottle
-    - pylon:liquid_xp_bottle_super
-    - pylon:liquid_xp_bottle_ultra
+    - pylon:liquid_xp_bottle_1
+    - pylon:liquid_xp_bottle_2
+    - pylon:liquid_xp_bottle_3

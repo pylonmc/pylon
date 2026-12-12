@@ -6,6 +6,7 @@ import io.github.pylonmc.pylon.PylonItems;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockBreakContext;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
@@ -24,7 +25,6 @@ import io.github.pylonmc.rebar.util.gui.ProgressItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.bukkit.Material;
@@ -34,7 +34,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 import xyz.xenondevs.invui.gui.Gui;
 import xyz.xenondevs.invui.inventory.VirtualInventory;
 
@@ -49,7 +48,14 @@ public class FluidExperienceBottler extends RebarBlock implements
         NoJobRebarBlock,
         ProcessorRebarBlock {
 
-    private final int xpAmount = ConfigSection.fromSettings(PylonKeys.LIQUID_XP_BOTTLE)
+    public static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, -1, 0, Material.LAPIS_BLOCK)
+            .add(-1, -1, 0, Material.POLISHED_DEEPSLATE_WALL)
+            .add(1, -1, 0, Material.POLISHED_DEEPSLATE_WALL)
+            .add("fluid_input", -2, -1, 0, PylonKeys.FLUID_INPUT_HATCH)
+            .add("experience_input", 2, -1, 0, PylonKeys.FLUID_INPUT_HATCH);
+
+    private final int xpAmount = ConfigSection.fromSettings(PylonKeys.LIQUID_XP_BOTTLE_1)
             .getOrThrow("experience-amount", ConfigAdapter.INTEGER);
     public final double bottleProductionTime = getSettingOrThrow("bottle-production-time-seconds", ConfigAdapter.DOUBLE);
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
@@ -62,10 +68,6 @@ public class FluidExperienceBottler extends RebarBlock implements
 
     private final VirtualInventory bottleInput = new VirtualInventory(1);
     private final VirtualInventory bottleOutput = new VirtualInventory(1);
-
-    private static final Vector3i FLUID_INPUT_HATCH_POS = new Vector3i(-2, -1, 0);
-    private static final Vector3i EXPERIENCE_INPUT_HATCH_POS = new Vector3i(2, -1, 0);
-    private static final Vector3i FLUID_OUTPUT_HATCH_POS = new Vector3i(0, -1, 2);
 
     public static class Item extends RebarItem {
         public final double bottleProductionTimeSeconds = getSettingOrThrow("bottle-production-time-seconds", ConfigAdapter.DOUBLE);
@@ -96,7 +98,7 @@ public class FluidExperienceBottler extends RebarBlock implements
             Preconditions.checkNotNull(outputFluidAmount, "An output-fluid was provided, but output-fluid-amount was not.");
         }
         setFacing(ctx.getFacing());
-        setProcessProgressItem(new ProgressItem(PylonItems.LIQUID_XP_BOTTLE, false));
+        setProcessProgressItem(new ProgressItem(PylonItems.LIQUID_XP_BOTTLE_1, false));
     }
 
     @SuppressWarnings("unused")
@@ -129,9 +131,9 @@ public class FluidExperienceBottler extends RebarBlock implements
             progressProcess(getTickInterval());
             return;
         }
-        FluidInputHatch inputHatch = getMultiblockComponent(FluidInputHatch.class, FLUID_INPUT_HATCH_POS);
-        FluidOutputHatch outputHatch = getMultiblockComponent(FluidOutputHatch.class, FLUID_OUTPUT_HATCH_POS);
-        FluidInputHatch xpHatch = getMultiblockComponent(FluidInputHatch.class, EXPERIENCE_INPUT_HATCH_POS);
+        FluidInputHatch inputHatch = getMultiblockComponent(FluidInputHatch.class, "fluid_input");
+        FluidOutputHatch outputHatch = getMultiblockComponent(FluidOutputHatch.class, "fluid_output");
+        FluidInputHatch xpHatch = getMultiblockComponent(FluidInputHatch.class, "experience_input");
         if (inputHatch == null || xpHatch == null) {
             return;
         }
@@ -148,7 +150,7 @@ public class FluidExperienceBottler extends RebarBlock implements
             return;
         }
         ItemStack bottleOutputItem = bottleOutput.getItem(0);
-        if (bottleOutputItem != null && (!RebarItem.isRebarItem(bottleOutputItem, PylonKeys.LIQUID_XP_BOTTLE) || bottleOutputItem.getAmount() == bottleOutputItem.getMaxStackSize())) {
+        if (bottleOutputItem != null && (!RebarItem.isRebarItem(bottleOutputItem, PylonKeys.LIQUID_XP_BOTTLE_1) || bottleOutputItem.getAmount() == bottleOutputItem.getMaxStackSize())) {
             return;
         }
         if (outputFluid != null && outputHatch.getFluidSpaceRemaining() < outputFluidAmount) {
@@ -165,14 +167,14 @@ public class FluidExperienceBottler extends RebarBlock implements
 
     @Override
     public void onProcessFinished() {
-        bottleOutput.addItem(null, PylonItems.LIQUID_XP_BOTTLE.clone());
+        bottleOutput.addItem(null, PylonItems.LIQUID_XP_BOTTLE_1.clone());
     }
 
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        FluidInputHatch inputHatch = getMultiblockComponent(FluidInputHatch.class, FLUID_INPUT_HATCH_POS);
-        FluidInputHatch xpHatch = getMultiblockComponent(FluidInputHatch.class, EXPERIENCE_INPUT_HATCH_POS);
+        FluidInputHatch inputHatch = getMultiblockComponent(FluidInputHatch.class, "fluid_input");
+        FluidInputHatch xpHatch = getMultiblockComponent(FluidInputHatch.class, "experience_input");
         Preconditions.checkState(inputHatch != null && xpHatch != null);
         inputHatch.setAllowedFluid(inputFluid);
         xpHatch.setAllowedFluid(PylonFluids.LIQUID_XP);
@@ -210,17 +212,12 @@ public class FluidExperienceBottler extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<@NotNull Vector3i, @NotNull MultiblockComponent> map = new HashMap<>();
-        map.put(new Vector3i(0, -1, 0), MultiblockComponent.of(Material.LAPIS_BLOCK));
-        map.put(new Vector3i(-1, -1, 0), MultiblockComponent.of(Material.POLISHED_DEEPSLATE_WALL));
-        map.put(new Vector3i(1, -1, 0), MultiblockComponent.of(Material.POLISHED_DEEPSLATE_WALL));
-        map.put(FLUID_INPUT_HATCH_POS, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        map.put(EXPERIENCE_INPUT_HATCH_POS, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
+    public @NotNull MultiblockStructure getStructure() {
+        MultiblockStructure structure = STRUCTURE;
         if (outputFluid != null) {
-            map.put(new Vector3i(0, -1, 1), MultiblockComponent.of(Material.POLISHED_DEEPSLATE_WALL));
-            map.put(FLUID_OUTPUT_HATCH_POS, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
+            structure = structure.add(0, -1, 1, Material.POLISHED_DEEPSLATE_WALL);
+            structure = structure.add("fluid_output", 0, -1, 2, PylonKeys.FLUID_OUTPUT_HATCH);
         }
-        return map;
+        return structure;
     }
 }

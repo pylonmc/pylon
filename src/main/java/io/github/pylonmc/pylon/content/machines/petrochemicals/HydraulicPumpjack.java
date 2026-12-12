@@ -6,6 +6,7 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.util.PylonUtils;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
@@ -23,9 +24,7 @@ import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.Waila;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.util.HSVLike;
@@ -41,7 +40,6 @@ import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
-import org.joml.Vector3i;
 
 
 public class HydraulicPumpjack extends RebarBlock implements
@@ -78,11 +76,38 @@ public class HydraulicPumpjack extends RebarBlock implements
 
     public static final NamespacedKey ANIMATION_TICK = PylonUtils.pylonKey("animation_tick");
 
-    private static final Vector3i HYDRAULIC_FLUID_INPUT = new Vector3i(-1, 0, 0);
-    private static final Vector3i DIRTY_HYDRAULIC_FLUID_OUTPUT = new Vector3i(-1, 0, 1);
-    private static final Vector3i OIL_OUTPUT = new Vector3i(-1, 0, 5);
-    private static final Vector3i HYDRAULIC_FRACTURE = new Vector3i(0, 0, 5);
-    private static final Vector3i FLARE_STACK_TIP = new Vector3i(-1, 2, 6);
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(1, 0, -1, PylonKeys.STEEL_FOUNDATION)
+            .add(0, 0, -1, PylonKeys.STEEL_FOUNDATION)
+            .add(-1, 0, -1, PylonKeys.STEEL_FOUNDATION)
+            .add(1, 0, 0, PylonKeys.STEEL_FOUNDATION)
+            .add("hydraulic_fluid_input", -1, 0, 0, PylonKeys.FLUID_INPUT_HATCH)
+            .add(1, 0, 1, PylonKeys.STEEL_FOUNDATION)
+            .add(0, 0, 1, PylonKeys.STEEL_FOUNDATION)
+            .add("dirty_hydraulic_fluid_output", -1, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH)
+
+            .add(0, 1, 1, PylonKeys.STEEL_FOUNDATION)
+            .add(1, 1, 1, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, 1, 0, PylonKeys.STEEL_FOUNDATION)
+            .add(1, 1, -1, PylonKeys.REINFORCED_GLASS_CASING)
+            .add(0, 1, -1, PylonKeys.REINFORCED_PLATING)
+            .add(-1, 1, -1, PylonKeys.REINFORCED_GLASS_CASING)
+            .add(0, 1, 0, PylonKeys.HYDRAULIC_MOTOR)
+
+            .add(1, 0, 3, PylonKeys.STEEL_FOUNDATION)
+            .add(1, 1, 3, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, 2, 3, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, 3, 3, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(-1, 0, 3, PylonKeys.STEEL_FOUNDATION)
+            .add(-1, 1, 3, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(-1, 2, 3, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(-1, 3, 3, PylonKeys.STEEL_SUPPORT_BEAM)
+
+            .add("oil_output", -1, 0, 5, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add("hydraulic_fracture", 0, 0, 5, PylonKeys.HYDRAULIC_FRACTURE)
+            .add(-1, 0, 6, PylonKeys.STEEL_FOUNDATION)
+            .add(-1, 1, 6, PylonKeys.FLARE_STACK_STRUCTURE)
+            .add("flare_stack_tip", -1, 2, 6, PylonKeys.FLARE_STACK_STRUCTURE);
 
     private static final double BEAM_LENGTH = 5.0;
 
@@ -168,51 +193,17 @@ public class HydraulicPumpjack extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(new Vector3i(1, 0, -1), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(0, 0, -1), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(-1, 0, -1), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(1, 0, 0), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(HYDRAULIC_FLUID_INPUT, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(new Vector3i(1, 0, 1), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(DIRTY_HYDRAULIC_FLUID_OUTPUT, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-
-        components.put(new Vector3i(0, 1, 1), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(1, 1, 1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 1, 0), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(1, 1, -1), MultiblockComponent.of(PylonKeys.REINFORCED_GLASS_CASING));
-        components.put(new Vector3i(0, 1, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 1, -1), MultiblockComponent.of(PylonKeys.REINFORCED_GLASS_CASING));
-        components.put(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.HYDRAULIC_MOTOR));
-
-        components.put(new Vector3i(1, 0, 3), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(1, 1, 3), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 2, 3), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 3, 3), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 0, 3), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(-1, 1, 3), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 2, 3), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 3, 3), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-
-        components.put(OIL_OUTPUT, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        components.put(HYDRAULIC_FRACTURE, MultiblockComponent.of(PylonKeys.HYDRAULIC_FRACTURE));
-        components.put(new Vector3i(-1, 0, 6), MultiblockComponent.of(PylonKeys.STEEL_FOUNDATION));
-        components.put(new Vector3i(-1, 1, 6), MultiblockComponent.of(PylonKeys.FLARE_STACK_STRUCTURE));
-        components.put(FLARE_STACK_TIP, MultiblockComponent.of(PylonKeys.FLARE_STACK_STRUCTURE));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, HYDRAULIC_FLUID_INPUT).setAllowedFluid(PylonFluids.HYDRAULIC_FLUID);
-        getMultiblockComponentOrThrow(FluidOutputHatch.class, DIRTY_HYDRAULIC_FLUID_OUTPUT).setFluidType(PylonFluids.DIRTY_HYDRAULIC_FLUID);
-        getMultiblockComponentOrThrow(FluidOutputHatch.class, OIL_OUTPUT).setFluidType(PylonFluids.OIL);
-        Waila.removeWailaOverride(getMultiblockBlock(HYDRAULIC_FRACTURE));
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "hydraulic_fluid_input").setAllowedFluid(PylonFluids.HYDRAULIC_FLUID);
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "dirty_hydraulic_fluid_output").setFluidType(PylonFluids.DIRTY_HYDRAULIC_FLUID);
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "oil_output").setFluidType(PylonFluids.OIL);
+        Waila.removeWailaOverride(getMultiblockBlock("hydraulic_fracture"));
     }
 
     @Override
@@ -221,10 +212,10 @@ public class HydraulicPumpjack extends RebarBlock implements
             return;
         }
 
-        FluidInputHatch hydraulicFluidInput = getMultiblockComponentOrThrow(FluidInputHatch.class, HYDRAULIC_FLUID_INPUT);
-        FluidOutputHatch dirtyHydraulicFluidOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, DIRTY_HYDRAULIC_FLUID_OUTPUT);
-        FluidOutputHatch oilOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, OIL_OUTPUT);
-        HydraulicFracture fracture = getMultiblockComponentOrThrow(HydraulicFracture.class, HYDRAULIC_FRACTURE);
+        FluidInputHatch hydraulicFluidInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "hydraulic_fluid_input");
+        FluidOutputHatch dirtyHydraulicFluidOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, "dirty_hydraulic_fluid_output");
+        FluidOutputHatch oilOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, "oil_output");
+        HydraulicFracture fracture = getMultiblockComponentOrThrow(HydraulicFracture.class, "hydraulic_fracture");
 
         if (fracture.getYield() < 1.0e-3) {
             return;
@@ -290,24 +281,24 @@ public class HydraulicPumpjack extends RebarBlock implements
 
         if (isUpStroke) {
             new ParticleBuilder(Particle.WHITE_SMOKE)
-                    .location(getMultiblockBlock(HYDRAULIC_FRACTURE).getLocation().toCenterLocation().add(0, 0.6, 0))
+                    .location(getMultiblockBlock("hydraulic_fracture").getLocation().toCenterLocation().add(0, 0.6, 0))
                     .count((int) (10 * -Math.sin(Math.PI * 2.0 * animationTick / strokeDuration)))
                     .offset(0.2, 0, 0.2)
-                    .extra(0.003)
+                    .speed(0.003)
                     .spawn();
         }
 
         if (animationTick == (int) (strokeDuration * 0.8)) {
             new ParticleBuilder(Particle.FLAME)
-                    .location(getMultiblockBlock(FLARE_STACK_TIP).getLocation().toCenterLocation().add(0, 0.6, 0))
+                    .location(getMultiblockBlock("flare_stack_tip").getLocation().toCenterLocation().add(0, 0.6, 0))
                     .count(20)
-                    .extra(0.0)
+                    .speed(0.0)
                     .spawn();
             new ParticleBuilder(Particle.LARGE_SMOKE)
-                    .location(getMultiblockBlock(FLARE_STACK_TIP).getLocation().toCenterLocation().add(0, 0.9, 0))
+                    .location(getMultiblockBlock("flare_stack_tip").getLocation().toCenterLocation().add(0, 0.9, 0))
                     .count(50)
                     .offset(0.1, 0.1, 0.1)
-                    .extra(0.01)
+                    .speed(0.01)
                     .spawn();
         }
 
@@ -324,7 +315,7 @@ public class HydraulicPumpjack extends RebarBlock implements
             return WailaDisplay.of(this, player);
         }
 
-        HydraulicFracture fracture = getMultiblockComponentOrThrow(HydraulicFracture.class, HYDRAULIC_FRACTURE);
+        HydraulicFracture fracture = getMultiblockComponentOrThrow(HydraulicFracture.class, "hydraulic_fracture");
         double oilPerSecond = fracture.getYield() * maxOilPerSecond;
         return WailaDisplay.of(this, player)
                 .add(fracture.getYield() < 1.0e-3

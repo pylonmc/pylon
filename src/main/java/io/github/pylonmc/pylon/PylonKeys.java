@@ -198,7 +198,7 @@ public class PylonKeys {
     public static final NamespacedKey STEEL_CRANKSHAFT = pylonKey("steel_crankshaft");
     public static final NamespacedKey KINETIC_CONTROL_MECHANISM = pylonKey("kinetic_control_mechanism");
     public static final NamespacedKey INTERNAL_COMBUSTION_ENGINE = pylonKey("internal_combustion_engine");
-    public static final NamespacedKey CARGO_CONTROLLER = pylonKey("cargo_controller");
+    public static final NamespacedKey CARGO_CIRCUIT = pylonKey("cargo_circuit");
     public static final NamespacedKey IRON_SUPPORT_BEAM = pylonKey("iron_support_beam");
     public static final NamespacedKey STEEL_SUPPORT_BEAM = pylonKey("steel_support_beam");
 
@@ -472,9 +472,9 @@ public class PylonKeys {
     public static final NamespacedKey HYDRAULIC_EXPERIENCE_BOTTLER = pylonKey("hydraulic_experience_bottler");
     public static final NamespacedKey DIESEL_EXPERIENCE_BOTTLER = pylonKey("diesel_experience_bottler");
 
-    public static final NamespacedKey LIQUID_XP_BOTTLE = pylonKey("liquid_xp_bottle");
-    public static final NamespacedKey LIQUID_XP_BOTTLE_SUPER = pylonKey("liquid_xp_bottle_super");
-    public static final NamespacedKey LIQUID_XP_BOTTLE_ULTRA = pylonKey("liquid_xp_bottle_ultra");
+    public static final NamespacedKey LIQUID_XP_BOTTLE_1 = pylonKey("liquid_xp_bottle_1");
+    public static final NamespacedKey LIQUID_XP_BOTTLE_2 = pylonKey("liquid_xp_bottle_2");
+    public static final NamespacedKey LIQUID_XP_BOTTLE_3 = pylonKey("liquid_xp_bottle_3");
 
     public static final NamespacedKey SLEEPING_BAG = pylonKey("sleeping_bag");
 

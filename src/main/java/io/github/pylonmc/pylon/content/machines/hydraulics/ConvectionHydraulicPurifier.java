@@ -6,6 +6,7 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.content.machines.fluid.FluidTank;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
@@ -19,9 +20,7 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -37,7 +36,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 
 public class ConvectionHydraulicPurifier extends RebarBlock implements
@@ -46,10 +44,24 @@ public class ConvectionHydraulicPurifier extends RebarBlock implements
         TickingRebarBlock,
         HydraulicPurifier {
 
-    public static final Vector3i LEFT_INPUT = new Vector3i(2, 0, 0);
-    public static final Vector3i RIGHT_INPUT = new Vector3i(-2, 0, 0);
-    public static final Vector3i HYDRAULIC_FLUID_INPUT = new Vector3i(-1, 0, 1);
-    public static final Vector3i HYDRAULIC_FLUID_OUTPUT = new Vector3i(1, 0, 1);
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 0, 1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(0, 1, 1, PylonKeys.BRONZE_GRATING)
+
+            .enableSymmetryX()
+            .add(1, 0, 0, PylonKeys.BRONZE_FOUNDATION)
+            .add(1, 0, -1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(2, 0, 1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(2, 0, -1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(1, 1, -1, PylonKeys.BRONZE_GRATING)
+            .add(2, 1, 1, PylonKeys.BRONZE_GRATING)
+            .add(2, 1, -1, PylonKeys.BRONZE_GRATING)
+            .disableSymmetryX()
+
+            .add("left_input", 2, 0, 0, PylonKeys.FLUID_TANK)
+            .add("right_input", -2, 0, 0, PylonKeys.FLUID_TANK)
+            .add("hydraulic_fluid_input", -1, 0, 1, PylonKeys.FLUID_INPUT_HATCH)
+            .add("hydraulic_fluid_output", 1, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH);
 
     public final double minFluid = getSettingOrThrow("min-fluid", ConfigAdapter.INTEGER);
     public final double basePurificationEfficiency = getSettingOrThrow("base-purification-efficiency", ConfigAdapter.DOUBLE);
@@ -132,37 +144,8 @@ public class ConvectionHydraulicPurifier extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(0, 1, 1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-
-        components.put(new Vector3i(1, 0, 0), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(new Vector3i(-1, 0, 0), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(new Vector3i(1, 0, 1), MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        components.put(new Vector3i(-1, 0, 1), MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-
-        components.put(new Vector3i(1, 0, -1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 0, -1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(2, 0, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(2, 0, -1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(-2, 0, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(-2, 0, -1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-
-        components.put(new Vector3i(1, 1, -1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 1, -1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(2, 1, 1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(2, 1, -1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-2, 1, 1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-2, 1, -1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-
-        components.put(LEFT_INPUT, MultiblockComponent.of(PylonKeys.FLUID_TANK));
-        components.put(RIGHT_INPUT, MultiblockComponent.of(PylonKeys.FLUID_TANK));
-        components.put(HYDRAULIC_FLUID_INPUT, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(HYDRAULIC_FLUID_OUTPUT, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -175,8 +158,8 @@ public class ConvectionHydraulicPurifier extends RebarBlock implements
             return;
         }
 
-        FluidInputHatch hydraulicInput = getMultiblockComponentOrThrow(FluidInputHatch.class, HYDRAULIC_FLUID_INPUT);
-        FluidOutputHatch hydraulicOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, HYDRAULIC_FLUID_OUTPUT);
+        FluidInputHatch hydraulicInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "hydraulic_fluid_input");
+        FluidOutputHatch hydraulicOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, "hydraulic_fluid_output");
 
         double inputFluidAvailable = hydraulicInput.getFluidAmount();
         double outputSpaceRemaining = hydraulicOutput.getFluidSpaceRemaining();
@@ -204,8 +187,8 @@ public class ConvectionHydraulicPurifier extends RebarBlock implements
 
     @Override
     public void onMultiblockFormed() {
-        FluidInputHatch hydraulicInput = getMultiblockComponentOrThrow(FluidInputHatch.class, HYDRAULIC_FLUID_INPUT);
-        FluidOutputHatch hydraulicOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, HYDRAULIC_FLUID_OUTPUT);
+        FluidInputHatch hydraulicInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "hydraulic_fluid_input");
+        FluidOutputHatch hydraulicOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, "hydraulic_fluid_output");
         hydraulicInput.setAllowedFluid(PylonFluids.DIRTY_HYDRAULIC_FLUID);
         hydraulicOutput.setFluidType(PylonFluids.HYDRAULIC_FLUID);
         Block light = getBlock().getRelative(BlockFace.UP);
@@ -240,8 +223,8 @@ public class ConvectionHydraulicPurifier extends RebarBlock implements
     }
 
     public boolean hasEnoughWaterAndLava() {
-        FluidTank leftInput = getMultiblockComponentOrThrow(FluidTank.class, LEFT_INPUT);
-        FluidTank rightInput = getMultiblockComponentOrThrow(FluidTank.class, RIGHT_INPUT);
+        FluidTank leftInput = getMultiblockComponentOrThrow(FluidTank.class, "left_input");
+        FluidTank rightInput = getMultiblockComponentOrThrow(FluidTank.class, "right_input");
         boolean leftLavaRightWater = PylonFluids.LAVA.equals(leftInput.getFluidType())
                 && leftInput.getFluidAmount() > minFluid
                 && PylonFluids.WATER.equals(rightInput.getFluidType())
@@ -255,8 +238,8 @@ public class ConvectionHydraulicPurifier extends RebarBlock implements
     }
 
     public double getEfficiency() {
-        FluidTank leftInput = getMultiblockComponentOrThrow(FluidTank.class, LEFT_INPUT);
-        FluidTank rightInput = getMultiblockComponentOrThrow(FluidTank.class, RIGHT_INPUT);
+        FluidTank leftInput = getMultiblockComponentOrThrow(FluidTank.class, "left_input");
+        FluidTank rightInput = getMultiblockComponentOrThrow(FluidTank.class, "right_input");
         double lowestFluidAmount = Math.min(leftInput.getFluidAmount(), rightInput.getFluidAmount());
         return Math.clamp(
                 basePurificationEfficiency + (maxPurificationEfficiency - basePurificationEfficiency) * lowestFluidAmount / fluidAtMaxEfficiency,

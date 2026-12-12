@@ -17,12 +17,9 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
-import io.github.pylonmc.rebar.util.position.BlockPosition;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
 import lombok.Getter;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -147,7 +144,7 @@ public abstract class CoreDrill extends RebarBlock implements
                     if (type.isAir() || !type.isItem()) return;
                     new ParticleBuilder(Particle.ITEM)
                             .count(5)
-                            .extra(0.05)
+                            .speed(0.05)
                             .data(ItemStack.of(type))
                             .location(getBlock()
                                     .getRelative(BlockFace.DOWN, 2)

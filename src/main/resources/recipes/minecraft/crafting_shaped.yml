@@ -2361,7 +2361,7 @@ pylon:cargo_splitter:
     - "SAS"
   key:
     S: pylon:iron_sheet
-    O: pylon:cargo_controller
+    O: pylon:cargo_circuit
     C: pylon:liselette_cathode
     A: pylon:liselette_anode
   result:
@@ -2375,7 +2375,7 @@ pylon:cargo_merger:
     - "S S"
   key:
     S: pylon:iron_sheet
-    O: pylon:cargo_controller
+    O: pylon:cargo_circuit
     C: pylon:liselette_cathode
     A: pylon:liselette_anode
   result:
@@ -2389,7 +2389,7 @@ pylon:cargo_filter:
     - "SAS"
   key:
     S: pylon:iron_sheet
-    O: pylon:cargo_controller
+    O: pylon:cargo_circuit
     C: pylon:liselette_cathode
     A: pylon:liselette_anode
     F: pylon:filter_mesh
@@ -2404,7 +2404,7 @@ pylon:cargo_overflow_gate:
     - "SAS"
   key:
     S: pylon:iron_sheet
-    O: pylon:cargo_controller
+    O: pylon:cargo_circuit
     C: pylon:liselette_cathode
     A: pylon:liselette_anode
     R: minecraft:comparator
@@ -2419,7 +2419,7 @@ pylon:cargo_gate:
     - "SRS"
   key:
     S: pylon:steel_sheet
-    O: pylon:cargo_controller
+    O: pylon:cargo_circuit
     C: pylon:liselette_cathode
     A: pylon:liselette_anode
     R: minecraft:comparator
@@ -2434,7 +2434,7 @@ pylon:cargo_accumulator:
     - "SAS"
   key:
     S: pylon:steel_sheet
-    O: pylon:cargo_controller
+    O: pylon:cargo_circuit
     A: pylon:liselette_anode
     C: pylon:liselette_cathode
     R: minecraft:repeater
@@ -2745,26 +2745,26 @@ pylon:liselette_hydraulic_purifier:
   category: building
 
 
-pylon:liquid_xp_bottle_super:
+pylon:liquid_xp_bottle_2:
   pattern:
     - "BBB"
     - "BBB"
     - "BBB"
   key:
-    B: pylon:liquid_xp_bottle
+    B: pylon:liquid_xp_bottle_1
   result:
-    pylon:liquid_xp_bottle_super: 1
+    pylon:liquid_xp_bottle_2: 1
   category: misc
 
-pylon:liquid_xp_bottle_ultra:
+pylon:liquid_xp_bottle_3:
   pattern:
     - "SSS"
     - "SSS"
     - "SSS"
   key:
-    S: pylon:liquid_xp_bottle_super
+    S: pylon:liquid_xp_bottle_2
   result:
-    pylon:liquid_xp_bottle_ultra: 1
+    pylon:liquid_xp_bottle_3: 1
   category: misc
 
 pylon:experience_fountain_spout:

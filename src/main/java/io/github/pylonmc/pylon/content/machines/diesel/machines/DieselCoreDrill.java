@@ -6,21 +6,19 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.ItemOutputHatch;
 import io.github.pylonmc.pylon.content.machines.simple.CoreDrill;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3i;
 
 
 public class DieselCoreDrill extends CoreDrill {
@@ -28,9 +26,34 @@ public class DieselCoreDrill extends CoreDrill {
     public final int dieselUsage = getSettingOrThrow("diesel-usage", ConfigAdapter.INTEGER);
     public final double dieselPerRotation = dieselUsage * rotationDuration / 20.0;
 
-    public static final Vector3i FLUID_INPUT_HATCH = new Vector3i(0, -3, 2);
-    public static final Vector3i ITEM_OUTPUT_HATCH = new Vector3i(0, -3, -1);
-    public static final Vector3i SMOKESTACK_CAP = new Vector3i(0, 1, 1);
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 0, 1, PylonKeys.SMOKESTACK_RING)
+            .add(0, 0, -1, PylonKeys.STEEL_SUPPORT_BEAM)
+
+            .add(0, -1, 1, PylonKeys.SMOKESTACK_RING)
+            .add(0, -1, -1, PylonKeys.STEEL_SUPPORT_BEAM)
+
+            .add(0, -2, 1, PylonKeys.SMOKESTACK_RING)
+            .add(0, -2, -1, PylonKeys.STEEL_SUPPORT_BEAM)
+
+            .add(0, -3, 0, PylonKeys.BRONZE_FOUNDATION)
+            .add(0, -3, 1, PylonKeys.BRONZE_FOUNDATION)
+
+            .enableSymmetryX()
+            .add(1, 0, 0, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, -1, 0, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, -2, 0, PylonKeys.STEEL_SUPPORT_BEAM)
+            .add(1, -2, 1, PylonKeys.BRONZE_GRATING)
+            .add(1, -2, -1, PylonKeys.BRONZE_GRATING)
+            .add(1, -3, 0, PylonKeys.BRONZE_FOUNDATION)
+            .add(1, -3, 1, PylonKeys.BRONZE_GRATING)
+            .add(1, -3, -1, PylonKeys.BRONZE_GRATING)
+            .add(1, -3, 2, PylonKeys.BRONZE_GRATING)
+            .disableSymmetryX()
+
+            .add("smokestack_cap", 0, 1, 1, PylonKeys.SMOKESTACK_CAP)
+            .add("item_output", 0, -3, -1, PylonKeys.ITEM_OUTPUT_HATCH)
+            .add("fluid_input", 0, -3, 2, PylonKeys.FLUID_INPUT_HATCH);
 
     public static class Item extends CoreDrill.Item {
 
@@ -59,44 +82,8 @@ public class DieselCoreDrill extends CoreDrill {
     }
 
     @Override
-    public @NotNull Map<Vector3i, MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(SMOKESTACK_CAP, MultiblockComponent.of(PylonKeys.SMOKESTACK_CAP));
-
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(1, 0, 0), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 0, 0), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(0, 0, -1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-
-        components.put(new Vector3i(0, -1, 1), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(1, -1, 0), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, -1, 0), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(0, -1, -1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-
-        components.put(new Vector3i(0, -2, 1), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(1, -2, 0), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, -2, 0), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(0, -2, -1), MultiblockComponent.of(PylonKeys.STEEL_SUPPORT_BEAM));
-        components.put(new Vector3i(1, -2, 1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, -2, -1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, -2, 1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, -2, -1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-
-        components.put(new Vector3i(0, -3, 0), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(new Vector3i(1, -3, 1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, -3, -1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, -3, 1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, -3, -1), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(ITEM_OUTPUT_HATCH, MultiblockComponent.of(PylonKeys.ITEM_OUTPUT_HATCH));
-        components.put(new Vector3i(0, -3, 1), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(new Vector3i(1, -3, 0), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(new Vector3i(-1, -3, 0), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(FLUID_INPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(new Vector3i(1, -3, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, -3, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -110,8 +97,8 @@ public class DieselCoreDrill extends CoreDrill {
             return;
         }
 
-        FluidInputHatch fluidInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_INPUT_HATCH);
-        ItemOutputHatch itemOutputHatch = getMultiblockComponentOrThrow(ItemOutputHatch.class, ITEM_OUTPUT_HATCH);
+        FluidInputHatch fluidInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input");
+        ItemOutputHatch itemOutputHatch = getMultiblockComponentOrThrow(ItemOutputHatch.class, "item_output");
 
         if (fluidInputHatch.getFluidAmount() < dieselPerRotation || !itemOutputHatch.inventory.canHold(output)) {
             return;
@@ -120,10 +107,10 @@ public class DieselCoreDrill extends CoreDrill {
         fluidInputHatch.removeFluid(dieselPerRotation);
 
         new ParticleBuilder(Particle.CAMPFIRE_COSY_SMOKE)
-                .location(getMultiblockBlock(SMOKESTACK_CAP).getLocation().toCenterLocation())
+                .location(getMultiblockBlock("smokestack_cap").getLocation().toCenterLocation())
                 .offset(0, 1, 0)
                 .count(0)
-                .extra(0.05)
+                .speed(0.05)
                 .spawn();
 
         super.tick();
@@ -135,7 +122,7 @@ public class DieselCoreDrill extends CoreDrill {
 
     @Override
     public void onProcessFinished() {
-        getMultiblockComponentOrThrow(ItemOutputHatch.class, ITEM_OUTPUT_HATCH)
+        getMultiblockComponentOrThrow(ItemOutputHatch.class, "item_output")
                 .inventory
                 .addItem(new MachineUpdateReason(), output);
     }
@@ -143,7 +130,7 @@ public class DieselCoreDrill extends CoreDrill {
     @Override
     public void onMultiblockFormed() {
         super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_INPUT_HATCH)
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input")
                 .setAllowedFluid(PylonFluids.BIODIESEL);
     }
 }

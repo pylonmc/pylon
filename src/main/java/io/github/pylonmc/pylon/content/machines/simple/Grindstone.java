@@ -5,6 +5,7 @@ import io.github.pylonmc.pylon.Pylon;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.recipes.GrindstoneRecipe;
 import io.github.pylonmc.pylon.util.PylonUtils;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockBreakContext;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
@@ -19,9 +20,10 @@ import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.logistics.slot.ItemDisplayLogisticSlot;
 import io.github.pylonmc.rebar.util.ProgressBar;
+import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
-import java.util.Map;
+
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -42,7 +44,6 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
-import org.joml.Vector3i;
 
 
 public class Grindstone extends RebarBlock implements
@@ -51,6 +52,9 @@ public class Grindstone extends RebarBlock implements
         BlockBreakRebarBlockHandler,
         LogisticRebarBlock,
         RecipeProcessorRebarBlock<GrindstoneRecipe> {
+
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 1, 0, PylonKeys.GRINDSTONE_HANDLE);
 
     public static final int CYCLE_DURATION_TICKS = ConfigSection.fromSettings(PylonKeys.GRINDSTONE)
             .getOrThrow("cycle-duration-ticks",ConfigAdapter.INTEGER);
@@ -96,8 +100,8 @@ public class Grindstone extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<Vector3i, MultiblockComponent> getComponents() {
-        return Map.of(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.GRINDSTONE_HANDLE));
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override @MultiHandler(priorities = { EventPriority.NORMAL, EventPriority.MONITOR })
@@ -112,10 +116,6 @@ public class Grindstone extends RebarBlock implements
 
         if (priority == EventPriority.NORMAL) {
             event.setUseItemInHand(Event.Result.DENY);
-            return;
-        }
-
-        if (!isFormedAndFullyLoaded()) {
             return;
         }
 
@@ -185,7 +185,7 @@ public class Grindstone extends RebarBlock implements
 
         ItemStack particleItem = input.clone();
 
-        itemDisplay.setItemStack(input.subtract(nextRecipe.input().getAmount()));
+        RebarUtils.consumeItem(itemDisplay, nextRecipe.input().getAmount());
 
         startRecipe(nextRecipe, nextRecipe.timeTicks());
 
@@ -206,7 +206,7 @@ public class Grindstone extends RebarBlock implements
                     new ParticleBuilder(Particle.ITEM)
                             .data(particleItem)
                             .count(20)
-                            .extra(0.1)
+                            .speed(0.1)
                             .location(getBlock().getLocation().toCenterLocation())
                             .spawn();
 
