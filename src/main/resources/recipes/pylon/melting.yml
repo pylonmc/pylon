@@ -1,5 +1,5 @@
 pylon:sulfur:
-  input: pylon:sulfur
+  input: pylon:sulfur_powder
   result: pylon:sulfur
   amount: 144
   priority: -1
