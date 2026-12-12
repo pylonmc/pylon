@@ -38,3 +38,8 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Local agent assets ###
+.codegraph/
+.trellis/
+.codebuddy/

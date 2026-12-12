@@ -6,13 +6,10 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.content.components.ItemInputHatch;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
-import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
-import io.github.pylonmc.rebar.block.interfaces.InteractRebarBlockHandler;
-import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
-import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
-import io.github.pylonmc.rebar.block.interfaces.ProcessorRebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
+import io.github.pylonmc.rebar.block.interfaces.*;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
@@ -21,6 +18,8 @@ import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
+import java.util.List;
+import java.util.Random;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
@@ -34,12 +33,6 @@ import org.bukkit.inventory.ItemType;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Random;
 
 
 public class BurnerHydraulicPurifier extends RebarBlock implements
@@ -48,17 +41,43 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
         TickingRebarBlock,
         ProcessorRebarBlock,
         InteractRebarBlockHandler,
+        NoJobRebarBlock,
         HydraulicPurifier {
 
-    public static final Vector3i ITEM_INPUT = new Vector3i(0, 0, 2);
-    public static final Vector3i FLUID_INPUT = new Vector3i(1, 0, 1);
-    public static final Vector3i FLUID_OUTPUT = new Vector3i(-1, 0, 1);
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 0, 1, PylonKeys.BRONZE_FOUNDATION)
+            .add(0, 1, 0, PylonKeys.COPPER_FRAMED_GLASS)
+            .add(0, 1, 2, PylonKeys.COPPER_FRAMED_GLASS)
+            .add(0, 2, 0, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(0, 2, 2, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(1, 2, 1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(-1, 2, 1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(0, 3, 0, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(0, 3, 2, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(1, 3, 1, PylonKeys.IRON_SUPPORT_BEAM)
+            .add(-1, 3, 1, PylonKeys.IRON_SUPPORT_BEAM)
+
+            .enableSymmetryX()
+            .add(1, 0, 0, PylonKeys.BRONZE_GRATING)
+            .add(1, 0, 2, PylonKeys.BRONZE_GRATING)
+            .add(1, 1, 0, PylonKeys.BRONZE_GRATING)
+            .add(1, 1, 2, PylonKeys.BRONZE_GRATING)
+            .add(1, 2, 0, PylonKeys.BRONZE_GRATING)
+            .add(1, 2, 2, PylonKeys.BRONZE_GRATING)
+            .add(1, 3, 0, PylonKeys.BRONZE_GRATING)
+            .add(1, 3, 2, PylonKeys.BRONZE_GRATING)
+            .disableSymmetryX()
+
+            .add("item_input", 0, 0, 2, PylonKeys.ITEM_INPUT_HATCH)
+            .add("fluid_input", 1, 0, 1, PylonKeys.FLUID_INPUT_HATCH)
+            .add("fluid_output", -1, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH);
 
     public final double purificationSpeed = getSettingOrThrow("purification-speed", ConfigAdapter.INTEGER);
     public final double purificationEfficiency = getSettingOrThrow("purification-efficiency", ConfigAdapter.DOUBLE);
     public final double buffer = getSettingOrThrow("buffer", ConfigAdapter.INTEGER);
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
     public final double hydraulicFluidPerMachineTick = purificationSpeed * tickInterval / 20;
+    public final double fuelBurnRate = getSettingOrThrow("fuel-burn-rate", ConfigAdapter.DOUBLE);
 
     private static final Random RANDOM = new Random();
 
@@ -67,6 +86,7 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
         public final double purificationSpeed = getSettingOrThrow("purification-speed", ConfigAdapter.INTEGER);
         public final double purificationEfficiency = getSettingOrThrow("purification-efficiency", ConfigAdapter.DOUBLE);
         public final double buffer = getSettingOrThrow("buffer", ConfigAdapter.INTEGER);
+        public final double fuelBurnRate = getSettingOrThrow("fuel-burn-rate", ConfigAdapter.DOUBLE);
 
         public Item(@NotNull ItemStack stack) {
             super(stack);
@@ -77,7 +97,8 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
             return List.of(
                     RebarArgument.of("purification_speed", UnitFormat.MILLIBUCKETS_PER_SECOND.format(purificationSpeed)),
                     RebarArgument.of("purification_efficiency", UnitFormat.PERCENT.format(purificationEfficiency * 100)),
-                    RebarArgument.of("buffer", UnitFormat.MILLIBUCKETS.format(buffer))
+                    RebarArgument.of("buffer", UnitFormat.MILLIBUCKETS.format(buffer)),
+                    RebarArgument.of("fuel-burn-rate", UnitFormat.SECONDS.format(fuelBurnRate))
             );
         }
     }
@@ -87,7 +108,6 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
         super(block, context);
         setTickInterval(tickInterval);
         setFacing(context.getFacing());
-        setMultiblockDirection(context.getFacing());
     }
 
     @SuppressWarnings("unused")
@@ -96,44 +116,8 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(ITEM_INPUT, MultiblockComponent.of(PylonKeys.ITEM_INPUT_HATCH));
-        components.put(FLUID_INPUT, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(FLUID_OUTPUT, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-
-        components.put(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.COPPER_FRAMED_GLASS));
-        components.put(new Vector3i(0, 1, 2), MultiblockComponent.of(PylonKeys.COPPER_FRAMED_GLASS));
-
-        components.put(new Vector3i(0, 2, 0), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(0, 2, 2), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 2, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 2, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(0, 3, 0), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(0, 3, 2), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(1, 3, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-        components.put(new Vector3i(-1, 3, 1), MultiblockComponent.of(PylonKeys.IRON_SUPPORT_BEAM));
-
-        components.put(new Vector3i(1, 0, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 0, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 0, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 0, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 1, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 1, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 1, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 1, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 2, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 2, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 2, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 2, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 3, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 3, 0), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(1, 3, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-        components.put(new Vector3i(-1, 3, 2), MultiblockComponent.of(PylonKeys.BRONZE_GRATING));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
@@ -145,13 +129,13 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
         editBlockDataAs(Lightable.class, lightable -> lightable.setLit(false));
         if (getProcessTimeTicks() != null) {
 
-            FluidInputHatch fluidInput = getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_INPUT);
-            FluidOutputHatch fluidOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, FLUID_OUTPUT);
+            FluidInputHatch fluidInput = getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input");
+            FluidOutputHatch fluidOutput = getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output");
             double fluidToPurify = Math.min(
                     hydraulicFluidPerMachineTick,
                     Math.min(
-                            fluidInput.fluidAmount(PylonFluids.DIRTY_HYDRAULIC_FLUID),
-                            fluidOutput.fluidSpaceRemaining(PylonFluids.HYDRAULIC_FLUID)
+                            fluidInput.getFluidAmount(),
+                            fluidOutput.getFluidSpaceRemaining()
                     )
             );
             if (fluidToPurify < hydraulicFluidPerMachineTick) {
@@ -160,8 +144,8 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
 
             editBlockDataAs(Lightable.class, lightable -> lightable.setLit(true));
 
-            fluidInput.removeFluid(PylonFluids.DIRTY_HYDRAULIC_FLUID, fluidToPurify);
-            fluidOutput.addFluid(PylonFluids.HYDRAULIC_FLUID, fluidToPurify * purificationEfficiency);
+            fluidInput.removeFluid(fluidToPurify);
+            fluidOutput.addFluid(fluidToPurify * purificationEfficiency);
             progressProcess(getTickInterval());
 
             for (int i = 0; i < 5; i++) {
@@ -170,7 +154,7 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
                 new ParticleBuilder(Particle.CAMPFIRE_SIGNAL_SMOKE)
                         .location(getBlock().getLocation().toCenterLocation().add(getFacing().getOppositeFace().getDirection()).add(x, 0.6, z))
                         .offset(0.0, 1.5, 0.0)
-                        .extra(0.03)
+                        .speed(0.03)
                         .count(0)
                         .spawn();
             }
@@ -182,7 +166,7 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
     }
 
     public void tryConsumeFuel() {
-        ItemInputHatch inputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, ITEM_INPUT);
+        ItemInputHatch inputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, "item_input");
         ItemStack stack = inputHatch.inventory.getUnsafeItem(0);
         if (stack == null || RebarItem.isRebarItemAndIsNot(stack, VanillaFurnaceFuel.class)) {
             return;
@@ -194,16 +178,16 @@ public class BurnerHydraulicPurifier extends RebarBlock implements
         }
 
         RebarUtils.unsafeSubtract(inputHatch.inventory, 0, 1);
-        startProcess(itemType.getBurnDuration() / 10);
+        startProcess((int) (itemType.getBurnDuration() / fuelBurnRate));
     }
 
     @Override
     public void onMultiblockFormed() {
-        getMultiblockComponentOrThrow(FluidInputHatch.class, FLUID_INPUT)
-                .setFluidType(PylonFluids.DIRTY_HYDRAULIC_FLUID);
-        getMultiblockComponentOrThrow(FluidOutputHatch.class, FLUID_OUTPUT)
-                .setFluidType(PylonFluids.HYDRAULIC_FLUID);
         SimpleRebarMultiblock.super.onMultiblockFormed();
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input")
+                .setAllowedFluid(PylonFluids.DIRTY_HYDRAULIC_FLUID);
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "fluid_output")
+                .setFluidType(PylonFluids.HYDRAULIC_FLUID);
     }
 
     @Override

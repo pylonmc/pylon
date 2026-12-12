@@ -7,6 +7,7 @@ import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.EntityHolderRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.GuiRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.LogisticRebarBlock;
+import io.github.pylonmc.rebar.block.interfaces.NoJobRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.RecipeProcessorRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.VirtualInventoryRebarBlock;
@@ -32,6 +33,7 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.type.Furnace;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ItemType;
@@ -58,6 +60,7 @@ public class CrudeAlloyFurnace extends RebarBlock implements
         DirectionalRebarBlock,
         TickingRebarBlock,
         LogisticRebarBlock,
+        NoJobRebarBlock,
         RecipeProcessorRebarBlock<CrudeAlloyFurnaceRecipe> {
 
     public static final NamespacedKey FUEL_TICKS_TOTAL_KEY = pylonKey("fuel_ticks_total");
@@ -152,11 +155,13 @@ public class CrudeAlloyFurnace extends RebarBlock implements
                 tryConsumeFuel();
             }
             if (fuelTicksRemaining <= 0) {
+                editBlockDataAs(Furnace.class, furnace -> furnace.setLit(false));
                 return;
             }
         }
 
         fuelTicksRemaining -= getTickInterval();
+        editBlockDataAs(Furnace.class, furnace -> furnace.setLit(fuelTicksRemaining > 0));
         fuelProgressItem.setTotalTimeTicks(fuelTicksTotal);
         fuelProgressItem.setRemainingTimeTicks(fuelTicksRemaining);
         if (fuelTicksRemaining <= 0) {
@@ -172,7 +177,7 @@ public class CrudeAlloyFurnace extends RebarBlock implements
                 .location(getBlock().getLocation().toCenterLocation().add(smokePosition))
                 .offset(0, 1, 0)
                 .count(0)
-                .extra(0.05)
+                .speed(0.05)
                 .spawn();
 
         if (isProcessingRecipe()) {

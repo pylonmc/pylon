@@ -6,6 +6,7 @@ import io.github.pylonmc.pylon.PylonItems;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.resources.IronBloom;
 import io.github.pylonmc.rebar.block.BlockStorage;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.BlockBreakRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.InteractRebarBlockHandler;
@@ -22,6 +23,8 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.research.Research;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.logistics.slot.ItemDisplayLogisticSlot;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -44,12 +47,8 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.util.BoundingBox;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
 
 import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ThreadLocalRandom;
 
 public final class Bloomery extends RebarBlock implements
         SimpleRebarMultiblock,
@@ -57,6 +56,12 @@ public final class Bloomery extends RebarBlock implements
         TickingRebarBlock,
         LogisticRebarBlock,
         BlockBreakRebarBlockHandler {
+
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(0, 2, 0, PylonKeys.REFRACTORY_BRICKS)
+            .add(1, 1, 0, PylonKeys.REFRACTORY_BRICKS)
+            .add(-1, 1, 0, PylonKeys.REFRACTORY_BRICKS)
+            .add(0, 1, 1, PylonKeys.REFRACTORY_BRICKS);
 
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
     public final float heatChance = getSettingOrThrow("heat-chance", ConfigAdapter.FLOAT);
@@ -73,7 +78,7 @@ public final class Bloomery extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation())
         );
         setTickInterval(tickInterval);
-        setMultiblockDirection(context.getFacing());
+        setFacing(context.getFacing());
     }
 
     @SuppressWarnings("unused")
@@ -150,7 +155,7 @@ public final class Bloomery extends RebarBlock implements
                     ThreadLocalRandom.current().nextDouble(1)
             );
             new ParticleBuilder(Particle.SMOKE)
-                    .extra(0.01)
+                    .speed(0.01)
                     .count(0)
                     .offset(0, 1, 0)
                     .location(pos)
@@ -183,13 +188,8 @@ public final class Bloomery extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        return Map.of(
-                new Vector3i(0, 2, 0), MultiblockComponent.of(PylonKeys.REFRACTORY_BRICKS),
-                new Vector3i(1, 1, 0), MultiblockComponent.of(PylonKeys.REFRACTORY_BRICKS),
-                new Vector3i(-1, 1, 0), MultiblockComponent.of(PylonKeys.REFRACTORY_BRICKS),
-                new Vector3i(0, 1, 1), MultiblockComponent.of(PylonKeys.REFRACTORY_BRICKS)
-        );
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override

@@ -4,6 +4,7 @@ import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonItems;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.util.PylonUtils;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.FluidTankRebarBlock;
@@ -24,6 +25,9 @@ import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -36,10 +40,6 @@ import org.joml.Vector3i;
 import xyz.xenondevs.invui.gui.Gui;
 import xyz.xenondevs.invui.inventory.VirtualInventory;
 
-import java.time.Duration;
-import java.util.List;
-import java.util.Map;
-
 
 public class Collimator extends RebarBlock implements
         FluidTankRebarBlock,
@@ -49,6 +49,11 @@ public class Collimator extends RebarBlock implements
         TickingRebarBlock,
         SimpleRebarMultiblock,
         VirtualInventoryRebarBlock {
+
+    public static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add(1, 0, 0, PylonKeys.COLLIMATOR_PILLAR)
+            .add(-1, 0, 0, PylonKeys.COLLIMATOR_PILLAR)
+            .add(0, 0, 1, PylonKeys.COLLIMATOR_PILLAR);
 
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
     public final int obscyraPerCohesiveUnit = getSettingOrThrow("obscyra-per-cohesive-unit", ConfigAdapter.INTEGER);
@@ -78,7 +83,7 @@ public class Collimator extends RebarBlock implements
         setFacing(context.getFacing());
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false);
         setCapacity(obscyraPerCohesiveUnit);
-        setMultiblockDirection(context.getFacing());
+        setTickInterval(tickInterval);
         startProcess(secondsPerCohesiveUnit * 20);
     }
 
@@ -93,7 +98,7 @@ public class Collimator extends RebarBlock implements
 
     @Override
     public void tick() {
-        double obscyraToUse = (double) obscyraPerCohesiveUnit / (secondsPerCohesiveUnit * getTickInterval());
+        double obscyraToUse = (double) obscyraPerCohesiveUnit / (secondsPerCohesiveUnit * 20.0 / getTickInterval());
         if (isFormedAndFullyLoaded()
                 && getFluidAmount() > obscyraToUse
                 && inventory.canHold(PylonItems.COHESIVE_UNIT)
@@ -140,12 +145,8 @@ public class Collimator extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        return Map.of(
-                new Vector3i(1, 0, 0), MultiblockComponent.of(PylonKeys.COLLIMATOR_PILLAR),
-                new Vector3i(-1, 0, 0), MultiblockComponent.of(PylonKeys.COLLIMATOR_PILLAR),
-                new Vector3i(0, 0, 1), MultiblockComponent.of(PylonKeys.COLLIMATOR_PILLAR)
-        );
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override

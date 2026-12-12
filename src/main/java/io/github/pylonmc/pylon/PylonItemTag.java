@@ -1,7 +1,7 @@
 package io.github.pylonmc.pylon;
 
 import com.destroystokyo.paper.MaterialSetTag;
-import io.github.pylonmc.rebar.item.RebarItemTag;
+import io.github.pylonmc.rebar.registry.tag.RebarItemTag;
 import io.github.pylonmc.rebar.registry.RebarRegistry;
 import org.bukkit.Material;
 

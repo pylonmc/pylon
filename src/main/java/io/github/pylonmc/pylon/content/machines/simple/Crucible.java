@@ -7,13 +7,9 @@ import io.github.pylonmc.pylon.recipes.CrucibleRecipe;
 import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.RebarBlock;
-import io.github.pylonmc.rebar.block.interfaces.CauldronRebarBlockHandler;
-import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
-import io.github.pylonmc.rebar.block.interfaces.InteractRebarBlockHandler;
 import io.github.pylonmc.rebar.block.context.BlockBreakContext;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
-import io.github.pylonmc.rebar.block.interfaces.LogisticRebarBlock;
-import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
+import io.github.pylonmc.rebar.block.interfaces.*;
 import io.github.pylonmc.rebar.config.ConfigSection;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.datatypes.RebarSerializers;
@@ -26,13 +22,15 @@ import io.github.pylonmc.rebar.recipe.ingredient.FluidWithAmount;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
+import java.util.List;
+import java.util.Map;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Keyed;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventPriority;
@@ -46,9 +44,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
-import java.util.List;
-import java.util.Map;
-
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
 public final class Crucible extends RebarBlock implements
@@ -56,6 +51,7 @@ public final class Crucible extends RebarBlock implements
         FluidTankWithDisplayEntity,
         DirectionalRebarBlock,
         CauldronRebarBlockHandler,
+        NoJobRebarBlock,
         TickingRebarBlock,
         LogisticRebarBlock {
 
@@ -66,7 +62,7 @@ public final class Crucible extends RebarBlock implements
 
     private static final NamespacedKey PROCESSING_KEY = pylonKey("processing");
 
-    public static final Map<Material, Integer> VANILLA_BLOCK_HEAT_MAP = ConfigSection.fromSettings(PylonKeys.CRUCIBLE).getOrThrow("vanilla-block-heat-map", ConfigAdapter.MAP.from(ConfigAdapter.MATERIAL, ConfigAdapter.INTEGER));
+    public static final Map<BlockData, Integer> VANILLA_BLOCK_HEAT_MAP = ConfigSection.fromSettings(PylonKeys.CRUCIBLE).getOrThrow("vanilla-block-heat-map", ConfigAdapter.MAP.from(ConfigAdapter.BLOCK_DATA, ConfigAdapter.INTEGER));
 
     @SuppressWarnings("unused")
     public Crucible(@NotNull Block block, @NotNull BlockCreateContext context) {
@@ -177,18 +173,18 @@ public final class Crucible extends RebarBlock implements
             return;
         }
 
-        if (getFluidSpaceRemaining() < recipe.output().amountMillibuckets()) {
+        if (getFluidSpaceRemaining() < recipe.output().amount()) {
             return;
         }
 
         FluidWithAmount fluid = recipe.output();
 
         setFluidType(fluid.fluid());
-        addFluid(fluid.amountMillibuckets());
+        addFluid(fluid.amount());
 
         new ParticleBuilder(Particle.CAMPFIRE_COSY_SMOKE)
                 .count(20)
-                .extra(0.05)
+                .speed(0.05)
                 .location(getBlock().getLocation().toCenterLocation())
                 .spawn();
 
@@ -306,7 +302,15 @@ public final class Crucible extends RebarBlock implements
             return null;
         }
 
-        return VANILLA_BLOCK_HEAT_MAP.get(below.getType());
+        BlockData belowData = below.getBlockData();
+        Integer heat = null;
+        for (var entry : VANILLA_BLOCK_HEAT_MAP.entrySet()) {
+            if (belowData.matches(entry.getKey()) && (heat == null || entry.getValue() > heat)) {
+                heat = entry.getValue();
+            }
+        }
+
+        return heat;
     }
     //endregion
 }

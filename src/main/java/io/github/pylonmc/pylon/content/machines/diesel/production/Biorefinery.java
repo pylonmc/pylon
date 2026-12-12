@@ -6,6 +6,7 @@ import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.content.components.ItemInputHatch;
+import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.ProcessorRebarBlock;
@@ -16,27 +17,22 @@ import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.interfaces.VanillaFurnaceFuel;
-import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
+import java.util.List;
 import net.kyori.adventure.text.Component;
-import org.bukkit.*;
+import org.bukkit.Keyed;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ItemType;
 import org.bukkit.persistence.PersistentDataContainer;
-import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3d;
-import org.joml.Vector3i;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class Biorefinery extends RebarBlock implements
         DirectionalRebarBlock,
@@ -49,10 +45,65 @@ public class Biorefinery extends RebarBlock implements
     public final double ethanolPerMbOfBiodiesel = getSettingOrThrow("ethanol-per-mb-of-biodiesel", ConfigAdapter.DOUBLE);
     public final double plantOilPerMbOfBiodiesel = getSettingOrThrow("plant-oil-per-mb-of-biodiesel", ConfigAdapter.DOUBLE);
 
-    public static final Vector3i FUEL_INPUT_HATCH = new Vector3i(1, 0, 3);
-    public static final Vector3i BIODIESEL_OUTPUT_HATCH = new Vector3i(0, 0, -1);
-    public static final Vector3i ETHANOL_INPUT_HATCH = new Vector3i(-1, 0, 0);
-    public static final Vector3i PLANT_OIL_INPUT_HATCH = new Vector3i(2, 0, 0);
+    private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
+            // foundation
+            .add("biodiesel_output", 0, 0, -1, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add("ethanol_input", -1, 0, 0, PylonKeys.FLUID_INPUT_HATCH)
+            .add(1, 0, 0, PylonKeys.BRONZE_FOUNDATION)
+            .add("plant_oil_input", 2, 0, 0, PylonKeys.FLUID_INPUT_HATCH)
+            .add(0, 0, 1, PylonKeys.BRONZE_FOUNDATION)
+            .add(0, 0, 2, PylonKeys.BRONZE_FOUNDATION)
+            .add(0, 0, 3, PylonKeys.BRONZE_FOUNDATION)
+            .add(-1, 0, 3, PylonKeys.BRONZE_FOUNDATION)
+            .add("fuel_input", 1, 0, 3, PylonKeys.ITEM_INPUT_HATCH)
+            .add(0, 0, 4, PylonKeys.BRONZE_FOUNDATION)
+
+            // tower
+            .add(0, 1, 0, PylonKeys.DISTILLATION_TOWER_RING)
+            .add(0, 2, 0, PylonKeys.DISTILLATION_TOWER_RING)
+            .add(0, 3, 0, PylonKeys.DISTILLATION_TOWER_RING)
+            .add(0, 4, 0, PylonKeys.DISTILLATION_TOWER_RING)
+            .add(1, 1, 0, PylonKeys.SMOKESTACK_RING)
+            .add(1, 2, 0, PylonKeys.SMOKESTACK_RING)
+            .add(1, 3, 0, PylonKeys.SMOKESTACK_RING)
+            .add(1, 4, 0, PylonKeys.SMOKESTACK_RING)
+            .add("tower_smokestack_cap", 1, 5, 0, PylonKeys.SMOKESTACK_CAP)
+
+            // burner smokestack
+            .add(0, 1, 3, PylonKeys.SMOKESTACK_RING)
+            .add(0, 2, 3, PylonKeys.SMOKESTACK_RING)
+            .add(0, 3, 3, PylonKeys.SMOKESTACK_RING)
+            .add("burner_smokestack_cap", 0, 4, 3, PylonKeys.SMOKESTACK_CAP)
+
+            // casing
+            .add(-1, 0, 1, PylonKeys.REINFORCED_PLATING)
+            .add(-1, 1, 1, PylonKeys.REINFORCED_PLATING)
+            .add(-1, 0, -1, PylonKeys.REINFORCED_PLATING)
+            .add(-1, 1, -1, PylonKeys.REINFORCED_PLATING)
+
+            .add(1, 0, 1, PylonKeys.REINFORCED_PLATING)
+            .add(1, 1, 1, PylonKeys.REINFORCED_PLATING)
+            .add(1, 0, -1, PylonKeys.REINFORCED_PLATING)
+            .add(1, 1, -1, PylonKeys.REINFORCED_PLATING)
+
+            .add(2, 0, 1, PylonKeys.REINFORCED_PLATING)
+            .add(2, 1, 1, PylonKeys.REINFORCED_PLATING)
+            .add(2, 0, -1, PylonKeys.REINFORCED_PLATING)
+            .add(2, 1, -1, PylonKeys.REINFORCED_PLATING)
+
+            .add(0, 1, 1, PylonKeys.REINFORCED_PLATING)
+            .add(0, 1, 2, PylonKeys.REINFORCED_PLATING)
+            .add(1, 1, 3, PylonKeys.REINFORCED_PLATING)
+            .add(-1, 1, 3, PylonKeys.REINFORCED_PLATING)
+            .add(0, 1, 4, PylonKeys.REINFORCED_PLATING)
+
+            .add(-1, 3, -1, PylonKeys.REINFORCED_PLATING)
+            .add(-1, 3, 0, PylonKeys.REINFORCED_PLATING)
+            .add(-1, 3, 1, PylonKeys.REINFORCED_PLATING)
+            .add(0, 3, 1, PylonKeys.REINFORCED_PLATING)
+            .add(1, 3, 1, PylonKeys.REINFORCED_PLATING)
+            .add(1, 3, -1, PylonKeys.REINFORCED_PLATING)
+            .add(0, 3, -1, PylonKeys.REINFORCED_PLATING);
 
     public static class Item extends RebarItem {
 
@@ -77,7 +128,6 @@ public class Biorefinery extends RebarBlock implements
     public Biorefinery(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         setFacing(context.getFacing());
-        setMultiblockDirection(context.getFacing());
         setTickInterval(tickInterval);
     }
 
@@ -86,77 +136,16 @@ public class Biorefinery extends RebarBlock implements
     }
 
     @Override
-    public @NotNull Map<@NotNull Vector3i, @NotNull MultiblockComponent> getComponents() {
-        Map<Vector3i, MultiblockComponent> components = new HashMap<>();
-
-        // foundation
-        components.put(BIODIESEL_OUTPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_OUTPUT_HATCH));
-        components.put(ETHANOL_INPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(new Vector3i(1, 0, 0), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(PLANT_OIL_INPUT_HATCH, MultiblockComponent.of(PylonKeys.FLUID_INPUT_HATCH));
-        components.put(new Vector3i(0, 0, 1), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(new Vector3i(0, 0, 2), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(new Vector3i(0, 0, 3), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(new Vector3i(-1, 0, 3), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-        components.put(FUEL_INPUT_HATCH, MultiblockComponent.of(PylonKeys.ITEM_INPUT_HATCH));
-        components.put(new Vector3i(0, 0, 4), MultiblockComponent.of(PylonKeys.BRONZE_FOUNDATION));
-
-        // tower
-        components.put(new Vector3i(0, 1, 0), MultiblockComponent.of(PylonKeys.DISTILLATION_TOWER_RING));
-        components.put(new Vector3i(0, 2, 0), MultiblockComponent.of(PylonKeys.DISTILLATION_TOWER_RING));
-        components.put(new Vector3i(0, 3, 0), MultiblockComponent.of(PylonKeys.DISTILLATION_TOWER_RING));
-        components.put(new Vector3i(0, 4, 0), MultiblockComponent.of(PylonKeys.DISTILLATION_TOWER_RING));
-        components.put(new Vector3i(1, 1, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(1, 2, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(1, 3, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(1, 4, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(1, 5, 0), MultiblockComponent.of(PylonKeys.SMOKESTACK_CAP));
-
-        // burner smokestack
-        components.put(new Vector3i(0, 1, 3), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(0, 2, 3), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(0, 3, 3), MultiblockComponent.of(PylonKeys.SMOKESTACK_RING));
-        components.put(new Vector3i(0, 4, 3), MultiblockComponent.of(PylonKeys.SMOKESTACK_CAP));
-
-        // casing
-        components.put(new Vector3i(-1, 0, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 1, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 0, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 1, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-
-        components.put(new Vector3i(1, 0, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(1, 1, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(1, 0, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(1, 1, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-
-        components.put(new Vector3i(2, 0, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(2, 1, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(2, 0, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(2, 1, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-
-        components.put(new Vector3i(0, 1, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(0, 1, 2), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(1, 1, 3), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 1, 3), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(0, 1, 4), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-
-        components.put(new Vector3i(-1, 3, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 3, 0), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(-1, 3, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(0, 3, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(1, 3, 1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(1, 3, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-        components.put(new Vector3i(0, 3, -1), MultiblockComponent.of(PylonKeys.REINFORCED_PLATING));
-
-        return components;
+    public @NotNull MultiblockStructure getStructure() {
+        return STRUCTURE;
     }
 
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, ETHANOL_INPUT_HATCH).setFluidType(PylonFluids.ETHANOL);
-        getMultiblockComponentOrThrow(FluidInputHatch.class, PLANT_OIL_INPUT_HATCH).setFluidType(PylonFluids.PLANT_OIL);
-        getMultiblockComponentOrThrow(FluidOutputHatch.class, BIODIESEL_OUTPUT_HATCH).setFluidType(PylonFluids.BIODIESEL);
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "ethanol_input").setAllowedFluid(PylonFluids.ETHANOL);
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "plant_oil_input").setAllowedFluid(PylonFluids.PLANT_OIL);
+        getMultiblockComponentOrThrow(FluidOutputHatch.class, "biodiesel_output").setFluidType(PylonFluids.BIODIESEL);
     }
 
     @Override
@@ -168,53 +157,45 @@ public class Biorefinery extends RebarBlock implements
         // Tick production
         if (isProcessing()) {
             progressProcess(getTickInterval());
-            FluidInputHatch ethanolInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, ETHANOL_INPUT_HATCH);
-            FluidInputHatch plantOilInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, PLANT_OIL_INPUT_HATCH);
-            FluidOutputHatch biodieselOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, BIODIESEL_OUTPUT_HATCH);
+            FluidInputHatch ethanolInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "ethanol_input");
+            FluidInputHatch plantOilInputHatch = getMultiblockComponentOrThrow(FluidInputHatch.class, "plant_oil_input");
+            FluidOutputHatch biodieselOutputHatch = getMultiblockComponentOrThrow(FluidOutputHatch.class, "biodiesel_output");
 
             double biodieselToProduce = Math.min(
-                    biodieselOutputHatch.fluidSpaceRemaining(PylonFluids.BIODIESEL),
+                    biodieselOutputHatch.getFluidSpaceRemaining(),
                     Math.min(
                             biodieselPerSecond * getTickInterval() / 20.0,
                             Math.min(
-                                    ethanolInputHatch.fluidAmount(PylonFluids.ETHANOL) / ethanolPerMbOfBiodiesel,
-                                    plantOilInputHatch.fluidAmount(PylonFluids.PLANT_OIL) / plantOilPerMbOfBiodiesel
+                                    ethanolInputHatch.getFluidAmount() / ethanolPerMbOfBiodiesel,
+                                    plantOilInputHatch.getFluidAmount() / plantOilPerMbOfBiodiesel
                             )
                     )
             );
 
             if (biodieselToProduce > RebarUtils.FLUID_EPSILON) {
-                ethanolInputHatch.removeFluid(PylonFluids.ETHANOL, biodieselToProduce * ethanolPerMbOfBiodiesel);
-                plantOilInputHatch.removeFluid(PylonFluids.PLANT_OIL, biodieselToProduce * plantOilPerMbOfBiodiesel);
-                biodieselOutputHatch.addFluid(PylonFluids.BIODIESEL, biodieselToProduce);
+                ethanolInputHatch.removeFluid(biodieselToProduce * ethanolPerMbOfBiodiesel);
+                plantOilInputHatch.removeFluid(biodieselToProduce * plantOilPerMbOfBiodiesel);
+                biodieselOutputHatch.addFluid(biodieselToProduce);
             }
 
-            Vector smokePosition1 = Vector.fromJOML(RebarUtils.rotateVectorToFace(
-                    new Vector3d(1, 5, 0),
-                    getFacing()
-            ));
             new ParticleBuilder(Particle.CAMPFIRE_COSY_SMOKE)
-                    .location(getBlock().getLocation().toCenterLocation().add(smokePosition1))
+                    .location(getMultiblockBlockOrThrow("tower_smokestack_cap").getLocation().toCenterLocation())
                     .offset(0, 1, 0)
                     .count(0)
-                    .extra(0.05)
+                    .speed(0.05)
                     .spawn();
 
-            Vector smokePosition2 = Vector.fromJOML(RebarUtils.rotateVectorToFace(
-                    new Vector3d(0, 4, 3),
-                    getFacing()
-            ));
             new ParticleBuilder(Particle.CAMPFIRE_COSY_SMOKE)
-                    .location(getBlock().getLocation().toCenterLocation().add(smokePosition2))
+                    .location(getMultiblockBlockOrThrow("burner_smokestack_cap").getLocation().toCenterLocation())
                     .offset(0, 1, 0)
                     .count(0)
-                    .extra(0.05)
+                    .speed(0.05)
                     .spawn();
         }
 
         // Consume fuel
         if (!isProcessing()) {
-            ItemInputHatch fuelInputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, FUEL_INPUT_HATCH);
+            ItemInputHatch fuelInputHatch = getMultiblockComponentOrThrow(ItemInputHatch.class, "fuel_input");
             ItemStack input = fuelInputHatch.inventory.getUnsafeItem(0);
             if (input != null && !RebarItem.isRebarItemAndIsNot(input, VanillaFurnaceFuel.class)) {
                 ItemType itemType = input.getType().asItemType();
