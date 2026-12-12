@@ -647,7 +647,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack SULFUR_POWDER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SULFUR_POWDER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.YELLOW_DYE.getKey())
+            .set(DataComponentTypes.ITEM_MODEL, Material.GLOWSTONE_DUST.getKey())
             .build();
 
     static {

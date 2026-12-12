@@ -5,6 +5,13 @@ pylon:sulfur:
   result: pylon:sulfur_powder
   priority: -1
 
+pylon:sulfur_block:
+  mold: pylon:mold_block
+  input:
+    pylon:sulfur: 1296
+  result: minecraft:sulfur
+  priority: -1
+
 pylon:tin_nugget:
   mold: pylon:mold_nugget
   input:

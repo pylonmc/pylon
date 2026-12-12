@@ -4,6 +4,12 @@ pylon:sulfur:
   amount: 144
   priority: -1
 
+pylon:sulfur_from_block:
+  input: minecraft:sulfur
+  result: pylon:sulfur
+  amount: 1296
+  priority: -1
+
 pylon:copper_from_ingot:
   input: minecraft:copper_ingot
   result: pylon:copper
