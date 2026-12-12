@@ -486,7 +486,7 @@ advanced_tea_brewing:
     - pylon:large_boiler
     - pylon:large_fluid_boiler
 
-oil_drilling:
+petrochemicals_1:
   item: pylon:hydraulic_pumpjack
   cost: 80
   unlocks:
@@ -494,6 +494,14 @@ oil_drilling:
     - pylon:hydraulic_fracturing_drill
     - pylon:hydraulic_fracture_seal
     - pylon:hydraulic_pumpjack
+    - pylon:condensation_separator
+
+petrochemicals_2:
+  item: pylon:biorefinery
+  cost: 80
+  unlocks:
+    - pylon:fermenter
+    - pylon:biorefinery
 
 diesel_machines:
   item: pylon:diesel_pipe_bender
@@ -511,13 +519,6 @@ diesel_machines:
     - pylon:diesel_brick_molder
     - pylon:diesel_refueling_station
     - pylon:diesel_experience_bottler
-
-diesel_production:
-  item: pylon:biorefinery
-  cost: 40
-  unlocks:
-    - pylon:fermenter
-    - pylon:biorefinery
 
 diesel_booster:
   item: pylon:diesel_booster
@@ -596,6 +597,8 @@ components_2:
     - pylon:smokestack_ring
     - pylon:smokestack_cap
     - pylon:steel_drill_bit
+    - pylon:thermal_controller
+    - pylon:condensation_chamber
 
 straining:
   item: pylon:fluid_strainer

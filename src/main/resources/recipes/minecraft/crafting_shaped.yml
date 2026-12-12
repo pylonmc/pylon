@@ -2801,6 +2801,17 @@ pylon:piped_cauldron:
   result: pylon:piped_cauldron
   category: building
 
+pylon:copper_pipe_assembly:
+  pattern:
+    - "CCC"
+    - "CGC"
+    - "CCC"
+  key:
+    C: pylon:fluid_pipe_copper
+    G: pylon:bronze_grating
+  result: pylon:copper_pipe_assembly
+  category: misc
+
 pylon:large_copper_pipe_assembly:
   pattern:
     - " C "
@@ -2981,4 +2992,65 @@ pylon:flare_stack_structure:
     B: minecraft:nether_brick
   result:
     pylon:flare_stack_structure: 2
+  category: building
+
+pylon:injection_pipe:
+  pattern:
+    - " I "
+    - " I "
+    - " N "
+  key:
+    I: pylon:fluid_pipe_iron
+    N: pylon:nozzle
+  result: pylon:injection_pipe
+  category: misc
+
+pylon:steel_foundation:
+  pattern:
+    - "   "
+    - "SSS"
+    - "BIB"
+  key:
+    S: pylon:steel_sheet
+    I: minecraft:iron_ingot
+    B: minecraft:bricks
+  result:
+    pylon:steel_foundation: 3
+  category: building
+
+pylon:hydraulic_fracture_cap:
+  pattern:
+    - "IBI"
+    - "NNN"
+    - "   "
+  key:
+    I: minecraft:iron_ingot
+    B: minecraft:iron_block
+    N: pylon:steel_nugget
+  result: pylon:hydraulic_fracture_cap
+  category: building
+
+pylon:condensation_chamber:
+  pattern:
+    - " C "
+    - "C C"
+    - "SRS"
+  key:
+    C: pylon:copper_sheet
+    S: minecraft:smooth_quartz_slab
+    R: pylon:refractory_bricks
+  result: pylon:condensation_chamber
+  category: building
+
+pylon:condensation_separator:
+  pattern:
+    - "SDS"
+    - "KDK"
+    - "SRS"
+  key:
+    S: pylon:steel_sheet
+    R: pylon:refractory_bricks
+    K: pylon:kinetic_control_mechanism
+    D: pylon:distillation_tower_ring
+  result: pylon:condensation_separator
   category: building

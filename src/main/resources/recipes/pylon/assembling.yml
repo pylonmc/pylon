@@ -294,6 +294,55 @@ pylon:cargo_circuit:
       icon: pylon:stone_hammer
       clicks: 1
 
+pylon:thermal_controller:
+  inputs:
+    - minecraft:comparator: 1
+    - minecraft:blaze_rod: 2
+    - minecraft:nether_brick: 2
+    - pylon:steel_sheet: 1
+  results:
+    - pylon:thermal_controller
+  steps:
+    - tool: "hammer"
+      icon: pylon:stone_hammer
+      clicks: 3
+      add-displays:
+        - name: "sh"
+          item: minecraft:black_concrete
+          position: [0.5, 0.5]
+          scale: [0.6, 0.03, 0.4]
+    - tool: "hammer"
+      icon: pylon:stone_hammer
+      clicks: 2
+      add-displays:
+        - name: "bl"
+          item: minecraft:yellow_concrete
+          position: [0.5, 0.5]
+          scale: [0.4, 0.08, 0.1]
+    - tool: "screwdriver"
+      icon: pylon:copper_screwdriver
+      clicks: 4
+      add-displays:
+        - name: "br1"
+          item: minecraft:purple_terracotta
+          position: [0.3, 0.5]
+          scale: [0.12, 0.14, 0.12]
+        - name: "br2"
+          item: minecraft:purple_terracotta
+          position: [0.7, 0.5]
+          scale: [0.12, 0.14, 0.12]
+    - tool: "redstone_soldering_iron"
+      icon: pylon:redstone_soldering_iron
+      clicks: 2
+      add-displays:
+        - name: "rw1"
+          item: minecraft:red_concrete
+          position: [0.5, 0.5]
+          scale: [0.16, 0.12, 0.16]
+    - tool: "hammer"
+      icon: pylon:stone_hammer
+      clicks: 2
+
 pylon:research_pack_3:
   inputs:
     - pylon:internal_combustion_engine: 1

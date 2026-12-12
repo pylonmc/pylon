@@ -112,7 +112,7 @@ public class DieselPipeBender extends GenericPipeBender implements FluidBufferRe
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.55F);
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
+        createFluidBuffer(PylonFluids.DIESEL, dieselBuffer, true, false);
     }
 
     @SuppressWarnings("unused")
@@ -122,11 +122,11 @@ public class DieselPipeBender extends GenericPipeBender implements FluidBufferRe
 
     @Override
     public void tick() {
-        if (!isProcessingRecipe() || fluidAmount(PylonFluids.BIODIESEL) < dieselPerSecond * tickInterval / 20) {
+        if (!isProcessingRecipe() || fluidAmount(PylonFluids.DIESEL) < dieselPerSecond * tickInterval / 20) {
             return;
         }
 
-        removeFluid(PylonFluids.BIODIESEL, dieselPerSecond * tickInterval / 20);
+        removeFluid(PylonFluids.DIESEL, dieselPerSecond * tickInterval / 20);
         progressRecipe(tickInterval);
         Vector smokePosition = Vector.fromJOML(RebarUtils.rotateVectorToFace(
                 new Vector3d(0.4, 0.7, -0.4),
@@ -145,9 +145,9 @@ public class DieselPipeBender extends GenericPipeBender implements FluidBufferRe
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(ProgressBar.fluidContents(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
+                        PylonFluids.DIESEL,
+                        fluidCapacity(PylonFluids.DIESEL),
+                        fluidAmount(PylonFluids.DIESEL)
                 ))
                 .add(isProcessingRecipe()
                         ? ProgressBar.recipeProgress(getRecipeProgress())

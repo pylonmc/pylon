@@ -263,8 +263,8 @@ public class OilSampleDrill extends RebarBlock implements
     }
 
     public SampleResult getSampleResult() {
-        Double oil = OilService.getOilYield(getBlock());
-        if (oil == null) {
+        double oil = OilService.getOilYield(getBlock());
+        if (oil == 0.0) {
             return SampleResult.NONE;
         }
         if (oil < 1 / 3.0) {

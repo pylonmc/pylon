@@ -116,7 +116,7 @@ public class DieselBreaker extends GenericBreaker implements
                         .rotate(0, 0, Math.PI / 4))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
+        createFluidBuffer(PylonFluids.DIESEL, dieselBuffer, true, false);
     }
 
     @SuppressWarnings("unused")
@@ -153,22 +153,22 @@ public class DieselBreaker extends GenericBreaker implements
 
     @Override
     protected boolean canStartDrilling(ItemStack tool, Block block) {
-        return super.canStartDrilling(tool, block) && fluidAmount(PylonFluids.BIODIESEL) >= dieselPerBlock;
+        return super.canStartDrilling(tool, block) && fluidAmount(PylonFluids.DIESEL) >= dieselPerBlock;
     }
 
     @Override
     public void onProcessFinished() {
         super.onProcessFinished();
-        removeFluid(PylonFluids.BIODIESEL, dieselPerBlock);
+        removeFluid(PylonFluids.DIESEL, dieselPerBlock);
     }
 
     @Override
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(ProgressBar.fluidContents(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
+                        PylonFluids.DIESEL,
+                        fluidCapacity(PylonFluids.DIESEL),
+                        fluidAmount(PylonFluids.DIESEL)
                 ))
                 .add(isProcessing()
                         ? ProgressBar.recipeProgress(1.0 - getProcessProgress())
