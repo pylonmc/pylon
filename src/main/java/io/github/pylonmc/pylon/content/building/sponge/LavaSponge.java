@@ -52,7 +52,7 @@ public class LavaSponge extends PowerfulSponge {
     public void updateSponge() {
         super.updateSponge();
         BlockStorage.placeBlock(getBlock(), PylonKeys.HOT_LAVA_SPONGE);
-        new ParticleBuilder(Particle.FLAME)
+        new ParticleBuilder(Particle.SMOKE)
                 .location(getBlock().getLocation().toCenterLocation())
                 .count(5)
                 .spawn();
@@ -64,7 +64,7 @@ public class LavaSponge extends PowerfulSponge {
      */
     public static class Item extends RebarItem {
         private final int CHECK_RANGE = getSettings().getOrThrow("check-range", ConfigAdapter.INTEGER);
-        
+
         public Item(@NotNull ItemStack stack) {
             super(stack);
         }

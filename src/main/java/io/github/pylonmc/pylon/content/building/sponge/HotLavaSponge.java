@@ -52,6 +52,10 @@ public class HotLavaSponge extends PowerfulWaterSponge {
     public void updateSponge() {
         super.updateSponge();
         BlockStorage.placeBlock(getBlock(), PylonKeys.LAVA_SPONGE);
+        new ParticleBuilder(Particle.SMOKE)
+                .location(PARTICLE_DISPLAY_LOCATION)
+                .count(5)
+                .spawn();
         getBlock().getLocation().getWorld().playSound(PARTICLE_DISPLAY_LOCATION, Sound.BLOCK_LAVA_EXTINGUISH, 1.0f, 1.0f);
     }
 
