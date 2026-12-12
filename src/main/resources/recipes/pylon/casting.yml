@@ -2,7 +2,7 @@ pylon:sulfur:
   mold: pylon:mold_ingot
   input:
     pylon:sulfur: 144
-  result: pylon:sulfur
+  result: pylon:sulfur_powder
   priority: -1
 
 pylon:tin_nugget:

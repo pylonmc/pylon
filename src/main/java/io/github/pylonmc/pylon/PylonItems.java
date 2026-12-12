@@ -646,21 +646,12 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
     }
 
-    public static final ItemStack SULFUR = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SULFUR)
+    public static final ItemStack SULFUR_POWDER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SULFUR_POWDER)
             .set(DataComponentTypes.ITEM_MODEL, Material.YELLOW_DYE.getKey())
             .build();
 
     static {
-        RebarItem.register(RebarItem.class, SULFUR)
-                .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
-    }
-
-    public static final ItemStack SULFUR_BLOCK = ItemStackBuilder.rebar(Material.YELLOW_TERRACOTTA, PylonKeys.SULFUR_BLOCK)
-            .build();
-
-    static {
-        RebarItem.register(RebarItem.class, SULFUR_BLOCK)
-                .withBlock(RebarBlock.class)
+        RebarItem.register(RebarItem.class, SULFUR_POWDER)
                 .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
     }
 
