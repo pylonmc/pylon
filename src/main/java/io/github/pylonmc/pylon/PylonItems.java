@@ -78,7 +78,10 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.*;
 import io.papermc.paper.datacomponent.item.consumable.ConsumeEffect;
 import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
+import io.papermc.paper.registry.RegistryKey;
+import io.papermc.paper.registry.TypedKey;
 import io.papermc.paper.registry.keys.SoundEventKeys;
+import io.papermc.paper.registry.set.RegistrySet;
 import net.kyori.adventure.key.Key;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
@@ -98,23 +101,56 @@ public final class PylonItems {
 
     //<editor-fold desc="Research" defaultstate=collapsed>
 
-    public static final ItemStack LOUPE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.LOUPE)
+    public static final ItemStack COPPER_LOUPE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COPPER_LOUPE)
             .set(DataComponentTypes.ITEM_MODEL, Material.GLASS_PANE.getKey())
             .set(DataComponentTypes.CONSUMABLE, Consumable.consumable()
                     .animation(ItemUseAnimation.SPYGLASS)
                     .hasConsumeParticles(false)
-                    .consumeSeconds(ConfigSection.fromSettings(PylonKeys.LOUPE).getOrThrow("use-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                    .consumeSeconds(ConfigSection.fromSettings(PylonKeys.COPPER_LOUPE).getOrThrow("use-ticks", ConfigAdapter.INTEGER) / 20.0F)
                     .sound(SoundEventKeys.INTENTIONALLY_EMPTY)
             )
             .set(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(
-                            ConfigSection.fromSettings(PylonKeys.LOUPE).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F)
-                    .cooldownGroup(PylonKeys.LOUPE)
+                            ConfigSection.fromSettings(PylonKeys.COPPER_LOUPE).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                    .cooldownGroup(PylonKeys.COPPER_LOUPE)
             )
             .build();
 
     static {
-        RebarItem.register(Loupe.class, LOUPE)
-                .withGuidePage(PylonPages.SCIENCE);
+        RebarItem.register(Loupe.class, COPPER_LOUPE).withGuidePage(PylonPages.SCIENCE);
+    }
+
+    public static final ItemStack BRONZE_LOUPE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BRONZE_LOUPE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.GLASS_PANE.getKey())
+            .set(DataComponentTypes.CONSUMABLE, Consumable.consumable()
+                .animation(ItemUseAnimation.SPYGLASS)
+                .hasConsumeParticles(false)
+                .consumeSeconds(ConfigSection.fromSettings(PylonKeys.BRONZE_LOUPE).getOrThrow("use-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                .sound(SoundEventKeys.INTENTIONALLY_EMPTY)
+            )
+            .set(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(
+                    ConfigSection.fromSettings(PylonKeys.BRONZE_LOUPE).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                .cooldownGroup(PylonKeys.COPPER_LOUPE)
+            )
+            .build();
+    static {
+        RebarItem.register(Loupe.class, BRONZE_LOUPE).withGuidePage(PylonPages.SCIENCE);
+    }
+
+    public static final ItemStack STEEL_LOUPE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.STEEL_LOUPE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.GLASS_PANE.getKey())
+            .set(DataComponentTypes.CONSUMABLE, Consumable.consumable()
+                .animation(ItemUseAnimation.SPYGLASS)
+                .hasConsumeParticles(false)
+                .consumeSeconds(ConfigSection.fromSettings(PylonKeys.STEEL_LOUPE).getOrThrow("use-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                .sound(SoundEventKeys.INTENTIONALLY_EMPTY)
+            )
+            .set(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(
+                    ConfigSection.fromSettings(PylonKeys.STEEL_LOUPE).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                .cooldownGroup(PylonKeys.COPPER_LOUPE)
+            )
+            .build();
+    static {
+        RebarItem.register(Loupe.class, STEEL_LOUPE).withGuidePage(PylonPages.SCIENCE);
     }
 
     public static final ItemStack RESEARCH_PACK_1 = ItemStackBuilder.rebar(Material.RED_BANNER, PylonKeys.RESEARCH_PACK_1)
@@ -1272,6 +1308,14 @@ public final class PylonItems {
         RebarItem.register(Hammer.class, STEEL_HAMMER)
                 .withGuidePage(PylonPages.TOOLS)
                 .withInfoPage(page -> page.addButton(new MachineRecipesButton(HammerRecipe.RECIPE_TYPE)));
+    }
+
+    public static final ItemStack COPPER_GLASS_BREAKER = ItemStackBuilder.rebarToolWeapon(Material.CLAY_BALL, PylonKeys.COPPER_GLASS_BREAKER, RegistrySet.keySet(RegistryKey.BLOCK, PylonItemTag.GLASSLIKE.getValues().stream().map(it -> TypedKey.create(RegistryKey.BLOCK, it.getKey())).toList()), true, false, false)
+            .set(DataComponentTypes.ITEM_MODEL, Material.IRON_PICKAXE.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, COPPER_GLASS_BREAKER);
+        PylonPages.TOOLS.addItem(COPPER_GLASS_BREAKER);
     }
 
     public static final ItemStack BRONZE_AXE = ItemStackBuilder.rebarToolWeapon(Material.STONE_AXE, PylonKeys.BRONZE_AXE, RebarUtils.axeMineable(), true, false, true)
