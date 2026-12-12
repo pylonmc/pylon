@@ -12,6 +12,7 @@ import io.github.pylonmc.rebar.block.interfaces.CauldronRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.InteractRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.NoJobRebarBlock;
+import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
 import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
@@ -24,6 +25,8 @@ import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
+import java.util.Map;
+import kotlin.Pair;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
@@ -47,7 +50,10 @@ public final class MixingPot extends RebarBlock implements
         InteractRebarBlockHandler,
         FluidTankWithDisplayEntity,
         NoJobRebarBlock,
+        TickingRebarBlock,
         CauldronRebarBlockHandler {
+
+    private boolean heated;
 
     public static class MixingPotItem extends RebarItem {
 
@@ -71,11 +77,14 @@ public final class MixingPot extends RebarBlock implements
         setCapacity(1000.0);
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false);
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false);
+        setTickInterval(20);
+        heated = isHeated();
     }
 
     @SuppressWarnings("unused")
     public MixingPot(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
         super(block, pdc);
+        heated = isHeated();
     }
 
     @Override
@@ -130,9 +139,7 @@ public final class MixingPot extends RebarBlock implements
     public boolean tryDoRecipe() {
         if (getFluidType() == null) return false;
 
-        Material fireType = getFire().getType();
-        boolean isFire = fireType == Material.FIRE || fireType == Material.SOUL_FIRE;
-        if (!isFire) return false;
+        if (!isHeated()) return false;
 
         RebarBlock ignitedBlock = BlockStorage.get(getIgnitedBlock());
         boolean isEnrichedFire = ignitedBlock != null
@@ -211,6 +218,27 @@ public final class MixingPot extends RebarBlock implements
 
     public @NotNull Block getFire() {
         return getBlock().getRelative(BlockFace.DOWN);
+    }
+
+    private boolean isHeated() {
+        Material fireType = getFire().getType();
+        return fireType == Material.FIRE || fireType == Material.SOUL_FIRE;
+    }
+
+    @Override
+    public void tick() {
+        boolean heated = isHeated();
+        if (heated != this.heated) {
+            this.heated = heated;
+            refreshBlockTextureItem();
+        }
+    }
+
+    @Override
+    public @NotNull Map<String, Pair<String, Integer>> getBlockTextureProperties() {
+        var properties = super.getBlockTextureProperties();
+        properties.put("heated", new Pair<>(String.valueOf(heated), 2));
+        return properties;
     }
 
     public @NotNull Block getIgnitedBlock() {
