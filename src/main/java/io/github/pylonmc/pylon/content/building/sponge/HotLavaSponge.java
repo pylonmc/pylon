@@ -4,13 +4,13 @@ import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
-import io.github.pylonmc.rebar.config.ConfigSection;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import org.bukkit.Location;
 import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -24,9 +24,8 @@ import java.util.List;
  * @see LavaSponge
  */
 public class HotLavaSponge extends PowerfulWaterSponge {
-    private static final int CHECK_RANGE = ConfigSection.fromSettings(PylonKeys.HOT_LAVA_SPONGE)
-            .getOrThrow("check-range", ConfigAdapter.INTEGER);
-    private final Location PARTICLE_DISPLAY_LOCATION = getBlock().getLocation().clone().add(0.5, 0.5, 0.5);
+    private final int CHECK_RANGE = getSettings().getOrThrow("check-range", ConfigAdapter.INTEGER);
+    private final Location PARTICLE_DISPLAY_LOCATION = getBlock().getLocation().toCenterLocation();
 
     public HotLavaSponge(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
@@ -40,7 +39,7 @@ public class HotLavaSponge extends PowerfulWaterSponge {
     public void spawnParticles() {
         new ParticleBuilder(Particle.FLAME)
                 .location(PARTICLE_DISPLAY_LOCATION)
-                .count(3)
+                .count(5)
                 .spawn();
     }
 
@@ -50,15 +49,18 @@ public class HotLavaSponge extends PowerfulWaterSponge {
     }
 
     @Override
-    public void updateSponge(@NotNull Block sponge) {
-        super.updateSponge(sponge);
-        BlockStorage.placeBlock(sponge, PylonKeys.LAVA_SPONGE);
+    public void updateSponge() {
+        super.updateSponge();
+        BlockStorage.placeBlock(getBlock(), PylonKeys.LAVA_SPONGE);
+        getBlock().getLocation().getWorld().playSound(PARTICLE_DISPLAY_LOCATION, Sound.BLOCK_LAVA_EXTINGUISH, 1.0f, 1.0f);
     }
 
     /**
      * @author balugaq
      */
     public static class Item extends RebarItem {
+        private final int CHECK_RANGE = getSettings().getOrThrow("check-range", ConfigAdapter.INTEGER);
+
         public Item(@NotNull ItemStack stack) {
             super(stack);
         }

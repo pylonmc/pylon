@@ -3,12 +3,12 @@ package io.github.pylonmc.pylon.content.building.sponge;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
-import io.github.pylonmc.rebar.config.ConfigSection;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Waterlogged;
 import org.bukkit.inventory.ItemStack;
@@ -23,8 +23,8 @@ import java.util.List;
  * @see WetPowerfulWaterSponge
  */
 public class PowerfulWaterSponge extends PowerfulSponge {
-    private static final int CHECK_RANGE = ConfigSection.fromSettings(PylonKeys.POWERFUL_WATER_SPONGE)
-            .getOrThrow("check-range", ConfigAdapter.INTEGER);
+    private final int CHECK_RANGE = getSettings().getOrThrow("check-range", ConfigAdapter.INTEGER);
+
     private static final AbsorbHandler HANDLER = new AbsorbHandler()
             .handle(block -> block.setType(Material.AIR))
             .when(Material.WATER, Material.SEAGRASS, Material.TALL_SEAGRASS)
@@ -64,15 +64,18 @@ public class PowerfulWaterSponge extends PowerfulSponge {
     }
 
     @Override
-    public void updateSponge(@NotNull Block sponge) {
-        super.updateSponge(sponge);
-        BlockStorage.placeBlock(sponge, PylonKeys.WET_POWERFUL_WATER_SPONGE);
+    public void updateSponge() {
+        super.updateSponge();
+        BlockStorage.placeBlock(getBlock(), PylonKeys.WET_POWERFUL_WATER_SPONGE);
+        getBlock().getLocation().getWorld().playSound(getBlock().getLocation().toCenterLocation(), Sound.BLOCK_SPONGE_ABSORB, 1.0f, 1.0f);
     }
 
     /**
      * @author balugaq
      */
     public static class Item extends RebarItem {
+        private final int CHECK_RANGE = getSettings().getOrThrow("check-range", ConfigAdapter.INTEGER);
+
         public Item(@NotNull ItemStack stack) {
             super(stack);
         }

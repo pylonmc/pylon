@@ -4,6 +4,7 @@ import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockBreakContext;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
+import io.github.pylonmc.rebar.block.interfaces.SpongeRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import lombok.RequiredArgsConstructor;
@@ -13,8 +14,11 @@ import org.bukkit.World;
 import org.bukkit.WorldBorder;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.block.SpongeAbsorbEvent;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,12 +31,12 @@ import java.util.function.Predicate;
  * Abstract base class for powerful sponges which can absorb specific blocks/fluid in an area.
  *
  * @author balugaq
- * @see io.github.pylonmc.rebar.block.interfaces.SpongeRebarBlockHandler
+ * @see SpongeRebarBlockHandler
  * @see PowerfulWaterSponge
  * @see LavaSponge
  * @see HotLavaSponge
  */
-public abstract class PowerfulSponge extends RebarBlock implements TickingRebarBlock {
+public abstract class PowerfulSponge extends RebarBlock implements TickingRebarBlock, SpongeRebarBlockHandler {
     public PowerfulSponge(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
     }
@@ -90,16 +94,14 @@ public abstract class PowerfulSponge extends RebarBlock implements TickingRebarB
             handler().absorb(block);
         }
 
-        updateSponge(sponge);
+        updateSponge();
     }
 
     /**
      * Transforms the sponge block into its used state.
-     *
-     * @param sponge The block itself
      */
-    public void updateSponge(@NotNull Block sponge) {
-        BlockStorage.breakBlock(sponge, new BlockBreakContext.PluginBreak(sponge, false));
+    public void updateSponge() {
+        BlockStorage.breakBlock(getBlock(), new BlockBreakContext.PluginBreak(getBlock(), false));
     }
 
     /**
@@ -117,6 +119,14 @@ public abstract class PowerfulSponge extends RebarBlock implements TickingRebarB
      * @return The Manhattan distance this sponge can absorb blocks/fluid within
      */
     public abstract int checkRange();
+
+    /**
+     * We handle the logic by ourselves in {@link #tick}
+     */
+    @Override
+    public void onSpongeAbsorb(@NotNull SpongeAbsorbEvent event, @NonNull EventPriority priority) {
+        event.setCancelled(true); // Prevent HOT_LAVA_SPONGE from being the wet material
+    }
 
     /**
      * Builds and handles the absorption of blocks.
