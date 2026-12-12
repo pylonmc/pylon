@@ -65,6 +65,7 @@ public class CargoSplitter extends RebarBlock implements
     public int ratioRight = 1;
     public boolean isLeft = true;
     public int itemsRemaining = 1;
+    public boolean wasFull;
 
     private final VirtualInventory inputInventory = new VirtualInventory(1);
     private final VirtualInventory leftInventory = new VirtualInventory(1);
@@ -259,16 +260,19 @@ public class CargoSplitter extends RebarBlock implements
         createLogisticGroup("right", LogisticGroupType.OUTPUT, new VirtualInventoryLogisticSlot(rightInventory, 0));
         inputInventory.addPostUpdateHandler(event -> {
             if (!(event.getUpdateReason() instanceof MachineUpdateReason)) {
+                wasFull = false;
                 doSplit();
             }
         });
         leftInventory.addPostUpdateHandler(event -> {
             if (!(event.getUpdateReason() instanceof MachineUpdateReason)) {
+                wasFull = false;
                 doSplit();
             }
         });
         rightInventory.addPostUpdateHandler(event -> {
             if (!(event.getUpdateReason() instanceof MachineUpdateReason)) {
+                wasFull = false;
                 doSplit();
             }
         });
@@ -300,6 +304,12 @@ public class CargoSplitter extends RebarBlock implements
     private void splitInventory(ItemStack input, VirtualInventory targetInventory, int ratio) {
         ItemStack existing = targetInventory.getUnsafeItem(0);
         if (existing != null && (existing.getAmount() >= existing.getMaxStackSize() || !existing.isSimilar(input))) {
+            if (!wasFull) {
+                wasFull = true;
+                isLeft = !isLeft;
+                itemsRemaining = ratio;
+                doSplit();
+            }
             return;
         }
 
@@ -316,6 +326,7 @@ public class CargoSplitter extends RebarBlock implements
             RebarUtils.unsafeSubtract(inputInventory, 0, amountToMove);
         }
 
+        wasFull = false;
         itemsRemaining -= amountToMove;
         if (itemsRemaining == 0) {
             isLeft = !isLeft;
