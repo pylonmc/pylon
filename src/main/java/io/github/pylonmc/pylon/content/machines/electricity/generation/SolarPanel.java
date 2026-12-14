@@ -85,14 +85,17 @@ public class SolarPanel extends RebarBlock implements
 
     private static final Tag<BlockTypeWrapper> SOLAR_PANEL_TRANSPARENT = RebarRegistry.BLOCK_TAGS.getOrThrow(pylonKey("solar_panel_transparent"));
 
-    @Override
-    public boolean checkFormed() {
-        Block block = getBlock();
+    public static boolean canSeeSky(@NotNull Block block) {
         World world = block.getWorld();
         for (int y = block.getY() + 1; y < world.getMaxHeight(); y++) {
             if (!SOLAR_PANEL_TRANSPARENT.isTagged(BlockTypeWrapper.of(world.getBlockAt(block.getX(), y, block.getZ())))) return false;
         }
         return true;
+    }
+
+    @Override
+    public boolean checkFormed() {
+        return canSeeSky(getBlock());
     }
 
     @Override

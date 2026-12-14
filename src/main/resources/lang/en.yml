@@ -3109,6 +3109,8 @@ item:
       <star> Uses batteries
       <arrow> Distributes power at a rate of %rate% among items that need it
       <arrow> Charges itself during the day
+      <arrow> Must have open access to the sky (ignoring non-tinted glass blocks) to charge
+      <arrow> Charges at reduced power when raining
       <arrow> <attr>Solar recharge rate:</attr> %recharge%
       <arrow> <attr>Charge:</attr> %charge%
 

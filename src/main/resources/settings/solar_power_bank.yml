@@ -1,3 +1,4 @@
 base-tick-interval: 1
 charge-rate: 10
 recharge-rate: 5
+power-multiplier-when-raining: 0.5
