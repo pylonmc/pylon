@@ -724,9 +724,6 @@ power_grids:
     - pylon:wire_50_w
     - pylon:wire_200_w
     - pylon:wire_hub
-    - pylon:battery_bank
-    - pylon:relay
-    - pylon:redstone_relay
 
 electric_machines:
   item: pylon:electric_mixer
@@ -747,15 +744,10 @@ electric_machines:
 
 electrochemistry:
   item: pylon:electrolytic_powder
-  cost: 20
+  cost: 40
   unlocks:
     - pylon:carbon_rod
     - pylon:electrolytic_powder
-
-advanced_electrochemistry:
-  item: pylon:electrolyzer
-  cost: 80
-  unlocks:
     - pylon:electrolyzer
     - pylon:sodium_nugget
     - pylon:sodium_ingot
@@ -766,7 +758,7 @@ advanced_electrochemistry:
 
 electric_components:
   item: pylon:resistor
-  cost: 50
+  cost: 20
   unlocks:
     - pylon:resistor
     - pylon:heating_element
@@ -775,11 +767,6 @@ electric_components:
     - pylon:capacitor
     - pylon:copper_coil
     - pylon:antenna
-
-printed_circuit_boards:
-  item: pylon:printed_circuit_board
-  cost: 30
-  unlocks:
     - pylon:printed_circuit_board
     - pylon:high_voltage_circuit
     - pylon:sensor
@@ -787,7 +774,7 @@ printed_circuit_boards:
 
 voltaic_cells:
   item: pylon:disposable_battery_1_kj
-  cost: 50
+  cost: 30
   unlocks:
     - pylon:disposable_battery_100_j
     - pylon:disposable_battery_500_j
@@ -800,17 +787,16 @@ grid_scale_power:
     - pylon:combustion_tower
     - pylon:heat_exchanger
     - pylon:gas_turbine
-    - pylon:wire_500_w
-    - pylon:wire_2_kw
-    - pylon:battery_5_kj
-
-green_energy:
-  item: pylon:wind_turbine
-  cost: 100
-  unlocks:
     - pylon:wind_turbine
     - pylon:geothermal_plant
     - pylon:geothermal_pipe
+    - pylon:solar_panel_1
+    - pylon:solar_panel_2
+    - pylon:wire_500_w
+    - pylon:wire_2_kw
+    - pylon:battery_bank
+    - pylon:relay
+    - pylon:redstone_relay
 
 nickel_metal_hydrides:
   item: pylon:nimh_mix
@@ -820,6 +806,7 @@ nickel_metal_hydrides:
     - pylon:nimh_cathode
     - pylon:battery_500_j
     - pylon:battery_1_kj
+    - pylon:battery_5_kj
 
 sodium_sulfur_chemistry:
   item: pylon:battery_20_kj
@@ -835,14 +822,6 @@ drilling:
   unlocks:
     - pylon:handheld_electric_drill
 
-logic:
-  item: pylon:transistor
-  cost: 50
-  unlocks:
-    - pylon:entity_sensor
-    - pylon:block_sensor
-    - pylon:phantom_generator
-
 semiconductors:
   item: pylon:transistor
   cost: 80
@@ -852,14 +831,10 @@ semiconductors:
     - pylon:led
     - pylon:silicon_type_p
     - pylon:silicon_type_n
-
-solar_power:
-  item: pylon:solar_panel_1
-  cost: 50
-  unlocks:
+    - pylon:entity_sensor
+    - pylon:block_sensor
+    - pylon:phantom_generator
     - pylon:solar_cell
-    - pylon:solar_panel_1
-    - pylon:solar_panel_2
 
 electrocution:
   item: pylon:tezla_tower
