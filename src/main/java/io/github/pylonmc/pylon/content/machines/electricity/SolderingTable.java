@@ -98,10 +98,10 @@ public class SolderingTable extends RebarBlock implements
         });
         outputInventory.addPostUpdateHandler(_ -> {
             Preconditions.checkNotNull(recipe, "This should never happen");
-            RebarUtils.consumeItemSuppressed(pcbInventory, 0);
-            RebarUtils.consumeItemSuppressed(solderInventory, 0, recipe.solderAmount());
+            RebarUtils.consumeItemMachine(pcbInventory, 0);
+            RebarUtils.consumeItemMachine(solderInventory, 0, recipe.solderAmount());
             for (int slot = 0; slot < 5 * 5; slot++) {
-                RebarUtils.consumeItemSuppressed(ingredientsInventory, slot);
+                RebarUtils.consumeItemMachine(ingredientsInventory, slot);
             }
             ItemStack solderingIron = solderingIronInventory.getUnsafeItem(0);
             RebarUtils.damageItem(solderingIron, recipe.solderAmount(), getBlock().getWorld());
