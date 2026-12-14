@@ -10,6 +10,7 @@ import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.datatypes.RebarSerializers;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
+import io.github.pylonmc.rebar.fluid.FluidManager;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
@@ -304,12 +305,12 @@ public class CargoFluidAccumulator extends RebarBlock implements
             getLogisticGroupOrThrow("input").setFilter(_ -> false);
         }
 
-        if (outputTotal == 0 && getFluidAmount() < RebarUtils.FLUID_EPSILON) {
+        if (outputTotal == 0 && getFluidAmount() < FluidManager.EPSILON) {
             getLogisticGroupOrThrow("input").setFilter(null);
             allowFluidInputs = true;
         }
 
-        if (inputTotal >= itemThreshold && getFluidAmount() >= (fluidThreshold - RebarUtils.FLUID_EPSILON)) {
+        if (inputTotal >= itemThreshold && getFluidAmount() >= (fluidThreshold - FluidManager.EPSILON)) {
             List<ItemStack> stacks = Arrays.stream(inputInventory.getUnsafeItems()).toList();
             Preconditions.checkState(outputInventory.canHold(stacks));
             for (ItemStack stack : stacks) {

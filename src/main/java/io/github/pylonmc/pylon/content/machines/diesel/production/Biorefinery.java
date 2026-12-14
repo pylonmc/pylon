@@ -8,12 +8,13 @@ import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.pylon.content.components.ItemInputHatch;
 import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
+import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.ProcessorRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
 import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
-import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
+import io.github.pylonmc.rebar.fluid.FluidManager;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.interfaces.VanillaFurnaceFuel;
@@ -172,7 +173,7 @@ public class Biorefinery extends RebarBlock implements
                     )
             );
 
-            if (biodieselToProduce > RebarUtils.FLUID_EPSILON) {
+            if (biodieselToProduce > FluidManager.EPSILON) {
                 ethanolInputHatch.removeFluid(biodieselToProduce * ethanolPerMbOfBiodiesel);
                 plantOilInputHatch.removeFluid(biodieselToProduce * plantOilPerMbOfBiodiesel);
                 biodieselOutputHatch.addFluid(biodieselToProduce);

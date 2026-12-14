@@ -13,6 +13,7 @@ import io.github.pylonmc.rebar.electricity.nodes.ElectricNodeType;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformUtil;
+import io.github.pylonmc.rebar.fluid.FluidManager;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
@@ -282,7 +283,7 @@ public class ElectricMixer extends RebarBlock implements
     @Override
     public void onFluidRemoved(@NotNull RebarFluid fluid, double amount) {
         outputFluid = outputFluid.subtractAmount(amount);
-        if (outputFluid.amount() <= RebarUtils.FLUID_EPSILON) {
+        if (outputFluid.amount() <= FluidManager.EPSILON) {
             outputFluid = null;
         }
         tryStartRecipe();
