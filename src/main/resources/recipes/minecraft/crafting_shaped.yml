@@ -3673,7 +3673,7 @@ pylon:solar_cell:
     - "GNG"
     - "WNW"
   key:
-    G: minecraft:glass
+    G: pylon:solar_lens
     P: pylon:silicon_type_p
     N: pylon:silicon_type_n
     W: pylon:copper_wire

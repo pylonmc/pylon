@@ -2867,12 +2867,16 @@ item:
     name: "Solar Panel I"
     lore: |-
       <arrow> Produces power during the day
+      <arrow> Must have open access to the sky (ignoring non-tinted glass blocks)
+      <arrow> Operates at reduced power when raining
       <arrow> <attr>Power production:</attr> %power%
 
   solar_panel_2:
     name: "Solar Panel II"
     lore: |-
       <arrow> Produces power during the day
+      <arrow> Must have open access to the sky (ignoring non-tinted glass blocks)
+      <arrow> Operates at reduced power when raining
       <arrow> <attr>Power production:</attr> %power%
 
   creative_battery:

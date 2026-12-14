@@ -1,2 +1,3 @@
 tick-interval: 10
 power-production: 200
+power-multiplier-when-raining: 0.5
