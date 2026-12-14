@@ -520,6 +520,7 @@ public class PylonKeys {
     public static final NamespacedKey WIRE_200_W = pylonKey("wire_200_w");
     public static final NamespacedKey WIRE_500_W = pylonKey("wire_500_w");
     public static final NamespacedKey WIRE_2_KW = pylonKey("wire_2_kw");
+    public static final NamespacedKey WIRE_10_KW = pylonKey("wire_10_kw");
 
     public static final NamespacedKey CREATIVE_POWER_SOURCE = pylonKey("creative_power_source");
     public static final NamespacedKey ELECTRICITY_INPUT_HATCH = pylonKey("electricity_input_hatch");

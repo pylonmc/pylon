@@ -4196,6 +4196,15 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
+    public static final ItemStack WIRE_10_KW = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_10_KW)
+            .set(DataComponentTypes.ITEM_MODEL, Material.STRING.key())
+            .build();
+
+    static {
+        RebarItem.register(PylonWire.class, WIRE_10_KW)
+                .hideFromGuide(); // TODO add recipe
+    }
+
     public static final ItemStack DISPOSABLE_BATTERY_100_J = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DISPOSABLE_BATTERY_100_J)
             .set(DataComponentTypes.ITEM_MODEL, Material.BROWN_CANDLE.getKey())
             .build();

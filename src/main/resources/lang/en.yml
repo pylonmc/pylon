@@ -2757,6 +2757,14 @@ item:
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
       <arrow> <attr>Max power throughput:</attr> %max-power%
 
+  wire_10_kw:
+    name: "10 Kilowatt Wire"
+    lore: |-
+      <arrow> Transmits electricity
+      <arrow> <insn>Right click</insn> on an electric port to start connecting
+      <arrow> <insn>Right click</insn> on another electric port to connect the two ports
+      <arrow> <attr>Max power throughput:</attr> %max-power%
+
   electric_grindstone:
     name: "Electric Grindstone"
     lore: |-
