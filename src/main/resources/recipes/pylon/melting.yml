@@ -4,14 +4,8 @@ pylon:sulfur:
   amount: 144
   priority: -1
 
-pylon:copper_from_ingot:
-  input: minecraft:copper_ingot
-  result: pylon:copper
-  amount: 144
-  priority: -1
-
-pylon:copper_from_dust:
-  input: pylon:copper_dust
+pylon:copper_from_ingot_or_dust:
+  input: "#pylon:ingot_or_dust/copper"
   result: pylon:copper
   amount: 144
   priority: -1
@@ -46,17 +40,12 @@ pylon:copper_from_wire:
   amount: 18
   priority: -1
 
-pylon:gold_from_ingot:
-  input: minecraft:gold_ingot
+pylon:gold_from_ingot_or_dust:
+  input: "#pylon:ingot_or_dust/gold"
   result: pylon:gold
   amount: 144
   priority: -1
 
-pylon:gold_from_dust:
-  input: pylon:gold_dust
-  result: pylon:gold
-  amount: 144
-  priority: -1
 pylon:gold_from_nugget:
   input: minecraft:gold_nugget
   result: pylon:gold
@@ -75,14 +64,8 @@ pylon:gold_from_sheet:
   amount: 144
   priority: -1
 
-pylon:iron_from_ingot:
-  input: minecraft:iron_ingot
-  result: pylon:iron
-  amount: 144
-  priority: -1
-
-pylon:iron_from_dust:
-  input: pylon:iron_dust
+pylon:iron_from_ingot_or_dust:
+  input: "#pylon:ingot_or_dust/iron"
   result: pylon:iron
   amount: 144
   priority: -1
@@ -111,14 +94,8 @@ pylon:iron_from_pipe:
   amount: 72
   priority: -1
 
-pylon:tin_from_ingot:
-  input: pylon:tin_ingot
-  result: pylon:tin
-  amount: 144
-  priority: -1
-
-pylon:tin_from_dust:
-  input: pylon:tin_dust
+pylon:tin_from_ingot_or_dust:
+  input: "#pylon:ingot_or_dust/tin"
   result: pylon:tin
   amount: 144
   priority: -1
@@ -147,14 +124,8 @@ pylon:tin_from_pipe:
   amount: 72
   priority: -1
 
-pylon:bronze_from_ingot:
-  input: pylon:bronze_ingot
-  result: pylon:bronze
-  amount: 144
-  priority: -1
-
-pylon:bronze_from_dust:
-  input: pylon:bronze_dust
+pylon:bronze_from_ingot_or_dust:
+  input: "#pylon:ingot_or_dust/bronze"
   result: pylon:bronze
   amount: 144
   priority: -1
@@ -183,14 +154,8 @@ pylon:bronze_from_pipe:
   amount: 72
   priority: -1
 
-pylon:steel_from_ingot:
-  input: pylon:steel_ingot
-  result: pylon:steel
-  amount: 144
-  priority: -1
-
-pylon:steel_from_dust:
-  input: pylon:steel_dust
+pylon:steel_from_ingot_or_dust:
+  input: "#pylon:ingot_or_dust/steel"
   result: pylon:steel
   amount: 144
   priority: -1
@@ -219,14 +184,8 @@ pylon:steel_from_pipe:
   amount: 72
   priority: -1
 
-pylon:nickel_from_ingot:
-  input: pylon:nickel_ingot
-  result: pylon:nickel
-  amount: 144
-  priority: -1
-
-pylon:nickel_from_dust:
-  input: pylon:nickel_dust
+pylon:nickel_from_ingot_or_dust:
+  input: "#pylon:ingot_or_dust/nickel"
   result: pylon:nickel
   amount: 144
   priority: -1
