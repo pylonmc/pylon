@@ -2659,7 +2659,6 @@ item:
       <arrow> <attr>Power production:</attr> %power-production%
       
       <u>Components</u>
-      <diamond> 1x <yellow><item:pylon:steam_engine/></yellow>
       <diamond> 1x <yellow><item:pylon:smokestack_cap/></yellow>
 
   gas_turbine:
@@ -2670,7 +2669,6 @@ item:
       <arrow> Different gases produce different amounts of power
      
       <u>Components</u>
-      <diamond> 1x <yellow><item:pylon:gas_turbine/></yellow>
       <diamond> 9x <yellow><item:pylon:reinforced_glass/></yellow>
       <diamond> 3x <yellow><item:pylon:steel_support_beam/></yellow>
       <diamond> 10x <yellow><item:pylon:bronze_foundation/></yellow>
@@ -2682,10 +2680,9 @@ item:
     name: "Combustion Tower"
     lore: |-
       <arrow> Burns flammable fluids to produce <fluid:pylon:very_hot_exhaust>
-      <arrow> <attr><fluid:pylon:very_hot_exhaust> production:</attr> %exhaust-production%
+      <arrow> <attr>Fluid production:</attr> %exhaust-production% of <fluid:pylon:very_hot_exhaust>
      
       <u>Components</u>
-      <diamond> 1x <yellow><item:pylon:combustion_tower/></yellow>
       <diamond> 2x <yellow><item:pylon:smokestack_ring/></yellow>
       <diamond> 1x <yellow><item:pylon:smokestack_cap/></yellow>
       <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>
@@ -2698,7 +2695,6 @@ item:
       <arrow> Useful in generating <fluid:pylon:steam> from <fluid:pylon:hot_exhaust>
      
       <u>Components</u>
-      <diamond> 1x <yellow><item:pylon:heat_exchanger/></yellow>
       <diamond> 2x <yellow><item:pylon:fluid_input_hatch/></yellow>
       <diamond> 2x <yellow><item:pylon:fluid_output_hatch/></yellow>
 
@@ -2883,6 +2879,8 @@ item:
     name: "<#ff00ff>Creative Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
     story: <story>The power of the gods themselves, compressed into a single cubic centimeter. Handle with care.
@@ -2892,6 +2890,8 @@ item:
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -2900,6 +2900,8 @@ item:
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -2908,6 +2910,8 @@ item:
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -2915,6 +2919,8 @@ item:
     name: "500 Joule Rechargeable Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -2922,6 +2928,8 @@ item:
     name: "1 Kilojoule Rechargeable Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -2929,6 +2937,8 @@ item:
     name: "5 Kilojoule Rechargeable Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -2936,6 +2946,8 @@ item:
     name: "20 Kilojoule Rechargeable Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -2943,6 +2955,8 @@ item:
     name: "100 Kilojoule Rechargeable Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -2950,6 +2964,8 @@ item:
     name: "1 Megajoule Rechargeable Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
+      <arrow> <insn>Craft with a compatible item</insn> to insert
+      <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -3029,8 +3045,9 @@ item:
     name: "Geothermal Power Plant"
     lore: |-
       <arrow> Produces steam using the heat from the Overworld's core
-      <arrow> The amount of steam depends on the temperature difference between the Plant and the bottom of a stack of <item:pylon:geothermal_pipe> under the Plant
-      <arrow> Temperature decreases as y increases, stopping at the surface, and also may vary by biome
+      <arrow> The amount of steam depends on the temperature difference between the top and bottom of a stack of <item:pylon:geothermal_pipe> under the Plant
+      <arrow> Temperature increases as you dig deeper
+      <arrow> Some biomes are hotter than others (see the info page)
       <arrow> See the info page for biome specific temperature adjustments
       
       <u>Components</u>
@@ -3222,6 +3239,7 @@ research:
   fluid_handling_5: "<#2937e3>Fluid handling V"
   components_1: "<#c1c1c1>Components I"
   components_2: "<#c1c1c1>Components II"
+  components_3: "<#c1c1c1>Components III"
   straining: "<#c99fa1>Straining"
   climbing_equipment: "<#a6b579>Climbing equipment"
   vacuum_hoppers_1: "<#54536d>Vacuum hoppers I"
