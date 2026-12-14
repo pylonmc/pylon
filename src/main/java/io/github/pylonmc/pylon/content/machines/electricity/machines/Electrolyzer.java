@@ -18,9 +18,7 @@ import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-
 import java.util.List;
-
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.block.Block;
@@ -40,7 +38,7 @@ public class Electrolyzer extends RebarBlock implements
     public static MultiblockStructure STRUCTURE = new MultiblockStructure()
             .add("input", 0, -1, 2, PylonKeys.FLUID_INPUT_HATCH)
             .add("output1", -1, -1, 2, PylonKeys.FLUID_OUTPUT_HATCH)
-            .add("output1", 1, -1, 2, PylonKeys.FLUID_OUTPUT_HATCH);
+            .add("output2", 1, -1, 2, PylonKeys.FLUID_OUTPUT_HATCH);
 
     static {
         for (int x = -1; x <= 1; x++) {
