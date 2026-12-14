@@ -3893,3 +3893,17 @@ pylon:crystallizer:
     B: pylon:refractory_brick
   result: pylon:crystallizer
   category: building
+  
+pylon:electric_arc_furnace:
+  pattern:
+    - "DHD"
+    - "RRR"
+    - "PCP"
+  key:
+    D: pylon:diode
+    H: pylon:high_voltage_circuit
+    R: pylon:carbon_rod
+    P: pylon:fluid_pipe_steel
+    C: pylon:crucible
+  result: pylon:electric_arc_furnace
+  category: building

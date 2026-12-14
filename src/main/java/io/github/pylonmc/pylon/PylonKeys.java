@@ -586,6 +586,7 @@ public class PylonKeys {
     public static final NamespacedKey ELECTROLYZER = pylonKey("electrolyzer");
     public static final NamespacedKey SOLDERING_TABLE = pylonKey("soldering_table");
     public static final NamespacedKey CRYSTALLIZER = pylonKey("crystallizer");
+    public static final NamespacedKey ELECTRIC_ARC_FURNACE = pylonKey("electric_arc_furnace");
 
     public static final NamespacedKey ELECTRO_BOOM = pylonKey("electro_boom");
     public static final NamespacedKey ENTITY_SENSOR = pylonKey("entity_sensor");

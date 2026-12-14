@@ -3135,6 +3135,15 @@ item:
     lore: |-
       <arrow> Emits light when powered with %power%
 
+  electric_arc_furnace:
+    name: "Electric Arc Furnace"
+    lore: |-
+      <arrow> Uses electric arcs to heat small amounts of metal to very high temperatures
+      <arrow> Useful for small-scale melting and alloying
+      <arrow> <insn>Right click</insn> to open
+      <arrow> <insn>Power usage:</insn> %power%
+      <arrow> <insn>Output buffer:</insn> %buffer%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"

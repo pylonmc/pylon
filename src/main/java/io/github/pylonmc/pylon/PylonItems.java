@@ -4474,6 +4474,7 @@ public final class PylonItems {
 
     public static final ItemStack ELECTROLYZER = ItemStackBuilder.rebar(Material.WAXED_CHISELED_COPPER, PylonKeys.ELECTROLYZER)
             .build();
+
     static {
         RebarItem.register(Electrolyzer.Item.class, ELECTROLYZER)
                 .withBlock(Electrolyzer.class)
@@ -4483,11 +4484,20 @@ public final class PylonItems {
     public static final ItemStack ELECTRIC_FURNACE = ItemStackBuilder.rebar(Material.FURNACE, PylonKeys.ELECTRIC_FURNACE)
             .build();
 
-
     static {
         RebarItem.register(ElectricFurnace.Item.class, ELECTRIC_FURNACE)
                 .withBlock(ElectricFurnace.class)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_MACHINES);
+    }
+
+    public static final ItemStack ELECTRIC_ARC_FURNACE = ItemStackBuilder.rebar(Material.BLAST_FURNACE, PylonKeys.ELECTRIC_ARC_FURNACE)
+            .build();
+
+    static {
+        RebarItem.register(ElectricArcFurnace.Item.class, ELECTRIC_ARC_FURNACE)
+                .withBlock(ElectricArcFurnace.class)
+                .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_MACHINES)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(ElectricArcFurnaceRecipe.RECIPE_TYPE)));
     }
 
     // </editor-fold>
