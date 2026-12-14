@@ -3153,47 +3153,47 @@ pylon:heating_element:
   result: pylon:heating_element
   category: misc
 
-pylon:wire_1_gauge:
+pylon:wire_50_w:
   pattern:
     - "   "
     - "WWW"
     - "   "
   key:
     W: pylon:copper_wire
-  result: pylon:wire_1_gauge
+  result: pylon:wire_50_w
   category: building
 
-pylon:wire_2_gauge:
+pylon:wire_200_w:
   pattern:
     - "   "
     - "WCW"
     - "   "
   key:
-    W: pylon:wire_1_gauge
+    W: pylon:wire_50_w
     C: "#minecraft:wool_carpets"
-  result: pylon:wire_2_gauge
+  result: pylon:wire_200_w
   category: building
 
-pylon:wire_3_gauge:
+pylon:wire_500_w:
   pattern:
     - "   "
     - "WFW"
     - "   "
   key:
-    W: pylon:wire_2_gauge
+    W: pylon:wire_200_w
     F: pylon:fuse
-  result: pylon:wire_3_gauge
+  result: pylon:wire_500_w
   category: building
 
-pylon:wire_4_gauge:
+pylon:wire_2_kw:
   pattern:
     - "   "
     - "WDW"
     - "   "
   key:
-    W: pylon:wire_3_gauge
+    W: pylon:wire_500_w
     D: pylon:diode
-  result: pylon:wire_4_gauge
+  result: pylon:wire_2_kw
   category: building
 
 pylon:printed_circuit_board:

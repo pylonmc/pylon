@@ -2725,32 +2725,32 @@ item:
   copper_wire:
     name: "Copper Wire"
 
-  wire_1_gauge:
-    name: "1-Gauge Wire"
+  wire_50_w:
+    name: "50 Watt Wire"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
       <arrow> <attr>Max power throughput:</attr> %max-power%
 
-  wire_2_gauge:
-    name: "2-Gauge Wire"
+  wire_200_w:
+    name: "200 Watt Wire"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
       <arrow> <attr>Max power throughput:</attr> %max-power%
 
-  wire_3_gauge:
-    name: "3-Gauge Wire"
+  wire_500_w:
+    name: "500 Watt Wire"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
       <arrow> <attr>Max power throughput:</attr> %max-power%
 
-  wire_4_gauge:
-    name: "4-Gauge Wire"
+  wire_2_kw:
+    name: "2 Kilowatt Wire"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting
@@ -2880,7 +2880,7 @@ item:
     story: <story>The power of the gods themselves, compressed into a single cubic centimeter. Handle with care.
 
   disposable_battery_100_j:
-    name: "100 J Disposable Battery"
+    name: "100 Joule Disposable Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
@@ -2888,7 +2888,7 @@ item:
       <arrow> <attr>Charge:</attr> %charge%
 
   disposable_battery_500_j:
-    name: "500 J Disposable Battery"
+    name: "500 Joule Disposable Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
@@ -2896,7 +2896,7 @@ item:
       <arrow> <attr>Charge:</attr> %charge%
 
   disposable_battery_1_kj:
-    name: "1 kJ Disposable Battery"
+    name: "1 Kilojoule Disposable Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
@@ -2904,49 +2904,43 @@ item:
       <arrow> <attr>Charge:</attr> %charge%
 
   battery_500_j:
-    name: "500 J NiMH Battery"
+    name: "500 Joule Rechargeable Battery"
     lore: |-
-      <star> Rechargeable
       <arrow> Stores energy to be used in compatible items
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
   battery_1_kj:
-    name: "1 kJ NiMH Battery"
+    name: "1 Kilojoule Rechargeable Battery"
     lore: |-
-      <star> Rechargeable
       <arrow> Stores energy to be used in compatible items
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
   battery_5_kj:
-    name: "5 kJ NiMH Battery"
+    name: "5 Kilojoule Rechargeable Battery"
     lore: |-
-      <star> Rechargeable
       <arrow> Stores energy to be used in compatible items
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
   battery_20_kj:
-    name: "20 kJ NaS Battery"
+    name: "20 Kilojoule Rechargeable Battery"
     lore: |-
-      <star> Rechargeable
       <arrow> Stores energy to be used in compatible items
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
   battery_100_kj:
-    name: "100 kJ NaS Battery"
+    name: "100 Kilojoule Rechargeable Battery"
     lore: |-
-      <star> Rechargeable
       <arrow> Stores energy to be used in compatible items
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
   battery_1_mj:
-    name: "1 MJ Liquid NaS Battery"
+    name: "1 Megajoule Rechargeable Battery"
     lore: |-
-      <star> Rechargeable
       <arrow> Stores energy to be used in compatible items
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%

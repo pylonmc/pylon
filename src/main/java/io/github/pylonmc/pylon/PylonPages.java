@@ -115,7 +115,7 @@ public class PylonPages {
         ELECTRICITY.addPage(PylonItems.GAS_TURBINE, ELECTRICITY_ELECTRIC_GENERATORS);
         ELECTRICITY.addPage(PylonItems.ELECTRIC_GRINDSTONE, ELECTRICITY_ELECTRIC_MACHINES);
         ELECTRICITY.addPage(PylonItems.WIRE_HUB, ELECTRICITY_ELECTRIC_UTILITIES);
-        RebarGuide.getRootPage().addPage(PylonItems.WIRE_1_GAUGE, ELECTRICITY); // TODO change to battery when added?
+        RebarGuide.getRootPage().addPage(PylonItems.WIRE_50_W, ELECTRICITY);
 
         RebarGuide.getRootPage().addPage(PylonItems.RELAY, LOGIC);
 

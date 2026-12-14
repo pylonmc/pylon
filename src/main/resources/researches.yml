@@ -717,12 +717,12 @@ electromagnetic_theory:
     - pylon:dynamo
 
 power_grids:
-  item: pylon:wire_1_gauge
+  item: pylon:wire_50_w
   cost: 40
   unlocks:
     - pylon:steam_engine
-    - pylon:wire_1_gauge
-    - pylon:wire_2_gauge
+    - pylon:wire_50_w
+    - pylon:wire_200_w
     - pylon:wire_hub
     - pylon:battery_bank
     - pylon:relay
@@ -794,14 +794,14 @@ voltaic_cells:
     - pylon:disposable_battery_1_kj
 
 grid_scale_power:
-  item: pylon:wire_3_gauge
+  item: pylon:wire_500_w
   cost: 100
   unlocks:
     - pylon:combustion_tower
     - pylon:heat_exchanger
     - pylon:gas_turbine
-    - pylon:wire_3_gauge
-    - pylon:wire_4_gauge
+    - pylon:wire_500_w
+    - pylon:wire_2_kw
     - pylon:battery_5_kj
 
 green_energy:
