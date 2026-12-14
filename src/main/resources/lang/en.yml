@@ -2932,7 +2932,6 @@ item:
     lore: |-
       <star> Rechargeable
       <arrow> Stores energy to be used in compatible items
-      <arrow> <b>Intentionally does not have a recipe yet</b>
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
@@ -2941,7 +2940,6 @@ item:
     lore: |-
       <star> Rechargeable
       <arrow> Stores energy to be used in compatible items
-      <arrow> <b>Intentionally does not have a recipe yet</b>
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 

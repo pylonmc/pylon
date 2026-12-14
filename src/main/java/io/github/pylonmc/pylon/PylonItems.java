@@ -4257,7 +4257,7 @@ public final class PylonItems {
             .build();
     static {
         RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_100_KJ)
-                .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
+                .hideFromGuide(); // TODO add recipe
     }
 
     public static final ItemStack BATTERY_1_MJ = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_1_MJ)
@@ -4265,7 +4265,7 @@ public final class PylonItems {
             .build();
     static {
         RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_1_MJ)
-                .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
+                .hideFromGuide(); // TODO add recipe
     }
 
     public static final ItemStack BATTERY_BANK = ItemStackBuilder.rebar(Material.CHISELED_BOOKSHELF, PylonKeys.BATTERY_BANK)
