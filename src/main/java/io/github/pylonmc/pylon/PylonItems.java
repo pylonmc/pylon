@@ -4125,7 +4125,8 @@ public final class PylonItems {
     static {
         RebarItem.register(Lathe.Item.class, LATHE)
                 .withBlock(Lathe.class)
-                .withGuidePage(PylonPages.DIESEL_MACHINES);
+                .withGuidePage(PylonPages.DIESEL_MACHINES)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(LatheRecipe.RECIPE_TYPE)));
     }
 
     public static final ItemStack DIESEL_CORE_DRILL = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.DIESEL_CORE_DRILL)
