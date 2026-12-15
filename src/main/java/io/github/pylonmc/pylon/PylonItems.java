@@ -1869,6 +1869,13 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.TOOLS);
     }
 
+    public static final ItemStack PERSONAL_HEATER = ItemStackBuilder.rebar(Material.MAGMA_CREAM, PylonKeys.PERSONAL_HEATER)
+            .build();
+    static {
+        RebarItem.register(PersonalHeater.class, PERSONAL_HEATER)
+                .withGuidePage(PylonPages.TOOLS);
+    }
+
     //</editor-fold>
 
     //<editor-fold desc="Combat" defaultstate=collapsed>

@@ -229,3 +229,10 @@ pylon:led:
     - pylon:diode
     - minecraft:copper_bulb
   result: pylon:led
+
+pylon:personal_heater:
+  ingredients:
+    - pylon:heating_element
+    - pylon:battery_holder
+    - minecraft:bundle
+  result: pylon:personal_heater

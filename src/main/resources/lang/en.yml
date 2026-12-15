@@ -3123,6 +3123,15 @@ item:
       <arrow> <attr>Power usage while active:</attr> %usage%
       <arrow> <attr>Charge:</attr> %charge%
 
+  personal_heater:
+    name: "Personal Heater"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Prevents the player from freezing
+      <arrow> Only uses energy when the player is actively freezing
+      <arrow> <attr>Power usage:</attr> %usage%
+      <arrow> <attr>Charge:</attr> %charge%
+
   crystallizer:
     name: "Crystallizer"
     lore: |-
