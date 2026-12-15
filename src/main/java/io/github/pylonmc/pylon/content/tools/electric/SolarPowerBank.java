@@ -1,7 +1,6 @@
 package io.github.pylonmc.pylon.content.tools.electric;
 
 import io.github.pylonmc.pylon.content.machines.electricity.generation.SolarPanel;
-import io.github.pylonmc.rebar.config.RebarConfig;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -31,7 +30,7 @@ public class SolarPowerBank extends PowerBank {
 
         World world = player.getWorld();
         if (world.isDayTime() && SolarPanel.canSeeSky(player.getLocation().getBlock())) {
-            charge(rechargeRate * (getBaseTickInterval() * RebarConfig.INVENTORY_TICKER_BASE_RATE / 20.0) * (world.isClearWeather() ? 1 : powerMultiplierWhenRaining));
+            charge(rechargeRate * getSecondsPerTick() * (world.isClearWeather() ? 1 : powerMultiplierWhenRaining));
         }
     }
 

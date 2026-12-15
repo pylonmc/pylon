@@ -2,7 +2,6 @@ package io.github.pylonmc.pylon.content.tools.electric;
 
 import io.github.pylonmc.pylon.api.item.BatteryHoldingRebarItem;
 import io.github.pylonmc.pylon.api.item.ChargeableRebarItem;
-import io.github.pylonmc.rebar.config.RebarConfig;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.electricity.ElectricityManager;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
@@ -38,7 +37,7 @@ public class PowerBank extends BatteryHoldingRebarItem implements InventoryTicke
             }
         }
 
-        double toConsume = Math.min(chargeRate * (getBaseTickInterval() * RebarConfig.INVENTORY_TICKER_BASE_RATE / 20.0), getCharge());
+        double toConsume = Math.min(chargeRate * getSecondsPerTick(), getCharge());
         double powerLeft = toConsume;
         while (powerLeft > ElectricityManager.EPSILON && !chargeableItems.isEmpty()) {
             double distr = powerLeft / chargeableItems.size();

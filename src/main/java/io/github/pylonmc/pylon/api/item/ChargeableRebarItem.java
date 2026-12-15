@@ -27,4 +27,16 @@ public interface ChargeableRebarItem {
     default void discharge(double charge) {
         setCharge(Math.clamp(getCharge() - charge, 0, getCapacity()));
     }
+
+    /**
+     * If the amount of charge in this item is greater than the amount to discharge, discharges that amount and returns true.
+     * Otherwise, returns false.
+     */
+    default boolean tryDischarge(double charge) {
+        if (getCharge() >= charge) {
+            discharge(charge);
+            return true;
+        }
+        return false;
+    }
 }

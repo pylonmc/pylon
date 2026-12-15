@@ -62,7 +62,7 @@ public class ElectricBooster extends BatteryHoldingRebarItem implements Inventor
     public void onTick(@NonNull Player player, int slot) {
         if (!player.isGliding() || !isActive()) return;
 
-        double powerConsumed = powerUsage * (RebarConfig.INVENTORY_TICKER_BASE_RATE * baseTickInterval / 20.0);
+        double powerConsumed = powerUsage * getSecondsPerTick();
         if (powerConsumed > getCharge()) return;
         discharge(powerConsumed);
 
