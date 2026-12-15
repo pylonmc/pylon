@@ -4478,7 +4478,8 @@ public final class PylonItems {
     static {
         RebarItem.register(Electrolyzer.Item.class, ELECTROLYZER)
                 .withBlock(Electrolyzer.class)
-                .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_MACHINES);
+                .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_MACHINES)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(ElectrolysisRecipe.RECIPE_TYPE)));
     }
 
     public static final ItemStack ELECTRIC_FURNACE = ItemStackBuilder.rebar(Material.FURNACE, PylonKeys.ELECTRIC_FURNACE)
