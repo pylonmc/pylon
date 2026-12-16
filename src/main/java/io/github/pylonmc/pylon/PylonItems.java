@@ -1883,6 +1883,14 @@ public final class PylonItems {
         RebarItem.register(LeafBlower.class, LEAF_BLOWER)
                 .withGuidePage(PylonPages.TOOLS);
     }
+    
+    public static final ItemStack POLISHER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.POLISHER)
+            .set(DataComponentTypes.ITEM_MODEL, Material.RED_SAND.getKey())
+            .build();
+    static {
+        RebarItem.register(Polisher.class, POLISHER)
+                .withGuidePage(PylonPages.TOOLS);
+    }
 
     //</editor-fold>
 

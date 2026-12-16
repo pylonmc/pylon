@@ -3897,3 +3897,18 @@ pylon:leaf_blower:
     H: pylon:battery_holder
   result: pylon:leaf_blower
   category: equipment
+
+pylon:polisher:
+  pattern:
+    - "D  "
+    - "SRM"
+    - "E H"
+  key:
+    D: pylon:diamond_dust
+    S: "#minecraft:wool_slabs"
+    R: pylon:rotor
+    M: pylon:electric_motor
+    E: pylon:emerald_dust
+    H: pylon:battery_holder
+  result: pylon:polisher
+  category: equipment

@@ -612,4 +612,5 @@ public class PylonKeys {
     public static final NamespacedKey ELECTRIC_BOOSTER = pylonKey("electric_booster");
     public static final NamespacedKey PERSONAL_HEATER = pylonKey("personal_heater");
     public static final NamespacedKey LEAF_BLOWER = pylonKey("leaf_blower");
+    public static final NamespacedKey POLISHER = pylonKey("polisher");
 }

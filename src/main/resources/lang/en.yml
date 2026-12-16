@@ -3166,6 +3166,15 @@ item:
       <arrow> <attr>Status:</attr> %status%
       <arrow> <attr>Power usage while active:</attr> %usage%
       <arrow> <attr>Charge:</attr> %charge%
+      
+  polisher:
+    name: "Polisher"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Polishes blocks to their polished/smooth forms, and vice versa
+      <arrow> <insn>Right click on a block</insn> to polish
+      <arrow> <attr>Power usage:</attr> %joules% per block
+      <arrow> <attr>Charge:</attr> %charge%
 
 fluid:
   property:
