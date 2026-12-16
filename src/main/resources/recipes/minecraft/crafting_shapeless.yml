@@ -178,44 +178,50 @@ pylon:gunpowder:
     - minecraft:charcoal
   result:
     minecraft:gunpowder: 3
+  category: misc
 
 pylon:forming_table:
   ingredients:
     - minecraft:crafting_table
     - minecraft:clay_ball
   result: pylon:forming_table
+  category: misc
 
 pylon:cleansing_potion:
   ingredients:
     - minecraft:potion[potion_contents={potion:"healing"}]: 1
     - pylon:disinfectant: 1
   result: pylon:cleansing_potion
+  category: equipment
 
 pylon:disposable_battery_100_j:
   ingredients:
     - pylon:copper_sheet
     - pylon:salt
   result: pylon:disposable_battery_100_j
+  category: equipment
 
 pylon:magnetic_bar:
   ingredients:
     - pylon:nickel_sheet
     - minecraft:iron_ingot
   result: pylon:magnetic_bar
+  category: misc
 
 pylon:electrolytic_powder:
   ingredients:
     - pylon:salt
-    - minecraft:redstone
+    - pylon:sulfur
   result: pylon:electrolytic_powder
+  category: misc
 
 pylon:nimh_mix:
   ingredients:
     - pylon:nickel_dust
     - pylon:tin_dust
     - pylon:iron_dust
-  result:
-    pylon:nimh_mix: 2
+  result: pylon:nimh_mix
+  category: misc
 
 pylon:solder:
   ingredients:
@@ -223,12 +229,14 @@ pylon:solder:
     - pylon:tin_dust
   result:
     pylon:solder: 2
+  category: misc
 
 pylon:led:
   ingredients:
     - pylon:diode
     - minecraft:copper_bulb
   result: pylon:led
+  category: building
 
 pylon:personal_heater:
   ingredients:
@@ -236,3 +244,18 @@ pylon:personal_heater:
     - pylon:battery_holder
     - minecraft:bundle
   result: pylon:personal_heater
+  category: equipment
+
+pylon:power_bank:
+  ingredients:
+    - pylon:antenna
+    - pylon:battery_holder
+  result: pylon:power_bank
+  category: equipment
+
+pylon:solar_power_bank:
+  ingredients:
+    - pylon:solar_cell
+    - pylon:power_bank
+  result: pylon:solar_power_bank
+  category: equipment
