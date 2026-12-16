@@ -795,6 +795,11 @@ grid_scale_power:
     - pylon:solar_panel_2
     - pylon:wire_500_w
     - pylon:wire_2_kw
+
+power_grid_management:
+  item: pylon:relay
+  cost: 30
+  unlocks:
     - pylon:battery_bank
     - pylon:relay
     - pylon:redstone_relay
