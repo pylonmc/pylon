@@ -3190,6 +3190,12 @@ item:
     lore: |-
       <arrow> Allows electricity to flow through only from the red port to the green port
 
+  grid_resistor:
+    name: "Grid Resistor"
+    lore: |-
+      <arrow> Allows the player to set a limit on how much electricity can flow through the <item:pylon:grid_resistor>
+      <arrow> <insn>Right click</insn> to configure
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"
@@ -3544,6 +3550,9 @@ message:
     high: "<#5ea918>High"
   producing-power: "Producing %power%"
   no-solder: "<red>You need some <item:pylon:solder> to use the <item:pylon:redstone_soldering_iron>"
+  grid-resistor:
+    enter: "Enter the new resistor power limit (a non-negative number):"
+    invalid: "<red>Invalid input; input must be non-negative number"
 
 gui:
   fluid-selector-title: "Select Fluid"

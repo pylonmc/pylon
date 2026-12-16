@@ -609,6 +609,7 @@ public class PylonKeys {
     public static final NamespacedKey LED = pylonKey("led");
 
     public static final NamespacedKey GRID_DIODE = pylonKey("grid_diode");
+    public static final NamespacedKey GRID_RESISTOR = pylonKey("grid_resistor");
 
     public static final NamespacedKey POWER_BANK = pylonKey("power_bank");
     public static final NamespacedKey SOLAR_POWER_BANK = pylonKey("solar_power_bank");

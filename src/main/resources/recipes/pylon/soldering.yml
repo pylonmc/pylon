@@ -52,3 +52,15 @@ pylon:grid_diode:
     W: pylon:copper_wire
     A: pylon:diode
   result: pylon:grid_diode
+
+pylon:grid_resistor:
+  pattern:
+    - "     "
+    - "     "
+    - "WWAWW"
+    - "     "
+    - "     "
+  key:
+    W: pylon:copper_wire
+    A: pylon:resistor
+  result: pylon:grid_resistor

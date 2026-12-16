@@ -804,6 +804,7 @@ power_grid_management:
     - pylon:relay
     - pylon:redstone_relay
     - pylon:grid_diode
+    - pylon:grid_resistor
 
 nickel_metal_hydrides:
   item: pylon:nimh_mix

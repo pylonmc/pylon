@@ -17,10 +17,7 @@ import io.github.pylonmc.pylon.content.machines.cargo.*;
 import io.github.pylonmc.pylon.content.machines.diesel.machines.*;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
-import io.github.pylonmc.pylon.content.machines.electricity.BatteryBank;
-import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
-import io.github.pylonmc.pylon.content.machines.electricity.GridDiode;
-import io.github.pylonmc.pylon.content.machines.electricity.SolderingTable;
+import io.github.pylonmc.pylon.content.machines.electricity.*;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.LED;
@@ -4235,6 +4232,15 @@ public final class PylonItems {
     static {
         RebarItem.register(PylonWire.class, WIRE_10_KW)
                 .hideFromGuide(); // TODO add recipe
+    }
+
+    public static final ItemStack GRID_RESISTOR = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.GRID_RESISTOR)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_TERRACOTTA.key())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, GRID_RESISTOR)
+                .withBlock(GridResistor.class)
+                .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
     public static final ItemStack GRID_DIODE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.GRID_DIODE)
