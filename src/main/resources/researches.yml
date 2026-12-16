@@ -715,6 +715,7 @@ electromagnetic_theory:
     - pylon:electromagnet
     - pylon:electric_motor
     - pylon:dynamo
+    - pylon:magnetic_hydraulic_purifier
 
 power_grids:
   item: pylon:wire_50_w

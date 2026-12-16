@@ -3961,6 +3961,14 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.HYDRAULIC_PURIFICATION);
     }
 
+    public static final ItemStack MAGNETIC_HYDRAULIC_PURIFIER = ItemStackBuilder.rebar(Material.WAXED_OXIDIZED_COPPER_GRATE, PylonKeys.MAGNETIC_HYDRAULIC_PURIFIER)
+            .build();
+    static {
+        RebarItem.register(MagneticHydraulicPurifier.Item.class, MAGNETIC_HYDRAULIC_PURIFIER)
+                .withBlock(MagneticHydraulicPurifier.class)
+                .withGuidePage(PylonPages.HYDRAULIC_PURIFICATION);
+    }
+
     //</editor-fold>
 
     //<editor-fold desc="Petrochemicals - Oil Extraction" defaultstate=collapsed>

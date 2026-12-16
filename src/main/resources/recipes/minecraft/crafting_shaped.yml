@@ -3912,3 +3912,14 @@ pylon:polisher:
     H: pylon:battery_holder
   result: pylon:polisher
   category: equipment
+
+pylon:magnetic_hydraulic_purifier:
+  pattern:
+    - " B "
+    - "BFB"
+    - " B "
+  key:
+    B: pylon:magnetic_bar
+    F: pylon:fluid_strainer
+  result: pylon:magnetic_hydraulic_purifier
+  category: building

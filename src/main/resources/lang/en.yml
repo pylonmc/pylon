@@ -3176,6 +3176,14 @@ item:
       <arrow> <attr>Power usage:</attr> %joules% per block
       <arrow> <attr>Charge:</attr> %charge%
 
+  magnetic_hydraulic_purifier:
+    name: "Magnetic Hydraulic Purifier"
+    lore: |-
+      <arrow> Purifies <fluid:pylon:dirty_hydraulic_fluid> with perfect efficiency
+      <arrow> Occasionally produces <item:pylon:iron_dust> from the filtered particles
+      <arrow> <insn>Right click</insn> to open the inventory
+      <arrow> <attr>Output buffer:</attr> %buffer%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"
