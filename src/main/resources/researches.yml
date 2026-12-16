@@ -798,6 +798,7 @@ grid_scale_power:
     - pylon:battery_bank
     - pylon:relay
     - pylon:redstone_relay
+    - pylon:grid_diode
 
 nickel_metal_hydrides:
   item: pylon:nimh_mix

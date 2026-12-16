@@ -2627,6 +2627,7 @@ item:
 
   diode:
     name: "Diode"
+    story: "<story>FÜLL BRIDGE RECTIFIER"
 
   wire_hub:
     name: "Wire Hub"
@@ -3183,6 +3184,11 @@ item:
       <arrow> Occasionally produces <item:pylon:iron_dust> from the filtered particles
       <arrow> <insn>Right click</insn> to open the inventory
       <arrow> <attr>Output buffer:</attr> %buffer%
+
+  grid_diode:
+    name: "Grid Diode"
+    lore: |-
+      <arrow> Allows electricity to flow through only from the red port to the green port
 
 fluid:
   property:

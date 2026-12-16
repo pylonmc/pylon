@@ -19,6 +19,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.BatteryBank;
 import io.github.pylonmc.pylon.content.machines.electricity.ChargingStation;
+import io.github.pylonmc.pylon.content.machines.electricity.GridDiode;
 import io.github.pylonmc.pylon.content.machines.electricity.SolderingTable;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
 import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
@@ -4234,6 +4235,15 @@ public final class PylonItems {
     static {
         RebarItem.register(PylonWire.class, WIRE_10_KW)
                 .hideFromGuide(); // TODO add recipe
+    }
+
+    public static final ItemStack GRID_DIODE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.GRID_DIODE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.GRAY_CONCRETE.key())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, GRID_DIODE)
+                .withBlock(GridDiode.class)
+                .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
     public static final ItemStack DISPOSABLE_BATTERY_100_J = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DISPOSABLE_BATTERY_100_J)
