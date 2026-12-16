@@ -3119,6 +3119,7 @@ item:
     lore: |-
       <star> Uses batteries
       <arrow> Boosts elytra flight while active every %interval%
+      <arrow> <insn>Right click</insn> to activate/deactivate
       <arrow> <attr>Status:</attr> %status%
       <arrow> <attr>Power usage while active:</attr> %usage%
       <arrow> <attr>Charge:</attr> %charge%
@@ -3154,6 +3155,17 @@ item:
       <arrow> <insn>Right click</insn> to open
       <arrow> <insn>Power usage:</insn> %power%
       <arrow> <insn>Output buffer:</insn> %buffer%
+
+  leaf_blower:
+    name: "Leaf Blower"
+    lore: |-
+      <star> Uses batteries
+      <arrow> Destroys certain blocks in the direction the player is facing while active
+      <arrow> <insn>Right click</insn> to activate/deactivate
+      <arrow> Destroyed blocks include grass, crops, ferns, leaf litter, flowers, and fire
+      <arrow> <attr>Status:</attr> %status%
+      <arrow> <attr>Power usage while active:</attr> %usage%
+      <arrow> <attr>Charge:</attr> %charge%
 
 fluid:
   property:

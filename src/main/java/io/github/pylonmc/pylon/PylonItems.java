@@ -1876,6 +1876,14 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.TOOLS);
     }
 
+    public static final ItemStack LEAF_BLOWER = ItemStackBuilder.rebar(Material.SHEARS, PylonKeys.LEAF_BLOWER)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WIND_CHARGE.getKey())
+            .build();
+    static {
+        RebarItem.register(LeafBlower.class, LEAF_BLOWER)
+                .withGuidePage(PylonPages.TOOLS);
+    }
+
     //</editor-fold>
 
     //<editor-fold desc="Combat" defaultstate=collapsed>

@@ -3907,3 +3907,15 @@ pylon:electric_arc_furnace:
     C: pylon:crucible
   result: pylon:electric_arc_furnace
   category: building
+
+pylon:leaf_blower:
+  pattern:
+    - "  "
+    - "SFH"
+    - "   "
+  key:
+    S: pylon:fluid_pipe_wood
+    F: pylon:fan
+    H: pylon:battery_holder
+  result: pylon:leaf_blower
+  category: equipment
