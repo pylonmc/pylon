@@ -816,11 +816,17 @@ sodium_sulfur_chemistry:
     - pylon:battery_100_kj
     - pylon:battery_1_mj
 
-drilling:
+electric_tools:
   item: pylon:handheld_electric_drill
   cost: 50
   unlocks:
     - pylon:handheld_electric_drill
+    - pylon:leaf_blower
+    - pylon:polisher
+    - pylon:personal_heater
+    - pylon:electric_booster
+    - pylon:power_bank
+    - pylon:solar_power_bank
 
 semiconductors:
   item: pylon:transistor

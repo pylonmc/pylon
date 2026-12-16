@@ -3316,7 +3316,7 @@ research:
   electric_components: "<#f3c600>Electric Components"
   nickel_metal_hydrides: "<#f3c600>Nickel-Metal Hydrides"
   grid_scale_power: "<#f3c600>Grid-Scale Power"
-  drilling: "<gray>Drilling"
+  electric_tools: "<#8db100>Electric Tools"
   semiconductors: "<gray>Semiconductors"
   electrocution: "<#f3c600>Electrocution"
 
