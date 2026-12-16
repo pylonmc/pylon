@@ -61,7 +61,7 @@ public class Polisher extends BatteryHoldingRebarItem implements BlockInteractRe
         POLISHED.put(Material.CINNABAR_STAIRS, Material.POLISHED_CINNABAR_STAIRS);
         POLISHED.put(Material.CINNABAR_WALL, Material.POLISHED_CINNABAR_WALL);
 
-        POLISHED.put(Material.QUARTZ, Material.SMOOTH_QUARTZ);
+        POLISHED.put(Material.QUARTZ_BLOCK, Material.SMOOTH_QUARTZ);
         POLISHED.put(Material.QUARTZ_SLAB, Material.SMOOTH_QUARTZ_SLAB);
         POLISHED.put(Material.QUARTZ_STAIRS, Material.SMOOTH_QUARTZ_STAIRS);
 
