@@ -4548,6 +4548,14 @@ public final class PylonItems {
                 .withInfoPage(page -> page.addButton(new MachineRecipesButton(ElectricArcFurnaceRecipe.RECIPE_TYPE)));
     }
 
+    public static final ItemStack ELECTRIC_FAN = ItemStackBuilder.rebar(Material.DISPENSER, PylonKeys.ELECTRIC_FAN)
+            .build();
+    static {
+        RebarItem.register(ElectricFan.Item.class, ELECTRIC_FAN)
+                .withBlock(ElectricFan.class)
+                .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_MACHINES);
+    }
+
     // </editor-fold>
 
     // <editor-fold desc="Logic" defaultstate=collapsed>

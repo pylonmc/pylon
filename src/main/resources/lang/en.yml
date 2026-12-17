@@ -3196,6 +3196,14 @@ item:
       <arrow> Allows the player to set a limit on how much electricity can flow through the <item:pylon:grid_resistor>
       <arrow> <insn>Right click</insn> to configure
 
+  electric_fan:
+    name: "Electric Fan"
+    lore: |-
+      <arrow> Pushes entities in front of it
+      <arrow> <insn>Right click</insn> to configure the range
+      <arrow> <attr>Power usage per block of range:</attr> %power%
+      <arrow> <attr>Max range:</attr> %max%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"
@@ -3685,6 +3693,8 @@ gui:
   grid-resistor:
     hint: "Resistor power limit"
     invalid: "<red>Invalid input; input must be non-negative number"
+  electric-fan:
+    hint: "Range"
 
 inventory:
   fuel: "Fuel"

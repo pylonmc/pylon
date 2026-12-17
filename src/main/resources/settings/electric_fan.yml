@@ -1,0 +1,4 @@
+tick-interval: 2
+power-per-range: 50
+max-range: 64
+strength: 0.2

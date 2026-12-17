@@ -593,6 +593,7 @@ public class PylonKeys {
     public static final NamespacedKey BLOCK_SENSOR = pylonKey("block_sensor");
     public static final NamespacedKey TEZLA_TOWER = pylonKey("tezla_tower");
     public static final NamespacedKey CHARGING_STATION = pylonKey("charging_station");
+    public static final NamespacedKey ELECTRIC_FAN = pylonKey("electric_fan");
 
     public static final NamespacedKey MAGNETIC_HYDRAULIC_PURIFIER = pylonKey("magnetic_hydraulic_purifier");
 

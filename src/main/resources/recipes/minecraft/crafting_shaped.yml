@@ -3923,3 +3923,15 @@ pylon:magnetic_hydraulic_purifier:
     F: pylon:fluid_strainer
   result: pylon:magnetic_hydraulic_purifier
   category: building
+  
+pylon:electric_fan:
+  pattern:
+    - "WFW"
+    - "WCW"
+    - "WWW"
+  key:
+    W: "#minecraft:planks"
+    F: pylon:fan
+    C: pylon:kinetic_control_mechanism
+  result: pylon:electric_fan
+  category: building
