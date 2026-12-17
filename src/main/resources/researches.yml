@@ -742,6 +742,7 @@ electric_machines:
     - pylon:electric_furnace
     - pylon:charging_station
     - pylon:electric_smeltery_heater
+    - pylon:electric_arc_furnace
 
 electrochemistry:
   item: pylon:electrolytic_powder
