@@ -3550,9 +3550,6 @@ message:
     high: "<#5ea918>High"
   producing-power: "Producing %power%"
   no-solder: "<red>You need some <item:pylon:solder> to use the <item:pylon:redstone_soldering_iron>"
-  grid-resistor:
-    enter: "Enter the new resistor power limit (a non-negative number):"
-    invalid: "<red>Invalid input; input must be non-negative number"
 
 gui:
   fluid-selector-title: "Select Fluid"
@@ -3685,6 +3682,9 @@ gui:
   logic:
     "true": "Outputting <green>true"
     "false": "Outputting <red>false"
+  grid-resistor:
+    hint: "Resistor power limit"
+    invalid: "<red>Invalid input; input must be non-negative number"
 
 inventory:
   fuel: "Fuel"
