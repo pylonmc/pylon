@@ -157,13 +157,8 @@ item:
   glass_breaker:
     name: "Glass Breaker"
     lore: |-
-      <arrow> Breaks glass like material faster, includes:
-      <arrow> - All types of glass blocks
-      <arrow> - All types of glass panes
-      <arrow> - Sea Lantern
-      <arrow> - Glowstone Block
-      <arrow> - Redstone Lamp
-      <arrow> - Beacon
+      <arrow> Breaks fragile blocks faster
+      <arrow> Works on <yellow>Glass Blocks</yellow>, <yellow>Glass Panes</yellow>, <yellow>Sea Lanterns</yellow>, <yellow>Glowstone Blocks</yellow>, <yellow>Redstone Lamps</yellow>, and <yellow>Beacons</yellow>
   bronze_anvil:
     name: "Bronze Anvil"
     lore: |-
