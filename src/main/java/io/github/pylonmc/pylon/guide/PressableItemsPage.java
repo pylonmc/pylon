@@ -42,7 +42,7 @@ public class PressableItemsPage extends SimpleDynamicGuidePage {
         List<Item> buttons = new ArrayList<>();
         for (PressRecipe recipe : sortedRecipes) {
             List<ItemStack> stacks = new ArrayList<>();
-            for (ItemStack stack : recipe.input().getRepresentativeItems()) {
+            for (ItemStack stack : recipe.input().getExampleItems()) {
                 stacks.add(ItemStackBuilder.copyOf(stack)
                         .lore(Component.translatable("pylon.guide.pressable_items").arguments(
                                 RebarArgument.of("plant-oil", UnitFormat.MILLIBUCKETS.format(recipe.oilAmount()))
