@@ -39,7 +39,6 @@ import xyz.xenondevs.invui.inventory.VirtualInventory;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
-
 public class CargoAccumulator extends RebarBlock implements
         DirectionalRebarBlock,
         GuiRebarBlock,
@@ -75,9 +74,8 @@ public class CargoAccumulator extends RebarBlock implements
             return List.of(
                     RebarArgument.of(
                             "transfer-rate",
-                            UnitFormat.ITEMS_PER_SECOND.format(CargoRebarBlock.cargoItemsTransferredPerSecond(transferRate))
-                    )
-            );
+                            UnitFormat.ITEMS_PER_SECOND
+                                    .format(CargoRebarBlock.cargoItemsTransferredPerSecond(transferRate))));
         }
     }
 
@@ -95,50 +93,40 @@ public class CargoAccumulator extends RebarBlock implements
                 .itemStack(mainStack)
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
-                        .scale(0.6)
-                )
-                .build(block.getLocation().toCenterLocation())
-        );
+                        .scale(0.6))
+                .build(block.getLocation().toCenterLocation()));
 
         addEntity("side1", new BlockDisplayBuilder()
                 .blockData(Material.REDSTONE_LAMP.createBlockData("[lit=false]"))
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.PI / 2, Math.PI / 2, 0)
-                        .scale(0.45, 0.45, 0.65)
-                )
-                .build(block.getLocation().toCenterLocation())
-        );
+                        .scale(0.45, 0.45, 0.65))
+                .build(block.getLocation().toCenterLocation()));
 
         addEntity("side2", new BlockDisplayBuilder()
                 .blockData(Material.REDSTONE_LAMP.createBlockData("[lit=false]"))
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.PI / 2, Math.PI / 2, 0)
-                        .scale(0.65, 0.45, 0.45)
-                )
-                .build(block.getLocation().toCenterLocation())
-        );
+                        .scale(0.65, 0.45, 0.45))
+                .build(block.getLocation().toCenterLocation()));
 
         addEntity("input", new ItemDisplayBuilder()
                 .itemStack(inputStack)
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.125)
-                        .scale(0.4, 0.4, 0.4)
-                )
-                .build(block.getLocation().toCenterLocation())
-        );
+                        .scale(0.4, 0.4, 0.4))
+                .build(block.getLocation().toCenterLocation()));
 
         addEntity("output", new ItemDisplayBuilder()
                 .itemStack(outputStack)
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.125)
-                        .scale(0.4, 0.4, 0.4)
-                )
-                .build(block.getLocation().toCenterLocation())
-        );
+                        .scale(0.4, 0.4, 0.4))
+                .build(block.getLocation().toCenterLocation()));
 
         threshold = 1;
     }
@@ -162,8 +150,7 @@ public class CargoAccumulator extends RebarBlock implements
                         "# # # # # # # # #",
                         "# O o o o o o O #",
                         "# # # # # # # # #",
-                        "# # # # t # # # #"
-                )
+                        "# # # # t # # # #")
                 .addIngredient('#', GuiItems.background())
                 .addIngredient('i', inputInventory)
                 .addIngredient('I', GuiItems.input())
@@ -178,7 +165,7 @@ public class CargoAccumulator extends RebarBlock implements
                         .valueGetter(() -> threshold)
                         .valueSetter(value -> threshold = value)
                         .valueFormatter(UnitFormat.ITEMS::format)
-                        .key(pylonKey(getKey().getKey() + "/threshold"))
+                        .key(pylonKey(getKey() + "/threshold"))
                         .reopenWindow(this::open)
                         .build())
                 .build();
@@ -237,7 +224,8 @@ public class CargoAccumulator extends RebarBlock implements
 
         if (inputTotal >= threshold) {
             List<ItemStack> stacks = Arrays.asList(inputInventory.getUnsafeItems());
-            if (!outputInventory.canHold(stacks)) return;
+            if (!outputInventory.canHold(stacks))
+                return;
 
             for (ItemStack stack : stacks) {
                 outputInventory.addItem(new MachineUpdateReason(), stack);
