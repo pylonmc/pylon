@@ -1,0 +1,24 @@
+pylon:steel_crankshaft:
+  input: pylon:steel_block
+  result: pylon:steel_crankshaft
+  byproduct:
+    pylon:steel_dust: 8
+  completion-value: 0.7
+  margin-of-error: 0.1
+
+pylon:carbon_rod:
+  input: pylon:carbon_block
+  result:
+    pylon:carbon_rod: 2
+  byproduct:
+    pylon:carbon: 6
+  completion-value: 0.85
+  margin-of-error: 0.03
+
+pylon:blisk:
+  input: minecraft:iron_block
+  result: pylon:blisk
+  byproduct:
+    pylon:iron_dust: 2
+  completion-value: 0.3
+  margin-of-error: 0.08

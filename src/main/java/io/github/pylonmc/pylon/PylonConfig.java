@@ -3,7 +3,6 @@ package io.github.pylonmc.pylon;
 import io.github.pylonmc.rebar.config.ConfigSection;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.util.RandomizedSound;
-
 import java.util.List;
 import java.util.Locale;
 
@@ -16,6 +15,7 @@ public final class PylonConfig {
     public static final double OIL_SCALE = config.getOrThrow("oil-scale", ConfigAdapter.DOUBLE);
     public static final double OIL_CUTOFF = config.getOrThrow("oil-cutoff", ConfigAdapter.DOUBLE);
     public static final double RUNE_CHECK_RANGE = config.getOrThrow("rune-check-range", ConfigAdapter.DOUBLE);
+    public static final double MIN_LOGIC_POWER = config.getOrThrow("min-logic-power", ConfigAdapter.DOUBLE);
     public static final long DEFAULT_TALISMAN_TICK_INTERVAL = config.getOrThrow("default-talisman-tick-interval", ConfigAdapter.LONG);
     public static final RandomizedSound BARTERING_TALISMAN_TRIGGER_SOUND = config.getOrThrow("talismans.bartering-trigger-sound", ConfigAdapter.RANDOMIZED_SOUND);
     public static final RandomizedSound ENCHANTING_TALISMAN_TRIGGER_SOUND = config.getOrThrow("talismans.enchanting-trigger-sound", ConfigAdapter.RANDOMIZED_SOUND);

@@ -130,7 +130,6 @@ public class DieselBreaker extends GenericBreaker implements
             return;
         }
 
-        progressProcess(tickInterval);
         Block drilling = getBlock().getRelative(getFacing());
         Vector smokePosition = Vector.fromJOML(RebarUtils.rotateVectorToFace(
                 new Vector3d(0.4, 0.7, -0.4),
@@ -142,13 +141,16 @@ public class DieselBreaker extends GenericBreaker implements
                 .count(0)
                 .speed(0.05)
                 .spawn();
-        if (!drilling.getType().isItem()) return;
-        new ParticleBuilder(Particle.ITEM)
-                .count(5)
-                .speed(0.05)
-                .location(getBlock().getLocation().toCenterLocation().add(0, 0.6, 0))
-                .data(ItemStack.of(drilling.getType()))
-                .spawn();
+        if (drilling.getType().isItem()) {
+            new ParticleBuilder(Particle.ITEM)
+                    .count(5)
+                    .speed(0.05)
+                    .location(getBlock().getLocation().toCenterLocation().add(0, 0.6, 0))
+                    .data(ItemStack.of(drilling.getType()))
+                    .spawn();
+        }
+
+        progressProcess(tickInterval);
     }
 
     @Override

@@ -85,7 +85,7 @@ public class IronBloom extends RebarItem implements InventoryTickerRebarItem {
     }
 
     @Override
-    public void onTick(@NotNull Player player) {
+    public void onTick(@NotNull Player player, int slot) {
         if (getTemperature() == 0) {
             return;
         }

@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.electricity.machines;
 
+import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.content.machines.generic.GenericBreaker;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DispenserRebarBlockHandler;
@@ -17,6 +18,7 @@ import io.papermc.paper.event.block.BlockPreDispenseEvent;
 import java.util.List;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
+import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
@@ -96,6 +98,17 @@ public class ElectricBreaker extends GenericBreaker implements SimpleElectricReb
     @Override
     public void tick() {
         if (!isProcessing() || !isPowered()) return;
+
+        Block drilling = getBlock().getRelative(getFacing());
+        if (drilling.getType().isItem()) {
+            new ParticleBuilder(Particle.ITEM)
+                    .count(5)
+                    .speed(0.05)
+                    .location(getBlock().getLocation().toCenterLocation().add(0, 0.6, 0))
+                    .data(ItemStack.of(drilling.getType()))
+                    .spawn();
+        }
+
         progressProcess(tickInterval);
     }
 
@@ -108,7 +121,10 @@ public class ElectricBreaker extends GenericBreaker implements SimpleElectricReb
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         WailaDisplay display = WailaDisplay.of(this, player);
         if (!isPowered()) {
-            display.add(Component.translatable("pylon.message.no_power"));
+            display.add(Component.translatable(
+                    "pylon.message.no_power",
+                    RebarArgument.of("power",  UnitFormat.WATTS.format(getRequiredPower()).decimalPlaces(2).selectPrefixAndRescale())
+            ));
         }
         return display;
     }

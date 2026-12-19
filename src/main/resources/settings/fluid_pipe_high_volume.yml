@@ -1,0 +1,7 @@
+material: white_terracotta
+fluid-per-second: 20000.0
+allowed-fluids:
+  - pylon:water
+  - pylon:steam
+  - pylon:very_hot_exhaust
+  - pylon:hot_exhaust

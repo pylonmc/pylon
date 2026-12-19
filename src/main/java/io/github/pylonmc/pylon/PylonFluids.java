@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon;
 
+import io.github.pylonmc.pylon.api.EffectProperty;
 import io.github.pylonmc.pylon.api.FlammableProperty;
 import io.github.pylonmc.pylon.api.GasProperty;
 import io.github.pylonmc.pylon.api.MeltingPointProperty;
@@ -11,6 +12,8 @@ import io.github.pylonmc.rebar.recipe.ingredient.IngredientCalculator;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
@@ -155,7 +158,7 @@ public final class PylonFluids {
             pylonKey("mercury"),
             TextColor.fromHexString("#dedede"),
             Material.CYAN_TERRACOTTA
-    ).addProperty(FluidTemperature.NORMAL);
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new EffectProperty(new PotionEffect(PotionEffectType.WITHER, 20 * 20, 0)));
     static {
         MERCURY.register();
     }
@@ -212,6 +215,51 @@ public final class PylonFluids {
     ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(1410));
     static {
         STEEL.register();
+    }
+
+    public static final RebarFluid NICKEL = new RebarFluid(
+            pylonKey("nickel"),
+            TextColor.fromHexString("#ededed"),
+            Material.LIGHT_GRAY_CONCRETE
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(1455));
+    static {
+        NICKEL.register();
+    }
+
+    public static final RebarFluid SODIUM = new RebarFluid(
+            pylonKey("sodium"),
+            TextColor.fromHexString("#9ad4ed"),
+            Material.LIGHT_GRAY_CONCRETE
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(97.8));
+    static {
+        SODIUM.register();
+    }
+
+    public static final RebarFluid SILICON = new RebarFluid(
+            pylonKey("silicon"),
+            TextColor.fromHexString("#edcbcc"),
+            Material.LIGHT_GRAY_CONCRETE
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(1414));
+    static {
+        SILICON.register();
+    }
+
+    public static final RebarFluid SALT = new RebarFluid(
+            pylonKey("salt"),
+            TextColor.fromHexString("#edea87"),
+            Material.YELLOW_CONCRETE
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(801));
+    static {
+        SALT.register();
+    }
+
+    public static final RebarFluid SILICA = new RebarFluid(
+            pylonKey("silica"),
+            TextColor.fromHexString("#ede6eb"),
+            Material.WHITE_CONCRETE
+    ).addProperty(FluidTemperature.HOT).addProperty(new MeltingPointProperty(1713));
+    static {
+        SILICA.register();
     }
 
     public static final RebarFluid SLURRY = new RebarFluid(
@@ -321,6 +369,16 @@ public final class PylonFluids {
     ).addProperty(FluidTemperature.HOT).addProperty(new GasProperty());
     static {
         HOT_EXHAUST.register();
+    }
+
+    public static final RebarFluid CHLORINE = new RebarFluid(
+            pylonKey("chlorine"),
+            TextColor.fromHexString("#d4ff14"),
+            Material.LIME_STAINED_GLASS
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new GasProperty())
+            .addProperty(new EffectProperty(new PotionEffect(PotionEffectType.POISON, 5 * 20, 2)));
+    static {
+        CHLORINE.register();
     }
 
     /**

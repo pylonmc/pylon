@@ -1,0 +1,17 @@
+base-tick-interval: 1
+range: 10
+half-angle: 50 # in degrees
+power-usage: 5
+breakable-blocks:
+  - minecraft:short_dry_grass
+  - minecraft:tall_dry_grass
+  - minecraft:dead_bush
+  - "#minecraft:crops"
+  - "#minecraft:flowers"
+  - "#minecraft:fire"
+  - minecraft:short_grass
+  - minecraft:tall_grass
+  - minecraft:fern
+  - minecraft:large_fern
+  - minecraft:leaf_litter
+  - minecraft:wildflowers

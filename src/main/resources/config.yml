@@ -17,6 +17,10 @@ oil-scale: 0.005
 # WARNING: Changing this will change the existing distribution of oil
 oil-cutoff: 0.4
 
+# The minimum amount of power for logic-based blocks to consider "on"
+# By default 1 microwatt
+min-logic-power: 0.000001
+
 talismans:
   bartering-trigger-sound:
     sound: minecraft:block.amethyst_block.resonate
