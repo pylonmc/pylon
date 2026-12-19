@@ -67,10 +67,13 @@ public class FluidAccumulator extends RebarBlock implements
             return List.of(
                     RebarArgument.of(
                             "min-amount",
-                            UnitFormat.MILLIBUCKETS.format(minAmount)),
+                            UnitFormat.MILLIBUCKETS.format(minAmount)
+                    ),
                     RebarArgument.of(
                             "max-amount",
-                            UnitFormat.MILLIBUCKETS.format(maxAmount)));
+                            UnitFormat.MILLIBUCKETS.format(maxAmount)
+                    )
+            );
         }
     }
 
@@ -84,17 +87,21 @@ public class FluidAccumulator extends RebarBlock implements
         setFacing(context.getFacing());
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
-                .transformation(new TransformBuilder()
-                        .lookAlong(getFacing())
-                        .scale(0.25, 0.25, 0.5))
-                .build(block.getLocation().toCenterLocation()));
+            .itemStack(mainStack)
+            .transformation(new TransformBuilder()
+                .lookAlong(getFacing())
+                .scale(0.25, 0.25, 0.5)
+            )
+            .build(block.getLocation().toCenterLocation())
+        );
         addEntity("lamp", new BlockDisplayBuilder()
                 .blockData(Material.REDSTONE_LAMP.createBlockData())
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
-                        .scale(0.2, 0.3, 0.45))
-                .build(block.getLocation().toCenterLocation()));
+                        .scale(0.2, 0.3, 0.45)
+                )
+                .build(block.getLocation().toCenterLocation())
+        );
 
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.25F);
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false, 0.25F);
@@ -123,7 +130,8 @@ public class FluidAccumulator extends RebarBlock implements
                 .add(ProgressBar.fluidContentsWithName(
                         getFluidType(),
                         getFluidCapacity(),
-                        getFluidAmount()));
+                        getFluidAmount()
+                ));
     }
 
     @Override
@@ -146,7 +154,7 @@ public class FluidAccumulator extends RebarBlock implements
                         .valueGetter(() -> (int) getFluidCapacity())
                         .valueSetter(this::setCapacity)
                         .valueFormatter(UnitFormat.MILLIBUCKETS::format)
-                        .key(pylonKey(getKey() + "/amount"))
+                        .key(pylonKey(getKey().getKey() + "/amount"))
                         .reopenWindow(this::open)
                         .build())
                 .build();
@@ -161,7 +169,7 @@ public class FluidAccumulator extends RebarBlock implements
         if (getFluidAmount() < RebarUtils.FLUID_EPSILON) {
             isDischarging = false;
             getHeldEntityOrThrow(BlockDisplay.class, "lamp")
-                    .setBlock(Material.REDSTONE_LAMP.createBlockData("[lit=false]"));
+                .setBlock(Material.REDSTONE_LAMP.createBlockData("[lit=false]"));
         }
 
         if (isDischarging) {

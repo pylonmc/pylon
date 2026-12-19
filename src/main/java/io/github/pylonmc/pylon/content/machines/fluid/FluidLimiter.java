@@ -36,120 +36,128 @@ import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
 public class FluidLimiter extends RebarBlock implements DirectionalRebarBlock, FluidTankRebarBlock, GuiRebarBlock {
 
-        private static final NamespacedKey MAX_FLOW_RATE_KEY = pylonKey("amount");
+    private static final NamespacedKey MAX_FLOW_RATE_KEY = pylonKey("amount");
 
-        public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.WHITE_CONCRETE)
-                        .addCustomModelDataString(getKey() + ":main");
-        public final ItemStackBuilder verticalStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-                        .addCustomModelDataString(getKey() + ":vertical");
+    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.WHITE_CONCRETE)
+            .addCustomModelDataString(getKey() + ":main");
+    public final ItemStackBuilder verticalStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
+            .addCustomModelDataString(getKey() + ":vertical");
 
-        public final int buffer = getSettingOrThrow("buffer", ConfigAdapter.INTEGER);
+    public final int buffer = getSettingOrThrow("buffer", ConfigAdapter.INTEGER);
+    public final int minAmount = getSettingOrThrow("min-amount", ConfigAdapter.INTEGER);
+    public final int maxAmount = getSettingOrThrow("max-amount", ConfigAdapter.INTEGER);
+
+    public int maxFlowRate;
+
+    @SuppressWarnings("unused")
+    public FluidLimiter(@NotNull Block block, @NotNull BlockCreateContext context) {
+        super(block, context);
+
+        setCapacity(buffer);
+        setFacing(context.getFacing());
+
+        addEntity("main", new ItemDisplayBuilder()
+                .itemStack(mainStack)
+                .transformation(new TransformBuilder()
+                        .lookAlong(getFacing())
+                        .scale(0.25, 0.25, 0.5)
+                )
+                .build(block.getLocation().toCenterLocation())
+        );
+        addEntity("vertical", new ItemDisplayBuilder()
+                .itemStack(verticalStack)
+                .transformation(new TransformBuilder()
+                        .lookAlong(getFacing())
+                        .scale(0.2, 0.3, 0.45)
+                )
+                .build(block.getLocation().toCenterLocation())
+        );
+
+        createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.25F);
+        createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false, 0.25F);
+
+        maxFlowRate = minAmount;
+    }
+
+    @SuppressWarnings({"unused", "DataFlowIssue"})
+    public FluidLimiter(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
+        super(block, pdc);
+        this.maxFlowRate = pdc.get(MAX_FLOW_RATE_KEY, RebarSerializers.INTEGER);
+    }
+
+    @Override
+    public void postInitialise() {
+        setDisableBlockTextureEntity(true);
+    }
+
+    @Override
+    public void write(@NotNull PersistentDataContainer pdc) {
+        pdc.set(MAX_FLOW_RATE_KEY, RebarSerializers.INTEGER, maxFlowRate);
+    }
+
+    public static class Item extends RebarItem {
+
         public final int minAmount = getSettingOrThrow("min-amount", ConfigAdapter.INTEGER);
         public final int maxAmount = getSettingOrThrow("max-amount", ConfigAdapter.INTEGER);
 
-        public int maxFlowRate;
-
-        @SuppressWarnings("unused")
-        public FluidLimiter(@NotNull Block block, @NotNull BlockCreateContext context) {
-                super(block, context);
-
-                setCapacity(buffer);
-                setFacing(context.getFacing());
-
-                addEntity("main", new ItemDisplayBuilder()
-                                .itemStack(mainStack)
-                                .transformation(new TransformBuilder()
-                                                .lookAlong(getFacing())
-                                                .scale(0.25, 0.25, 0.5))
-                                .build(block.getLocation().toCenterLocation()));
-                addEntity("vertical", new ItemDisplayBuilder()
-                                .itemStack(verticalStack)
-                                .transformation(new TransformBuilder()
-                                                .lookAlong(getFacing())
-                                                .scale(0.2, 0.3, 0.45))
-                                .build(block.getLocation().toCenterLocation()));
-
-                createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.25F);
-                createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false, 0.25F);
-
-                maxFlowRate = minAmount;
-        }
-
-        @SuppressWarnings({ "unused", "DataFlowIssue" })
-        public FluidLimiter(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
-                super(block, pdc);
-                this.maxFlowRate = pdc.get(MAX_FLOW_RATE_KEY, RebarSerializers.INTEGER);
+        public Item(@NotNull ItemStack stack) {
+            super(stack);
         }
 
         @Override
-        public void postInitialise() {
-                setDisableBlockTextureEntity(true);
+        public @NotNull List<RebarArgument> getPlaceholders() {
+            return List.of(
+                    RebarArgument.of(
+                            "min-amount",
+                            UnitFormat.MILLIBUCKETS.format(minAmount)
+                    ),
+                    RebarArgument.of(
+                            "max-amount",
+                            UnitFormat.MILLIBUCKETS.format(maxAmount)
+                    )
+            );
         }
+    }
 
-        @Override
-        public void write(@NotNull PersistentDataContainer pdc) {
-                pdc.set(MAX_FLOW_RATE_KEY, RebarSerializers.INTEGER, maxFlowRate);
-        }
+    @Override
+    public @Nullable WailaDisplay getWaila(@NotNull Player player) {
+        return WailaDisplay.of(this, player)
+                .add(ProgressBar.fluidContentsWithName(
+                        getFluidType(),
+                        getFluidCapacity(),
+                        getFluidAmount()
+                ))
+                .add(UnitFormat.MILLIBUCKETS_PER_SECOND.format(maxFlowRate));
+    }
 
-        public static class Item extends RebarItem {
+    @Override
+    public boolean isAllowedFluid(@NotNull RebarFluid fluid) {
+        return true;
+    }
 
-                public final int minAmount = getSettingOrThrow("min-amount", ConfigAdapter.INTEGER);
-                public final int maxAmount = getSettingOrThrow("max-amount", ConfigAdapter.INTEGER);
+    @Override
+    public double fluidAmountRequested(@NotNull RebarFluid fluid) {
+        return Math.min(maxFlowRate, FluidTankRebarBlock.super.fluidAmountRequested(fluid));
+    }
 
-                public Item(@NotNull ItemStack stack) {
-                        super(stack);
-                }
-
-                @Override
-                public @NotNull List<RebarArgument> getPlaceholders() {
-                        return List.of(
-                                        RebarArgument.of(
-                                                        "min-amount",
-                                                        UnitFormat.MILLIBUCKETS.format(minAmount)),
-                                        RebarArgument.of(
-                                                        "max-amount",
-                                                        UnitFormat.MILLIBUCKETS.format(maxAmount)));
-                }
-        }
-
-        @Override
-        public @Nullable WailaDisplay getWaila(@NotNull Player player) {
-                return WailaDisplay.of(this, player)
-                                .add(ProgressBar.fluidContentsWithName(
-                                                getFluidType(),
-                                                getFluidCapacity(),
-                                                getFluidAmount()))
-                                .add(UnitFormat.MILLIBUCKETS_PER_SECOND.format(maxFlowRate));
-        }
-
-        @Override
-        public boolean isAllowedFluid(@NotNull RebarFluid fluid) {
-                return true;
-        }
-
-        @Override
-        public double fluidAmountRequested(@NotNull RebarFluid fluid) {
-                return Math.min(maxFlowRate, FluidTankRebarBlock.super.fluidAmountRequested(fluid));
-        }
-
-        @Override
-        public @NotNull Gui createGui() {
-                return Gui.builder()
-                                .setStructure("# # # # m # # # #")
-                                .addIngredient('#', GuiItems.background())
-                                .addIngredient('m', NumberInputButton.builder()
-                                                .material(Material.WHITE_CONCRETE)
-                                                .name(Component.translatable("pylon.gui.max-flow-rate"))
-                                                .increment(10)
-                                                .shiftIncrement(100)
-                                                .min(minAmount)
-                                                .max(maxAmount)
-                                                .valueGetter(() -> maxFlowRate)
-                                                .valueSetter(value -> maxFlowRate = value)
-                                                .valueFormatter(UnitFormat.MILLIBUCKETS_PER_SECOND::format)
-                                                .key(pylonKey(getKey() + "/max_flow_rate"))
-                                                .reopenWindow(this::open)
-                                                .build())
-                                .build();
-        }
+    @Override
+    public @NotNull Gui createGui() {
+        return Gui.builder()
+                .setStructure("# # # # m # # # #")
+                .addIngredient('#', GuiItems.background())
+                .addIngredient('m', NumberInputButton.builder()
+                        .material(Material.WHITE_CONCRETE)
+                        .name(Component.translatable("pylon.gui.max-flow-rate"))
+                        .increment(10)
+                        .shiftIncrement(100)
+                        .min(minAmount)
+                        .max(maxAmount)
+                        .valueGetter(() -> maxFlowRate)
+                        .valueSetter(value -> maxFlowRate = value)
+                        .valueFormatter(UnitFormat.MILLIBUCKETS_PER_SECOND::format)
+                        .key(pylonKey(getKey().getKey() + "/max_flow_rate"))
+                        .reopenWindow(this::open)
+                        .build())
+                .build();
+    }
 }

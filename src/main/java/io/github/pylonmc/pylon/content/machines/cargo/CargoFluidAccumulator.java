@@ -41,6 +41,7 @@ import xyz.xenondevs.invui.inventory.VirtualInventory;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
+
 public class CargoFluidAccumulator extends RebarBlock implements
         DirectionalRebarBlock,
         GuiRebarBlock,
@@ -85,11 +86,13 @@ public class CargoFluidAccumulator extends RebarBlock implements
             return List.of(
                     RebarArgument.of(
                             "transfer-rate",
-                            UnitFormat.ITEMS_PER_SECOND
-                                    .format(CargoRebarBlock.cargoItemsTransferredPerSecond(transferRate))),
+                            UnitFormat.ITEMS_PER_SECOND.format(CargoRebarBlock.cargoItemsTransferredPerSecond(transferRate))
+                    ),
                     RebarArgument.of(
                             "fluid-buffer",
-                            UnitFormat.MILLIBUCKETS.format(fluidBuffer)));
+                            UnitFormat.MILLIBUCKETS.format(fluidBuffer)
+                    )
+            );
         }
     }
 
@@ -111,38 +114,46 @@ public class CargoFluidAccumulator extends RebarBlock implements
                 .itemStack(mainStack)
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
-                        .scale(0.7))
-                .build(block.getLocation().toCenterLocation()));
+                        .scale(0.7)
+                )
+                .build(block.getLocation().toCenterLocation())
+        );
 
         addEntity("vertical", new ItemDisplayBuilder()
                 .itemStack(sideStack)
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
-                        .scale(0.55, 0.75, 0.55))
-                .build(block.getLocation().toCenterLocation()));
+                        .scale(0.55, 0.75, 0.55)
+                )
+                .build(block.getLocation().toCenterLocation())
+        );
 
         addEntity("input", new ItemDisplayBuilder()
                 .itemStack(inputStack)
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.2)
-                        .scale(0.4, 0.4, 0.4))
-                .build(block.getLocation().toCenterLocation()));
+                        .scale(0.4, 0.4, 0.4)
+                )
+                .build(block.getLocation().toCenterLocation())
+        );
 
         addEntity("output", new ItemDisplayBuilder()
                 .itemStack(outputStack)
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.2)
-                        .scale(0.4, 0.4, 0.4))
-                .build(block.getLocation().toCenterLocation()));
+                        .scale(0.4, 0.4, 0.4)
+                )
+                .build(block.getLocation().toCenterLocation())
+        );
 
         itemThreshold = 1;
         fluidThreshold = 10;
         allowFluidInputs = true;
     }
 
-    @SuppressWarnings({ "unused", "DataFlowIssue" })
+    @SuppressWarnings({"unused", "DataFlowIssue"})
     public CargoFluidAccumulator(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
         super(block, pdc);
         itemThreshold = pdc.get(ITEM_THRESHOLD_KEY, RebarSerializers.INTEGER);
@@ -169,7 +180,9 @@ public class CargoFluidAccumulator extends RebarBlock implements
                 0,
                 Math.min(
                         fluidThreshold - getFluidAmount(),
-                        FluidTankRebarBlock.super.fluidAmountRequested(fluid)));
+                        FluidTankRebarBlock.super.fluidAmountRequested(fluid)
+                )
+        );
     }
 
     @Override
@@ -202,7 +215,8 @@ public class CargoFluidAccumulator extends RebarBlock implements
                         "# # # # # # # # #",
                         "# O o o o o o O #",
                         "# # # # # # # # #",
-                        "# # # t # T # # #")
+                        "# # # t # T # # #"
+                )
                 .addIngredient('#', GuiItems.background())
                 .addIngredient('i', inputInventory)
                 .addIngredient('I', GuiItems.input())
@@ -218,7 +232,7 @@ public class CargoFluidAccumulator extends RebarBlock implements
                         .valueGetter(() -> itemThreshold)
                         .valueSetter(value -> itemThreshold = value)
                         .valueFormatter(UnitFormat.ITEMS::format)
-                        .key(pylonKey(getKey() + "/item_threshold"))
+                        .key(pylonKey(getKey().getKey() + "/item_threshold"))
                         .reopenWindow(this::open)
                         .build())
                 .addIngredient('T', NumberInputButton.builder()
@@ -231,7 +245,7 @@ public class CargoFluidAccumulator extends RebarBlock implements
                         .valueGetter(() -> fluidThreshold)
                         .valueSetter(value -> fluidThreshold = value)
                         .valueFormatter(UnitFormat.MILLIBUCKETS::format)
-                        .key(pylonKey(getKey() + "/fluid_threshold"))
+                        .key(pylonKey(getKey().getKey() + "/fluid_threshold"))
                         .reopenWindow(this::open)
                         .build())
                 .build();
@@ -262,7 +276,8 @@ public class CargoFluidAccumulator extends RebarBlock implements
                 .add(ProgressBar.fluidContentsWithName(
                         getFluidType(),
                         getFluidCapacity(),
-                        getFluidAmount()));
+                        getFluidAmount()
+                ));
     }
 
     @Override
