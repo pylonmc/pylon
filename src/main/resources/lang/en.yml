@@ -2650,6 +2650,16 @@ item:
       <arrow> <attr>Power usage:</attr> %power-usage%
       <arrow> <attr>Smelting speed:</attr> %speed%
 
+  redstone_link:
+    name: "Redstone Link"
+    lore: |-
+      <arrow> TBD
+
+  redstone_link_receiver:
+    name: "Redstone Link Receiver"
+    lore: |-
+      <arrow> TBD
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"
@@ -2974,6 +2984,9 @@ message:
     medium: "<#efae15>Medium"
     high: "<#5ea918>High"
   producing-power: "Producing %power%"
+  redstone-link:
+    receiver: "<green>Receiver"
+    transmitter: "<red>Transmitter"
 
 gui:
   fluid-selector-title: "Select Fluid"
