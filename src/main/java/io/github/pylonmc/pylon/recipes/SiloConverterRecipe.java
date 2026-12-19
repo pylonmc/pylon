@@ -5,7 +5,6 @@ import io.github.pylonmc.pylon.content.machines.storage.Silo;
 import io.github.pylonmc.rebar.config.ConfigSection;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.guide.button.ItemButton;
-import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.RebarItemSchema;
 import io.github.pylonmc.rebar.recipe.ConfigurableRecipeType;
 import io.github.pylonmc.rebar.recipe.RebarRecipe;
@@ -74,7 +73,7 @@ public record SiloConverterRecipe(
                 )
                 .addIngredient('#', GuiItems.backgroundBlack())
                 .addIngredient('i', ItemButton.of(silos))
-                .addIngredient('m', ItemButton.of(material.getRepresentativeItems()))
+                .addIngredient('m', ItemButton.of(material.getExampleItems()))
                 .addIngredient('c', ItemButton.of(PylonItems.SILO_CONVERTER))
                 .addIngredient('o', ItemButton.of(result))
                 .build();
