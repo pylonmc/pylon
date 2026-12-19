@@ -17,6 +17,16 @@ oil-scale: 0.005
 # WARNING: Changing this will change the existing distribution of oil
 oil-cutoff: 0.4
 
+# Number of blocks within which a hydraulic fracture will affect the yield of other hydraulic fractures
+oil-fracture-usage-range: 10
+
+# The amount by which a hydraulic fracture being created within `oil-fracture-usage-range` blocks of another
+# fracture will have its yield decreased, proportional to the distance between them
+#
+# yield *= sum(1 - oil-fracture-usage-amount * oil-fracture-usage-range / horizontal-distance-to-other-fracture) for all
+# fractures within `oil-fracture-usage-range` blocks
+oil-fracture-usage-amount: 0.4
+
 talismans:
   bartering-trigger-sound:
     sound: minecraft:block.amethyst_block.resonate

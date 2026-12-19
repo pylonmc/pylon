@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon;
 
+import io.github.pylonmc.pylon.api.CoolantProperty;
 import io.github.pylonmc.pylon.api.FlammableProperty;
 import io.github.pylonmc.pylon.api.GasProperty;
 import io.github.pylonmc.pylon.api.MeltingPointProperty;
@@ -24,7 +25,7 @@ public final class PylonFluids {
             pylonKey("water"),
             TextColor.fromHexString("#4040ff"),
             Material.BLUE_CONCRETE
-    ).addProperty(FluidTemperature.NORMAL);
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new CoolantProperty(1.0));
     static {
         WATER.register();
         IngredientCalculator.addBaseIngredient(WATER);
@@ -73,7 +74,7 @@ public final class PylonFluids {
             pylonKey("dirty_hydraulic_fluid"),
             TextColor.fromHexString("#48459b"),
             Material.BROWN_CONCRETE_POWDER
-    ).addProperty(FluidTemperature.NORMAL);
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new CoolantProperty(1.15));
     static {
         DIRTY_HYDRAULIC_FLUID.register();
     }
@@ -91,19 +92,19 @@ public final class PylonFluids {
             pylonKey("liquid_xp"),
             TextColor.fromHexString("#1dc420"),
             Material.LIME_CONCRETE
-    ).addProperty(FluidTemperature.NORMAL);
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new CoolantProperty(1.25));
     static {
         LIQUID_XP.register();
     }
 
-    public static final RebarFluid SUGARCANE = new RebarFluid(
-            pylonKey("sugarcane"),
-            TextColor.fromHexString("#a3ed2d"),
-            Material.LIME_CONCRETE
+    public static final RebarFluid SUGAR = new RebarFluid(
+            pylonKey("sugar"),
+            TextColor.fromHexString("#ffffff"),
+            Material.WHITE_CONCRETE
     ).addProperty(FluidTemperature.NORMAL);
     static {
-        SUGARCANE.register();
-        RebarGuide.hideFluid(SUGARCANE.getKey());
+        SUGAR.register();
+        RebarGuide.hideFluid(SUGAR.getKey());
     }
 
     public static final RebarFluid OIL = new RebarFluid(
@@ -115,6 +116,15 @@ public final class PylonFluids {
         OIL.register();
     }
 
+    public static final RebarFluid DIESEL = new RebarFluid(
+            pylonKey("diesel"),
+            TextColor.fromHexString("#eaa627"),
+            Material.YELLOW_CONCRETE
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new FlammableProperty(250));
+    static {
+        DIESEL.register();
+    }
+
     public static final RebarFluid ETHANOL = new RebarFluid(
             pylonKey("ethanol"),
             TextColor.fromHexString("#d8d8d8"),
@@ -124,13 +134,13 @@ public final class PylonFluids {
         ETHANOL.register();
     }
 
-    public static final RebarFluid BIODIESEL = new RebarFluid(
-            pylonKey("biodiesel"),
-            TextColor.fromHexString("#eaa627"),
-            Material.YELLOW_CONCRETE
-    ).addProperty(FluidTemperature.NORMAL).addProperty(new FlammableProperty(250));
+    public static final RebarFluid STICKY_RESIDUE = new RebarFluid(
+            pylonKey("sticky_residue"),
+            TextColor.fromHexString("#68584c"),
+            Material.BROWN_TERRACOTTA
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new FlammableProperty(100));
     static {
-        BIODIESEL.register();
+        STICKY_RESIDUE.register();
     }
 
     public static final RebarFluid OBSCYRA = new RebarFluid(

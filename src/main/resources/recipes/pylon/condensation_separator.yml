@@ -1,0 +1,19 @@
+pylon:oil_separation:
+  input:
+    pylon:oil: 30
+  output1:
+    pylon:diesel: 15
+  output2:
+    pylon:ethanol: 5
+  output3:
+    pylon:sticky_residue: 10
+
+pylon:sticky_residue_separation:
+  input:
+    pylon:sticky_residue: 15
+  output1:
+    pylon:diesel: 4
+  output2:
+    pylon:ethanol: 6
+  output3:
+    pylon:sticky_residue: 5

@@ -945,7 +945,6 @@ item:
       <arrow> <attr>Time per item:</attr> %time-per-item%
       <arrow> <attr>Capacity:</attr> %capacity%
 
-
   hydraulic_grindstone_turner:
     name: "Hydraulic Grindstone Turner"
     lore: |-
@@ -1616,10 +1615,11 @@ item:
     name: "Fermenter"
     lore: |-
       <star> Multiblock
-      <arrow> Ferments sugarcane into ethanol
-      <arrow> Fermentation speed is proportional to the amount of sugarcane inside
-      <arrow> <attr>Ethanol per sugarcane:</attr> %ethanol-per-sugarcane%
-      <arrow> <attr>Sugarcane capacity:</attr> %sugarcane-capacity%
+      <arrow> Ferments sugar into ethanol using a trickle of electricity
+      <arrow> Fermentation speed is proportional to the amount of sugar inside
+      <arrow> <attr>Electricity usage:</attr> %electricity-usage%
+      <arrow> <attr>Ethanol per sugar:</attr> %ethanol-per-sugar%
+      <arrow> <attr>Sugar capacity:</attr> %sugar-capacity%
       <arrow> <attr>Maximum ethanol output rate:</attr> %max-ethanol-output-rate%
       
       <u>Components</u>
@@ -1642,12 +1642,12 @@ item:
     name: "Biorefinery"
     lore: |-
       <star> Multiblock
-      <arrow> Refines plant oil and ethanol into biodiesel
+      <arrow> Refines plant oil and ethanol into diesel
       <arrow> Requires coal type fuel to run
-      <arrow> Constantly consumes fuel even if not producing biodiesel
-      <arrow> <attr>Biodiesel production rate:</attr> %biodiesel-per-second%
-      <arrow> <attr>Ethanol per mb of biodiesel:</attr> %ethanol-per-mb-of-biodiesel%
-      <arrow> <attr>Plant oil per mb of biodiesel:</attr> %plant-oil-per-mb-of-biodiesel%
+      <arrow> Constantly consumes fuel even if not producing diesel
+      <arrow> <attr>Diesel production rate:</attr> %diesel-per-second%
+      <arrow> <attr>Ethanol per mb of diesel:</attr> %ethanol-per-mb-of-diesel%
+      <arrow> <attr>Plant oil per mb of diesel:</attr> %plant-oil-per-mb-of-diesel%
       
       <u>Components</u>
       <diamond> 1x <yellow><item:pylon:item_input_hatch/></yellow>
@@ -2324,7 +2324,7 @@ item:
   oil_sample_drill:
     name: "Oil Sample Drill"
     lore: |-
-      <arrow> Samples the maximum oil yield at the block where it's built
+      <arrow> Samples the oil yield at the block where it's built
       <arrow> Requires fuel to operate
       <arrow> Gives a reading of <#8f2121>none<gray>, <#e06100>low<gray>, <#efae15>medium<gray>, or <#5ea918>high<gray>
       <arrow> <attr>Time to sample:</attr> %sample-time%
@@ -2334,7 +2334,8 @@ item:
     name: "Hydraulic Fracturing Drill"
     lore: |-
       <arrow> Uses steam, hydraulic fluid, and sand to create a hydraulic fracture from which oil can be pumped
-      <arrow> The created fracture has a yield between zero and the maximum yield (which you can find out with a <white><item:pylon:oil_sample_drill/></white>)
+      <arrow> The yield of the fracture can be checked in advance using the <white><item:pylon:oil_sample_drill/></white>
+      <arrow> The yield will be decreased by fractures within %oil-fracture-usage-range%
       <arrow> The fracture will be created in place of the <item:pylon:hydraulic_fracture_cap/>
       <arrow> <attr>Time to create hydraulic fracture:</attr> %time-to-create-fracture%
       <arrow> <attr>Steam per fracture:</attr> %steam-per-fracture%
@@ -2361,6 +2362,12 @@ item:
   hydraulic_fracture_cap:
     name: "Hydraulic Fracture Cap"
 
+  condensation_chamber:
+    name: "Condensation Chamber"
+
+  thermal_controller:
+    name: "Thermal Controller"
+
   injection_pipe:
     name: "Injection Pipe"
 
@@ -2386,6 +2393,27 @@ item:
       <diamond> 2x <yellow><item:pylon:flare_stack_structure/></yellow>
       <diamond> 7x <yellow><item:pylon:steel_support_beam/></yellow>
       <diamond> 11x <yellow><item:pylon:steel_foundation/></yellow>
+
+  condensation_separator:
+    name: "Condensation Separator"
+    lore: |-
+      <arrow> Separates a fluid into several constituent fluids
+      <arrow> Slowly consumes <white>steam</white> and a <white>coolant</white> (like water)
+      <arrow> Better coolants result in faster operation
+      <arrow> <attr>Steam usage:</attr> %steam-usage%
+      <arrow> <attr>Coolant usage:</attr> %coolant-usage%
+      <u>Components</u>
+      <diamond> 3x <yellow><item:pylon:fluid_input_hatch/></yellow>
+      <diamond> 3x <yellow><item:pylon:fluid_output_hatch/></yellow>
+      <diamond> 3x <yellow><item:pylon:smokestack_cap/></yellow>
+      <diamond> 3x <yellow><item:pylon:steel_foundation/></yellow>
+      <diamond> 3x <yellow><item:pylon:condensation_chamber/></yellow>
+      <diamond> 3x <yellow><item:pylon:thermal_controller/></yellow>
+      <diamond> 4x <yellow><item:pylon:reinforced_glass_casing/></yellow>
+      <diamond> 4x <yellow><item:pylon:steel_support_beam/></yellow>
+      <diamond> 8x <yellow><item:pylon:bronze_foundation/></yellow>
+      <diamond> 8x <yellow><item:pylon:reinforced_plating/></yellow>
+      <diamond> 9x <yellow><item:pylon:iron_support_beam/></yellow>
 
   steel_foundation:
     name: "Steel Foundation"
@@ -2655,6 +2683,7 @@ fluid:
     melting-point: "<arrow> Melting point: %temperature%"
     gas: "<arrow> <#b0abce>Gas</#b0abce>"
     flammable: "<arrow> <#ff6702>Flammable</#ff6702> (%burn-time% per bucket)"
+    coolant: "<arrow> <#22c2e2>Coolant</#22c2e2> (%multiplier%x)"
   water: "Water"
   lava: "Lava"
   powder_snow: "Powder Snow"
@@ -2663,10 +2692,10 @@ fluid:
   hydraulic_fluid: "Hydraulic Fluid"
   dirty_hydraulic_fluid: "Dirty Hydraulic Fluid"
   reflector_fluid: "Reflector Fluid"
-  sugarcane: "Sugarcane"
+  sugar: "Sugar"
   oil: "Oil"
   ethanol: "Ethanol"
-  biodiesel: "Biodiesel"
+  diesel: "Diesel"
   obscyra: "Obscyra"
   sulfur: "Sulfur"
   mercury: "Mercury"
@@ -2688,6 +2717,7 @@ fluid:
   liquid_xp: "Liquid Experience"
   very_hot_exhaust: "<#ff2b0f>Very Hot Exhaust"
   hot_exhaust: "<#ff6b0f>Hot Exhaust"
+  sticky_residue: "<#68584c>Sticky Residue"
 
 research:
   baking: "<#e2b42b>Baking"
@@ -2759,7 +2789,8 @@ research:
   cargo_3: "<#e89888>Cargo III"
   tea_brewing: "<#cc9b6e>Tea brewing"
   advanced_tea_brewing: "<#cc9b6e>Advanced tea brewing"
-  oil_drilling: "<#404040>Oil drilling"
+  petrochemicals_1: "<#404040>Petrochemicals I"
+  petrochemicals_2: "<#404040>Petrochemicals II"
   diesel_machines: "<#e8c888>Diesel machines"
   diesel_production: "<#ce8c77>Diesel production"
   diesel_booster: "<#e8c888>Diesel booster"
@@ -2976,6 +3007,7 @@ message:
   producing-power: "Producing %power%"
 
 gui:
+  not_applicable: "<red>N/A"
   fluid-selector-title: "Select Fluid"
   hammer: "Hammer"
   material: "Material"

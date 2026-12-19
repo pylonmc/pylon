@@ -332,6 +332,7 @@ public class PylonKeys {
     public static final NamespacedKey DIESEL_REFUELING_STATION = pylonKey("diesel_refueling_station");
     public static final NamespacedKey DIESEL_BOOSTER = pylonKey("diesel_booster");
 
+    public static final NamespacedKey CONDENSATION_SEPARATOR = pylonKey("condensation_separator");
     public static final NamespacedKey FERMENTER = pylonKey("fermenter");
     public static final NamespacedKey REINFORCED_GLASS = pylonKey("reinforced_glass");
     public static final NamespacedKey REINFORCED_GLASS_CASING = pylonKey("reinforced_glass_casing");
@@ -426,6 +427,8 @@ public class PylonKeys {
     public static final NamespacedKey LISELETTE_COLLECTOR = pylonKey("liselette_collector");
 
     public static final NamespacedKey HYDRAULIC_FRACTURE_CAP = pylonKey("hydraulic_fracture_cap");
+    public static final NamespacedKey CONDENSATION_CHAMBER = pylonKey("condensation_chamber");
+    public static final NamespacedKey THERMAL_CONTROLLER = pylonKey("thermal_controller");
     public static final NamespacedKey INJECTION_PIPE = pylonKey("injection_pipe");
     public static final NamespacedKey HYDRAULIC_FRACTURE = pylonKey("hydraulic_fracture");
     public static final NamespacedKey HYDRAULIC_FRACTURE_SEAL = pylonKey("hydraulic_fracture_seal");
