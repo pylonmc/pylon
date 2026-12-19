@@ -6,10 +6,13 @@ import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.CauldronRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.FluidTankRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.NoJobRebarBlock;
+import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
+import java.util.Map;
+import kotlin.Pair;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
@@ -22,19 +25,44 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 
-public class PipedCauldron extends RebarBlock implements CauldronRebarBlockHandler, FluidTankRebarBlock, NoJobRebarBlock {
+public class PipedCauldron extends RebarBlock implements CauldronRebarBlockHandler, FluidTankRebarBlock, NoJobRebarBlock, TickingRebarBlock {
 
     public static final double BOTTLE_FLUID_AMOUNT = 333.333333333333333333333333333333333333333333333333333;
+
+    private boolean heated;
 
     public PipedCauldron(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         setCapacity(1000.0);
         createFluidPoint(FluidPointType.INPUT, context.getFacing());
         createFluidPoint(FluidPointType.OUTPUT, context.getFacing().getOppositeFace());
+        setTickInterval(20);
+        heated = isHeated();
     }
 
     public PipedCauldron(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
         super(block, pdc);
+        heated = isHeated();
+    }
+
+    private boolean isHeated() {
+        return Crucible.getHeatFactor(getBlock()) != null;
+    }
+
+    @Override
+    public void tick() {
+        boolean heated = isHeated();
+        if (heated != this.heated) {
+            this.heated = heated;
+            refreshBlockTextureItem();
+        }
+    }
+
+    @Override
+    public @NotNull Map<String, Pair<String, Integer>> getBlockTextureProperties() {
+        var properties = super.getBlockTextureProperties();
+        properties.put("heated", new Pair<>(String.valueOf(heated), 2));
+        return properties;
     }
 
     @Override
