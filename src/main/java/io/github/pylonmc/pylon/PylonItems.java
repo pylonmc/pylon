@@ -5,21 +5,12 @@ import io.github.pylonmc.pylon.content.armor.SteelArmor;
 import io.github.pylonmc.pylon.content.assembling.AssemblyTable;
 import io.github.pylonmc.pylon.content.assembling.RedstoneSolderingIron;
 import io.github.pylonmc.pylon.content.assembling.Screwdriver;
-import io.github.pylonmc.pylon.content.building.Elevator;
-import io.github.pylonmc.pylon.content.building.ExplosiveTarget;
-import io.github.pylonmc.pylon.content.building.Immobilizer;
-import io.github.pylonmc.pylon.content.building.Pedestal;
-import io.github.pylonmc.pylon.content.building.WitherProofBlock;
+import io.github.pylonmc.pylon.content.building.*;
 import io.github.pylonmc.pylon.content.combat.BeheadingSword;
 import io.github.pylonmc.pylon.content.combat.IceArrow;
 import io.github.pylonmc.pylon.content.combat.ReactivatedWitherSkull;
 import io.github.pylonmc.pylon.content.combat.RecoilArrow;
-import io.github.pylonmc.pylon.content.components.FluidInputHatch;
-import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
-import io.github.pylonmc.pylon.content.components.ItemInputHatch;
-import io.github.pylonmc.pylon.content.components.ItemOutputHatch;
-import io.github.pylonmc.pylon.content.components.LiseletteCollector;
-import io.github.pylonmc.pylon.content.components.ReinforcedGlassCasing;
+import io.github.pylonmc.pylon.content.components.*;
 import io.github.pylonmc.pylon.content.machines.boiler.*;
 import io.github.pylonmc.pylon.content.machines.cargo.*;
 import io.github.pylonmc.pylon.content.machines.diesel.machines.*;
@@ -39,18 +30,7 @@ import io.github.pylonmc.pylon.content.machines.fluid.*;
 import io.github.pylonmc.pylon.content.machines.hydraulics.*;
 import io.github.pylonmc.pylon.content.machines.petrochemicals.*;
 import io.github.pylonmc.pylon.content.machines.simple.*;
-import io.github.pylonmc.pylon.content.machines.smelting.Bloomery;
-import io.github.pylonmc.pylon.content.machines.smelting.BronzeAnvil;
-import io.github.pylonmc.pylon.content.machines.smelting.CastingUnit;
-import io.github.pylonmc.pylon.content.machines.smelting.DieselSmelteryHeater;
-import io.github.pylonmc.pylon.content.machines.smelting.FormingTable;
-import io.github.pylonmc.pylon.content.machines.smelting.Kiln;
-import io.github.pylonmc.pylon.content.machines.smelting.SmelteryBurner;
-import io.github.pylonmc.pylon.content.machines.smelting.SmelteryComponent;
-import io.github.pylonmc.pylon.content.machines.smelting.SmelteryController;
-import io.github.pylonmc.pylon.content.machines.smelting.SmelteryHopper;
-import io.github.pylonmc.pylon.content.machines.smelting.SmelteryInputHatch;
-import io.github.pylonmc.pylon.content.machines.smelting.SmelteryOutputHatch;
+import io.github.pylonmc.pylon.content.machines.smelting.*;
 import io.github.pylonmc.pylon.content.machines.storage.Silo;
 import io.github.pylonmc.pylon.content.machines.storage.SiloConverter;
 import io.github.pylonmc.pylon.content.resources.CharcoalBlock;
@@ -712,15 +692,6 @@ public final class PylonItems {
 
     static {
         RebarItem.register(RebarItem.class, REFRACTORY_BRICK)
-                .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
-    }
-
-    public static final ItemStack REFRACTORY_BRICKS = ItemStackBuilder.rebar(Material.DEEPSLATE_TILES, PylonKeys.REFRACTORY_BRICKS)
-            .build();
-
-    static {
-        RebarItem.register(RebarItem.class, REFRACTORY_BRICKS)
-                .withBlock(SmelteryComponent.class)
                 .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
     }
 
@@ -2519,6 +2490,15 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, BRONZE_ANVIL)
                 .withBlock(BronzeAnvil.class)
+                .withGuidePage(PylonPages.SMELTING);
+    }
+
+    public static final ItemStack REFRACTORY_BRICKS = ItemStackBuilder.rebar(Material.DEEPSLATE_TILES, PylonKeys.REFRACTORY_BRICKS)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, REFRACTORY_BRICKS)
+                .withBlock(SmelteryComponent.class)
                 .withGuidePage(PylonPages.SMELTING);
     }
 
