@@ -73,7 +73,7 @@ public record SiloConverterRecipe(
                 )
                 .addIngredient('#', GuiItems.backgroundBlack())
                 .addIngredient('i', ItemButton.of(silos))
-                .addIngredient('m', ItemButton.of(material.getExampleItems()))
+                .addIngredient('m', ItemButton.of(material))
                 .addIngredient('c', ItemButton.of(PylonItems.SILO_CONVERTER))
                 .addIngredient('o', ItemButton.of(result))
                 .build();

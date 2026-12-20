@@ -195,7 +195,7 @@ public record AssemblingRecipe(
         for (int i = 0; i < inputs.size(); i++) {
             ItemChoice input = inputs.get(i);
             if (input != null) {
-                gui.setItem(1 + i % 2, i / 2, ItemButton.of(input.getExampleItems()));
+                gui.setItem(1 + i % 2, i / 2, ItemButton.of(input));
             }
         }
 
