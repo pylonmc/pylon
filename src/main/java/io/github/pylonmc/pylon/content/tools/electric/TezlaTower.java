@@ -39,7 +39,7 @@ public class TezlaTower extends RebarBlock implements
 
     private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
             .add("capacitor", 0, -2, 0, PylonKeys.BATTERY_BANK)
-            .add("sensor", 0, -2, 0, PylonKeys.ENTITY_SENSOR);
+            .add("sensor", 0, -1, 0, PylonKeys.ENTITY_SENSOR);
 
     private static final NamespacedKey POWER_KEY = pylonKey("power");
     @Getter

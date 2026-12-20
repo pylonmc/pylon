@@ -78,7 +78,7 @@ public class GeothermalPlant extends RebarBlock implements
 
     public static MultiblockStructure STRUCTURE = new MultiblockStructure()
             .add("input", 0, 0, 1, PylonKeys.FLUID_INPUT_HATCH)
-            .add("output", 0, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add("output", 0, 0, -1, PylonKeys.FLUID_OUTPUT_HATCH)
             .add(0, -1, 0, PylonKeys.GEOTHERMAL_PIPE);
 
     @Getter

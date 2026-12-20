@@ -4581,7 +4581,7 @@ public final class PylonItems {
             .build();
     static {
         RebarItem.register(Relay.Item.class, RELAY)
-                .withBlock(RedstoneRelay.class)
+                .withBlock(Relay.class)
                 .withGuidePage(PylonPages.LOGIC);
     }
 
