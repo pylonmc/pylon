@@ -59,11 +59,11 @@ pylon:steel_ingots_from_steel_block:
   category: misc
   priority: -2
 
-pylon:sulfur_from_sulfur_block:
+pylon:sulfur_powder_from_sulfur:
   ingredients:
-    - pylon:sulfur_block
+    - minecraft:sulfur
   result:
-    pylon:sulfur: 9
+    pylon:sulfur_powder: 9
   category: building
   priority: -2
 
@@ -97,7 +97,7 @@ pylon:research_pack_1:
   ingredients:
     - pylon:shimmer_dust_2
     - pylon:monster_jerky
-    - pylon:sulfur
+    - pylon:sulfur_powder
   result:
     pylon:research_pack_1: 1
   category: equipment
@@ -127,7 +127,7 @@ pylon:liselette_anode:
 
 pylon:gunpowder:
   ingredients:
-    - pylon:sulfur
+    - pylon:sulfur_powder
     - pylon:gypsum
     - minecraft:charcoal
   result:
