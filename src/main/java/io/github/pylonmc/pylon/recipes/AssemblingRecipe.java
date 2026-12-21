@@ -12,6 +12,7 @@ import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItem;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItemChoice;
 import io.github.pylonmc.rebar.recipe.ingredient.ItemChoice;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.text.Component;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
@@ -161,9 +162,7 @@ public record AssemblingRecipe(
                                 RebarArgument.of("tool", Component.translatable("pylon.gui.assembly_table.tools." + step.tool)),
                                 RebarArgument.of("clicks", step.clicks)
                         ))
-                        .editMeta(meta -> {
-                            meta.setMaxStackSize(step.clicks);
-                        })
+                        .set(DataComponentTypes.MAX_STACK_SIZE, step.clicks)
                         .amount(step.clicks)
                         .clearLore()
                         .build();
@@ -196,7 +195,7 @@ public record AssemblingRecipe(
         for (int i = 0; i < inputs.size(); i++) {
             ItemChoice input = inputs.get(i);
             if (input != null) {
-                gui.setItem(1 + i % 2, i / 2, ItemButton.of(input.getRepresentativeItems()));
+                gui.setItem(1 + i % 2, i / 2, ItemButton.of(input));
             }
         }
 
