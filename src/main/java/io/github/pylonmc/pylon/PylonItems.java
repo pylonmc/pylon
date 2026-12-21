@@ -19,10 +19,7 @@ import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
 import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.*;
 import io.github.pylonmc.pylon.content.machines.electricity.generation.*;
-import io.github.pylonmc.pylon.content.machines.electricity.logic.BlockSensor;
-import io.github.pylonmc.pylon.content.machines.electricity.logic.LED;
-import io.github.pylonmc.pylon.content.machines.electricity.logic.RedstoneRelay;
-import io.github.pylonmc.pylon.content.machines.electricity.logic.Relay;
+import io.github.pylonmc.pylon.content.machines.electricity.logic.*;
 import io.github.pylonmc.pylon.content.machines.electricity.machines.*;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceDrain;
 import io.github.pylonmc.pylon.content.machines.experience.ExperienceFountain;
@@ -1179,6 +1176,7 @@ public final class PylonItems {
             .build();
     static {
         RebarItem.register(RebarItem.class, ANTENNA)
+                .withBlock(RebarBlock.class)
                 .withGuidePage(PylonPages.ELECTRICAL_COMPONENTS);
     }
 
@@ -4598,6 +4596,14 @@ public final class PylonItems {
     static {
         RebarItem.register(LED.Item.class, LED)
                 .withBlock(LED.class)
+                .withGuidePage(PylonPages.LOGIC);
+    }
+
+    public static final ItemStack RADIO_RECEIVER = ItemStackBuilder.rebar(Material.CHISELED_QUARTZ_BLOCK, PylonKeys.RADIO_RECEIVER)
+            .build();
+    static {
+        RebarItem.register(RadioReceiver.Item.class, RADIO_RECEIVER)
+                .withBlock(RadioReceiver.class)
                 .withGuidePage(PylonPages.LOGIC);
     }
 

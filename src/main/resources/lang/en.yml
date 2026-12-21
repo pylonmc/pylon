@@ -3204,6 +3204,13 @@ item:
       <arrow> <attr>Power usage per block of range:</attr> %power%
       <arrow> <attr>Max range:</attr> %max%
 
+  radio_receiver:
+    name: "Radio Receiver"
+    lore: |-
+      <arrow> When powered, outputs %power% from the orange port if the channel has any transmitters transmitting in range
+      <arrow> The combination of items in the shelf determines the channel
+      <arrow> <attr>Power usage:</attr> %usage%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"
@@ -3348,6 +3355,7 @@ research:
   electric_tools: "<#8db100>Electric Tools"
   semiconductors: "<gray>Semiconductors"
   electrocution: "<#f3c600>Electrocution"
+  radio: "<#b07856>Radio"
 
 guide:
   pressable_items: "<arrow> %plant-oil%"

@@ -858,3 +858,9 @@ electrocution:
   unlocks:
     - pylon:electro_boom
     - pylon:tezla_tower
+
+radio:
+  item: pylon:antenna
+  cost: 50
+  unlocks:
+    - pylon:radio_receiver
