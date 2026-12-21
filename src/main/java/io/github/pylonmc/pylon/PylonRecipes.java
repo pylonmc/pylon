@@ -129,7 +129,7 @@ public class PylonRecipes {
 
         double ethanolPerSugarcane = setting.getOrThrow("ethanol-per-sugar", ConfigAdapter.DOUBLE);
 
-        ItemChoice input = ItemChoice.fuzzy(ItemTypeWrapper.of(Material.SUGAR_CANE));
+        ItemChoice input = ItemChoice.fuzzy(ItemTypeWrapper.of(Material.SUGAR));
         FluidOrItem output = FluidOrItem.of(PylonFluids.ETHANOL, ethanolPerSugarcane);
 
         new SingleRecipe(

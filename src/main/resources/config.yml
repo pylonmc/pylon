@@ -23,7 +23,7 @@ oil-fracture-usage-range: 10
 # The amount by which a hydraulic fracture being created within `oil-fracture-usage-range` blocks of another
 # fracture will have its yield decreased, proportional to the distance between them
 #
-# yield *= sum(1 - oil-fracture-usage-amount * oil-fracture-usage-range / horizontal-distance-to-other-fracture) for all
+# yield *= sum(1 - oil-fracture-usage-amount * horizontal-distance-to-other-fracture / oil-fracture-usage-range) for all
 # fractures within `oil-fracture-usage-range` blocks
 oil-fracture-usage-amount: 0.4
 

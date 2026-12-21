@@ -2801,27 +2801,6 @@ pylon:piped_cauldron:
   result: pylon:piped_cauldron
   category: building
 
-pylon:copper_pipe_assembly:
-  pattern:
-    - "CCC"
-    - "CGC"
-    - "CCC"
-  key:
-    C: pylon:fluid_pipe_copper
-    G: pylon:bronze_grating
-  result: pylon:copper_pipe_assembly
-  category: misc
-
-pylon:large_copper_pipe_assembly:
-  pattern:
-    - " C "
-    - "C C"
-    - " C "
-  key:
-    C: pylon:copper_pipe_assembly
-  result: pylon:large_copper_pipe_assembly
-  category: misc
-
 pylon:firebox:
   pattern:
     - "RBR"

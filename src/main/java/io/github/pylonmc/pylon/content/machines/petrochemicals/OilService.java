@@ -5,12 +5,12 @@ import io.github.pylonmc.rebar.datatypes.RebarSerializers;
 import io.github.pylonmc.rebar.event.RebarBlockBreakEvent;
 import io.github.pylonmc.rebar.event.RebarBlockPlaceEvent;
 import io.github.pylonmc.rebar.util.position.BlockPosition;
+import io.github.pylonmc.rebar.world.WorldStorage;
 import org.bukkit.NamespacedKey;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.world.WorldLoadEvent;
-import org.bukkit.event.world.WorldSaveEvent;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.noise.SimplexNoiseGenerator;
@@ -26,7 +26,6 @@ public class OilService implements Listener {
     private static final NamespacedKey FRACTURES_KEY = pylonKey("fractures");
     private static final PersistentDataType<PersistentDataContainer, Set<BlockPosition>> FRACTURES_TYPE
             = RebarSerializers.SET.setTypeFrom(RebarSerializers.BLOCK_POSITION);
-    private static final Set<BlockPosition> FRACTURES = new HashSet<>();
     private static final Map<UUID, SimplexNoiseGenerator> GENERATORS = new HashMap<>();
 
     public static double getOilYield(@NonNull Block block) {
@@ -43,7 +42,7 @@ public class OilService implements Listener {
         }
 
         BlockPosition position = new BlockPosition(block.getLocation());
-        for (BlockPosition fracture : FRACTURES) {
+        for (BlockPosition fracture : getFractures(block.getWorld())) {
             if (fracture == position) {
                 continue;
             }
@@ -58,37 +57,29 @@ public class OilService implements Listener {
         return amount;
     }
 
+    private static Set<BlockPosition> getFractures(World world) {
+        return WorldStorage.Companion.getStorage(world).get(FRACTURES_KEY, FRACTURES_TYPE);
+    }
+
+    private static void setFractures(World world, Set<BlockPosition> fractures) {
+        WorldStorage.Companion.getStorage(world).set(FRACTURES_KEY, FRACTURES_TYPE, fractures);
+    }
+
     @EventHandler
     private static void onRebarBlockPlaced(RebarBlockPlaceEvent event) {
         if (event.getRebarBlock() instanceof HydraulicFracture) {
-            FRACTURES.add(new BlockPosition(event.getBlock()));
+            Set<BlockPosition> fractures = getFractures(event.getBlock().getWorld());
+            fractures.add(new BlockPosition(event.getBlock()));
+            setFractures(event.getBlock().getWorld(), fractures);
         }
     }
 
     @EventHandler
     private static void onRebarBlockBroken(RebarBlockBreakEvent event) {
         if (event.getRebarBlock() instanceof HydraulicFracture) {
-            FRACTURES.remove(new BlockPosition(event.getBlock()));
+            Set<BlockPosition> fractures = getFractures(event.getBlock().getWorld());
+            fractures.remove(new BlockPosition(event.getBlock()));
+            setFractures(event.getBlock().getWorld(), fractures);
         }
-    }
-
-    @EventHandler
-    private static void onWorldLoad(WorldLoadEvent event) {
-        Set<BlockPosition> fracturesInWorld = event.getWorld().getPersistentDataContainer().get(FRACTURES_KEY, FRACTURES_TYPE);
-        if (fracturesInWorld != null) {
-            FRACTURES.addAll(fracturesInWorld);
-        }
-    }
-
-    @EventHandler
-    private static void onWorldSave(WorldSaveEvent event) {
-        Set<BlockPosition> fracturesInWorld = new HashSet<>();
-        for (BlockPosition fracture : FRACTURES) {
-            if (event.getWorld().getUID().equals(fracture.getWorldId())) {
-                fracturesInWorld.add(fracture);
-            }
-        }
-        FRACTURES.removeAll(fracturesInWorld);
-        event.getWorld().getPersistentDataContainer().set(FRACTURES_KEY, FRACTURES_TYPE, fracturesInWorld);
     }
 }

@@ -211,7 +211,7 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
         for (Pair<FluidOutputHatch, FluidWithAmount> output : outputs) {
             FluidOutputHatch outputHatch = output.getFirst();
             FluidWithAmount outputFluid = output.getSecond();
-            if (outputHatch != null) {
+            if (outputHatch != null && outputFluid != null ) {
                 boolean isCorrectFluid = outputHatch.getFluidType() != outputFluid.fluid();
                 if (isCorrectFluid) {
                     if (outputHatch.getFluidAmount() > 1.0e-6) {
@@ -271,7 +271,7 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
                                     .location(location)
                                     .offset(0.05, 0.0, 0.05)
                                     .count(5)
-                                    .extra(0)
+                                    .speed(0)
                                     .spawn();
                         }
                     }, j);
@@ -288,7 +288,7 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
                 .location(location)
                 .offset(0.2, 0.0, 0.2)
                 .count(RANDOM.nextInt(8, 20))
-                .extra(0)
+                .speed(0)
                 .spawn();
     }
 

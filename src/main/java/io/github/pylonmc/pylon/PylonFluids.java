@@ -92,7 +92,7 @@ public final class PylonFluids {
             pylonKey("liquid_xp"),
             TextColor.fromHexString("#1dc420"),
             Material.LIME_CONCRETE
-    ).addProperty(FluidTemperature.NORMAL).addProperty(new CoolantProperty(1.25));
+    ).addProperty(FluidTemperature.NORMAL).addProperty(new CoolantProperty(1.5));
     static {
         LIQUID_XP.register();
     }
