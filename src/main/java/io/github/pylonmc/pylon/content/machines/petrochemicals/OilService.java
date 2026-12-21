@@ -58,7 +58,8 @@ public class OilService implements Listener {
     }
 
     private static Set<BlockPosition> getFractures(World world) {
-        return WorldStorage.Companion.getStorage(world).get(FRACTURES_KEY, FRACTURES_TYPE);
+        Set<BlockPosition> fractures = WorldStorage.Companion.getStorage(world).get(FRACTURES_KEY, FRACTURES_TYPE);
+        return fractures == null ? new HashSet<>() : fractures;
     }
 
     private static void setFractures(World world, Set<BlockPosition> fractures) {
