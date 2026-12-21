@@ -69,8 +69,6 @@ public class Kiln extends RebarBlock implements
     private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
             .setOrigin(0, 0, 1)
 
-            .add(0, 0, 0, Material.MUD_BRICKS)
-
             .enableSymmetryX()
             .enableSymmetryZ()
             .add(1, 0, 1,  Material.MUD_BRICK_WALL)

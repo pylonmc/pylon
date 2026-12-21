@@ -67,7 +67,7 @@ public class CombustionTower extends RebarBlock implements
         setFacing(context.getFacing());
         setTickInterval(tickInterval);
 
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
+        createFluidBuffer(PylonFluids.DIESEL, dieselBuffer, true, false);
         createFluidBuffer(PylonFluids.VERY_HOT_EXHAUST, exhaustBuffer, false, true);
 
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH);
@@ -88,11 +88,11 @@ public class CombustionTower extends RebarBlock implements
     public void tick() {
         if (!isFormedAndFullyLoaded()) return;
 
-        double ratio = Math.min(1, fluidAmount(PylonFluids.BIODIESEL) / dieselUsage);
+        double ratio = Math.min(1, fluidAmount(PylonFluids.DIESEL) / dieselUsage);
         ratio = Math.min(ratio, fluidSpaceRemaining(PylonFluids.VERY_HOT_EXHAUST) / exhaustProduction);
         if (ratio <= 0) return;
 
-        removeFluid(PylonFluids.BIODIESEL, dieselUsage * ratio);
+        removeFluid(PylonFluids.DIESEL, dieselUsage * ratio);
         addFluid(PylonFluids.VERY_HOT_EXHAUST, exhaustProduction * ratio);
 
         Particle.CAMPFIRE_SIGNAL_SMOKE.builder()
@@ -107,9 +107,9 @@ public class CombustionTower extends RebarBlock implements
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(ProgressBar.fluidContentsWithName(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
+                        PylonFluids.DIESEL,
+                        fluidCapacity(PylonFluids.DIESEL),
+                        fluidAmount(PylonFluids.DIESEL)
                 ))
                 .add(ProgressBar.fluidContentsWithName(
                         PylonFluids.VERY_HOT_EXHAUST,

@@ -41,7 +41,7 @@ public class DieselBooster extends RebarItem implements InteractRebarItemHandler
         return List.of(
                 RebarArgument.of("diesel-per-boost", UnitFormat.MILLIBUCKETS.format(dieselPerBoost)),
                 RebarArgument.of("diesel", ProgressBar.fluidContents(
-                        PylonFluids.BIODIESEL,
+                        PylonFluids.DIESEL,
                         DIESEL_CAPACITY,
                         getDiesel()
                 ))
@@ -71,13 +71,13 @@ public class DieselBooster extends RebarItem implements InteractRebarItemHandler
 
     @Override
     public double getDiesel() {
-        return getStack().getPersistentDataContainer().get(PylonFluids.BIODIESEL.getKey(), RebarSerializers.DOUBLE);
+        return getStack().getPersistentDataContainer().get(PylonFluids.DIESEL.getKey(), RebarSerializers.DOUBLE);
     }
 
     @Override
     public void setDiesel(double amount) {
         getStack().editPersistentDataContainer(pdc -> {
-            pdc.set(PylonFluids.BIODIESEL.getKey(), RebarSerializers.DOUBLE, amount);
+            pdc.set(PylonFluids.DIESEL.getKey(), RebarSerializers.DOUBLE, amount);
         });
     }
 
