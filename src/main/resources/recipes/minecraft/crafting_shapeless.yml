@@ -211,7 +211,7 @@ pylon:magnetic_bar:
 pylon:electrolytic_powder:
   ingredients:
     - pylon:salt
-    - pylon:sulfur
+    - pylon:sulfur_powder
   result: pylon:electrolytic_powder
   category: misc
 

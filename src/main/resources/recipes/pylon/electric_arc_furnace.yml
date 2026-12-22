@@ -1,7 +1,7 @@
 # <editor-fold desc="Melting" defaultstate=collapsed>
 pylon:sulfur:
   inputs:
-    - pylon:sulfur
+    - pylon:sulfur_powder
   result:
     pylon:sulfur: 144
   time-ticks: 20

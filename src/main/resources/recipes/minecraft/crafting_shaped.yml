@@ -3535,7 +3535,7 @@ pylon:battery_20_kj:
     R: pylon:resistor
     N: pylon:sodium_sheet
     E: pylon:electrolytic_powder
-    S: pylon:sulfur
+    S: pylon:sulfur_powder
     C: "#minecraft:wool_carpets"
     V: pylon:high_voltage_circuit
   result: pylon:battery_20_kj
