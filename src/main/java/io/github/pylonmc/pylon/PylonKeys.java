@@ -600,7 +600,7 @@ public class PylonKeys {
     public static final NamespacedKey MAGNETIC_HYDRAULIC_PURIFIER = pylonKey("magnetic_hydraulic_purifier");
 
     public static final NamespacedKey GEOTHERMAL_PIPE = pylonKey("geothermal_pipe");
-    public static final NamespacedKey GEOTHERMAL_PLANT = pylonKey("geothermal_plant");
+    public static final NamespacedKey THERMAL_DIFFERENCE_GENERATOR = pylonKey("thermal_difference_generator");
 
     public static final NamespacedKey WIND_TURBINE = pylonKey("wind_turbine");
     public static final NamespacedKey SOLAR_PANEL_1 = pylonKey("solar_panel_1");

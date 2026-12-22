@@ -3059,14 +3059,13 @@ item:
   geothermal_pipe:
     name: "Geothermal Pipe"
 
-  geothermal_plant:
-    name: "Geothermal Power Plant"
+  thermal_difference_generator:
+    name: "Thermal Difference Generator"
     lore: |-
       <arrow> Produces steam using the heat from the Overworld's core
-      <arrow> The amount of steam depends on the temperature difference between the top and bottom of a stack of <item:pylon:geothermal_pipe> under the Plant
+      <arrow> The amount of steam depends on the temperature difference between the top and bottom of a stack of <item:pylon:geothermal_pipe> under the generator
       <arrow> Temperature increases as you dig deeper
       <arrow> Some biomes are hotter than others (see the info page)
-      <arrow> See the info page for biome specific temperature adjustments
       
       <u>Components</u>
       <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>

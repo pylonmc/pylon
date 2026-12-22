@@ -37,7 +37,7 @@ import io.github.pylonmc.pylon.content.science.ResearchPack;
 import io.github.pylonmc.pylon.content.talismans.*;
 import io.github.pylonmc.pylon.content.tools.*;
 import io.github.pylonmc.pylon.content.tools.electric.*;
-import io.github.pylonmc.pylon.guide.GeothermalBiomesPage;
+import io.github.pylonmc.pylon.guide.BiomeTemperaturesPage;
 import io.github.pylonmc.pylon.guide.HydraulicRefuelableItemsPage;
 import io.github.pylonmc.pylon.guide.LiquidFuelsPage;
 import io.github.pylonmc.pylon.guide.PressableItemsPage;
@@ -4395,13 +4395,13 @@ public final class PylonItems {
                 .withInfoPage(page -> page.addButton(new MachineRecipesButton(HeatExchangerRecipe.RECIPE_TYPE)));
     }
 
-    public static final ItemStack GEOTHERMAL_PLANT = ItemStackBuilder.rebar(Material.SMOOTH_BASALT, PylonKeys.GEOTHERMAL_PLANT)
+    public static final ItemStack THERMAL_DIFFERENCE_GENERATOR = ItemStackBuilder.rebar(Material.SMOOTH_BASALT, PylonKeys.THERMAL_DIFFERENCE_GENERATOR)
             .build();
     static {
-        RebarItem.register(RebarItem.class, GEOTHERMAL_PLANT)
-                .withBlock(GeothermalPlant.class)
+        RebarItem.register(RebarItem.class, THERMAL_DIFFERENCE_GENERATOR)
+                .withBlock(ThermalDifferenceGenerator.class)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_GENERATORS)
-                .withInfoPage(page -> page.addButton(GeothermalBiomesPage.getButton()));
+                .withInfoPage(page -> page.addButton(BiomeTemperaturesPage.getButton()));
     }
 
     public static final ItemStack WIND_TURBINE = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.WIND_TURBINE)

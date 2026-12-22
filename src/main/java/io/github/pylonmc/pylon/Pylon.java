@@ -3,7 +3,7 @@ package io.github.pylonmc.pylon;
 import io.github.pylonmc.pylon.api.item.BatteryHoldingRebarItem;
 import io.github.pylonmc.pylon.command.PylonCommand;
 import io.github.pylonmc.pylon.content.building.Immobilizer;
-import io.github.pylonmc.pylon.content.machines.electricity.generation.GeothermalPlant;
+import io.github.pylonmc.pylon.content.machines.electricity.generation.ThermalDifferenceGenerator;
 import io.github.pylonmc.pylon.content.machines.fluid.Sprinkler;
 import io.github.pylonmc.pylon.content.machines.simple.Grindstone;
 import io.github.pylonmc.pylon.content.machines.smelting.Bloomery;
@@ -48,7 +48,7 @@ public class Pylon extends JavaPlugin implements RebarAddon {
             commands.registrar().register(PylonCommand.ROOT);
         });
 
-        GeothermalPlant.BiomeSettings.load();
+        ThermalDifferenceGenerator.BiomeSettings.load();
 
         PylonItems.initialize();
         PylonEntities.initialize();

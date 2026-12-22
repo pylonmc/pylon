@@ -792,7 +792,7 @@ grid_scale_power:
     - pylon:heat_exchanger
     - pylon:gas_turbine
     - pylon:wind_turbine
-    - pylon:geothermal_plant
+    - pylon:thermal_difference_generator
     - pylon:geothermal_pipe
     - pylon:solar_panel_1
     - pylon:solar_panel_2

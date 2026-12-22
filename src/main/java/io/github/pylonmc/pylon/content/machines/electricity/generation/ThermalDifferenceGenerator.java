@@ -35,7 +35,7 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class GeothermalPlant extends RebarBlock implements
+public class ThermalDifferenceGenerator extends RebarBlock implements
         SimpleRebarMultiblock,
         TickingRebarBlock {
 
@@ -48,7 +48,7 @@ public class GeothermalPlant extends RebarBlock implements
             BIOME_TEMPERATURES.clear();
             BIOME_ITEMS.clear();
 
-            ConfigSection settings = ConfigSection.fromSettings(PylonKeys.GEOTHERMAL_PLANT);
+            ConfigSection settings = ConfigSection.fromSettings(PylonKeys.THERMAL_DIFFERENCE_GENERATOR);
             Registry<Biome> biomeRegistry = RegistryAccess.registryAccess().getRegistry(RegistryKey.BIOME);
             ConfigAdapter<Biome> biomeAdapter = ConfigAdapter.KEYED.fromRegistry(Biome.class, biomeRegistry);
 
@@ -91,13 +91,13 @@ public class GeothermalPlant extends RebarBlock implements
     private final double steamToWaterRatio = getSettingOrThrow("steam-to-water-ratio", ConfigAdapter.DOUBLE);
 
     @SuppressWarnings("unused")
-    public GeothermalPlant(@NotNull Block block, @NotNull BlockCreateContext context) {
+    public ThermalDifferenceGenerator(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         setTickInterval(getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER));
     }
 
     @SuppressWarnings("unused")
-    public GeothermalPlant(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
+    public ThermalDifferenceGenerator(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
         super(block, pdc);
     }
 

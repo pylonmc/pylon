@@ -3592,7 +3592,7 @@ pylon:geothermal_pipe:
     pylon:geothermal_pipe: 3
   category: building
   
-pylon:geothermal_plant:
+pylon:thermal_difference_generator:
   pattern:
     - "SUS"
     - "INI"
@@ -3603,7 +3603,7 @@ pylon:geothermal_plant:
     I: pylon:fluid_pipe_steel
     N: pylon:injection_pipe
     P: pylon:geothermal_pipe
-  result: pylon:geothermal_plant
+  result: pylon:thermal_difference_generator
   category: building
 
 pylon:injection_pipe:
