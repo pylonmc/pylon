@@ -103,8 +103,7 @@ smelting_2:
     - pylon:kiln
     - pylon:carbon
     - pylon:carbon_block
-    - pylon:sulfur
-    - pylon:sulfur_block
+    - pylon:sulfur_powder
 
 smelting_3:
   item: pylon:smeltery_controller

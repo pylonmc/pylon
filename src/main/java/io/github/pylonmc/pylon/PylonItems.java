@@ -720,21 +720,12 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
     }
 
-    public static final ItemStack SULFUR = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SULFUR)
-            .set(DataComponentTypes.ITEM_MODEL, Material.YELLOW_DYE.getKey())
+    public static final ItemStack SULFUR_POWDER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SULFUR_POWDER)
+            .set(DataComponentTypes.ITEM_MODEL, Material.GLOWSTONE_DUST.getKey())
             .build();
 
     static {
-        RebarItem.register(RebarItem.class, SULFUR)
-                .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
-    }
-
-    public static final ItemStack SULFUR_BLOCK = ItemStackBuilder.rebar(Material.YELLOW_TERRACOTTA, PylonKeys.SULFUR_BLOCK)
-            .build();
-
-    static {
-        RebarItem.register(RebarItem.class, SULFUR_BLOCK)
-                .withBlock(RebarBlock.class)
+        RebarItem.register(RebarItem.class, SULFUR_POWDER)
                 .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
     }
 
@@ -786,15 +777,6 @@ public final class PylonItems {
 
     static {
         RebarItem.register(RebarItem.class, REFRACTORY_BRICK)
-                .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
-    }
-
-    public static final ItemStack REFRACTORY_BRICKS = ItemStackBuilder.rebar(Material.DEEPSLATE_TILES, PylonKeys.REFRACTORY_BRICKS)
-            .build();
-
-    static {
-        RebarItem.register(RebarItem.class, REFRACTORY_BRICKS)
-                .withBlock(SmelteryComponent.class)
                 .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
     }
 
@@ -1147,7 +1129,7 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, SENSOR)
                 .withGuidePage(PylonPages.ELECTRICAL_COMPONENTS);
     }
-    
+
     public static final ItemStack FREQUENCY_GENERATOR = ItemStackBuilder.rebar(Material.COMPARATOR, PylonKeys.FREQUENCY_GENERATOR)
             .build();
     static {
@@ -1894,7 +1876,7 @@ public final class PylonItems {
         RebarItem.register(LeafBlower.class, LEAF_BLOWER)
                 .withGuidePage(PylonPages.TOOLS);
     }
-    
+
     public static final ItemStack POLISHER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.POLISHER)
             .set(DataComponentTypes.ITEM_MODEL, Material.RED_SAND.getKey())
             .build();
@@ -2945,6 +2927,15 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, BRONZE_ANVIL)
                 .withBlock(BronzeAnvil.class)
+                .withGuidePage(PylonPages.SMELTING);
+    }
+
+    public static final ItemStack REFRACTORY_BRICKS = ItemStackBuilder.rebar(Material.DEEPSLATE_TILES, PylonKeys.REFRACTORY_BRICKS)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, REFRACTORY_BRICKS)
+                .withBlock(SmelteryComponent.class)
                 .withGuidePage(PylonPages.SMELTING);
     }
 

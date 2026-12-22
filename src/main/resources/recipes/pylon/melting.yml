@@ -1,7 +1,13 @@
 pylon:sulfur:
-  input: pylon:sulfur
+  input: pylon:sulfur_powder
   result: pylon:sulfur
   amount: 144
+  priority: -1
+
+pylon:sulfur_from_block:
+  input: minecraft:sulfur
+  result: pylon:sulfur
+  amount: 1296
   priority: -1
 
 pylon:copper_from_ingot_or_dust:
@@ -207,7 +213,7 @@ pylon:nickel_from_sheet:
   result: pylon:nickel
   amount: 144
   priority: -1
-  
+
 pylon:sodium_from_ingot:
   input: pylon:sodium_ingot
   result: pylon:sodium
@@ -231,7 +237,7 @@ pylon:sodium_from_sheet:
   result: pylon:sodium
   amount: 144
   priority: -1
-  
+
 pylon:salt_from_salt:
   input: pylon:salt
   result: pylon:salt
@@ -261,7 +267,7 @@ pylon:silica_from_quartz_block:
   result: pylon:silica
   amount: 576
   priority: -1
-  
+
 pylon:silica_from_amethyst:
   input: minecraft:amethyst_shard
   result: pylon:silica

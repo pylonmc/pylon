@@ -29,8 +29,7 @@ public class PylonKeys {
     public static final NamespacedKey SALT_BLOCK = pylonKey("salt_block");
     public static final NamespacedKey SALT = pylonKey("salt");
 
-    public static final NamespacedKey SULFUR = pylonKey("sulfur");
-    public static final NamespacedKey SULFUR_BLOCK = pylonKey("sulfur_block");
+    public static final NamespacedKey SULFUR_POWDER = pylonKey("sulfur_powder");
 
     public static final NamespacedKey GYPSUM = pylonKey("gypsum");
     public static final NamespacedKey GYPSUM_BLOCK = pylonKey("gypsum_block");
