@@ -2692,12 +2692,13 @@ item:
   heat_exchanger:
     name: "Heat Exchanger"
     lore: |-
-      <arrow> Exchanges heat between two fluids
+      <arrow> Takes in a hot and a cold fluid, and outputs a different hot fluid
       <arrow> Useful in generating <fluid:pylon:steam> from <fluid:pylon:hot_exhaust>
      
       <u>Components</u>
       <diamond> 2x <yellow><item:pylon:fluid_input_hatch/></yellow>
       <diamond> 2x <yellow><item:pylon:fluid_output_hatch/></yellow>
+      <diamond> 1x <yellow><item:minecraft:red_nether_brick_wall/></yellow>
 
   creative_wire:
     name: "<#ff00ff>Creative Wire"
