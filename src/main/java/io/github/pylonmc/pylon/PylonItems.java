@@ -1147,6 +1147,13 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, SENSOR)
                 .withGuidePage(PylonPages.ELECTRICAL_COMPONENTS);
     }
+    
+    public static final ItemStack FREQUENCY_GENERATOR = ItemStackBuilder.rebar(Material.COMPARATOR, PylonKeys.FREQUENCY_GENERATOR)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, FREQUENCY_GENERATOR)
+                .withGuidePage(PylonPages.ELECTRICAL_COMPONENTS);
+    }
 
     public static final ItemStack RESISTOR = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.RESISTOR)
             .set(DataComponentTypes.ITEM_MODEL, Material.ACTIVATOR_RAIL.getKey())
@@ -1450,10 +1457,10 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.ELECTRICAL_COMPONENTS);
     }
 
-    public static final ItemStack ANTENNA_RESONATOR = ItemStackBuilder.rebar(Material.POLISHED_CINNABAR_WALL, PylonKeys.ANTENNA_RESONATOR)
+    public static final ItemStack RESONANT_ANTENNA = ItemStackBuilder.rebar(Material.POLISHED_CINNABAR_WALL, PylonKeys.RESONANT_ANTENNA)
             .build();
     static {
-        RebarItem.register(RebarItem.class, ANTENNA_RESONATOR)
+        RebarItem.register(RebarItem.class, RESONANT_ANTENNA)
                 .withBlock(RebarBlock.class)
                 .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
     }

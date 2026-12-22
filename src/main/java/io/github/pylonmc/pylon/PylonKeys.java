@@ -550,6 +550,7 @@ public class PylonKeys {
     public static final NamespacedKey PRINTED_CIRCUIT_BOARD = pylonKey("printed_circuit_board");
     public static final NamespacedKey HIGH_VOLTAGE_CIRCUIT = pylonKey("high_voltage_circuit");
     public static final NamespacedKey SENSOR = pylonKey("sensor");
+    public static final NamespacedKey FREQUENCY_GENERATOR = pylonKey("frequency_generator");
 
     public static final NamespacedKey DISPOSABLE_BATTERY_100_J = pylonKey("disposable_battery_100_j");
     public static final NamespacedKey DISPOSABLE_BATTERY_500_J = pylonKey("disposable_battery_500_j");
@@ -570,7 +571,7 @@ public class PylonKeys {
     public static final NamespacedKey TRANSISTOR = pylonKey("transistor");
     public static final NamespacedKey DIODE = pylonKey("diode");
     public static final NamespacedKey ANTENNA = pylonKey("antenna");
-    public static final NamespacedKey ANTENNA_RESONATOR = pylonKey("antenna_resonator");
+    public static final NamespacedKey RESONANT_ANTENNA = pylonKey("resonant_antenna");
     public static final NamespacedKey BEARING = pylonKey("bearing");
     public static final NamespacedKey OILED_BEARING = pylonKey("oiled_bearing");
     public static final NamespacedKey SOLAR_CELL = pylonKey("solar_cell");

@@ -3935,3 +3935,40 @@ pylon:electric_fan:
     C: pylon:kinetic_control_mechanism
   result: pylon:electric_fan
   category: building
+
+pylon:resonant_antenna:
+  pattern:
+    - " A "
+    - " C "
+    - " C "
+  key:
+    A: pylon:antenna
+    C: pylon:copper_coil
+  result: pylon:resonant_antenna
+  category: building
+  
+pylon:radio_transmitter:
+  pattern:
+    - " C "
+    - " G "
+    - "WHW"
+  key:
+    C: pylon:copper_coil
+    G: pylon:frequency_generator
+    W: pylon:copper_wire
+    H: pylon:high_voltage_circuit
+  result: pylon:radio_transmitter
+  category: building
+  
+pylon:radio_receiver:
+  pattern:
+    - " C "
+    - " G "
+    - "WPW"
+  key:
+    C: pylon:copper_coil
+    G: pylon:frequency_generator
+    W: pylon:copper_wire
+    P: "#minecraft:planks"
+  result: pylon:radio_receiver
+  category: building

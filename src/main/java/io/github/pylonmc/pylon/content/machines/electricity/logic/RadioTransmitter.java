@@ -211,7 +211,7 @@ public class RadioTransmitter extends RebarBlock implements
         MultiblockStructure structure = BASE_STRUCTURE.clone();
         int resonatorCount = range == 0 ? 0 : (int) Math.ceil(antennaHeightModifier * Math.log(range));
         for (int i = 0; i < resonatorCount; i++) {
-            structure.add(new Vector3i(0, i + 1, 0), PylonKeys.ANTENNA_RESONATOR);
+            structure.add(new Vector3i(0, i + 1, 0), PylonKeys.RESONANT_ANTENNA);
         }
         structure.add(new Vector3i(0, resonatorCount + 1, 0), PylonKeys.ANTENNA);
         return structure;

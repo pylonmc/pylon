@@ -45,22 +45,37 @@ pylon:grid_diode:
   pattern:
     - "     "
     - "     "
-    - "WWAWW"
+    - "WWDWW"
     - "     "
     - "     "
   key:
     W: pylon:copper_wire
-    A: pylon:diode
+    D: pylon:diode
   result: pylon:grid_diode
 
 pylon:grid_resistor:
   pattern:
     - "     "
     - "     "
-    - "WWAWW"
+    - "WWRWW"
     - "     "
     - "     "
   key:
     W: pylon:copper_wire
-    A: pylon:resistor
+    R: pylon:resistor
   result: pylon:grid_resistor
+
+pylon:frequency_generator:
+  pattern:
+    - " R   "
+    - "WWWT "
+    - "QRCWR"
+    - "WWCWW"
+    - "     "
+  key:
+    W: pylon:copper_wire
+    R: pylon:resistor
+    C: pylon:capacitor
+    T: pylon:transistor
+    Q: minecraft:quartz
+  result: pylon:frequency_generator
