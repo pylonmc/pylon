@@ -1,5 +1,4 @@
 tick-interval: 10
-steam-usage: 100
+steam-usage: 96
 steam-capacity: 200
-power-production: 50
-output-voltage: 64
+power-production: 64
