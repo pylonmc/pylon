@@ -3754,29 +3754,29 @@ pylon:block_sensor:
   result: pylon:block_sensor
   category: building
   
-pylon:entity_sensor:
-  pattern:
-    - " H "
-    - "WCW"
-    - "SSS"
-  key:
-    H: "#minecraft:skulls"
-    W: pylon:copper_wire
-    C: pylon:sensor
-    S: pylon:bronze_sheet
-  result: pylon:entity_sensor
-  category: building
-
-pylon:tezla_tower:
-  pattern:
-    - "   "
-    - " L "
-    - " C "
-  key:
-    L: minecraft:lightning_rod
-    C: pylon:high_voltage_circuit
-  result: pylon:tezla_tower
-  category: building
+#pylon:entity_sensor:
+#  pattern:
+#    - " H "
+#    - "WCW"
+#    - "SSS"
+#  key:
+#    H: "#minecraft:skulls"
+#    W: pylon:copper_wire
+#    C: pylon:sensor
+#    S: pylon:bronze_sheet
+#  result: pylon:entity_sensor
+#  category: building
+#
+#pylon:tezla_tower:
+#  pattern:
+#    - "   "
+#    - " L "
+#    - " C "
+#  key:
+#    L: minecraft:lightning_rod
+#    C: pylon:high_voltage_circuit
+#  result: pylon:tezla_tower
+#  category: building
 
 pylon:antenna:
   pattern:

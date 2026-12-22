@@ -2067,7 +2067,7 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, TEZLA_TOWER)
                 .withBlock(TezlaTower.class)
-                .withGuidePage(PylonPages.COMBAT);
+                .hideFromGuide();
     }
 
     //</editor-fold>
@@ -4577,7 +4577,7 @@ public final class PylonItems {
     static {
         RebarItem.register(EntitySensor.Item.class, ENTITY_SENSOR)
                 .withBlock(EntitySensor.class)
-                .withGuidePage(PylonPages.LOGIC);
+                .hideFromGuide();
     }
 
     public static final ItemStack BLOCK_SENSOR = ItemStackBuilder.rebar(Material.OBSERVER, PylonKeys.BLOCK_SENSOR)

@@ -846,17 +846,17 @@ semiconductors:
     - pylon:led
     - pylon:silicon_type_p
     - pylon:silicon_type_n
-    - pylon:entity_sensor
+#    - pylon:entity_sensor
     - pylon:block_sensor
     - pylon:phantom_generator
     - pylon:solar_cell
 
 electrocution:
-  item: pylon:tezla_tower
+  item: pylon:electro_boom
   cost: 100
   unlocks:
     - pylon:electro_boom
-    - pylon:tezla_tower
+#    - pylon:tezla_tower
 
 radio:
   item: pylon:antenna
