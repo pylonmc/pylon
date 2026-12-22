@@ -863,4 +863,5 @@ radio:
   item: pylon:antenna
   cost: 50
   unlocks:
+    - pylon:radio_transmitter
     - pylon:radio_receiver

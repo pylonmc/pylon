@@ -22,8 +22,10 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.util.position.BlockPosition;
+import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
 import lombok.Getter;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -31,6 +33,7 @@ import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.Shelf;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.HandlerList;
@@ -40,6 +43,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShelfInventory;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class RadioReceiver extends RebarBlock implements
         DirectionalRebarBlock,
@@ -176,5 +180,11 @@ public class RadioReceiver extends RebarBlock implements
     public void onMultiblockRefreshed() {
         SimpleRebarMultiblock.super.onMultiblockRefreshed();
         refreshChannel();
+    }
+
+    @Override
+    public @Nullable WailaDisplay getWaila(@NotNull Player player) {
+        return WailaDisplay.of(this, player)
+                .add(Component.translatable("pylon.gui.logic." + (getElectricNodeOrThrow("output", ElectricProducerNode.class).getPower() > 0)));
     }
 }

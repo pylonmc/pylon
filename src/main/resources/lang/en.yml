@@ -2854,6 +2854,9 @@ item:
   antenna:
     name: "Antenna"
 
+  antenna_resonator:
+    name: "Antenna Resonator"
+
   phantom_generator:
     name: "Phantom Generator"
     lore: |-
@@ -3203,6 +3206,14 @@ item:
       <arrow> <insn>Right click</insn> to configure the range
       <arrow> <attr>Power usage per block of range:</attr> %power%
       <arrow> <attr>Max range:</attr> %max%
+
+  radio_transmitter:
+    name: "Radio Transmitter"
+    lore: |-
+      <arrow> When powered, transmits a signal to any receivers within range on that channel
+      <arrow> The combination of items in the shelf determines the channel
+      <arrow> <insn>Right click</insn> to set the range
+      <arrow> <attr>Power usage per block of range:</attr> %usage%
 
   radio_receiver:
     name: "Radio Receiver"
@@ -3703,6 +3714,9 @@ gui:
     invalid: "<red>Invalid input; input must be non-negative number"
   electric-fan:
     hint: "Range"
+  radio-transmitter:
+    hint: "Range"
+    invalid: "<red>Invalid input; input must be non-negative number"
 
 inventory:
   fuel: "Fuel"

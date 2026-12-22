@@ -1450,6 +1450,14 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.ELECTRICAL_COMPONENTS);
     }
 
+    public static final ItemStack ANTENNA_RESONATOR = ItemStackBuilder.rebar(Material.POLISHED_CINNABAR_WALL, PylonKeys.ANTENNA_RESONATOR)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, ANTENNA_RESONATOR)
+                .withBlock(RebarBlock.class)
+                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
+    }
+
     public static final ItemStack LISELETTE_COLLECTOR = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.LISELETTE_COLLECTOR)
             .set(DataComponentTypes.ITEM_MODEL, Material.BLACK_CONCRETE.getKey())
             .build();
@@ -4596,6 +4604,14 @@ public final class PylonItems {
     static {
         RebarItem.register(LED.Item.class, LED)
                 .withBlock(LED.class)
+                .withGuidePage(PylonPages.LOGIC);
+    }
+
+    public static final ItemStack RADIO_TRANSMITTER = ItemStackBuilder.rebar(Material.CHISELED_CINNABAR, PylonKeys.RADIO_TRANSMITTER)
+            .build();
+    static {
+        RebarItem.register(RadioTransmitter.Item.class, RADIO_TRANSMITTER)
+                .withBlock(RadioTransmitter.class)
                 .withGuidePage(PylonPages.LOGIC);
     }
 
