@@ -1,3 +1,5 @@
 tick-interval: 10
 base-power: 20
-extra-power-per-block: 1.1
+extra-power:
+  start-y: 64
+  extra-per-block: 1.1

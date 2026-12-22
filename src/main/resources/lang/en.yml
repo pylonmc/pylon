@@ -3078,9 +3078,9 @@ item:
     name: "Wind Turbine"
     lore: |-
       <arrow> Produces power from the wind
-      <arrow> More efficient at higher altitudes
-      <arrow> <attr>Power production at world bottom:</attr> %base%
-      <arrow> <attr>Extra power for every additional block in height:</attr> %extra%
+      <arrow> More efficient above y = %start-height%
+      <arrow> <attr>Power production below y = %start-height%:</attr> %base%
+      <arrow> <attr>Extra power for every block in altitude above y = %start-height%:</attr> %extra%
       
       <u>Components</u>
       <diamond> 1x <yellow><item:pylon:steel_foundation/></yellow>
