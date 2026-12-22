@@ -3379,10 +3379,10 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.FLUID_HANDLING_PIPES_AND_TANKS);
     }
 
-    public static final ItemStack FLUID_PIPE_HIGH_VOLUME = ItemStackBuilder.rebar(Material.WHITE_CONCRETE, PylonKeys.FLUID_PIPE_HIGH_VOLUME)
+    public static final ItemStack FLUID_PIPE_GAS = ItemStackBuilder.rebar(Material.WHITE_CONCRETE, PylonKeys.FLUID_PIPE_GAS)
             .build();
     static {
-        RebarItem.register(RestrictedFluidsPipe.class, FLUID_PIPE_HIGH_VOLUME)
+        RebarItem.register(GasPipe.class, FLUID_PIPE_GAS)
                 .withGuidePage(PylonPages.FLUID_HANDLING_PIPES_AND_TANKS);
     }
 
