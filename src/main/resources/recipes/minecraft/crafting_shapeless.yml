@@ -259,3 +259,10 @@ pylon:solar_power_bank:
     - pylon:power_bank
   result: pylon:solar_power_bank
   category: equipment
+
+pylon:electric_fluid_valve:
+  ingredients:
+    - pylon:fluid_valve
+    - pylon:electromagnet
+  result: pylon:electric_fluid_valve
+  category: building

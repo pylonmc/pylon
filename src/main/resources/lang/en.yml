@@ -3230,6 +3230,12 @@ item:
       <arrow> The combination of items in the shelf determines the channel
       <arrow> <attr>Power usage:</attr> %usage%
 
+  electric_fluid_valve:
+    name: "Electric Fluid Valve"
+    lore: |-
+      <arrow> Opens when powered with at least %power%
+      <arrow> <attr>Buffer:</attr> %buffer%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"

@@ -624,4 +624,6 @@ public class PylonKeys {
 
     public static final NamespacedKey RADIO_TRANSMITTER = pylonKey("radio_transmitter");
     public static final NamespacedKey RADIO_RECEIVER = pylonKey("radio_receiver");
+
+    public static final NamespacedKey ELECTRIC_FLUID_VALVE = pylonKey("electric_fluid_valve");
 }
