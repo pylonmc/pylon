@@ -70,6 +70,7 @@ public record SolderingTableRecipe(
     @Override
     public @NotNull List<FluidOrItemChoice> getInputs() {
         List<FluidOrItemChoice> choices = new ArrayList<>();
+        choices.add(ItemChoice.fuzzy(PylonItems.PRINTED_CIRCUIT_BOARD));
         for (ItemChoice choice : ingredients) {
             if (choice == null) continue;
             choices.add(choice);
@@ -88,12 +89,13 @@ public record SolderingTableRecipe(
         var gui = Gui.builder()
                 .setStructure(
                         "# # A B C D E # #",
-                        "t # F G H I J # #",
-                        "# # K L M N O # o",
-                        "s # P Q R S T # #",
+                        "p # F G H I J # t",
+                        "# # K L M N O # #",
+                        "s # P Q R S T # o",
                         "# # U V W X Y # #"
                 )
                 .addIngredient('#', GuiItems.backgroundBlack())
+                .addIngredient('p', ItemButton.of(PylonItems.PRINTED_CIRCUIT_BOARD))
                 .addIngredient('t', ItemButton.of(PylonItems.SOLDERING_TABLE))
                 .addIngredient('s', ItemButton.of(PylonItems.SOLDER.asQuantity(solderAmount())))
                 .addIngredient('o', ItemButton.of(result));
