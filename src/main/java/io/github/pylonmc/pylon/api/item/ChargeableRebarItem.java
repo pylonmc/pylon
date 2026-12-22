@@ -19,13 +19,17 @@ public interface ChargeableRebarItem {
      */
     default double charge(double charge) {
         double oldCharge = getCharge();
-        double newCharge = Math.clamp(oldCharge + charge, 0, getCapacity());
-        setCharge(newCharge);
-        return newCharge - oldCharge;
+        setCharge(Math.clamp(oldCharge + charge, 0, getCapacity()));
+        return getCharge() - oldCharge;
     }
 
-    default void discharge(double charge) {
+    /**
+     * @return the amount of charge actually discharged
+     */
+    default double discharge(double charge) {
+        double oldCharge = getCharge();
         setCharge(Math.clamp(getCharge() - charge, 0, getCapacity()));
+        return oldCharge - getCharge();
     }
 
     /**
@@ -33,10 +37,6 @@ public interface ChargeableRebarItem {
      * Otherwise, returns false.
      */
     default boolean tryDischarge(double charge) {
-        if (getCharge() >= charge) {
-            discharge(charge);
-            return true;
-        }
-        return false;
+        return getCharge() >= charge && discharge(charge) > 0;
     }
 }

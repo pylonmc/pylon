@@ -20,12 +20,8 @@ public abstract class BatteryRebarItem extends RebarItem implements ChargeableRe
         super(stack);
     }
 
-    /**
-     * Must be called by direct subclasses in their constructor. The reason this exists is that we need to create/update the durability bar
-     * on creation, but can't in the superclass constructor because {@link BatteryRebarItem#getCapacity()} is abstract and may rely
-     * on subclass resources, e.x. {@link ConfigurableBatteryRebarItem}.
-     */
-    protected void postCapacityConfiguration() {
+    @Override
+    protected void postDeserialize() {
         if (startsCharged() && !getStack().getPersistentDataContainer().has(CHARGE_KEY)) {
             setCharge(getCapacity());
         }

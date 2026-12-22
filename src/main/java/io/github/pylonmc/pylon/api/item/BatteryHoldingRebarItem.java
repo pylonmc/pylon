@@ -34,7 +34,7 @@ public abstract class BatteryHoldingRebarItem extends RebarItem implements Charg
 
     private @Nullable BatteryRebarItem battery = null; // cache field to prevent multiple deserializations
 
-    public BatteryHoldingRebarItem(@NotNull ItemStack stack) {
+    protected BatteryHoldingRebarItem(@NotNull ItemStack stack) {
         super(stack);
     }
 
@@ -56,7 +56,7 @@ public abstract class BatteryHoldingRebarItem extends RebarItem implements Charg
         if (battery != null) {
             ItemStack batteryStack = battery.getStack();
             stack.copyDataFrom(batteryStack, (type) -> type.equals(DataComponentTypes.DAMAGE) || type.equals(DataComponentTypes.MAX_DAMAGE));
-            stack.editPersistentDataContainer(pdc -> pdc.set(BATTERY_KEY, RebarSerializers.ITEM_STACK, battery.getStack()));
+            stack.editPersistentDataContainer(pdc -> pdc.set(BATTERY_KEY, RebarSerializers.ITEM_STACK, batteryStack));
         } else {
             stack.unsetData(DataComponentTypes.DAMAGE);
             stack.unsetData(DataComponentTypes.MAX_DAMAGE);
@@ -105,6 +105,17 @@ public abstract class BatteryHoldingRebarItem extends RebarItem implements Charg
     }
 
     public static class CraftListener implements Listener {
+
+        private record ScrewdriverRecipe(
+                BatteryHoldingRebarItem chargeable,
+                int chargeableSlot,
+                Screwdriver screwdriver,
+                int screwdriverSlot
+        ) {
+        }
+
+        private final Map<CraftingInventory, ScrewdriverRecipe> screwdriverRecipes = new HashMap<>();
+
         @EventHandler
         private void onPrepareCraft(PrepareItemCraftEvent event) {
             CraftingInventory inventory = event.getInventory();
@@ -118,7 +129,7 @@ public abstract class BatteryHoldingRebarItem extends RebarItem implements Charg
             ItemStack[] matrix = inventory.getMatrix();
             for (int slot = 0; slot < matrix.length; slot++) {
                 ItemStack item = matrix[slot];
-                if (item != null) {
+                if (item != null && !item.isEmpty()) {
                     items++;
                 }
                 if (items > 2) return;
@@ -160,19 +171,10 @@ public abstract class BatteryHoldingRebarItem extends RebarItem implements Charg
             }
         }
 
-        private record ScrewdriverRecipe(
-                BatteryHoldingRebarItem chargeable,
-                int chargeableSlot,
-                Screwdriver screwdriver,
-                int screwdriverSlot
-        ) {
-        }
-
-        private final Map<CraftingInventory, ScrewdriverRecipe> screwdriverRecipes = new HashMap<>();
-
         @EventHandler
         private void onCraft(InventoryClickEvent event) {
             if (!(event.getInventory() instanceof CraftingInventory inventory) || event.getRawSlot() != 0) return;
+            if (!event.getWhoClicked().getItemOnCursor().isEmpty()) return;
             ScrewdriverRecipe recipe = screwdriverRecipes.remove(inventory);
             if (recipe == null) return;
             ItemStack result = inventory.getResult();

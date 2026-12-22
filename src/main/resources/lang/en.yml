@@ -2897,10 +2897,9 @@ item:
     name: "<#ff00ff>Creative Battery"
     lore: |-
       <arrow> Stores energy to be used in compatible items
+      <arrow> Has functionally infinite charge
       <arrow> <insn>Craft with a compatible item</insn> to insert
       <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
-      <arrow> <attr>Capacity:</attr> %capacity%
-      <arrow> <attr>Charge:</attr> %charge%
     story: <story>The power of the gods themselves, compressed into a single cubic centimeter. Handle with care.
 
   disposable_battery_100_j:

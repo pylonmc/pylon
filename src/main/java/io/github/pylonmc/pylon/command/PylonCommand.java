@@ -4,14 +4,14 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.tree.LiteralCommandNode;
-import io.github.pylonmc.pylon.api.item.BatteryHoldingRebarItem;
-import io.github.pylonmc.pylon.api.item.BatteryRebarItem;
+import io.github.pylonmc.pylon.api.item.ChargeableRebarItem;
 import io.github.pylonmc.pylon.content.machines.fluid.PortableFluidTank;
 import io.github.pylonmc.pylon.content.science.Loupe;
 import io.github.pylonmc.rebar.command.RegistryCommandArgument;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.registry.RebarRegistry;
+import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
@@ -92,21 +92,16 @@ public class PylonCommand {
             return Command.SINGLE_SUCCESS;
         }
 
-        RebarItem item = RebarItem.fromStack(player.getInventory().getItemInMainHand());
-        if (item instanceof BatteryRebarItem battery) {
-            battery.charge(amount);
-        } else if (item instanceof BatteryHoldingRebarItem chargeable) {
-            if (!chargeable.hasBattery()) {
-                sender.sendRichMessage("<red>This item does not have a battery inside");
-                return Command.SINGLE_SUCCESS;
-            }
-            chargeable.charge(amount);
+        ChargeableRebarItem item = RebarItem.fromStack(player.getInventory().getItemInMainHand(), ChargeableRebarItem.class);
+        double added;
+        if (item != null) {
+            added = item.charge(amount);
         } else {
-            sender.sendRichMessage("<red>You must be holding either a battery or a changeable item with a battery inside");
+            sender.sendRichMessage("<red>You must be holding either a battery or a chargeable item with a battery inside");
             return Command.SINGLE_SUCCESS;
         }
 
-        sender.sendRichMessage("<green>Successfully charged the item");
+        sender.sendRichMessage("<green>Successfully added <j> to the item", Placeholder.component("j", UnitFormat.JOULES.format(added)));
         return Command.SINGLE_SUCCESS;
     }
 }
