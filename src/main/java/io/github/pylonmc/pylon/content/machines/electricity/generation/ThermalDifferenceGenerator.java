@@ -1,6 +1,5 @@
 package io.github.pylonmc.pylon.content.machines.electricity.generation;
 
-import io.github.pylonmc.pylon.Pylon;
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
@@ -15,22 +14,16 @@ import io.github.pylonmc.rebar.config.ConfigSection;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import io.papermc.paper.registry.RegistryAccess;
-import io.papermc.paper.registry.RegistryKey;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.experimental.UtilityClass;
 import org.bukkit.HeightMap;
 import org.bukkit.Location;
-import org.bukkit.Registry;
 import org.bukkit.World;
 import org.bukkit.block.Biome;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -39,47 +32,14 @@ public class ThermalDifferenceGenerator extends RebarBlock implements
         SimpleRebarMultiblock,
         TickingRebarBlock {
 
-    @UtilityClass
-    public static class BiomeSettings {
-        private static final Map<Biome, Double> BIOME_TEMPERATURES = new HashMap<>();
-        private static final Map<Biome, ItemStack> BIOME_ITEMS = new HashMap<>();
+    private static final Map<Biome, BiomeTemperature> BIOME_TEMPERATURES = ConfigSection.fromSettings(PylonKeys.THERMAL_DIFFERENCE_GENERATOR).getOrThrow(
+            "biomes",
+            ConfigAdapter.MAP.from(ConfigAdapter.BIOME, ConfigAdapter.ENUM.from(BiomeTemperature.class))
+    );
 
-        public static void load() {
-            BIOME_TEMPERATURES.clear();
-            BIOME_ITEMS.clear();
-
-            ConfigSection settings = ConfigSection.fromSettings(PylonKeys.THERMAL_DIFFERENCE_GENERATOR);
-            Registry<Biome> biomeRegistry = RegistryAccess.registryAccess().getRegistry(RegistryKey.BIOME);
-            ConfigAdapter<Biome> biomeAdapter = ConfigAdapter.KEYED.fromRegistry(Biome.class, biomeRegistry);
-
-            Map<Biome, ConfigSection> biomeSettings = settings.getOrThrow("biomes", ConfigAdapter.MAP.from(biomeAdapter, ConfigAdapter.CONFIG_SECTION));
-            Set<Biome> ignored = settings.getOrThrow("ignored-biomes", ConfigAdapter.SET.from(biomeAdapter));
-
-            for (Biome biome : biomeRegistry) {
-                if (ignored.contains(biome)) continue;
-                ConfigSection setting = biomeSettings.get(biome);
-                if (setting == null) {
-                    Pylon.getInstance().getLogger().warning("Biome " + biome.getKey() + " does not have a geothermal plant settings entry, plz tell devs fix.");
-                    continue;
-                }
-                BIOME_ITEMS.put(biome, setting.getOrThrow("item", ConfigAdapter.ITEM_STACK));
-                BIOME_TEMPERATURES.put(biome, setting.getOrThrow("temperature", ConfigAdapter.DOUBLE));
-            }
-        }
-
-        public static @Nullable Double getTemperature(@NotNull Biome biome) {
-            return BIOME_TEMPERATURES.get(biome);
-        }
-
-        public static @Nullable ItemStack getItem(@NotNull Biome biome) {
-            return BIOME_ITEMS.get(biome);
-        }
+    public static @NotNull BiomeTemperature getBiomeTemperature(@NotNull Biome biome) {
+        return BIOME_TEMPERATURES.getOrDefault(biome, BiomeTemperature.NORMAL);
     }
-
-    public static MultiblockStructure STRUCTURE = new MultiblockStructure()
-            .add("input", 0, 0, 1, PylonKeys.FLUID_INPUT_HATCH)
-            .add("output", 0, 0, -1, PylonKeys.FLUID_OUTPUT_HATCH)
-            .add(0, -1, 0, PylonKeys.GEOTHERMAL_PIPE);
 
     @Getter
     private double efficiency = 0;
@@ -121,6 +81,11 @@ public class ThermalDifferenceGenerator extends RebarBlock implements
         outputHatch.addFluid(PylonFluids.STEAM, production);
     }
 
+    public static MultiblockStructure STRUCTURE = new MultiblockStructure()
+            .add("input", 0, 0, 1, PylonKeys.FLUID_INPUT_HATCH)
+            .add("output", 0, 0, -1, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add(0, -1, 0, PylonKeys.GEOTHERMAL_PIPE);
+
     @Override
     public @NotNull MultiblockStructure getStructure() {
         return STRUCTURE;
@@ -142,16 +107,15 @@ public class ThermalDifferenceGenerator extends RebarBlock implements
     @Override
     public void onMultiblockRefreshed() {
         efficiency = 0;
+        if (getBlock().getWorld().getEnvironment() != World.Environment.NORMAL) return;
         Block bottom = getBlock().getRelative(BlockFace.DOWN);
         while (BlockStorage.isRebarBlock(bottom, PylonKeys.GEOTHERMAL_PIPE)) {
             bottom = bottom.getRelative(BlockFace.DOWN);
         }
         bottom = bottom.getRelative(BlockFace.UP);
 
-        Double bottomAddition = BiomeSettings.getTemperature(bottom.getComputedBiome());
-        Double topAddition = BiomeSettings.getTemperature(getBlock().getComputedBiome());
-        if (bottomAddition == null || topAddition == null) return;
-
+        double bottomAddition = getBiomeTemperature(bottom.getComputedBiome()).getTemperature();
+        double topAddition = getBiomeTemperature(getBlock().getComputedBiome()).getTemperature();
         double bottomTemp = baseTemperatureOf(bottom) + bottomAddition;
         double topTemp = baseTemperatureOf(getBlock()) + topAddition;
         efficiency = Math.abs(bottomTemp - topTemp);
@@ -172,5 +136,16 @@ public class ThermalDifferenceGenerator extends RebarBlock implements
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(UnitFormat.MILLIBUCKETS_PER_SECOND.format(baseRate * efficiency).decimalPlaces(2));
+    }
+
+    @Getter
+    @AllArgsConstructor
+    public enum BiomeTemperature {
+        FROZEN(-1),
+        COLD(0.5),
+        NORMAL(0),
+        WARM(0.5),
+        HOT(1);
+        private final double temperature;
     }
 }

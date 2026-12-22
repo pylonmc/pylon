@@ -3064,7 +3064,7 @@ item:
     lore: |-
       <arrow> Produces steam using the heat from the Overworld's core
       <arrow> The amount of steam depends on the temperature difference between the top and bottom of a stack of <item:pylon:geothermal_pipe> under the generator
-      <arrow> Temperature increases as you dig deeper
+      <arrow> Temperature increases as you dig deeper, but does not decrease as you go higher above the surface
       <arrow> Some biomes are hotter than others (see the info page)
       
       <u>Components</u>
@@ -3451,7 +3451,7 @@ guide:
     liquid_fuels: "Liquid fuels"
     smeltery_burner_fuels: "Smeltery burner fuels"
     hydraulic_refuelable_items: "Hydraulic refuelable items"
-    geothermal_biomes: "Biome Temperatures"
+    biome_temperatures: "Biome Temperatures"
   recipe:
     grindstone:
       time: "<attr>Grinding time:</attr> %time%"
@@ -3463,9 +3463,13 @@ guide:
     molding: "<attr>Molding cycles:</attr> %molding-cycles%"
     kiln: "<attr>Melting time:</attr> %time%"
     hammer: "<attr>Uses:</attr> %uses%"
+  biome-temperature:
+    frozen: "<#017eff>Frozen"
+    cold: "<#01d9ff>Cold"
+    normal: "Normal"
+    warm: "<#ffaf01>Warm"
+    hot: "<#ff2601>Hot"
   button:
-    geothermal_biomes:
-      temperature: "Temperature: %temperature%"
     info:
       loupe:
         name: "Researching with the Loupe"
