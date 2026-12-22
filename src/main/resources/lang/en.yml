@@ -2684,6 +2684,8 @@ item:
       <arrow> <attr>Fluid production:</attr> %exhaust-production% of <fluid:pylon:very_hot_exhaust>
      
       <u>Components</u>
+      <diamond> 18x <yellow><item:minecraft:bricks/></yellow>
+      <diamond> 8x <yellow><item:minecraft:brick_stairs/></yellow>
       <diamond> 2x <yellow><item:pylon:smokestack_ring/></yellow>
       <diamond> 1x <yellow><item:pylon:smokestack_cap/></yellow>
       <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>
