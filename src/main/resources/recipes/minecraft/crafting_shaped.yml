@@ -384,7 +384,7 @@ pylon:confetti_popper:
   result: pylon:confetti_popper
   category: equipment
 
-pylon:diesel_booster:
+pylon:diesel_flight_booster:
   pattern:
     - "TKT"
     - "CFC"
@@ -395,7 +395,7 @@ pylon:diesel_booster:
     K: pylon:kinetic_control_mechanism
     F: minecraft:flint_and_steel
     N: pylon:nozzle
-  result: pylon:diesel_booster
+  result: pylon:diesel_flight_booster
   category: equipment
 
 pylon:grindstone:
@@ -3839,7 +3839,7 @@ pylon:fan:
   result: pylon:fan
   category: misc
   
-pylon:electric_booster:
+pylon:electric_flight_booster:
   pattern:
     - "   "
     - " H "
@@ -3847,7 +3847,7 @@ pylon:electric_booster:
   key:
     H: pylon:battery_holder
     F: pylon:fan
-  result: pylon:electric_booster
+  result: pylon:electric_flight_booster
   category: equipment
 
 pylon:copper_coil:

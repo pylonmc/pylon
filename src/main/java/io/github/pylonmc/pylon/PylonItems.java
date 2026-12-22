@@ -1768,7 +1768,7 @@ public final class PylonItems {
         PylonPages.TOOLS.addItem(CLEANSING_POTION);
     }
 
-    public static final ItemStack DIESEL_BOOSTER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DIESEL_BOOSTER)
+    public static final ItemStack DIESEL_FLIGHT_BOOSTER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DIESEL_FLIGHT_BOOSTER)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .set(DataComponentTypes.ITEM_MODEL, Material.FIREWORK_ROCKET.getKey())
             .editPdc(pdc -> {
@@ -1777,7 +1777,7 @@ public final class PylonItems {
             .build();
 
     static {
-        RebarItem.register(DieselBooster.class, DIESEL_BOOSTER)
+        RebarItem.register(DieselBooster.class, DIESEL_FLIGHT_BOOSTER)
                 .withGuidePage(PylonPages.TOOLS);
     }
 
@@ -1854,12 +1854,12 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.TOOLS);
     }
 
-    public static final ItemStack ELECTRIC_BOOSTER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.ELECTRIC_BOOSTER)
+    public static final ItemStack ELECTRIC_FLIGHT_BOOSTER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.ELECTRIC_FLIGHT_BOOSTER)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .set(DataComponentTypes.ITEM_MODEL, Material.FIREWORK_ROCKET.getKey())
             .build();
     static {
-        RebarItem.register(ElectricBooster.class, ELECTRIC_BOOSTER)
+        RebarItem.register(ElectricBooster.class, ELECTRIC_FLIGHT_BOOSTER)
                 .withGuidePage(PylonPages.TOOLS);
     }
 

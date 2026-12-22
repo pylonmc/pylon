@@ -1693,8 +1693,8 @@ item:
       <arrow> <attr>Diesel usage:</attr> %diesel-per-block% per block
       <arrow> <attr>Diesel buffer:</attr> %diesel-buffer%
 
-  diesel_booster:
-    name: "Diesel Booster"
+  diesel_flight_booster:
+    name: "Diesel Flight Booster"
     lore: |-
       <arrow> Uses diesel to boost elytra flight
       <arrow> Refuel using the <white>Diesel Refueling Station
@@ -3128,8 +3128,8 @@ item:
       <arrow> <attr>Solar recharge rate:</attr> %recharge%
       <arrow> <attr>Charge:</attr> %charge%
 
-  electric_booster:
-    name: "Electric Booster"
+  electric_flight_booster:
+    name: "Electric Flight Booster"
     lore: |-
       <star> Uses batteries
       <arrow> Boosts elytra flight while active every %interval%
@@ -3366,7 +3366,7 @@ research:
   oil_drilling: "<#404040>Oil drilling"
   diesel_machines: "<#e8c888>Diesel machines"
   diesel_production: "<#ce8c77>Diesel production"
-  diesel_booster: "<#e8c888>Diesel booster"
+  diesel_flight_booster: "<#e8c888>Diesel booster"
   assembling: "<#846e5a>Assembling"
   steel_tools: "<gray>Steel tools"
   steel_armor: "<gray>Steel armor"

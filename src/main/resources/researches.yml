@@ -538,11 +538,11 @@ diesel_production:
     - pylon:fermenter
     - pylon:biorefinery
 
-diesel_booster:
-  item: pylon:diesel_booster
+diesel_flight_booster:
+  item: pylon:diesel_flight_booster
   cost: 10
   unlocks:
-    - pylon:diesel_booster
+    - pylon:diesel_flight_booster
 
 portable_workstations:
   item: pylon:portable_crafting_table
@@ -835,7 +835,7 @@ electric_tools:
     - pylon:leaf_blower
     - pylon:polisher
     - pylon:personal_heater
-    - pylon:electric_booster
+    - pylon:electric_flight_booster
     - pylon:power_bank
     - pylon:solar_power_bank
 

@@ -363,7 +363,7 @@ public class PylonKeys {
     public static final NamespacedKey DIESEL_QUARRY = pylonKey("diesel_quarry");
     public static final NamespacedKey DIESEL_CORE_DRILL = pylonKey("diesel_core_drill");
     public static final NamespacedKey DIESEL_REFUELING_STATION = pylonKey("diesel_refueling_station");
-    public static final NamespacedKey DIESEL_BOOSTER = pylonKey("diesel_booster");
+    public static final NamespacedKey DIESEL_FLIGHT_BOOSTER = pylonKey("diesel_flight_booster");
 
     public static final NamespacedKey FERMENTER = pylonKey("fermenter");
     public static final NamespacedKey REINFORCED_GLASS = pylonKey("reinforced_glass");
@@ -617,7 +617,7 @@ public class PylonKeys {
     public static final NamespacedKey POWER_BANK = pylonKey("power_bank");
     public static final NamespacedKey SOLAR_POWER_BANK = pylonKey("solar_power_bank");
     public static final NamespacedKey HANDHELD_ELECTRIC_DRILL = pylonKey("handheld_electric_drill");
-    public static final NamespacedKey ELECTRIC_BOOSTER = pylonKey("electric_booster");
+    public static final NamespacedKey ELECTRIC_FLIGHT_BOOSTER = pylonKey("electric_flight_booster");
     public static final NamespacedKey PERSONAL_HEATER = pylonKey("personal_heater");
     public static final NamespacedKey LEAF_BLOWER = pylonKey("leaf_blower");
     public static final NamespacedKey POLISHER = pylonKey("polisher");
