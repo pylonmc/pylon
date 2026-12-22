@@ -3152,6 +3152,17 @@ pylon:heating_element:
     R: pylon:resistor
   result: pylon:heating_element
   category: misc
+  
+pylon:logic_wire:
+  pattern:
+    - "WWW"
+    - "WCW"
+    - "WWW"
+  key:
+    W: pylon:copper_wire
+    C: "#minecraft:wool_carpets"
+  result: pylon:logic_wire
+  category: building
 
 pylon:wire_50_w:
   pattern:

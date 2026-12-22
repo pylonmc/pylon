@@ -4194,6 +4194,13 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
+    public static final ItemStack LOGIC_WIRE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.LOGIC_WIRE)
+            .build();
+    static {
+        RebarItem.register(LogicWire.class, LOGIC_WIRE)
+                .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
+    }
+
     public static final ItemStack WIRE_50_W = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_50_W)
             .set(DataComponentTypes.ITEM_MODEL, Material.STRING.key())
             .build();

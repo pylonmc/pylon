@@ -2722,6 +2722,14 @@ item:
   copper_wire:
     name: "Copper Wire"
 
+  logic_wire:
+    name: "Logic Wire"
+    lore: |-
+      <arrow> Transmits electricity
+      <arrow> <insn>Right click</insn> on an electric port to start connecting
+      <arrow> <insn>Right click</insn> on another electric port to connect the two ports
+      <arrow> <attr>Max power throughput:</attr> %max-power%
+
   wire_50_w:
     name: "50 Watt Wire"
     lore: |-

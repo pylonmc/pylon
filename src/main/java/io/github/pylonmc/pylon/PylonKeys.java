@@ -515,6 +515,7 @@ public class PylonKeys {
 
     public static final NamespacedKey WIRE_HUB = pylonKey("wire_hub");
     public static final NamespacedKey CREATIVE_WIRE = pylonKey("creative_wire");
+    public static final NamespacedKey LOGIC_WIRE = pylonKey("logic_wire");
     public static final NamespacedKey WIRE_50_W = pylonKey("wire_50_w");
     public static final NamespacedKey WIRE_200_W = pylonKey("wire_200_w");
     public static final NamespacedKey WIRE_500_W = pylonKey("wire_500_w");
