@@ -266,3 +266,10 @@ pylon:electric_fluid_valve:
     - pylon:electromagnet
   result: pylon:electric_fluid_valve
   category: building
+
+pylon:electric_cargo_valve:
+  ingredients:
+    - pylon:cargo_valve
+    - pylon:electromagnet
+  result: pylon:electric_cargo_valve
+  category: building

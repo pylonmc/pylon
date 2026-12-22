@@ -3236,6 +3236,12 @@ item:
       <arrow> Opens when powered with at least %power%
       <arrow> <attr>Buffer:</attr> %buffer%
 
+  electric_cargo_valve:
+    name: "Electric Cargo Valve"
+    lore: |-
+      <arrow> Opens when powered with at least %power%
+      <arrow> <attr>Transfer rate:</attr> %transfer-rate%
+
 fluid:
   property:
     melting-point: "<arrow> Melting point: %temperature%"

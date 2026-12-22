@@ -744,6 +744,7 @@ electric_machines:
     - pylon:electric_arc_furnace
     - pylon:electric_fan
     - pylon:electric_fluid_valve
+    - pylon:electric_cargo_valve
 
 electrochemistry:
   item: pylon:electrolytic_powder

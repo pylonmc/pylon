@@ -4638,6 +4638,15 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.LOGIC);
     }
 
+    public static final ItemStack ELECTRIC_CARGO_VALVE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.ELECTRIC_CARGO_VALVE)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
+            .build();
+    static {
+        RebarItem.register(ElectricCargoValve.Item.class, ELECTRIC_CARGO_VALVE)
+                .withBlock(ElectricCargoValve.class)
+                .withGuidePage(PylonPages.LOGIC);
+    }
+
     //</editor-fold>
 
     //<editor-fold desc="Creative Items" defaultstate=collapsed>
