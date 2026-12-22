@@ -684,7 +684,8 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.RESOURCES_MISCELLANEOUS);
     }
 
-    public static final ItemStack SOLDER = ItemStackBuilder.rebar(Material.GUNPOWDER, PylonKeys.SOLDER)
+    public static final ItemStack SOLDER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SOLDER)
+            .set(DataComponentTypes.ITEM_MODEL, Material.STRING.getKey())
             .build();
     static {
         RebarItem.register(RebarItem.class, SOLDER)
