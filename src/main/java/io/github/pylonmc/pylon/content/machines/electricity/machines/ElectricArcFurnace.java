@@ -24,6 +24,8 @@ import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.gui.ProgressItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
+import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
+import it.unimi.dsi.fastutil.ints.IntSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -143,6 +145,10 @@ public class ElectricArcFurnace extends RebarBlock implements
             }
         }
         if (slots.size() != recipe.inputs().size()) return false; // not all inputs were satisfied
+        IntSet used = new IntOpenHashSet();
+        for (int slot : slots.values()) {
+            if (!used.add(slot)) return false; // two ingredients mapped to the same slot
+        }
 
         for (var entry : slots.entrySet()) {
             RebarUtils.consumeItemMachine(inventory, entry.getValue(), entry.getKey().getAmount());
