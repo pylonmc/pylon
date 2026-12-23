@@ -29,8 +29,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class ElectricBreaker extends GenericBreaker implements SimpleElectricRebarBlock, DispenserRebarBlockHandler {
 
-    private final double powerUsage = getSettingOrThrow("power-usage", ConfigAdapter.DOUBLE);
-
     public static class Item extends RebarItem {
 
         private final double powerUsage = getSettingOrThrow("power-usage", ConfigAdapter.DOUBLE);
@@ -88,6 +86,7 @@ public class ElectricBreaker extends GenericBreaker implements SimpleElectricReb
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         createSimpleElectricPort(ElectricNodeType.CONSUMER, getFacing().getOppositeFace(), 0.55);
+        setRequiredPower(getSettingOrThrow("power-usage", ConfigAdapter.DOUBLE));
     }
 
     @SuppressWarnings("unused")
@@ -100,14 +99,12 @@ public class ElectricBreaker extends GenericBreaker implements SimpleElectricReb
         if (!isProcessing() || !isPowered()) return;
 
         Block drilling = getBlock().getRelative(getFacing());
-        if (drilling.getType().isItem()) {
-            new ParticleBuilder(Particle.ITEM)
-                    .count(5)
-                    .speed(0.05)
-                    .location(getBlock().getLocation().toCenterLocation().add(0, 0.6, 0))
-                    .data(ItemStack.of(drilling.getType()))
-                    .spawn();
-        }
+        new ParticleBuilder(Particle.BLOCK)
+                .count(5)
+                .speed(0.05)
+                .location(getBlock().getLocation().toCenterLocation().add(0, 0.6, 0))
+                .data(drilling.getBlockData())
+                .spawn();
 
         progressProcess(tickInterval);
     }

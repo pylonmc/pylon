@@ -62,7 +62,8 @@ public class DieselBreaker extends GenericBreaker implements
             );
         }
     }
-    private ItemStackBuilder drillStack = ItemStackBuilder.of(Material.YELLOW_CONCRETE)
+
+    private final ItemStackBuilder drillStack = ItemStackBuilder.of(Material.YELLOW_CONCRETE)
             .addCustomModelDataString(getKey() + ":drill");
     public ItemStackBuilder sideStack1 = ItemStackBuilder.of(Material.BRICKS)
             .addCustomModelDataString(getKey() + ":side1");
@@ -141,14 +142,12 @@ public class DieselBreaker extends GenericBreaker implements
                 .count(0)
                 .speed(0.05)
                 .spawn();
-        if (drilling.getType().isItem()) {
-            new ParticleBuilder(Particle.ITEM)
-                    .count(5)
-                    .speed(0.05)
-                    .location(getBlock().getLocation().toCenterLocation().add(0, 0.6, 0))
-                    .data(ItemStack.of(drilling.getType()))
-                    .spawn();
-        }
+        new ParticleBuilder(Particle.BLOCK)
+                .count(5)
+                .speed(0.05)
+                .location(getBlock().getLocation().toCenterLocation().add(0, 0.6, 0))
+                .data(drilling.getBlockData())
+                .spawn();
 
         progressProcess(tickInterval);
     }
