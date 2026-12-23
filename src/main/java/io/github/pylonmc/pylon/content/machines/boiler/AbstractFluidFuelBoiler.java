@@ -17,12 +17,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
-import org.jspecify.annotations.NonNull;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 
 
 public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
@@ -47,7 +41,7 @@ public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
         getMultiblockComponentOrThrow(FluidOutputHatch.class, "steam_output")
                 .setFluidType(PylonFluids.STEAM);
         getMultiblockComponentOrThrow(FluidInputHatch.class, "fuel_input")
-                .setAllowedFluids(FlammableProperty.getFlammableFluids());
+                .setAllowedFluids(RebarFluid.fluidsWithProperty(FlammableProperty.class));
     }
 
     @Override

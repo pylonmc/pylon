@@ -166,7 +166,7 @@ public class PylonRecipes {
         double exhaustProduction = setting.getOrThrow("exhaust-production", ConfigAdapter.DOUBLE);
 
         List<FluidWithAmount> fluids = new ArrayList<>();
-        for (RebarFluid flammable : FlammableProperty.getFlammableFluids()) {
+        for (RebarFluid flammable : RebarFluid.fluidsWithProperty(FlammableProperty.class)) {
             fluids.add(new FluidWithAmount(flammable, 1 / flammable.getProperty(FlammableProperty.class).secondsPerBucket() * 1000));
         }
         FluidWithAmount output = new FluidWithAmount(PylonFluids.VERY_HOT_EXHAUST, exhaustProduction);

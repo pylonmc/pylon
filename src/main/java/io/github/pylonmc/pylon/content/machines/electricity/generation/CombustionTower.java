@@ -11,6 +11,7 @@ import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
 import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
+import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.util.RebarUtils;
@@ -152,7 +153,7 @@ public class CombustionTower extends RebarBlock implements
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        getMultiblockComponentOrThrow(FluidInputHatch.class, "input").setAllowedFluids(FlammableProperty.getFlammableFluids());
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "input").setAllowedFluids(RebarFluid.fluidsWithProperty(FlammableProperty.class));
     }
 
     @Override
