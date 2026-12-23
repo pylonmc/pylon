@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon;
 
+import io.github.pylonmc.pylon.api.EffectProperty;
 import io.github.pylonmc.pylon.api.item.ConfigurableBatteryRebarItem;
 import io.github.pylonmc.pylon.content.armor.BronzeArmor;
 import io.github.pylonmc.pylon.content.armor.SteelArmor;
@@ -2068,6 +2069,26 @@ public final class PylonItems {
         RebarItem.register(RebarItem.class, TEZLA_TOWER)
                 .withBlock(TezlaTower.class)
                 .hideFromGuide();
+    }
+
+    public static final ItemStack SPLASH_POTION_MERCURY = ItemStackBuilder.rebar(Material.SPLASH_POTION, PylonKeys.SPLASH_POTION_MERCURY)
+            .set(DataComponentTypes.POTION_CONTENTS, PotionContents.potionContents()
+                    .addCustomEffect(PylonFluids.MERCURY.getProperty(EffectProperty.class).effect())
+                    .build())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, SPLASH_POTION_MERCURY)
+                .withGuidePage(PylonPages.COMBAT);
+    }
+
+    public static final ItemStack LINGERING_POTION_CHLORINE = ItemStackBuilder.rebar(Material.LINGERING_POTION, PylonKeys.LINGERING_POTION_CHLORINE)
+            .set(DataComponentTypes.POTION_CONTENTS, PotionContents.potionContents()
+                    .addCustomEffect(PylonFluids.CHLORINE.getProperty(EffectProperty.class).effect())
+                    .build())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, LINGERING_POTION_CHLORINE)
+                .withGuidePage(PylonPages.COMBAT);
     }
 
     //</editor-fold>

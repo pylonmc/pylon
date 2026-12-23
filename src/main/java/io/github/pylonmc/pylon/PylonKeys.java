@@ -500,7 +500,8 @@ public class PylonKeys {
     public static final NamespacedKey LIQUID_XP_BOTTLE_2 = pylonKey("liquid_xp_bottle_2");
     public static final NamespacedKey LIQUID_XP_BOTTLE_3 = pylonKey("liquid_xp_bottle_3");
 
-    public static final NamespacedKey SLEEPING_BAG = pylonKey("sleeping_bag");
+    public static final NamespacedKey SPLASH_POTION_MERCURY = pylonKey("splash_potion_mercury");
+    public static final NamespacedKey LINGERING_POTION_CHLORINE = pylonKey("lingering_potion_chlorine");
 
     public static final NamespacedKey OIL_SAMPLE_DRILL = pylonKey("oil_sample_drill");
     public static final NamespacedKey HYDRAULIC_FRACTURING_DRILL = pylonKey("hydraulic_fracturing_drill");

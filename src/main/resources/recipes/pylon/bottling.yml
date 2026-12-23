@@ -9,14 +9,14 @@ pylon:mercury_splash_potion:
   input-item: minecraft:glass_bottle
   input-fluid:
     pylon:mercury: 333
-  result: "minecraft:splash_potion[item_name={translate: \"pylon.item.mercury_splash_potion\"}, potion_contents={custom_effects: [{id: \"minecraft:wither\", duration: 420}]}]"
+  result: pylon:splash_potion_mercury
   duration: 400
 
 pylon:chlorine_lingering_potion:
   input-item: minecraft:glass_bottle
   input-fluid:
-    pylon:mercury: 333
-  result: "minecraft:lingering_potion[item_name={translate: \"pylon.item.chlorine_lingering_potion\"}, potion_contents={custom_effects: [{id: \"minecraft:poison\", amplifier: 2, duration: 420}]}]"
+    pylon:chlorine: 333
+  result: pylon:lingering_potion_chlorine
   duration: 400
 
 pylon:oiled_bearing:

@@ -2393,9 +2393,6 @@ item:
       <diamond> 1x <yellow><item:pylon:fluid_output_hatch/></yellow>
       <diamond> 1x <yellow><item:minecraft:iron_block/></yellow>
 
-  mercury_splash_potion: "Splash Potion of Withering"
-  chlorine_lingering_potion: "Lingering Potion of Poison"
-
   diesel_experience_bottler:
     name: "Diesel Experience Bottler"
     lore: |-
@@ -3241,6 +3238,12 @@ item:
     lore: |-
       <arrow> Opens when powered with at least %power%
       <arrow> <attr>Transfer rate:</attr> %transfer-rate%
+
+  splash_potion_mercury:
+    name: "Splash Mercury Bottle"
+
+  lingering_potion_chlorine:
+    name: "Lingering Chlorine Bottle"
 
 fluid:
   property:
