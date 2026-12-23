@@ -17,7 +17,6 @@ import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
-
 import lombok.Getter;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -28,7 +27,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
-public class Bottler extends GenericMachine<BottlingRecipe> implements
+public class DieselBottler extends GenericMachine<BottlingRecipe> implements
         SimpleRebarMultiblock,
         NoJobRebarBlock {
 
@@ -56,13 +55,13 @@ public class Bottler extends GenericMachine<BottlingRecipe> implements
     }
 
     @SuppressWarnings("unused")
-    public Bottler(@NotNull Block block, BlockCreateContext ctx) {
+    public DieselBottler(@NotNull Block block, BlockCreateContext ctx) {
         super(block, ctx);
         setRecipeType(BottlingRecipe.RECIPE_TYPE);
     }
 
     @SuppressWarnings("unused")
-    public Bottler(@NotNull Block block, PersistentDataContainer pdc) {
+    public DieselBottler(@NotNull Block block, PersistentDataContainer pdc) {
         super(block, pdc);
     }
 

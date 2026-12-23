@@ -506,7 +506,7 @@ public class PylonKeys {
     public static final NamespacedKey HYDRAULIC_FRACTURING_DRILL = pylonKey("hydraulic_fracturing_drill");
     public static final NamespacedKey HYDRAULIC_PUMPJACK = pylonKey("hydraulic_pumpjack");
 
-    public static final NamespacedKey BOTTLER = pylonKey("bottler");
+    public static final NamespacedKey DIESEL_BOTTLER = pylonKey("diesel_bottler");
 
     public static final NamespacedKey SMOKESTACK = pylonKey("smokestack");
     public static final NamespacedKey FLARE_STACK = pylonKey("flare_stack");

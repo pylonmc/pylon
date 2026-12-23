@@ -2381,8 +2381,8 @@ item:
       <arrow> Throw using <insn>right click</insn> to release stored XP
       <arrow> <attr>Stored XP:</attr> %experience-amount%
 
-  bottler:
-    name: "Bottler"
+  diesel_bottler:
+    name: "Diesel Bottler"
     lore: |-
       <arrow> Fills bottles with fluids
       <arrow> See this machine's recipes for the full list

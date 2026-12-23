@@ -77,7 +77,7 @@ public record BottlingRecipe(
                 .addIngredient('#', GuiItems.backgroundBlack())
                 .addIngredient('f', FluidButton.of(inputFluid))
                 .addIngredient('i', ItemButton.of(inputItem))
-                .addIngredient('b', GuiItems.progressCyclingItem(duration, ItemStackBuilder.copyOf(PylonItems.BOTTLER)))
+                .addIngredient('b', GuiItems.progressCyclingItem(duration, ItemStackBuilder.copyOf(PylonItems.DIESEL_BOTTLER)))
                 .addIngredient('o', ItemButton.of(result))
                 .build();
     }

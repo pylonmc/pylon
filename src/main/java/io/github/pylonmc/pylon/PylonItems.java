@@ -4143,12 +4143,12 @@ public final class PylonItems {
                 .withInfoPage(page -> page.addButton(new MachineRecipesButton(MoldingRecipe.RECIPE_TYPE)));
     }
 
-    public static final ItemStack BOTTLER = ItemStackBuilder.rebar(Material.BREWING_STAND, PylonKeys.BOTTLER)
+    public static final ItemStack DIESEL_BOTTLER = ItemStackBuilder.rebar(Material.BREWING_STAND, PylonKeys.DIESEL_BOTTLER)
             .build();
 
     static {
-        RebarItem.register(Bottler.Item.class, BOTTLER)
-                .withBlock(Bottler.class)
+        RebarItem.register(DieselBottler.Item.class, DIESEL_BOTTLER)
+                .withBlock(DieselBottler.class)
                 .withGuidePage(PylonPages.DIESEL_MACHINES)
                 .withInfoPage(page -> page.addButton(new MachineRecipesButton(BottlingRecipe.RECIPE_TYPE)));
     }
