@@ -4,6 +4,7 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Furnace;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.FurnaceSmeltEvent;
 import org.bukkit.inventory.CookingRecipe;
@@ -17,9 +18,9 @@ import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
  */
 public class SaltRecipeListener implements Listener {
 
-    private static final NamespacedKey SALT_RECIPE = pylonKey("internal_dummy_salt");
+    private static final NamespacedKey SALT_RECIPE = pylonKey("salt");
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     private void onFinishSmelt(FurnaceSmeltEvent event) {
         CookingRecipe<?> recipe = event.getRecipe();
         if (recipe == null || !recipe.getKey().equals(SALT_RECIPE)) return;
