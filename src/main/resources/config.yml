@@ -21,6 +21,8 @@ oil-cutoff: 0.4
 # By default 1 microwatt
 min-logic-power: 0.000001
 
+electric-bolt-max-power: 1000000
+
 talismans:
   bartering-trigger-sound:
     sound: minecraft:block.amethyst_block.resonate

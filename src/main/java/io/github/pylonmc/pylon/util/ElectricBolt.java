@@ -2,6 +2,7 @@ package io.github.pylonmc.pylon.util;
 
 import com.destroystokyo.paper.ParticleBuilder;
 import io.github.pylonmc.pylon.Pylon;
+import io.github.pylonmc.pylon.PylonConfig;
 import io.github.pylonmc.rebar.util.WeightedSet;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +43,7 @@ public class ElectricBolt {
             Vector interveningVector = entityLoc.toVector().subtract(location.toVector());
             if (location.getWorld().rayTraceBlocks(location, interveningVector, interveningVector.length()) != null)
                 continue;
-            set.add(new WeightedSet.Element<>(entity, (float) entityLoc.distance(location)));
+            set.add(new WeightedSet.Element<>(entity, 1 / (float) entityLoc.distance(location)));
         }
         if (set.isEmpty()) return null;
         return set.getRandom();
@@ -156,6 +157,7 @@ public class ElectricBolt {
      * @param predicate only entities matching this predicate will be considered for electrocution
      */
     public static void spawn(@NotNull Location location, int count, double power, @Nullable LivingEntity cause, @Nullable Predicate<LivingEntity> predicate) {
+        power = PylonConfig.ELECTRIC_BOLT_MAX_POWER * (1 - Math.exp(-power / PylonConfig.ELECTRIC_BOLT_MAX_POWER));
         ElectricBolt bolt = new ElectricBolt(predicate, cause);
         for (int i = 0; i < count; i++) {
             LivingEntity target = bolt.chooseNearestWeighted(location, power);
