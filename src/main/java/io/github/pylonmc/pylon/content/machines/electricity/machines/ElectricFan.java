@@ -56,8 +56,8 @@ public class ElectricFan extends RebarBlock implements
     @Getter
     private final double strength = getSettingOrThrow("strength", ConfigAdapter.DOUBLE);
 
-    private static final PersistentDataKey<Integer> RANGE_KEY = PersistentDataKey.of(
-            pylonKey("range"),
+    private static final PersistentDataKey<Integer> RANGE_KEY = pylonKey(
+            "range",
             RebarSerializers.INTEGER
     );
 

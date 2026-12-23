@@ -35,8 +35,8 @@ public class ElectricBooster extends BatteryHoldingRebarItem implements Inventor
     @Getter
     private final double powerUsage = getSettingOrThrow("power-usage", ConfigAdapter.DOUBLE);
 
-    private static final PersistentDataKey<Boolean> IS_ACTIVE_KEY = PersistentDataKey.of(
-            pylonKey("active"),
+    private static final PersistentDataKey<Boolean> IS_ACTIVE_KEY = pylonKey(
+            "active",
             RebarSerializers.BOOLEAN
     );
 

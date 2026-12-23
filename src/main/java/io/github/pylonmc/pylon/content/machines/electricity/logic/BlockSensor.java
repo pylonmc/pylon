@@ -57,8 +57,8 @@ public class BlockSensor extends RebarBlock implements
         }
     }
 
-    private static final PersistentDataKey<List<String>> SELECTORS_KEY = PersistentDataKey.of(
-            pylonKey("selectors"),
+    private static final PersistentDataKey<List<String>> SELECTORS_KEY = pylonKey(
+            "selectors",
             RebarSerializers.LIST.listTypeFrom(RebarSerializers.STRING)
     );
     @Getter

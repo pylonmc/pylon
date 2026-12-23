@@ -55,8 +55,8 @@ public class SolderingTable extends RebarBlock implements
     private final VirtualInventory outputInventory = new VirtualInventory(1);
     private final VirtualInventory ingredientsInventory = new VirtualInventory(5 * 5);
 
-    private static final PersistentDataKey<SolderingTableRecipe> RECIPE_KEY = PersistentDataKey.of(
-            pylonKey("recipe"),
+    private static final PersistentDataKey<SolderingTableRecipe> RECIPE_KEY = pylonKey(
+            "recipe",
             RebarSerializers.REBAR_RECIPE.recipeTypeFrom(SolderingTableRecipe.class, SolderingTableRecipe.RECIPE_TYPE)
     );
     private @Nullable SolderingTableRecipe recipe;

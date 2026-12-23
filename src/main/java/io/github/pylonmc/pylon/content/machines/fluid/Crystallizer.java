@@ -71,8 +71,8 @@ public class Crystallizer extends RebarBlock implements
         }
     }
 
-    private static final PersistentDataKey<Double> FLUID_LEFT_KEY = PersistentDataKey.of(
-            pylonKey("fluid_left"),
+    private static final PersistentDataKey<Double> FLUID_LEFT_KEY = pylonKey(
+            "fluid_left",
             RebarSerializers.DOUBLE
     );
 

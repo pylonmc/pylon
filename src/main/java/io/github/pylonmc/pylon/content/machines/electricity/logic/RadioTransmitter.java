@@ -61,8 +61,8 @@ public class RadioTransmitter extends RebarBlock implements
     @Getter
     private final double antennaHeightModifier = getSettingOrThrow("antenna-height-modifier", ConfigAdapter.DOUBLE);
 
-    private static final PersistentDataKey<Long> RANGE_KEY = PersistentDataKey.of(
-            pylonKey("range"),
+    private static final PersistentDataKey<Long> RANGE_KEY = pylonKey(
+            "range",
             RebarSerializers.LONG
     );
 

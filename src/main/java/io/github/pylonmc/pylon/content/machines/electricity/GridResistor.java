@@ -43,8 +43,8 @@ public class GridResistor extends RebarBlock implements
         ConfirmationDialogGuiRebarBlock,
         ElectricRebarBlock {
 
-    private static final PersistentDataKey<BigDecimal> MAX_POWER_KEY = PersistentDataKey.of(
-            pylonKey("max_power"),
+    private static final PersistentDataKey<BigDecimal> MAX_POWER_KEY = pylonKey(
+            "max_power",
             RebarSerializers.BIG_DECIMAL
     );
 

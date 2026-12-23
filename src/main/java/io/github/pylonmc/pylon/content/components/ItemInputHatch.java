@@ -35,8 +35,8 @@ public class ItemInputHatch extends RebarBlock implements
         LogisticRebarBlock,
         VirtualInventoryRebarBlock {
 
-    private static final PersistentDataKey<Set<ItemTypeWrapper>> ALLOWED_ITEMS_KEY = PersistentDataKey.of(
-            pylonKey("allowed_items"),
+    private static final PersistentDataKey<Set<ItemTypeWrapper>> ALLOWED_ITEMS_KEY = pylonKey(
+            "allowed_items",
             RebarSerializers.SET.setTypeFrom(RebarSerializers.KEYED.keyedTypeFrom(ItemTypeWrapper.class, ItemTypeWrapper::of))
     );
 

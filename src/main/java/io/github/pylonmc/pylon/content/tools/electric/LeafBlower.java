@@ -88,8 +88,8 @@ public final class LeafBlower extends BatteryHoldingRebarItem implements Invento
         );
     }
 
-    private static final PersistentDataKey<Boolean> ACTIVE_KEY = PersistentDataKey.of(
-            pylonKey("active"),
+    private static final PersistentDataKey<Boolean> ACTIVE_KEY = pylonKey(
+            "active",
             RebarSerializers.BOOLEAN
     );
 
