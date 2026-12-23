@@ -22,6 +22,6 @@ pylon:chlorine_lingering_potion:
 pylon:oiled_bearing:
   input-item: pylon:bearing
   input-fluid:
-    pylon:hydraulic_fluid: 333
+    pylon:oil: 333
   result: pylon:oiled_bearing
   duration: 80
