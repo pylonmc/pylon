@@ -7,7 +7,7 @@ import io.github.pylonmc.pylon.api.RadioChannel;
 import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
-import io.github.pylonmc.rebar.block.interfaces.BlockCeaseExistenceRebarBlockHandler;
+import io.github.pylonmc.rebar.block.interfaces.BlockRemoveRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.ElectricRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
@@ -15,7 +15,7 @@ import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricConsumerNode;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricPortSpec;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricProducerNode;
-import io.github.pylonmc.rebar.event.RebarBlockCeaseExistenceEvent;
+import io.github.pylonmc.rebar.event.RebarBlockRemoveEvent;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.ItemTypeWrapper;
 import io.github.pylonmc.rebar.item.RebarItem;
@@ -48,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
 public class RadioReceiver extends RebarBlock implements
         DirectionalRebarBlock,
         ElectricRebarBlock,
-        BlockCeaseExistenceRebarBlockHandler,
+        BlockRemoveRebarBlockHandler,
         SimpleRebarMultiblock,
         Listener,
         RadioChannel.Receiver {
@@ -150,7 +150,7 @@ public class RadioReceiver extends RebarBlock implements
     }
 
     @Override
-    public void onCeaseExistence(@NotNull RebarBlockCeaseExistenceEvent event, @NotNull EventPriority priority) {
+    public void onBlockRemove(@NotNull RebarBlockRemoveEvent event, @NotNull EventPriority priority) {
         channel.unregisterReceiver(this);
         HandlerList.unregisterAll(this);
     }

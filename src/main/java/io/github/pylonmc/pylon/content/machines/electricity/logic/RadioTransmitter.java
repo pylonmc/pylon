@@ -11,7 +11,7 @@ import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.datatypes.RebarSerializers;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricConsumerNode;
 import io.github.pylonmc.rebar.electricity.nodes.ElectricNodeType;
-import io.github.pylonmc.rebar.event.RebarBlockCeaseExistenceEvent;
+import io.github.pylonmc.rebar.event.RebarBlockRemoveEvent;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.ItemTypeWrapper;
 import io.github.pylonmc.rebar.item.RebarItem;
@@ -49,7 +49,7 @@ import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 public class RadioTransmitter extends RebarBlock implements
         DirectionalRebarBlock,
         SimpleElectricRebarBlock,
-        BlockCeaseExistenceRebarBlockHandler,
+        BlockRemoveRebarBlockHandler,
         SimpleRebarMultiblock,
         ConfirmationDialogGuiRebarBlock,
         Listener,
@@ -198,7 +198,7 @@ public class RadioTransmitter extends RebarBlock implements
     }
 
     @Override
-    public void onCeaseExistence(@NotNull RebarBlockCeaseExistenceEvent event, @NotNull EventPriority priority) {
+    public void onBlockRemove(@NotNull RebarBlockRemoveEvent event, @NotNull EventPriority priority) {
         channel.stopEmitting(this);
         HandlerList.unregisterAll(this);
     }
