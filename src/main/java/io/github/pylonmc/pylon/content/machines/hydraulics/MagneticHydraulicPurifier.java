@@ -97,7 +97,7 @@ public class MagneticHydraulicPurifier extends RebarBlock implements
     @Override
     public double fluidAmountRequested(@NotNull RebarFluid fluid) {
         if (fluid == PylonFluids.DIRTY_HYDRAULIC_FLUID) {
-            return fluidCapacity(PylonFluids.HYDRAULIC_FLUID);
+            return fluidSpaceRemaining(PylonFluids.HYDRAULIC_FLUID);
         } else {
             return 0;
         }
@@ -105,7 +105,10 @@ public class MagneticHydraulicPurifier extends RebarBlock implements
 
     @Override
     public void onFluidAdded(@NotNull RebarFluid fluid, double amount) {
-        inventory.addItem(new MachineUpdateReason(), PylonItems.IRON_DUST.asQuantity(getRandomDustAmount(amount)));
+        int dustAmount = getRandomDustAmount(amount);
+        if (dustAmount > 0) {
+            inventory.addItem(new MachineUpdateReason(), PylonItems.IRON_DUST.asQuantity(dustAmount));
+        }
         addFluid(PylonFluids.HYDRAULIC_FLUID, amount);
     }
 
