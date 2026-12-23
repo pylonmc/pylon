@@ -7,6 +7,7 @@ import io.github.pylonmc.rebar.datatypes.RebarSerializers;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.interfaces.InteractRebarItemHandler;
 import io.github.pylonmc.rebar.item.interfaces.InventoryTickerRebarItem;
+import io.github.pylonmc.rebar.util.RandomizedSound;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.papermc.paper.persistence.PersistentDataKey;
 import java.time.Duration;
@@ -34,6 +35,9 @@ public class ElectricBooster extends BatteryHoldingRebarItem implements Inventor
 
     @Getter
     private final double powerUsage = getSettingOrThrow("power-usage", ConfigAdapter.DOUBLE);
+
+    @Getter
+    private final RandomizedSound sound = getSettingOrThrow("sound", ConfigAdapter.RANDOMIZED_SOUND);
 
     private static final PersistentDataKey<Boolean> IS_ACTIVE_KEY = pylonKey(
             "active",
@@ -71,7 +75,10 @@ public class ElectricBooster extends BatteryHoldingRebarItem implements Inventor
             meta.setPower(4);
             firework.setFireworkMeta(meta);
             firework.setAttachedTo(player);
+            firework.setSilent(true);
         });
+
+        sound.playFrom(player);
     }
 
     @Override
