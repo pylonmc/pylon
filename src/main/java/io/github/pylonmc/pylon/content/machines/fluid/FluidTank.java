@@ -143,11 +143,11 @@ public class FluidTank extends RebarBlock
             FluidTankCasingComponent.INSTANCE.spawnGhostBlock(this, CASING_POSITION);
         }
 
-        spawnAreaEffectClouds(getFluidAmount());
         casings.forEach(FluidTankCasing::reset);
         casings.clear();
         allowedTemperatures.clear();
         if (!partUnloaded) {
+            spawnAreaEffectClouds(getFluidAmount());
             setCapacity(0);
             setFluid(0);
             setFluidType(null);

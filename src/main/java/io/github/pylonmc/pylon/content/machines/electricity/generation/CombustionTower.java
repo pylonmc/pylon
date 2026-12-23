@@ -150,6 +150,12 @@ public class CombustionTower extends RebarBlock implements
     }
 
     @Override
+    public void onMultiblockFormed() {
+        SimpleRebarMultiblock.super.onMultiblockFormed();
+        getMultiblockComponentOrThrow(FluidInputHatch.class, "input").setAllowedFluids(FlammableProperty.getFlammableFluids());
+    }
+
+    @Override
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player);
     }

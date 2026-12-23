@@ -3105,7 +3105,7 @@ item:
     lore: |-
       <arrow> Breaks blocks using energy proportional to the block's hardness
       <arrow> Can be enchanted
-      <arrow> <attr>Power usage:</attr> %multiplier%
+      <arrow> <attr>Power usage:</attr> %usage%
       <arrow> <attr>Charge:</attr> %charge%
 
   power_bank:
@@ -3185,7 +3185,7 @@ item:
       <star> Uses batteries
       <arrow> Polishes blocks to their polished/smooth forms, and vice versa
       <arrow> <insn>Right click on a block</insn> to polish
-      <arrow> <attr>Power usage:</attr> %joules% per block
+      <arrow> <attr>Power usage:</attr> %usage%
       <arrow> <attr>Charge:</attr> %charge%
 
   magnetic_hydraulic_purifier:

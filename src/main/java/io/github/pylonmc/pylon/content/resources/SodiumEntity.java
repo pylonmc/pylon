@@ -1,7 +1,6 @@
 package io.github.pylonmc.pylon.content.resources;
 
 import io.github.pylonmc.pylon.PylonKeys;
-import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.entity.EntityStorage;
 import io.github.pylonmc.rebar.entity.RebarEntity;
 import io.github.pylonmc.rebar.entity.interfaces.TickingRebarEntity;
@@ -23,7 +22,7 @@ public class SodiumEntity extends RebarEntity<Item> implements TickingRebarEntit
     public SodiumEntity(@NotNull SodiumItem item, @NonNull Item entity) {
         super(PylonKeys.SODIUM_ENTITY, entity);
         this.item = item;
-        setTickInterval(getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER));
+        setTickIntervalFromConfig();
     }
 
     @SuppressWarnings("unused")

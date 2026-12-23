@@ -95,7 +95,7 @@ public class ChargingStation extends RebarBlock implements
         inputInventory.addPreUpdateHandler(event -> {
             if (event.getNewItem() == null) return;
             ChargeableRebarItem chargeable = RebarItem.fromStack(event.getNewItem(), ChargeableRebarItem.class);
-            if (!(chargeable != null && chargeable.isRechargeable())) {
+            if (chargeable == null || !chargeable.isRechargeable()) {
                 event.setCancelled(true);
             }
         });

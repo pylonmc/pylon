@@ -65,7 +65,7 @@ public class RedstoneSolderingIron extends RebarItem implements BlockInteractReb
         if (assemblyTable.useTool(toolType, player)) {
             player.getInventory().getItem(solder).subtract();
             getStack().damage(1, player);
-            player.setCooldown(PylonKeys.REDSTONE_SOLDERING_IRON, cooldownTicks);
+            player.setCooldown(getStack(), cooldownTicks);
             new ParticleBuilder(Particle.SMOKE)
                     .location(assemblyTable.getWorkspaceCenter())
                     .speed(0)

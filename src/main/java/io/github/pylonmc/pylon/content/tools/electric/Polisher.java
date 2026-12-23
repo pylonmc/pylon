@@ -129,12 +129,13 @@ public class Polisher extends BatteryHoldingRebarItem implements BlockInteractRe
             newData = polishedType.createBlockData();
         }
         block.setBlockData(newData, false);
+
     }
 
     @Override
     public @NotNull List<@NotNull RebarArgument> getPlaceholders() {
         List<RebarArgument> placeholders = new ArrayList<>(super.getPlaceholders());
-        placeholders.add(RebarArgument.of("joules", UnitFormat.JOULES.format(joulesPerBlock).selectPrefixAndRescale().decimalPlaces(2)));
+        placeholders.add(RebarArgument.of("usage", UnitFormat.JOULES_PER_BLOCK.format(joulesPerBlock).selectPrefixAndRescale().decimalPlaces(2)));
         return placeholders;
     }
 }

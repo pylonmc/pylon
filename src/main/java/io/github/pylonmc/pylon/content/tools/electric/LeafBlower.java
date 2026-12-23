@@ -24,6 +24,7 @@ import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventPriority;
@@ -119,7 +120,7 @@ public final class LeafBlower extends BatteryHoldingRebarItem implements Invento
 
     @Override
     public void onTick(@NotNull Player player, int slot) {
-        if (!isActive() || !tryDischarge(powerUsage * getSecondsPerTick())) return;
+        if (!isActive() || !tryDischarge(powerUsage * getSecondsPerTick()) || slot != player.getInventory().getHeldItemSlot()) return;
 
         Location eyeLocation = player.getEyeLocation();
         Quaterniond rotation = new Quaterniond().rotationTo(LEAF_BLOWING_VECTORS.getFirst(), eyeLocation.getDirection().toVector3d());
@@ -134,7 +135,16 @@ public final class LeafBlower extends BatteryHoldingRebarItem implements Invento
             );
             Block hit = result == null ? null : result.getHitBlock();
             if (breakableBlocks.matches(hit)) {
-                player.breakBlock(hit);
+                BlockData data = hit.getBlockData();
+                if (player.breakBlock(hit)) {
+                    new ParticleBuilder(Particle.BLOCK)
+                            .location(hit.getLocation().toCenterLocation())
+                            .count(20)
+                            .speed(0)
+                            .data(data)
+                            .receivers(32, true)
+                            .spawn();
+                }
             }
 
             if (ThreadLocalRandom.current().nextFloat() < 0.01) {
@@ -148,7 +158,7 @@ public final class LeafBlower extends BatteryHoldingRebarItem implements Invento
                             .offset(particleVec.getX(), particleVec.getY(), particleVec.getZ())
                             .count(0)
                             .speed(0.5)
-                            .receivers(30, true)
+                            .receivers(32, true)
                             .spawn();
                 }, ThreadLocalRandom.current().nextLong(getBaseTickInterval() * RebarConfig.INVENTORY_TICKER_BASE_RATE));
             }

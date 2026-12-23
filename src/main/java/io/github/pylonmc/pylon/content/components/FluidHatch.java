@@ -15,14 +15,11 @@ import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.waila.Waila;
-import java.util.HashMap;
-import java.util.Map;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
-import org.joml.Vector3i;
 
 public abstract class FluidHatch extends RebarBlock implements
         FluidTankWithDisplayEntity,
@@ -73,8 +70,10 @@ public abstract class FluidHatch extends RebarBlock implements
     @Override
     public void onMultiblockUnformed(boolean partUnloaded) {
         SimpleRebarMultiblock.super.onMultiblockUnformed(partUnloaded);
+        if (!partUnloaded) {
+            spawnAreaEffectClouds();
+        }
         Waila.removeWailaOverride(getBlock().getRelative(BlockFace.UP));
         setCapacity(0);
-        spawnAreaEffectClouds();
     }
 }
