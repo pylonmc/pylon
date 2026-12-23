@@ -120,7 +120,7 @@ public final class LeafBlower extends BatteryHoldingRebarItem implements Invento
 
     @Override
     public void onTick(@NotNull Player player, int slot) {
-        if (!isActive() || !tryDischarge(powerUsage * getSecondsPerTick()) || slot != player.getInventory().getHeldItemSlot()) return;
+        if (!isActive() || slot != player.getInventory().getHeldItemSlot() || !tryDischarge(powerUsage * getSecondsPerTick())) return;
 
         Location eyeLocation = player.getEyeLocation();
         Quaterniond rotation = new Quaterniond().rotationTo(LEAF_BLOWING_VECTORS.getFirst(), eyeLocation.getDirection().toVector3d());
