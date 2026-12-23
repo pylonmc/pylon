@@ -194,11 +194,11 @@ pylon:cleansing_potion:
   result: pylon:cleansing_potion
   category: equipment
 
-pylon:disposable_battery_100_j:
+pylon:disposable_battery_1:
   ingredients:
     - pylon:copper_sheet
     - pylon:salt
-  result: pylon:disposable_battery_100_j
+  result: pylon:disposable_battery_1
   category: equipment
 
 pylon:magnetic_bar:

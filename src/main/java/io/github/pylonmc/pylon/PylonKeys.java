@@ -552,9 +552,9 @@ public class PylonKeys {
     public static final NamespacedKey SENSOR = pylonKey("sensor");
     public static final NamespacedKey FREQUENCY_GENERATOR = pylonKey("frequency_generator");
 
-    public static final NamespacedKey DISPOSABLE_BATTERY_100_J = pylonKey("disposable_battery_100_j");
-    public static final NamespacedKey DISPOSABLE_BATTERY_500_J = pylonKey("disposable_battery_500_j");
-    public static final NamespacedKey DISPOSABLE_BATTERY_1_KJ = pylonKey("disposable_battery_1_kj");
+    public static final NamespacedKey DISPOSABLE_BATTERY_1 = pylonKey("disposable_battery_1");
+    public static final NamespacedKey DISPOSABLE_BATTERY_2 = pylonKey("disposable_battery_2");
+    public static final NamespacedKey DISPOSABLE_BATTERY_3 = pylonKey("disposable_battery_3");
 
     public static final NamespacedKey COPPER_WIRE = pylonKey("copper_wire");
     public static final NamespacedKey MAGNETIC_BAR = pylonKey("magnetic_bar");
@@ -577,12 +577,12 @@ public class PylonKeys {
     public static final NamespacedKey SOLAR_CELL = pylonKey("solar_cell");
 
     public static final NamespacedKey CREATIVE_BATTERY = pylonKey("creative_battery");
-    public static final NamespacedKey BATTERY_500_J = pylonKey("battery_500_j");
-    public static final NamespacedKey BATTERY_1_KJ = pylonKey("battery_1_kj");
-    public static final NamespacedKey BATTERY_5_KJ = pylonKey("battery_5_kj");
-    public static final NamespacedKey BATTERY_20_KJ = pylonKey("battery_20_kj");
-    public static final NamespacedKey BATTERY_100_KJ = pylonKey("battery_100_kj");
-    public static final NamespacedKey BATTERY_1_MJ = pylonKey("battery_1_mj");
+    public static final NamespacedKey BATTERY_1 = pylonKey("battery_1");
+    public static final NamespacedKey BATTERY_2 = pylonKey("battery_2");
+    public static final NamespacedKey BATTERY_3 = pylonKey("battery_3");
+    public static final NamespacedKey BATTERY_4 = pylonKey("battery_4");
+    public static final NamespacedKey BATTERY_5 = pylonKey("battery_5");
+    public static final NamespacedKey BATTERY_6 = pylonKey("battery_6");
     public static final NamespacedKey BATTERY_BANK = pylonKey("battery_bank");
 
     public static final NamespacedKey ELECTROLYZER = pylonKey("electrolyzer");

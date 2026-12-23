@@ -3058,7 +3058,7 @@ pylon:flare_stack_structure:
     pylon:flare_stack_structure: 2
   category: building
 
-pylon:disposable_battery_500_j:
+pylon:disposable_battery_2:
   pattern:
     - " C "
     - "SSS"
@@ -3066,10 +3066,10 @@ pylon:disposable_battery_500_j:
   key:
     C: pylon:copper_sheet
     S: pylon:salt
-  result: pylon:disposable_battery_500_j
+  result: pylon:disposable_battery_2
   category: equipment
 
-pylon:disposable_battery_1_kj:
+pylon:disposable_battery_3:
   pattern:
     - " C "
     - "SRS"
@@ -3078,7 +3078,7 @@ pylon:disposable_battery_1_kj:
     C: pylon:copper_sheet
     S: pylon:salt
     R: pylon:carbon
-  result: pylon:disposable_battery_1_kj
+  result: pylon:disposable_battery_3
   category: equipment
 
 pylon:electromagnet:
@@ -3487,7 +3487,7 @@ pylon:electrolyzer:
   result: pylon:electrolyzer
   category: building
   
-pylon:battery_500_j:
+pylon:battery_1:
   pattern:
     - "TWT"
     - "EEE"
@@ -3499,32 +3499,32 @@ pylon:battery_500_j:
     F: pylon:fuse
     C: pylon:nimh_cathode
     A: pylon:carbon_rod
-  result: pylon:battery_500_j
+  result: pylon:battery_1
   category: equipment
 
-pylon:battery_1_kj:
+pylon:battery_2:
   pattern:
     - "   "
     - "BCB"
     - "   "
   key:
-    B: pylon:battery_500_j
+    B: pylon:battery_1
     C: pylon:copper_wire
-  result: pylon:battery_1_kj
+  result: pylon:battery_2
   category: equipment
 
-pylon:battery_5_kj:
+pylon:battery_3:
   pattern:
     - "BCB"
     - "CBC"
     - "BCB"
   key:
-    B: pylon:battery_1_kj
+    B: pylon:battery_2
     C: pylon:copper_wire
-  result: pylon:battery_5_kj
+  result: pylon:battery_3
   category: equipment
 
-pylon:battery_20_kj:
+pylon:battery_4:
   pattern:
     - "TRT"
     - "NES"
@@ -3537,7 +3537,7 @@ pylon:battery_20_kj:
     S: pylon:sulfur_powder
     C: "#minecraft:wool_carpets"
     V: pylon:high_voltage_circuit
-  result: pylon:battery_20_kj
+  result: pylon:battery_4
   category: equipment
   
 pylon:combustion_tower:

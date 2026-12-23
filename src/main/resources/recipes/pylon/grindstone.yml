@@ -214,8 +214,8 @@ pylon:clay_ball:
     minecraft:clay_ball: 4
   cycles: 1
 
-pylon:disposable_battery_100_j:
-  input: pylon:disposable_battery_100_j
+pylon:disposable_battery_1:
+  input: pylon:disposable_battery_1
   results:
     - value:
         pylon:copper_dust: 1
@@ -227,8 +227,8 @@ pylon:disposable_battery_100_j:
   priority: -1
   particle-data: minecraft:brown_concrete
 
-pylon:disposable_battery_500_j:
-  input: pylon:disposable_battery_500_j
+pylon:disposable_battery_2:
+  input: pylon:disposable_battery_2
   results:
     - value:
         pylon:copper_dust: 2
@@ -240,8 +240,8 @@ pylon:disposable_battery_500_j:
   priority: -1
   particle-data: minecraft:brown_concrete
 
-pylon:disposable_battery_1_kj:
-  input: pylon:disposable_battery_1_kj
+pylon:disposable_battery_3:
+  input: pylon:disposable_battery_3
   results:
     - value:
         pylon:copper_dust: 2

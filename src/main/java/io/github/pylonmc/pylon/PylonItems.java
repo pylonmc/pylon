@@ -4264,75 +4264,75 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack DISPOSABLE_BATTERY_100_J = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DISPOSABLE_BATTERY_100_J)
+    public static final ItemStack DISPOSABLE_BATTERY_1 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DISPOSABLE_BATTERY_1)
             .set(DataComponentTypes.ITEM_MODEL, Material.BROWN_CANDLE.getKey())
             .build();
     static {
-        RebarItem.register(DisposableBattery.class, DISPOSABLE_BATTERY_100_J)
+        RebarItem.register(DisposableBattery.class, DISPOSABLE_BATTERY_1)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack DISPOSABLE_BATTERY_500_J = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DISPOSABLE_BATTERY_500_J)
+    public static final ItemStack DISPOSABLE_BATTERY_2 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DISPOSABLE_BATTERY_2)
             .set(DataComponentTypes.ITEM_MODEL, Material.BROWN_CANDLE.getKey())
             .build();
     static {
-        RebarItem.register(DisposableBattery.class, DISPOSABLE_BATTERY_500_J)
+        RebarItem.register(DisposableBattery.class, DISPOSABLE_BATTERY_2)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack DISPOSABLE_BATTERY_1_KJ = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DISPOSABLE_BATTERY_1_KJ)
+    public static final ItemStack DISPOSABLE_BATTERY_3 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DISPOSABLE_BATTERY_3)
             .set(DataComponentTypes.ITEM_MODEL, Material.BROWN_CANDLE.getKey())
             .build();
     static {
-        RebarItem.register(DisposableBattery.class, DISPOSABLE_BATTERY_1_KJ)
+        RebarItem.register(DisposableBattery.class, DISPOSABLE_BATTERY_3)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack BATTERY_500_J = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_500_J)
+    public static final ItemStack BATTERY_1 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_1)
             .set(DataComponentTypes.ITEM_MODEL, Material.LIME_CANDLE.getKey())
             .build();
     static {
-        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_500_J)
+        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_1)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack BATTERY_1_KJ = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_1_KJ)
+    public static final ItemStack BATTERY_2 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_2)
             .set(DataComponentTypes.ITEM_MODEL, Material.LIME_CANDLE.getKey())
             .build();
     static {
-        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_1_KJ)
+        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_2)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack BATTERY_5_KJ = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_5_KJ)
+    public static final ItemStack BATTERY_3 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_3)
             .set(DataComponentTypes.ITEM_MODEL, Material.LIME_CANDLE.getKey())
             .build();
     static {
-        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_5_KJ)
+        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_3)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack BATTERY_20_KJ = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_20_KJ)
+    public static final ItemStack BATTERY_4 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_4)
             .set(DataComponentTypes.ITEM_MODEL, Material.LIGHT_BLUE_CANDLE.getKey())
             .build();
     static {
-        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_20_KJ)
+        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_4)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack BATTERY_100_KJ = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_100_KJ)
+    public static final ItemStack BATTERY_5 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_5)
             .set(DataComponentTypes.ITEM_MODEL, Material.LIGHT_BLUE_CANDLE.getKey())
             .build();
     static {
-        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_100_KJ)
+        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_5)
                 .hideFromGuide(); // TODO add recipe
     }
 
-    public static final ItemStack BATTERY_1_MJ = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_1_MJ)
+    public static final ItemStack BATTERY_6 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BATTERY_6)
             .set(DataComponentTypes.ITEM_MODEL, Material.BLUE_CANDLE.getKey())
             .build();
     static {
-        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_1_MJ)
+        RebarItem.register(ConfigurableBatteryRebarItem.class, BATTERY_6)
                 .hideFromGuide(); // TODO add recipe
     }
 

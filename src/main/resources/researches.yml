@@ -777,12 +777,12 @@ electric_components:
     - pylon:soldering_table
 
 voltaic_cells:
-  item: pylon:disposable_battery_1_kj
+  item: pylon:disposable_battery_3
   cost: 30
   unlocks:
-    - pylon:disposable_battery_100_j
-    - pylon:disposable_battery_500_j
-    - pylon:disposable_battery_1_kj
+    - pylon:disposable_battery_1
+    - pylon:disposable_battery_2
+    - pylon:disposable_battery_3
 
 grid_scale_power:
   item: pylon:wire_500_w
@@ -815,17 +815,17 @@ nickel_metal_hydrides:
   unlocks:
     - pylon:nimh_mix
     - pylon:nimh_cathode
-    - pylon:battery_500_j
-    - pylon:battery_1_kj
-    - pylon:battery_5_kj
+    - pylon:battery_1
+    - pylon:battery_2
+    - pylon:battery_3
 
 sodium_sulfur_chemistry:
-  item: pylon:battery_20_kj
+  item: pylon:battery_4
   cost: 100
   unlocks:
-    - pylon:battery_20_kj
-    - pylon:battery_100_kj
-    - pylon:battery_1_mj
+    - pylon:battery_4
+    - pylon:battery_5
+    - pylon:battery_6
 
 electric_tools:
   item: pylon:handheld_electric_drill

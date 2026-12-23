@@ -2902,8 +2902,8 @@ item:
       <arrow> <insn>Craft a compatible item with a screwdriver</insn> to remove
     story: <story>The power of the gods themselves, compressed into a single cubic centimeter. Handle with care.
 
-  disposable_battery_100_j:
-    name: "100 Joule Disposable Battery"
+  disposable_battery_1:
+    name: "Disposable Battery I"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
@@ -2912,8 +2912,8 @@ item:
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
-  disposable_battery_500_j:
-    name: "500 Joule Disposable Battery"
+  disposable_battery_2:
+    name: "Disposable Battery II"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
@@ -2922,8 +2922,8 @@ item:
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
-  disposable_battery_1_kj:
-    name: "1 Kilojoule Disposable Battery"
+  disposable_battery_3:
+    name: "Disposable Battery III"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> Can be used in a <item:pylon:grindstone> to get some of the resources back
@@ -2932,8 +2932,8 @@ item:
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
-  battery_500_j:
-    name: "500 Joule Rechargeable Battery"
+  battery_1:
+    name: "Rechargeable Battery I"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> <insn>Craft with a compatible item</insn> to insert
@@ -2941,8 +2941,8 @@ item:
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
-  battery_1_kj:
-    name: "1 Kilojoule Rechargeable Battery"
+  battery_2:
+    name: "Rechargeable Battery II"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> <insn>Craft with a compatible item</insn> to insert
@@ -2950,8 +2950,8 @@ item:
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
-  battery_5_kj:
-    name: "5 Kilojoule Rechargeable Battery"
+  battery_3:
+    name: "Rechargeable Battery III"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> <insn>Craft with a compatible item</insn> to insert
@@ -2959,8 +2959,8 @@ item:
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
-  battery_20_kj:
-    name: "20 Kilojoule Rechargeable Battery"
+  battery_4:
+    name: "Rechargeable Battery IV"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> <insn>Craft with a compatible item</insn> to insert
@@ -2968,8 +2968,8 @@ item:
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
-  battery_100_kj:
-    name: "100 Kilojoule Rechargeable Battery"
+  battery_5:
+    name: "Rechargeable Battery V"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> <insn>Craft with a compatible item</insn> to insert
@@ -2977,8 +2977,8 @@ item:
       <arrow> <attr>Capacity:</attr> %capacity%
       <arrow> <attr>Charge:</attr> %charge%
 
-  battery_1_mj:
-    name: "1 Megajoule Rechargeable Battery"
+  battery_6:
+    name: "Rechargeable Battery VI"
     lore: |-
       <arrow> Stores energy to be used in compatible items
       <arrow> <insn>Craft with a compatible item</insn> to insert
