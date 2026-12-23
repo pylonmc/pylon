@@ -2,6 +2,7 @@ package io.github.pylonmc.pylon.api;
 
 import io.github.pylonmc.rebar.fluid.RebarFluidProperty;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
+import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.entity.AreaEffectCloud;
@@ -36,24 +37,7 @@ public record EffectProperty(PotionEffect effect) implements RebarFluidProperty 
         return Component.translatable(
                 "pylon.fluid.property.effect",
                 RebarArgument.of("effect", Component.translatable(effect.getType().translationKey())),
-                RebarArgument.of("maybe-strength", effect.getAmplifier() == 0 ? Component.empty() : Component.text(" " + romanNumeral(effect.getAmplifier() + 1)))
+                RebarArgument.of("maybe-strength", effect.getAmplifier() == 0 ? Component.empty() : Component.text(" " + UnitFormat.romanNumerals(effect.getAmplifier() + 1)))
         );
-    }
-
-    private static final int[] VALUES = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
-    private static final String[] SYMBOLS = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
-
-    private static String romanNumeral(int num) {
-        if (num < 1 || num > 3999) {
-            throw new IllegalArgumentException("Number must be between 1 and 3999");
-        }
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < VALUES.length; i++) {
-            while (num >= VALUES[i]) {
-                num -= VALUES[i];
-                sb.append(SYMBOLS[i]);
-            }
-        }
-        return sb.toString();
     }
 }
