@@ -20,6 +20,9 @@ public class SolarPowerBank extends PowerBank {
     @Getter
     private final double powerMultiplierWhenRaining = getSettingOrThrow("power-multiplier-when-raining", ConfigAdapter.DOUBLE);
 
+    @Getter
+    private final boolean worksAtNight = getSettingOrThrow("works-at-night", ConfigAdapter.BOOLEAN);
+
     public SolarPowerBank(@NotNull ItemStack stack) {
         super(stack);
     }

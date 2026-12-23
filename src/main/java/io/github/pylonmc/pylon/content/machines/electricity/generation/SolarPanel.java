@@ -44,6 +44,9 @@ public class SolarPanel extends RebarBlock implements
     @Getter
     private final double powerMultiplierWhenRaining = getSettingOrThrow("power-multiplier-when-raining", ConfigAdapter.DOUBLE);
 
+    @Getter
+    private final boolean worksAtNight = getSettingOrThrow("works-at-night", ConfigAdapter.BOOLEAN);
+
     public static class Item extends RebarItem {
 
         @Getter
@@ -76,7 +79,7 @@ public class SolarPanel extends RebarBlock implements
     @Override
     public void tick() {
         World world = getBlock().getWorld();
-        if (isFormedAndFullyLoaded() && world.isDayTime()) {
+        if (isFormedAndFullyLoaded() && (world.isDayTime() || worksAtNight)) {
             setPowerProduced(powerProduction * (world.isClearWeather() ? 1 : powerMultiplierWhenRaining));
         } else {
             setPowerProduced(0);
