@@ -15,6 +15,7 @@ import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.interfaces.InteractRebarItemHandler;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RandomizedSound;
+import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import java.util.List;
 import net.kyori.adventure.text.Component;
@@ -104,14 +105,7 @@ public class HydraulicCannon extends RebarItem implements InteractRebarItemHandl
             return;
         }
 
-        CannonProjectileRebarItem projectile = null;
-        for (ItemStack stack : player.getInventory()) {
-            CannonProjectileRebarItem maybeProjectile = RebarItem.fromStack(stack, CannonProjectileRebarItem.class);
-            if (maybeProjectile != null) {
-                projectile = maybeProjectile;
-                break;
-            }
-        }
+        CannonProjectileRebarItem projectile = RebarUtils.findRebarItem(player.getInventory(), CannonProjectileRebarItem.class);
         if (projectile == null) {
             player.sendMessage(Component.translatable("pylon.message.hydraulic-cannon.no-ammo"));
             noAmmoSound.play(source);
