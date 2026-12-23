@@ -71,7 +71,12 @@ public class Pylon extends JavaPlugin implements RebarAddon {
 
         RebarRegistry.RESEARCHES.mapKey(pylonKey("simple_components"), pylonKey("components_1"));
         RebarRegistry.RESEARCHES.mapKey(pylonKey("scientific_revolution_4"), pylonKey("scientific_revolution_3"));
-        RebarRegistry.ITEMS.mapKey(pylonKey("wire_1_gauge"), pylonKey("wire_50_w"));
+        RebarRegistry.ITEMS.mapKey(pylonKey("wire_1_gauge"), pylonKey("wire_1"));
+        RebarRegistry.ITEMS.mapKey(pylonKey("wire_50_w"), pylonKey("wire_1"));
+        RebarRegistry.ITEMS.mapKey(pylonKey("wire_200_w"), pylonKey("wire_2"));
+        RebarRegistry.ITEMS.mapKey(pylonKey("wire_500_w"), pylonKey("wire_3"));
+        RebarRegistry.ITEMS.mapKey(pylonKey("wire_2_kw"), pylonKey("wire_4"));
+        RebarRegistry.ITEMS.mapKey(pylonKey("wire_10_kw"), pylonKey("wire_5"));
         RebarRegistry.ITEMS.mapKey(pylonKey("diesel_booster"), pylonKey("diesel_flight_booster"));
     }
 

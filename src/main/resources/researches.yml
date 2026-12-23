@@ -717,12 +717,12 @@ electromagnetic_theory:
     - pylon:magnetic_hydraulic_purifier
 
 power_grids:
-  item: pylon:wire_50_w
+  item: pylon:wire_1
   cost: 40
   unlocks:
     - pylon:steam_engine
-    - pylon:wire_50_w
-    - pylon:wire_200_w
+    - pylon:wire_1
+    - pylon:wire_2
     - pylon:wire_hub
 
 electric_machines:
@@ -785,7 +785,7 @@ voltaic_cells:
     - pylon:disposable_battery_3
 
 grid_scale_power:
-  item: pylon:wire_500_w
+  item: pylon:wire_3
   cost: 100
   unlocks:
     - pylon:combustion_tower
@@ -796,8 +796,8 @@ grid_scale_power:
     - pylon:geothermal_pipe
     - pylon:solar_panel_1
     - pylon:solar_panel_2
-    - pylon:wire_500_w
-    - pylon:wire_2_kw
+    - pylon:wire_3
+    - pylon:wire_4
 
 power_grid_management:
   item: pylon:relay

@@ -3152,47 +3152,47 @@ pylon:logic_wire:
   result: pylon:logic_wire
   category: building
 
-pylon:wire_50_w:
+pylon:wire_1:
   pattern:
     - "   "
     - "WWW"
     - "   "
   key:
     W: pylon:copper_wire
-  result: pylon:wire_50_w
+  result: pylon:wire_1
   category: building
 
-pylon:wire_200_w:
+pylon:wire_2:
   pattern:
     - "   "
     - "WCW"
     - "   "
   key:
-    W: pylon:wire_50_w
+    W: pylon:wire_1
     C: "#minecraft:wool_carpets"
-  result: pylon:wire_200_w
+  result: pylon:wire_2
   category: building
 
-pylon:wire_500_w:
+pylon:wire_3:
   pattern:
     - "   "
     - "WFW"
     - "   "
   key:
-    W: pylon:wire_200_w
+    W: pylon:wire_2
     F: pylon:fuse
-  result: pylon:wire_500_w
+  result: pylon:wire_3
   category: building
 
-pylon:wire_2_kw:
+pylon:wire_4:
   pattern:
     - "   "
     - "WDW"
     - "   "
   key:
-    W: pylon:wire_500_w
+    W: pylon:wire_3
     D: pylon:diode
-  result: pylon:wire_2_kw
+  result: pylon:wire_4
   category: building
 
 pylon:printed_circuit_board:

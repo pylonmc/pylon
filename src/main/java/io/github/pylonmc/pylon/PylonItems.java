@@ -4201,48 +4201,48 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack WIRE_50_W = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_50_W)
+    public static final ItemStack WIRE_1 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_1)
             .set(DataComponentTypes.ITEM_MODEL, Material.STRING.key())
             .build();
 
     static {
-        RebarItem.register(PylonWire.class, WIRE_50_W)
+        RebarItem.register(PylonWire.class, WIRE_1)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack WIRE_200_W = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_200_W)
+    public static final ItemStack WIRE_2 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_2)
             .set(DataComponentTypes.ITEM_MODEL, Material.STRING.key())
             .build();
 
     static {
-        RebarItem.register(PylonWire.class, WIRE_200_W)
+        RebarItem.register(PylonWire.class, WIRE_2)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack WIRE_500_W = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_500_W)
+    public static final ItemStack WIRE_3 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_3)
             .set(DataComponentTypes.ITEM_MODEL, Material.STRING.key())
             .build();
 
     static {
-        RebarItem.register(PylonWire.class, WIRE_500_W)
+        RebarItem.register(PylonWire.class, WIRE_3)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack WIRE_2_KW = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_2_KW)
+    public static final ItemStack WIRE_4 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_4)
             .set(DataComponentTypes.ITEM_MODEL, Material.STRING.key())
             .build();
 
     static {
-        RebarItem.register(PylonWire.class, WIRE_2_KW)
+        RebarItem.register(PylonWire.class, WIRE_4)
                 .withGuidePage(PylonPages.ELECTRICITY_ELECTRIC_UTILITIES);
     }
 
-    public static final ItemStack WIRE_10_KW = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_10_KW)
+    public static final ItemStack WIRE_5 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_5)
             .set(DataComponentTypes.ITEM_MODEL, Material.STRING.key())
             .build();
 
     static {
-        RebarItem.register(PylonWire.class, WIRE_10_KW)
+        RebarItem.register(PylonWire.class, WIRE_5)
                 .hideFromGuide(); // TODO add recipe
     }
 

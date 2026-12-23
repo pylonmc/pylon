@@ -2732,40 +2732,40 @@ item:
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
       <arrow> <attr>Max power throughput:</attr> %max-power%
 
-  wire_50_w:
-    name: "50 Watt Wire"
+  wire_1:
+    name: "Wire I"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
       <arrow> <attr>Max power throughput:</attr> %max-power%
 
-  wire_200_w:
-    name: "200 Watt Wire"
+  wire_2:
+    name: "Wire II"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
       <arrow> <attr>Max power throughput:</attr> %max-power%
 
-  wire_500_w:
-    name: "500 Watt Wire"
+  wire_3:
+    name: "Wire III"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
       <arrow> <attr>Max power throughput:</attr> %max-power%
 
-  wire_2_kw:
-    name: "2 Kilowatt Wire"
+  wire_4:
+    name: "Wire IV"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting
       <arrow> <insn>Right click</insn> on another electric port to connect the two ports
       <arrow> <attr>Max power throughput:</attr> %max-power%
 
-  wire_10_kw:
-    name: "10 Kilowatt Wire"
+  wire_5:
+    name: "Wire V"
     lore: |-
       <arrow> Transmits electricity
       <arrow> <insn>Right click</insn> on an electric port to start connecting

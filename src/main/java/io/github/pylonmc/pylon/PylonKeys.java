@@ -516,11 +516,11 @@ public class PylonKeys {
     public static final NamespacedKey WIRE_HUB = pylonKey("wire_hub");
     public static final NamespacedKey CREATIVE_WIRE = pylonKey("creative_wire");
     public static final NamespacedKey LOGIC_WIRE = pylonKey("logic_wire");
-    public static final NamespacedKey WIRE_50_W = pylonKey("wire_50_w");
-    public static final NamespacedKey WIRE_200_W = pylonKey("wire_200_w");
-    public static final NamespacedKey WIRE_500_W = pylonKey("wire_500_w");
-    public static final NamespacedKey WIRE_2_KW = pylonKey("wire_2_kw");
-    public static final NamespacedKey WIRE_10_KW = pylonKey("wire_10_kw");
+    public static final NamespacedKey WIRE_1 = pylonKey("wire_1");
+    public static final NamespacedKey WIRE_2 = pylonKey("wire_2");
+    public static final NamespacedKey WIRE_3 = pylonKey("wire_3");
+    public static final NamespacedKey WIRE_4 = pylonKey("wire_4");
+    public static final NamespacedKey WIRE_5 = pylonKey("wire_5");
 
     public static final NamespacedKey CREATIVE_POWER_SOURCE = pylonKey("creative_power_source");
     public static final NamespacedKey ELECTRICITY_INPUT_HATCH = pylonKey("electricity_input_hatch");
