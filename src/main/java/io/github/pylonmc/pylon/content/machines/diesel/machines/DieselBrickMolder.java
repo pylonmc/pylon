@@ -129,8 +129,6 @@ public class DieselBrickMolder extends GenericBrickMolder implements FluidBuffer
             return;
         }
 
-        removeFluid(PylonFluids.BIODIESEL, dieselPerSecond * tickInterval / 20);
-        progressRecipe(tickInterval);
         Vector smokePosition = Vector.fromJOML(RebarUtils.rotateVectorToFace(
                 new Vector3d(0.4, 0.7, -0.4),
                 getFacing().getOppositeFace()
@@ -147,6 +145,8 @@ public class DieselBrickMolder extends GenericBrickMolder implements FluidBuffer
                 .location(getBlock().getLocation().toCenterLocation().add(0, 0.75, 0))
                 .data(getHeldEntityOrThrow(ItemDisplay.class, "item").getItemStack())
                 .spawn();
+        removeFluid(PylonFluids.BIODIESEL, dieselPerSecond * tickInterval / 20);
+        progressRecipe(tickInterval);
     }
 
     @Override
