@@ -1,0 +1,27 @@
+pylon:quartz:
+  input: pylon:silica
+  result: minecraft:quartz
+  time-ticks: 6000
+
+pylon:amethyst:
+  input: pylon:silica
+  impurity: pylon:iron_dust
+  result: minecraft:amethyst_shard
+  time-ticks: 6000
+
+pylon:silicon_type_p:
+  input: pylon:silicon
+  impurity: pylon:emerald_dust
+  result: pylon:silicon_type_p
+  time-ticks: 6000
+
+pylon:silicon_type_n:
+  input: pylon:silicon
+  impurity: minecraft:bone_meal
+  result: pylon:silicon_type_n
+  time-ticks: 6000
+
+pylon:salt:
+  input: pylon:salt
+  result: pylon:salt
+  time-ticks: 600

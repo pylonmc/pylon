@@ -1,0 +1,147 @@
+# <editor-fold desc="Melting" defaultstate=collapsed>
+pylon:sulfur:
+  inputs:
+    - pylon:sulfur_powder
+  result:
+    pylon:sulfur: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:copper_from_ingot_or_dust:
+  inputs:
+    - "#pylon:ingot_or_dust/copper"
+  result:
+    pylon:copper: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:copper_from_wire:
+  inputs:
+    - pylon:copper_wire
+  result:
+    pylon:copper: 18
+  time-ticks: 10
+  priority: -1
+
+pylon:gold_from_ingot_or_dust:
+  inputs:
+    - "#pylon:ingot_or_dust/gold"
+  result:
+    pylon:gold: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:iron_from_ingot_or_dust:
+  inputs:
+    - "#pylon:ingot_or_dust/iron"
+  result:
+    pylon:iron: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:tin_from_ingot_or_dust:
+  inputs:
+    - "#pylon:ingot_or_dust/tin"
+  result:
+    pylon:tin: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:bronze_from_ingot_or_dust:
+  inputs:
+    - "#pylon:ingot_or_dust/bronze"
+  result:
+    pylon:bronze: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:steel_from_ingot_or_dust:
+  inputs:
+    - "#pylon:ingot_or_dust/steel"
+  result:
+    pylon:steel: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:nickel_from_ingot_or_dust:
+  inputs:
+    - "#pylon:ingot_or_dust/nickel"
+  result:
+    pylon:nickel: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:sodium_from_ingot:
+  inputs:
+    - pylon:sodium_ingot
+  result:
+    pylon:sodium: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:salt_from_salt:
+  inputs:
+    - pylon:salt
+  result:
+    pylon:salt: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:silica_from_quartz:
+  inputs:
+    - minecraft:quartz
+  result:
+    pylon:silica: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:silica_from_quartz_dust:
+  inputs:
+    - pylon:quartz_dust
+  result:
+    pylon:silica: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:silica_from_amethyst:
+  inputs:
+    - minecraft:amethyst_shard
+  result:
+    pylon:silica: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:silicon_from_type_p:
+  inputs:
+    - pylon:silicon_type_p
+  result:
+    pylon:silicon: 144
+  time-ticks: 20
+  priority: -1
+
+pylon:silicon_from_type_n:
+  inputs:
+    - pylon:silicon_type_n
+  result:
+    pylon:silicon: 144
+  time-ticks: 20
+  priority: -1
+# </editor-fold>
+
+pylon:bronze_alloying:
+  inputs:
+    - "#pylon:ingot_or_dust/tin"
+    - "#pylon:ingot_or_dust/copper": 2
+  result:
+    pylon:bronze: 432
+  time-ticks: 40
+  priority: -1
+
+pylon:steel_alloying:
+  inputs:
+    - "#pylon:ingot_or_dust/iron": 3
+    - pylon:carbon: 1
+  result:
+    pylon:steel: 432
+  time-ticks: 40
+  priority: -1

@@ -9,21 +9,24 @@ import io.github.pylonmc.rebar.guide.button.FluidButton;
 import io.github.pylonmc.rebar.guide.button.ItemButton;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
-import io.github.pylonmc.rebar.recipe.*;
+import io.github.pylonmc.rebar.recipe.ConfigurableRecipeType;
+import io.github.pylonmc.rebar.recipe.RebarRecipe;
+import io.github.pylonmc.rebar.recipe.RecipeType;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidChoice;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItem;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItemChoice;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.jetbrains.annotations.NotNull;
 import xyz.xenondevs.invui.gui.Gui;
-
-import java.util.*;
-import java.util.stream.Collectors;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
@@ -36,23 +39,12 @@ public class SmelteryRecipe implements RebarRecipe {
                 ConfigAdapter.DOUBLE
         );
 
+        private final Comparator<SmelteryRecipe> comparator = Comparator.<SmelteryRecipe>comparingDouble(entry -> -entry.getTemperature())
+                .thenComparingInt(entry -> -entry.getFluidInputs().size());
+
         @Override
-        public void addRecipe(@NotNull SmelteryRecipe recipe) {
-            super.addRecipe(recipe);
-            Map<NamespacedKey, SmelteryRecipe> recipes = getRegisteredRecipes();
-            Map<NamespacedKey, SmelteryRecipe> newMap = recipes.entrySet().stream()
-                    .sorted(
-                            Comparator.<Map.Entry<NamespacedKey, SmelteryRecipe>>comparingDouble(entry -> -entry.getValue().getTemperature())
-                                    .thenComparingInt(entry -> -entry.getValue().getFluidInputs().size())
-                    )
-                    .collect(Collectors.toMap(
-                            Map.Entry::getKey,
-                            Map.Entry::getValue,
-                            (existing, replacement) -> existing,
-                            () -> new LinkedHashMap<>(recipes.size())
-                    ));
-            recipes.clear();
-            recipes.putAll(newMap);
+        protected @NotNull Comparator<? super SmelteryRecipe> getComparator() {
+            return comparator;
         }
 
         @Override

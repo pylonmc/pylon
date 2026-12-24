@@ -1,23 +1,25 @@
 package io.github.pylonmc.pylon.content.components;
 
 import com.google.common.base.Preconditions;
+import io.github.pylonmc.pylon.api.EffectProperty;
 import io.github.pylonmc.pylon.content.machines.fluid.FluidTankCasing;
 import io.github.pylonmc.pylon.content.machines.fluid.FluidTankWithDisplayEntity;
 import io.github.pylonmc.pylon.content.machines.fluid.multiblock.FluidTankCasingComponent;
 import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.MultiblockStructure;
 import io.github.pylonmc.rebar.block.RebarBlock;
+import io.github.pylonmc.rebar.block.context.BlockBreakContext;
+import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
-import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
+import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.waila.Waila;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
-
 
 public abstract class FluidHatch extends RebarBlock implements
         FluidTankWithDisplayEntity,
@@ -39,6 +41,18 @@ public abstract class FluidHatch extends RebarBlock implements
         super(block, pdc);
     }
 
+    private void spawnAreaEffectClouds() {
+        RebarFluid fluid = getFluidType();
+        if (fluid != null && fluid.hasProperty(EffectProperty.class) && getFluidAmount() > 0) {
+            fluid.getProperty(EffectProperty.class).spawnAreaEffectClouds(getBlock().getLocation().toCenterLocation(), getFluidAmount());
+        }
+    }
+
+    @Override
+    public void onPostBlockBreak(@NotNull BlockBreakContext context) {
+        spawnAreaEffectClouds();
+    }
+
     @Override
     public @NotNull MultiblockStructure getStructure() {
         return STRUCTURE;
@@ -56,6 +70,9 @@ public abstract class FluidHatch extends RebarBlock implements
     @Override
     public void onMultiblockUnformed(boolean partUnloaded) {
         SimpleRebarMultiblock.super.onMultiblockUnformed(partUnloaded);
+        if (!partUnloaded) {
+            spawnAreaEffectClouds();
+        }
         Waila.removeWailaOverride(getBlock().getRelative(BlockFace.UP));
         setCapacity(0);
     }

@@ -13,12 +13,12 @@ import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
+import io.github.pylonmc.rebar.fluid.FluidManager;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
-import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import io.papermc.paper.event.entity.EntityCompostItemEvent;
@@ -141,7 +141,7 @@ public class Press extends RebarBlock implements
         }
 
         double fluidSpaceRemaining = fluidSpaceRemaining(PylonFluids.PLANT_OIL);
-        if (fluidSpaceRemaining <= RebarUtils.FLUID_EPSILON) {
+        if (fluidSpaceRemaining <= FluidManager.EPSILON) {
             return false;
         }
 

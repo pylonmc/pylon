@@ -19,3 +19,15 @@ pylon:hot_exhaust:
       pylon:water: 50
     output:
       pylon:steam: 500
+
+pylon:lava:
+  from:
+    input:
+      pylon:lava: 10
+    output:
+      pylon:slurry: 10
+  to:
+    input:
+      pylon:water: 50
+    output:
+      pylon:steam: 500

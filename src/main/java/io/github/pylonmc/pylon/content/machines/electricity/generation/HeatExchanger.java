@@ -9,12 +9,12 @@ import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.SimpleRebarMultiblock;
 import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
-import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidChoice;
 import io.github.pylonmc.rebar.recipe.ingredient.FluidWithAmount;
 import java.util.List;
 import java.util.stream.Stream;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
@@ -23,13 +23,11 @@ public class HeatExchanger extends RebarBlock implements
         SimpleRebarMultiblock,
         TickingRebarBlock {
 
-    private final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
-
     @SuppressWarnings("unused")
     public HeatExchanger(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         setFacing(context.getFacing());
-        setTickInterval(tickInterval);
+        setTickIntervalFromConfig();
     }
 
     @SuppressWarnings("unused")
@@ -115,7 +113,8 @@ public class HeatExchanger extends RebarBlock implements
             .add("input_hatch_1", 1, 0, 0, PylonKeys.FLUID_INPUT_HATCH)
             .add("output_hatch_1", -1, 0, 0, PylonKeys.FLUID_OUTPUT_HATCH)
             .add("input_hatch_2", 0, 0, -1, PylonKeys.FLUID_INPUT_HATCH)
-            .add("output_hatch_2", 0, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH);
+            .add("output_hatch_2", 0, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH)
+            .add(0, 1, 0, Material.RED_NETHER_BRICK_WALL);
 
     @Override
     public void onMultiblockFormed() {

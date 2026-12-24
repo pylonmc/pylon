@@ -1,0 +1,32 @@
+pylon:steel_crankshaft:
+  input: pylon:steel_block
+  result: pylon:steel_crankshaft
+  byproduct:
+    pylon:steel_dust: 8
+  completion-value: 0.7
+  margin-of-error: 0.1
+
+pylon:carbon_rod:
+  input: pylon:carbon_block
+  result:
+    pylon:carbon_rod: 2
+  byproduct:
+    pylon:carbon: 6
+  completion-value: 0.85
+  margin-of-error: 0.03
+
+pylon:blisk:
+  input: minecraft:iron_block
+  result: pylon:blisk
+  byproduct:
+    pylon:iron_dust: 2
+  completion-value: 0.3
+  margin-of-error: 0.08
+
+pylon:fluid_pipe_gas:
+  input: "#minecraft:concrete"
+  result:
+    pylon:fluid_pipe_gas: 4
+  byproduct: minecraft:concrete_powder
+  completion-value: 1
+  margin-of-error: 0.2

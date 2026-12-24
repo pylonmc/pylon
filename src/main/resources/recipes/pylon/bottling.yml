@@ -1,0 +1,27 @@
+pylon:liquid_xp_bottle_1:
+  input-item: minecraft:glass_bottle
+  input-fluid:
+    pylon:liquid_xp: 10
+  result: pylon:liquid_xp_bottle_1
+  duration: 40
+
+pylon:mercury_splash_potion:
+  input-item: minecraft:glass_bottle
+  input-fluid:
+    pylon:mercury: 333
+  result: pylon:splash_potion_mercury
+  duration: 400
+
+pylon:chlorine_lingering_potion:
+  input-item: minecraft:glass_bottle
+  input-fluid:
+    pylon:chlorine: 333
+  result: pylon:lingering_potion_chlorine
+  duration: 400
+
+pylon:oiled_bearing:
+  input-item: pylon:bearing
+  input-fluid:
+    pylon:oil: 333
+  result: pylon:oiled_bearing
+  duration: 80
