@@ -3,6 +3,7 @@ package io.github.pylonmc.pylon.recipes;
 import io.github.pylonmc.pylon.PylonItems;
 import io.github.pylonmc.pylon.content.machines.simple.Crucible;
 import io.github.pylonmc.pylon.util.PylonUtils;
+import io.github.pylonmc.rebar.block.BlockTypeWrapper;
 import io.github.pylonmc.rebar.block.RebarBlockSchema;
 import io.github.pylonmc.rebar.config.ConfigSection;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
@@ -34,7 +35,7 @@ public record CrucibleRecipe(
     @NotNull FluidWithAmount output
 ) implements RebarRecipe {
 
-    private static Set<NamespacedKey> HEATED_BLOCKS = null;
+    private static Set<BlockTypeWrapper> HEATED_BLOCKS = null;
     private static List<ItemStack> HEAT_SOURCES = null;
 
     public static final RecipeType<CrucibleRecipe> RECIPE_TYPE = new ConfigurableRecipeType<>(pylonKey("crucible")) {
@@ -56,16 +57,16 @@ public record CrucibleRecipe(
         return List.of(output);
     }
 
-    public static Set<NamespacedKey> getHeatedBlocks() {
+    public static Set<BlockTypeWrapper> getHeatedBlocks() {
         if (HEATED_BLOCKS == null) {
             HEATED_BLOCKS = new HashSet<>();
             for (BlockData blockData : Crucible.VANILLA_BLOCK_HEAT_MAP.keySet()) {
-                HEATED_BLOCKS.add(blockData.getMaterial().getKey());
+                HEATED_BLOCKS.add(BlockTypeWrapper.of(blockData));
             }
 
             for (RebarBlockSchema schema : RebarRegistry.BLOCKS) {
                 if (Crucible.HeatedBlock.class.isAssignableFrom(schema.getBlockClass())) {
-                    HEATED_BLOCKS.add(schema.getKey());
+                    HEATED_BLOCKS.add(BlockTypeWrapper.of(schema));
                 }
             }
         }
@@ -77,8 +78,8 @@ public record CrucibleRecipe(
     public static List<ItemStack> getHeatSources() {
         if (HEAT_SOURCES == null) {
             HEAT_SOURCES = new ArrayList<>();
-            for (NamespacedKey key : getHeatedBlocks()) {
-                HEAT_SOURCES.add(PylonUtils.itemFromKey(key));
+            for (BlockTypeWrapper type : getHeatedBlocks()) {
+                HEAT_SOURCES.add(type.createItemStack());
             }
         }
 
