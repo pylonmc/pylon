@@ -300,7 +300,13 @@ public class CargoExtractor extends CargoInteractor implements
                 RebarUtils.unsafeAdd(outputInventory, 0, toTransfer);
             }
             long newAmount = slot.getAmount() - toTransfer;
-            slot.set(newAmount == 0 ? null : slotStack, newAmount);
+
+            ItemStack newStack = newAmount == 0 ? null : slotStack;
+            if (slot.canSet(newStack, newAmount)) {
+                slot.set(newStack, newAmount);
+            }
+
+            assert output != null; // shut up intellij, impossible due to it being set before
             remainingTransfers -= toTransfer;
             if (output.getAmount() >= output.getMaxStackSize()) {
                 break;
