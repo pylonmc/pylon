@@ -1,17 +1,14 @@
 package io.github.pylonmc.pylon.content.machines.smelting;
 
 import com.google.common.base.Preconditions;
-
+import io.github.pylonmc.pylon.Pylon;
 import io.github.pylonmc.rebar.block.interfaces.BlockBreakRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.NoJobRebarBlock;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.Style;
 
 import org.apache.commons.lang3.ArrayUtils;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
+import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Directional;
@@ -24,20 +21,18 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.noise.SimplexOctaveGenerator;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 import org.jspecify.annotations.NonNull;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
-import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.recipes.SmelteryRecipe;
 import io.github.pylonmc.pylon.util.HslColor;
 import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.BlockStorage;
-import io.github.pylonmc.rebar.block.interfaces.BlockBreakRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.GuiRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.RebarMultiblock;
 import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
@@ -60,31 +55,10 @@ import io.github.pylonmc.rebar.waila.WailaDisplay;
 import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
 import it.unimi.dsi.fastutil.objects.Object2DoubleRBTreeMap;
 import java.util.*;
-import java.util.concurrent.ThreadLocalRandom;
-import java.util.stream.Collectors;
+
 import kotlin.Pair;
 import lombok.Getter;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.Style;
-import org.apache.commons.lang3.ArrayUtils;
-import org.bukkit.Location;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
-import org.bukkit.block.data.Directional;
-import org.bukkit.block.data.type.Furnace;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.damage.DamageType;
 import org.bukkit.entity.*;
-import org.bukkit.event.inventory.ClickType;
-import org.bukkit.persistence.PersistentDataContainer;
-import org.bukkit.util.BoundingBox;
-import org.bukkit.util.noise.SimplexOctaveGenerator;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
-import org.jspecify.annotations.NonNull;
 import xyz.xenondevs.invui.Click;
 import xyz.xenondevs.invui.gui.Gui;
 import xyz.xenondevs.invui.item.AbstractItem;
@@ -114,7 +88,7 @@ public final class SmelteryController extends SmelteryComponent
                     .thenComparing(fluid -> fluid.getKey().toString())
     );
 
-    @Getter private boolean running;
+    @Getter private volatile boolean running;
     @Getter private double temperature;
     @Getter private double capacity;
     private int height;
@@ -668,7 +642,13 @@ public final class SmelteryController extends SmelteryComponent
     @Override
     public @NotNull Map<String, Pair<String, Integer>> getBlockTextureProperties() {
         var properties = super.getBlockTextureProperties();
-        properties.put("running", new Pair<>(String.valueOf(isFormedAndFullyLoaded() && running), 2));
+        try {
+            boolean isFormed = CompletableFuture.supplyAsync(this::isFormedAndFullyLoaded, Pylon.getMainThreadExecutor()).get();
+            properties.put("running", new Pair<>(String.valueOf(isFormed && running), 2));
+        } catch (Exception e) {
+            properties.put("running", new Pair<>(String.valueOf(false), 2));
+        }
+
         properties.put("level", new Pair<>(String.valueOf((int) (getTotalFluid() / capacity * 10)), 10));
         return properties;
     }

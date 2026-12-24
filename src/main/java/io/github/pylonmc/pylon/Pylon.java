@@ -12,6 +12,7 @@ import io.github.pylonmc.rebar.addon.RebarAddon;
 import io.github.pylonmc.rebar.registry.RebarRegistry;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import java.util.Locale;
+import java.util.concurrent.Executor;
 
 import lombok.Getter;
 import org.bstats.bukkit.Metrics;
@@ -31,11 +32,17 @@ public class Pylon extends JavaPlugin implements RebarAddon {
     @Getter
     private static Pylon instance;
 
+    @Getter
+    private static Executor mainThreadExecutor;
+
     @Override
     public void onEnable() {
         instance = this;
 
         metrics = new Metrics(this, BSTATS_ID);
+
+        var scheduler = Bukkit.getScheduler();
+        mainThreadExecutor = (run) -> scheduler.runTask(this, run);
 
         registerWithRebar();
 
