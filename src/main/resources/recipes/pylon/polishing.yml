@@ -1,0 +1,307 @@
+pylon:polished_andesite:
+  input: minecraft:andesite
+  result: minecraft:polished_andesite
+
+pylon:andesite:
+  input: minecraft:polished_andesite
+  result: minecraft:andesite
+
+pylon:polished_andesite_slab:
+  input: minecraft:andesite_slab
+  result: minecraft:polished_andesite_slab
+
+pylon:andesite_slab:
+  input: minecraft:polished_andesite_slab
+  result: minecraft:andesite_slab
+
+pylon:polished_andesite_stairs:
+  input: minecraft:andesite_stairs
+  result: minecraft:polished_andesite_stairs
+
+pylon:andesite_stairs:
+  input: minecraft:polished_andesite_stairs
+  result: minecraft:andesite_stairs
+
+pylon:polished_diorite:
+  input: minecraft:diorite
+  result: minecraft:polished_diorite
+
+pylon:diorite:
+  input: minecraft:polished_diorite
+  result: minecraft:diorite
+
+pylon:polished_diorite_slab:
+  input: minecraft:diorite_slab
+  result: minecraft:polished_diorite_slab
+
+pylon:diorite_slab:
+  input: minecraft:polished_diorite_slab
+  result: minecraft:diorite_slab
+
+pylon:polished_diorite_stairs:
+  input: minecraft:diorite_stairs
+  result: minecraft:polished_diorite_stairs
+
+pylon:diorite_stairs:
+  input: minecraft:polished_diorite_stairs
+  result: minecraft:diorite_stairs
+
+pylon:polished_granite:
+  input: minecraft:granite
+  result: minecraft:polished_granite
+
+pylon:granite:
+  input: minecraft:polished_granite
+  result: minecraft:granite
+
+pylon:polished_granite_slab:
+  input: minecraft:granite_slab
+  result: minecraft:polished_granite_slab
+
+pylon:granite_slab:
+  input: minecraft:polished_granite_slab
+  result: minecraft:granite_slab
+
+pylon:polished_granite_stairs:
+  input: minecraft:granite_stairs
+  result: minecraft:polished_granite_stairs
+
+pylon:granite_stairs:
+  input: minecraft:polished_granite_stairs
+  result: minecraft:granite_stairs
+
+pylon:polished_blackstone:
+  input: minecraft:blackstone
+  result: minecraft:polished_blackstone
+
+pylon:blackstone:
+  input: minecraft:polished_blackstone
+  result: minecraft:blackstone
+
+pylon:polished_blackstone_slab:
+  input: minecraft:blackstone_slab
+  result: minecraft:polished_blackstone_slab
+
+pylon:blackstone_slab:
+  input: minecraft:polished_blackstone_slab
+  result: minecraft:blackstone_slab
+
+pylon:polished_blackstone_stairs:
+  input: minecraft:blackstone_stairs
+  result: minecraft:polished_blackstone_stairs
+
+pylon:blackstone_stairs:
+  input: minecraft:polished_blackstone_stairs
+  result: minecraft:blackstone_stairs
+
+pylon:polished_blackstone_wall:
+  input: minecraft:blackstone_wall
+  result: minecraft:polished_blackstone_wall
+
+pylon:blackstone_wall:
+  input: minecraft:polished_blackstone_wall
+  result: minecraft:blackstone_wall
+
+pylon:polished_deepslate:
+  input: minecraft:deepslate
+  result: minecraft:polished_deepslate
+
+pylon:deepslate:
+  input: minecraft:polished_deepslate
+  result: minecraft:deepslate
+
+pylon:polished_tuff:
+  input: minecraft:tuff
+  result: minecraft:polished_tuff
+
+pylon:tuff:
+  input: minecraft:polished_tuff
+  result: minecraft:tuff
+
+pylon:polished_tuff_slab:
+  input: minecraft:tuff_slab
+  result: minecraft:polished_tuff_slab
+
+pylon:tuff_slab:
+  input: minecraft:polished_tuff_slab
+  result: minecraft:tuff_slab
+
+pylon:polished_tuff_stairs:
+  input: minecraft:tuff_stairs
+  result: minecraft:polished_tuff_stairs
+
+pylon:tuff_stairs:
+  input: minecraft:polished_tuff_stairs
+  result: minecraft:tuff_stairs
+
+pylon:polished_tuff_wall:
+  input: minecraft:tuff_wall
+  result: minecraft:polished_tuff_wall
+
+pylon:tuff_wall:
+  input: minecraft:polished_tuff_wall
+  result: minecraft:tuff_wall
+
+pylon:polished_sulfur:
+  input: minecraft:sulfur
+  result: minecraft:polished_sulfur
+
+pylon:sulfur:
+  input: minecraft:polished_sulfur
+  result: minecraft:sulfur
+
+pylon:polished_sulfur_slab:
+  input: minecraft:sulfur_slab
+  result: minecraft:polished_sulfur_slab
+
+pylon:sulfur_slab:
+  input: minecraft:polished_sulfur_slab
+  result: minecraft:sulfur_slab
+
+pylon:polished_sulfur_stairs:
+  input: minecraft:sulfur_stairs
+  result: minecraft:polished_sulfur_stairs
+
+pylon:sulfur_stairs:
+  input: minecraft:polished_sulfur_slab
+  result: minecraft:sulfur_stairs
+
+pylon:polished_sulfur_wall:
+  input: minecraft:sulfur_wall
+  result: minecraft:polished_sulfur_wall
+
+pylon:sulfur_wall:
+  input: minecraft:polished_sulfur_wall
+  result: minecraft:sulfur_wall
+
+pylon:polished_cinnabar:
+  input: minecraft:cinnabar
+  result: minecraft:polished_cinnabar
+
+pylon:cinnabar:
+  input: minecraft:polished_cinnabar
+  result: minecraft:cinnabar
+
+pylon:polished_cinnabar_slab:
+  input: minecraft:cinnabar_slab
+  result: minecraft:polished_cinnabar_slab
+
+pylon:cinnabar_slab:
+  input: minecraft:polished_cinnabar_slab
+  result: minecraft:cinnabar_slab
+
+pylon:polished_cinnabar_stairs:
+  input: minecraft:cinnabar_stairs
+  result: minecraft:polished_cinnabar_stairs
+
+pylon:cinnabar_stairs:
+  input: minecraft:polished_cinnabar_stairs
+  result: minecraft:cinnabar_stairs
+
+pylon:polished_cinnabar_wall:
+  input: minecraft:cinnabar_wall
+  result: minecraft:polished_cinnabar_wall
+
+pylon:cinnabar_wall:
+  input: minecraft:polished_cinnabar_wall
+  result: minecraft:cinnabar_wall
+
+pylon:smooth_quartz:
+  input: minecraft:quartz_block
+  result: minecraft:smooth_quartz
+
+pylon:quartz_block:
+  input: minecraft:smooth_quartz
+  result: minecraft:quartz_block
+
+pylon:smooth_quartz_slab:
+  input: minecraft:quartz_slab
+  result: minecraft:smooth_quartz_slab
+
+pylon:quartz_slab:
+  input: minecraft:smooth_quartz_slab
+  result: minecraft:quartz_slab
+
+pylon:smooth_quartz_stairs:
+  input: minecraft:quartz_stairs
+  result: minecraft:smooth_quartz_stairs
+
+pylon:quartz_stairs:
+  input: minecraft:smooth_quartz_stairs
+  result: minecraft:quartz_stairs
+
+pylon:smooth_sandstone:
+  input: minecraft:sandstone
+  result: minecraft:smooth_sandstone
+
+pylon:sandstone:
+  input: minecraft:smooth_sandstone
+  result: minecraft:sandstone
+
+pylon:smooth_sandstone_slab:
+  input: minecraft:sandstone_slab
+  result: minecraft:smooth_sandstone_slab
+
+pylon:sandstone_slab:
+  input: minecraft:smooth_sandstone_slab
+  result: minecraft:sandstone_slab
+
+pylon:smooth_sandstone_stairs:
+  input: minecraft:sandstone_stairs
+  result: minecraft:smooth_sandstone_stairs
+
+pylon:sandstone_stairs:
+  input: minecraft:smooth_sandstone_stairs
+  result: minecraft:sandstone_stairs
+
+pylon:smooth_red_sandstone:
+  input: minecraft:red_sandstone
+  result: minecraft:smooth_red_sandstone
+
+pylon:red_sandstone:
+  input: minecraft:smooth_red_sandstone
+  result: minecraft:red_sandstone
+
+pylon:smooth_red_sandstone_slab:
+  input: minecraft:red_sandstone_slab
+  result: minecraft:smooth_red_sandstone_slab
+
+pylon:red_sandstone_slab:
+  input: minecraft:smooth_red_sandstone_slab
+  result: minecraft:red_sandstone_slab
+
+pylon:smooth_red_sandstone_stairs:
+  input: minecraft:red_sandstone_stairs
+  result: minecraft:smooth_red_sandstone_stairs
+
+pylon:red_sandstone_stairs:
+  input: minecraft:smooth_red_sandstone_stairs
+  result: minecraft:red_sandstone_stairs
+
+pylon:smooth_stone:
+  input: minecraft:stone
+  result: minecraft:smooth_stone
+
+pylon:stone:
+  input: minecraft:smooth_stone
+  result: minecraft:stone
+
+pylon:smooth_stone_slab:
+  input: minecraft:stone_slab
+  result: minecraft:smooth_stone_slab
+
+pylon:stone_slab:
+  input: minecraft:smooth_stone_slab
+  result: minecraft:stone_slab
+
+pylon:smooth_basalt:
+  input: minecraft:basalt
+  result: minecraft:smooth_basalt
+
+pylon:polished_basalt:
+  input: minecraft:smooth_basalt
+  result: minecraft:polished_basalt
+
+pylon:basalt:
+  input: minecraft:polished_basalt
+  result: minecraft:basalt

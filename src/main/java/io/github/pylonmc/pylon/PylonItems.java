@@ -1884,7 +1884,8 @@ public final class PylonItems {
             .build();
     static {
         RebarItem.register(Polisher.class, POLISHER)
-                .withGuidePage(PylonPages.TOOLS);
+                .withGuidePage(PylonPages.TOOLS)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(PolishingRecipe.RECIPE_TYPE)));
     }
 
     //</editor-fold>
