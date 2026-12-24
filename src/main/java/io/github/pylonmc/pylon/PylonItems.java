@@ -84,7 +84,7 @@ public final class PylonItems {
                     .animation(ItemUseAnimation.SPYGLASS)
                     .hasConsumeParticles(false)
                     .consumeSeconds(ConfigSection.fromSettings(PylonKeys.LOUPE).getOrThrow("use-ticks", ConfigAdapter.INTEGER) / 20.0F)
-                    .sound(SoundEventKeys.INTENTIONALLY_EMPTY)
+                    .sound(null)
             )
             .set(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(
                             ConfigSection.fromSettings(PylonKeys.LOUPE).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F)
@@ -1444,7 +1444,7 @@ public final class PylonItems {
                     .consumeSeconds(
                             ConfigSection.fromSettings(PylonKeys.CONFETTI_POPPER).getOrThrow("consume-seconds", ConfigAdapter.DOUBLE).floatValue()
                     )
-                    .sound(Registry.SOUNDS.getKey(Sound.ITEM_CROSSBOW_LOADING_START))
+                    .sound(Sound.ITEM_CROSSBOW_LOADING_START)
                     .animation(ItemUseAnimation.TOOT_HORN)
                     .hasConsumeParticles(false)
             )
@@ -1941,7 +1941,7 @@ public final class PylonItems {
             .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_HELMET.getKey())
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.HEAD)
                     .assetId(Key.key("netherite"))
-                    .equipSound(Key.key("item.armor.equip_netherite"))
+                    .equipSound(Sound.ITEM_ARMOR_EQUIP_NETHERITE)
                     .build())
             .addAttributeModifier(Attribute.KNOCKBACK_RESISTANCE, new AttributeModifier(
                     pylonKey("steel_helmet_knockback_resistance"),
@@ -1960,7 +1960,7 @@ public final class PylonItems {
             .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_CHESTPLATE.getKey())
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.CHEST)
                     .assetId(Key.key("netherite"))
-                    .equipSound(Key.key("item.armor.equip_netherite"))
+                    .equipSound(Sound.ITEM_ARMOR_EQUIP_NETHERITE)
                     .build())
             .addAttributeModifier(Attribute.KNOCKBACK_RESISTANCE, new AttributeModifier(
                     pylonKey("steel_chestplate_knockback_resistance"),
@@ -1979,7 +1979,7 @@ public final class PylonItems {
             .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_LEGGINGS.getKey())
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.LEGS)
                     .assetId(Key.key("netherite"))
-                    .equipSound(Key.key("item.armor.equip_netherite"))
+                    .equipSound(Sound.ITEM_ARMOR_EQUIP_NETHERITE)
                     .build())
             .addAttributeModifier(Attribute.KNOCKBACK_RESISTANCE, new AttributeModifier(
                     pylonKey("steel_leggings_knockback_resistance"),
@@ -1998,7 +1998,7 @@ public final class PylonItems {
             .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_BOOTS.getKey())
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.FEET)
                     .assetId(Key.key("netherite"))
-                    .equipSound(Key.key("item.armor.equip_netherite"))
+                    .equipSound(Sound.ITEM_ARMOR_EQUIP_NETHERITE)
                     .build())
             .addAttributeModifier(Attribute.KNOCKBACK_RESISTANCE, new AttributeModifier(
                     pylonKey("steel_boots_knockback_resistance"),
