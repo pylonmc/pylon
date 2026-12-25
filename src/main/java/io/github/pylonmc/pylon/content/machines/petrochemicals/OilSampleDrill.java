@@ -89,15 +89,6 @@ public class OilSampleDrill extends RebarBlock implements
     public final int sampleTicks = getSettingOrThrow("sample-ticks", ConfigAdapter.INTEGER);
     public final double fuelBurnRate = getSettingOrThrow("fuel-burn-rate", ConfigAdapter.DOUBLE);
 
-    public ItemStackBuilder drillStack = ItemStackBuilder.of(Material.GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":drill");
-    public ItemStackBuilder screenStack = ItemStackBuilder.of(Material.BLACK_CONCRETE)
-            .addCustomModelDataString(getKey() + ":screen");
-    public ItemStackBuilder chimneyStack = ItemStackBuilder.of(Material.ORANGE_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":chimney");
-    public ItemStackBuilder sideStack = ItemStackBuilder.of(Material.COPPER_BULB)
-            .addCustomModelDataString(getKey() + ":side");
-
     private final VirtualInventory fuelInventory = new VirtualInventory(1);
     private final RebarProcessor sampleProcessor;
     private final RebarProcessor fuelProcessor;
@@ -109,7 +100,7 @@ public class OilSampleDrill extends RebarBlock implements
         setTickInterval(tickInterval);
 
         addEntity("drill", new ItemDisplayBuilder()
-                .itemStack(drillStack)
+                .material(Material.IRON_BARS, getKey() + ":drill")
                 .transformation(new TransformBuilder()
                         .rotate(0, 0, 0)
                         .scale(0.4, 2, 0.4)
@@ -118,7 +109,7 @@ public class OilSampleDrill extends RebarBlock implements
         );
 
         addEntity("screen", new ItemDisplayBuilder()
-                .itemStack(screenStack)
+                .material(Material.BLACK_CONCRETE, getKey() + ":screen")
                 .transformation(new TransformBuilder()
                         .lookAlong(context.getFacing())
                         .translate(0, -0.5, 0.5)
@@ -128,7 +119,7 @@ public class OilSampleDrill extends RebarBlock implements
         );
 
         addEntity("chimney", new ItemDisplayBuilder()
-                .itemStack(chimneyStack)
+                .material(Material.ORANGE_TERRACOTTA, getKey() + ":chimney")
                 .transformation(new TransformBuilder()
                         .lookAlong(context.getFacing())
                         .translate(0, -0.1, -0.5)
@@ -138,7 +129,7 @@ public class OilSampleDrill extends RebarBlock implements
         );
 
         addEntity("side", new ItemDisplayBuilder()
-                .itemStack(sideStack)
+                .material(Material.COPPER_BULB, getKey() + ":side")
                 .transformation(new TransformBuilder()
                         .lookAlong(context.getFacing())
                         .translate(0, -0.5, 0)

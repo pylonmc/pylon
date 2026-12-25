@@ -15,7 +15,6 @@ import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
@@ -44,9 +43,6 @@ public class FluidAccumulator extends RebarBlock implements
         GuiRebarBlock {
 
     public static final NamespacedKey IS_DISCHARGING_KEY = pylonKey("is_discharging");
-
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.WHITE_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
 
     public final int minAmount = getSettingOrThrow("min-amount", ConfigAdapter.INTEGER);
     public final int maxAmount = getSettingOrThrow("max-amount", ConfigAdapter.INTEGER);
@@ -87,7 +83,7 @@ public class FluidAccumulator extends RebarBlock implements
         setFacing(context.getFacing());
 
         addEntity("main", new ItemDisplayBuilder()
-            .itemStack(mainStack)
+            .material(Material.WHITE_CONCRETE, getKey() + ":main")
             .transformation(new TransformBuilder()
                 .lookAlong(getFacing())
                 .scale(0.25, 0.25, 0.5)
@@ -154,7 +150,7 @@ public class FluidAccumulator extends RebarBlock implements
                         .valueGetter(() -> (int) getFluidCapacity())
                         .valueSetter(this::setCapacity)
                         .valueFormatter(UnitFormat.MILLIBUCKETS::format)
-                        .key(pylonKey(getKey() + ":amount"))
+                        .customModelKey(getKey() + ":amount")
                         .reopenWindow(this::open)
                         .build())
                 .build();

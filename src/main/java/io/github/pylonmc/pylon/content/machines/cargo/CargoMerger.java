@@ -11,7 +11,6 @@ import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.logistics.slot.VirtualInventoryLogisticSlot;
 import io.github.pylonmc.rebar.util.RebarUtils;
@@ -39,15 +38,6 @@ public class CargoMerger extends RebarBlock implements
     public final int transferRate = getSettingOrThrow("transfer-rate", ConfigAdapter.INTEGER);
 
     private final VirtualInventory inventory = new VirtualInventory(1);
-
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder verticalStack = ItemStackBuilder.of(Material.STRIPPED_WARPED_STEM)
-            .addCustomModelDataString(getKey() + ":vertical");
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-    public final ItemStackBuilder outputStack = ItemStackBuilder.of(Material.RED_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":output");
 
     public static class Item extends RebarItem {
 
@@ -80,7 +70,7 @@ public class CargoMerger extends RebarBlock implements
         setCargoTransferRate(transferRate);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.7)
@@ -89,7 +79,7 @@ public class CargoMerger extends RebarBlock implements
         );
 
         addEntity("vertical", new ItemDisplayBuilder()
-                .itemStack(verticalStack)
+                .material(Material.STRIPPED_WARPED_STEM, getKey() + ":vertical")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(0, Math.PI / 4, 0)
@@ -99,7 +89,7 @@ public class CargoMerger extends RebarBlock implements
         );
 
         addEntity("output", new ItemDisplayBuilder()
-                .itemStack(outputStack)
+                .material(Material.RED_TERRACOTTA, getKey() + ":output")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.2)
@@ -109,7 +99,7 @@ public class CargoMerger extends RebarBlock implements
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.8, 0.4, 0.4)

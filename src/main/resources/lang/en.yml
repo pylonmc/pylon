@@ -3075,6 +3075,8 @@ gui:
       <arrow> <insn>Right click</insn> to decrease by <yellow>%increment%</yellow>
       <arrow> <insn>Shift left click</insn> to increase by <yellow>%increment-shift%</yellow>
       <arrow> <insn>Shift right click</insn> to decrease by <yellow>%increment-shift%</yellow>
+    min: "<arrow> Minimum: <yellow>%min%</yellow>"
+    max: "<arrow> Maximum: <yellow>%max%</yellow>"
   mixing: "Mixing"
   max-flow-rate: "Max flow rate"
   amount: "Amount"

@@ -16,7 +16,6 @@ import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.event.PreRebarBlockPlaceEvent;
 import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.logistics.slot.ItemDisplayLogisticSlot;
 import io.github.pylonmc.rebar.util.ProgressBar;
@@ -70,9 +69,7 @@ public class Grindstone extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation())
         );
         addEntity("block", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.SMOOTH_STONE_SLAB)
-                        .addCustomModelDataString(getKey() + ":block")
-                )
+                .material(Material.SMOOTH_STONE_SLAB, getKey() + ":block")
                 .transformation(new TransformBuilder()
                         .translate(0, 0.8, 0))
                 .build(getBlock().getLocation().toCenterLocation())

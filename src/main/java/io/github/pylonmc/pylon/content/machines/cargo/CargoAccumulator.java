@@ -14,7 +14,6 @@ import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.RebarUtils;
@@ -55,13 +54,6 @@ public class CargoAccumulator extends RebarBlock implements
 
     public int threshold;
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-    public final ItemStackBuilder outputStack = ItemStackBuilder.of(Material.RED_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":output");
-
     public static class Item extends RebarItem {
 
         public final int transferRate = getSettingOrThrow("transfer-rate", ConfigAdapter.INTEGER);
@@ -92,7 +84,7 @@ public class CargoAccumulator extends RebarBlock implements
         setCargoTransferRate(transferRate);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.6)
@@ -121,7 +113,7 @@ public class CargoAccumulator extends RebarBlock implements
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.125)
@@ -131,7 +123,7 @@ public class CargoAccumulator extends RebarBlock implements
         );
 
         addEntity("output", new ItemDisplayBuilder()
-                .itemStack(outputStack)
+                .material(Material.RED_TERRACOTTA, getKey() + ":output")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.125)
@@ -178,7 +170,7 @@ public class CargoAccumulator extends RebarBlock implements
                         .valueGetter(() -> threshold)
                         .valueSetter(value -> threshold = value)
                         .valueFormatter(UnitFormat.ITEMS::format)
-                        .key(pylonKey(getKey() + ":threshold"))
+                        .customModelKey(getKey() + ":threshold")
                         .reopenWindow(this::open)
                         .build())
                 .build();

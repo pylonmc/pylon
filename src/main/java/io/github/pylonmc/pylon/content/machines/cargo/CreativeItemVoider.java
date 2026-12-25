@@ -21,11 +21,6 @@ import org.jetbrains.annotations.Nullable;
 public class CreativeItemVoider extends RebarBlock
         implements DirectionalRebarBlock, CargoRebarBlock, EntityHolderRebarBlock {
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.PINK_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-
     @SuppressWarnings("unused")
     public CreativeItemVoider(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
@@ -36,7 +31,7 @@ public class CreativeItemVoider extends RebarBlock
         setCargoTransferRate(Integer.MAX_VALUE);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.PINK_TERRACOTTA, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.6)
@@ -45,7 +40,7 @@ public class CreativeItemVoider extends RebarBlock
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.125)

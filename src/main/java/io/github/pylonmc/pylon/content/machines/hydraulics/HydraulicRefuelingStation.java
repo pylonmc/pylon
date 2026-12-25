@@ -13,9 +13,7 @@ import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
-import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.logistics.slot.ItemDisplayLogisticSlot;
 import io.github.pylonmc.rebar.util.ProgressBar;
@@ -52,9 +50,7 @@ public class HydraulicRefuelingStation extends RebarBlock implements
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false);
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false);
         addEntity("casing", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.ORANGE_STAINED_GLASS)
-                        .addCustomModelDataString(getKey() + ":casing")
-                )
+                .material(Material.ORANGE_STAINED_GLASS, getKey() + ":casing")
                 .transformation(new TransformBuilder()
                         .translate(0, 0.1, 0)
                         .scale(0.7)

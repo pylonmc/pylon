@@ -63,10 +63,7 @@ public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements
                 .thickness(thickness)
                 .build()
             )
-            .itemStack(
-                    ItemStackBuilder.of(material)
-                    .addCustomModelDataString("pylon:display_projectile:" + key)
-            )
+            .material(material, "pylon:display_projectile:" + key)
             .build(source)
         );
         this.player = player;

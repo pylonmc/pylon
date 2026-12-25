@@ -22,7 +22,6 @@ import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.RebarUtils;
@@ -32,7 +31,6 @@ import io.github.pylonmc.rebar.util.position.ChunkPosition;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import io.papermc.paper.event.block.BlockBreakBlockEvent;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
@@ -87,11 +85,6 @@ public class HydraulicBreaker extends RebarBlock implements
         }
     }
 
-    public ItemStackBuilder topStack = ItemStackBuilder.of(Material.BLUE_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":top");
-    public ItemStackBuilder drillStack = ItemStackBuilder.of(Material.GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":drill");
-
     public VirtualInventory toolInventory = new VirtualInventory(1);
 
     @SuppressWarnings("unused")
@@ -102,13 +95,13 @@ public class HydraulicBreaker extends RebarBlock implements
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.WEST, context, false);
         setFacing(context.getFacing().getOppositeFace());
         addEntity("top", new ItemDisplayBuilder()
-                .itemStack(topStack)
+                .material(Material.BLUE_TERRACOTTA, getKey() + ":top")
                 .transformation(new TransformBuilder()
                         .scale(0.7, 0.2, 0.7))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("drill", new ItemDisplayBuilder()
-                .itemStack(drillStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":drill")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, -0.5, 0.5)
