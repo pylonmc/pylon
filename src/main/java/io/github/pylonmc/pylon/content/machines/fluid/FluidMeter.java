@@ -17,7 +17,6 @@ import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -91,13 +90,6 @@ public class FluidMeter extends RebarBlock implements
         }
     }
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.WHITE_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder topStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":top");
-    public final ItemStackBuilder projectorStack = ItemStackBuilder.of(Material.LIGHT_BLUE_STAINED_GLASS)
-            .addCustomModelDataString(getKey() + ":projector");
-
     @SuppressWarnings("unused")
     public FluidMeter(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
@@ -110,7 +102,7 @@ public class FluidMeter extends RebarBlock implements
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false, 0.25F);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.WHITE_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.25, 0.25, 0.5)
@@ -118,7 +110,7 @@ public class FluidMeter extends RebarBlock implements
                 .build(block.getLocation().toCenterLocation())
         );
         addEntity("top", new ItemDisplayBuilder()
-                .itemStack(topStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":top")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.2, 0.3, 0.45)
@@ -127,7 +119,7 @@ public class FluidMeter extends RebarBlock implements
         );
 
         addEntity("projector", new ItemDisplayBuilder()
-                .itemStack(projectorStack)
+                .material(Material.LIGHT_BLUE_STAINED_GLASS, getKey() + ":projector")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0.125, 0)
@@ -195,7 +187,7 @@ public class FluidMeter extends RebarBlock implements
                         .valueGetter(() -> numberOfMeasurements)
                         .valueSetter(value -> numberOfMeasurements = value)
                         .valueFormatter(value -> UnitFormat.formatDuration(getDuration(value), true, true))
-                        .key(pylonKey(getKey().getKey() + "/measurement-duration"))
+                        .customModelKey(getKey() + ":measurement-duration")
                         .reopenWindow(this::open)
                         .build())
                 .build();

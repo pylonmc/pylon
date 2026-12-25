@@ -63,15 +63,13 @@ public abstract class CoreDrill extends RebarBlock implements
     protected final boolean spawnBlockParticles = getSettingOrThrow("spawn-block-particles", ConfigAdapter.BOOLEAN);
     protected final ItemStack output = getSettingOrThrow("output", ConfigAdapter.ITEM_STACK);
     protected final Material drillMaterial = getSettingOrThrow("drill-material", ConfigAdapter.MATERIAL);
-    protected final ItemStackBuilder drillStack = ItemStackBuilder.of(drillMaterial)
-            .addCustomModelDataString(getKey() + ":drill");
 
     @SuppressWarnings("unused")
     protected CoreDrill(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         setFacing(context.getFacing());
         addEntity("drill", new ItemDisplayBuilder()
-                .itemStack(drillStack)
+                .material(drillMaterial, getKey() + ":drill")
                 .transformation(new TransformBuilder()
                         .scale(0.3, 2.1, 0.3)
                 )

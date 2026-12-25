@@ -59,18 +59,9 @@ public class CargoGate extends RebarBlock implements
     private final VirtualInventory leftInventory = new VirtualInventory(1);
     private final VirtualInventory rightInventory = new VirtualInventory(1);
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder outputStack = ItemStackBuilder.of(Material.RED_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":output");
-    public final ItemStackBuilder inputLeftStack = ItemStackBuilder.of(Material.YELLOW_CONCRETE)
-            .addCustomModelDataString(getKey() + ":input_left");
-    public final ItemStackBuilder inputRightStack = ItemStackBuilder.of(Material.LIGHT_BLUE_CONCRETE)
-            .addCustomModelDataString(getKey() + ":input_right");
-
-    public final ItemStackBuilder leftStack = ItemStackBuilder.gui(Material.YELLOW_STAINED_GLASS_PANE, getKey() + "left")
+    public final ItemStackBuilder leftStack = ItemStackBuilder.gui(Material.YELLOW_STAINED_GLASS_PANE, getKey() + ":left")
             .name(Component.translatable("pylon.gui.left"));
-    public final ItemStackBuilder rightStack = ItemStackBuilder.gui(Material.LIGHT_BLUE_STAINED_GLASS_PANE, getKey() + "right")
+    public final ItemStackBuilder rightStack = ItemStackBuilder.gui(Material.LIGHT_BLUE_STAINED_GLASS_PANE, getKey() + ":right")
             .name(Component.translatable("pylon.gui.right"));
 
     public static class Item extends RebarItem {
@@ -104,7 +95,7 @@ public class CargoGate extends RebarBlock implements
         setCargoTransferRate(transferRate);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.7)
@@ -122,8 +113,8 @@ public class CargoGate extends RebarBlock implements
                 .build(block.getLocation().toCenterLocation())
         );
 
-        addEntity("input", new ItemDisplayBuilder()
-                .itemStack(outputStack)
+        addEntity("output", new ItemDisplayBuilder()
+                .material(Material.RED_TERRACOTTA, getKey() + ":output")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.2)
@@ -132,8 +123,8 @@ public class CargoGate extends RebarBlock implements
                 .build(block.getLocation().toCenterLocation())
         );
 
-        addEntity("output_left", new ItemDisplayBuilder()
-                .itemStack(inputLeftStack)
+        addEntity("input_left", new ItemDisplayBuilder()
+                .material(Material.YELLOW_CONCRETE, getKey() + ":input_left")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(-0.2, 0, 0)
@@ -142,8 +133,8 @@ public class CargoGate extends RebarBlock implements
                 .build(block.getLocation().toCenterLocation())
         );
 
-        addEntity("output_right", new ItemDisplayBuilder()
-                .itemStack(inputRightStack)
+        addEntity("input_right", new ItemDisplayBuilder()
+                .material(Material.LIGHT_BLUE_CONCRETE, getKey() + ":input_right")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.2, 0, 0)
@@ -193,7 +184,7 @@ public class CargoGate extends RebarBlock implements
                         .valueGetter(() -> threshold)
                         .valueSetter(value -> threshold = value)
                         .valueFormatter(UnitFormat.ITEMS::format)
-                        .key(pylonKey(getKey() + ":threshold"))
+                        .customModelKey(getKey() + ":threshold")
                         .reopenWindow(this::open)
                         .build())
                 .build();

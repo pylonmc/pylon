@@ -16,11 +16,9 @@ import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -69,9 +67,7 @@ public class HydraulicPressPiston extends RebarBlock implements
         setTickInterval(tickInterval);
         setFacing(context.getFacing());
         addEntity("press_piston_shaft", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.SPRUCE_LOG)
-                        .addCustomModelDataString(getKey() + ":press_piston_shaft")
-                )
+                .material(Material.SPRUCE_LOG, getKey() + ":press_piston_shaft")
                 .transformation(getTransformation(0.0))
                 .build(getBlock().getLocation().toCenterLocation().add(0, -1, 0))
         );
@@ -88,7 +84,7 @@ public class HydraulicPressPiston extends RebarBlock implements
 
     @Override
     public void tick() {
-        Press press = BlockStorage.getAs(Press.class, getBlock().getRelative(BlockFace.DOWN, 2));
+        Press press = BlockStorage.getAs(getBlock().getRelative(BlockFace.DOWN, 2), Press.class);
         if (press == null
                 || fluidAmount(PylonFluids.HYDRAULIC_FLUID) < hydraulicFluidPerCraft
                 || fluidSpaceRemaining(PylonFluids.DIRTY_HYDRAULIC_FLUID) < hydraulicFluidPerCraft

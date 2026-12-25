@@ -67,21 +67,12 @@ public class DieselBrickMolder extends GenericBrickMolder implements FluidBuffer
         }
     }
 
-    public ItemStackBuilder plankStack = ItemStackBuilder.of(Material.OAK_PLANKS)
-            .addCustomModelDataString(getKey() + ":cube");
-    public ItemStackBuilder sideStack1 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side1");
-    public ItemStackBuilder sideStack2 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side2");
-    public ItemStackBuilder chimneyStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":chimney");
-
     @SuppressWarnings("unused")
     public DieselBrickMolder(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.55F);
         addEntity("chimney", new ItemDisplayBuilder()
-                .itemStack(chimneyStack)
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":chimney")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.4, 0.0, -0.4)
@@ -89,21 +80,21 @@ public class DieselBrickMolder extends GenericBrickMolder implements FluidBuffer
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(sideStack1)
+                .material(Material.BRICKS, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(1.1, 0.8, 0.8))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(sideStack2)
+                .material(Material.BRICKS, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(0.8, 0.8, 1.1))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("plank", new ItemDisplayBuilder()
-                .itemStack(plankStack)
+                .material(Material.OAK_PLANKS, getKey() + ":cube")
                 .transformation(new TransformBuilder()
                         .rotate(0, RebarUtils.faceToYaw(getFacing()), 0)
                         .scale(0.5, 0.2, 0.5))

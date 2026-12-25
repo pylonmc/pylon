@@ -69,17 +69,8 @@ public class DieselHammerHead extends RebarBlock implements
 
     private final VirtualInventory hammerInventory = new VirtualInventory(1);
 
-    private final ItemStack emptyHammerTipStack = ItemStackBuilder.of(Material.AIR)
-            .addCustomModelDataString(getKey() + ":hammer_tip:empty")
-            .build();
     public final ItemStackBuilder hammerStack = ItemStackBuilder.gui(Material.LIME_STAINED_GLASS_PANE, getKey() + ":hammer")
             .name(Component.translatable("pylon.gui.hammer"));
-    public final ItemStackBuilder sideStack1 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side1");
-    public final ItemStackBuilder sideStack2 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side2");
-    public final ItemStackBuilder chimneyStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":chimney");
 
     public static class Item extends RebarItem {
 
@@ -111,7 +102,7 @@ public class DieselHammerHead extends RebarBlock implements
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.55F);
 
         addEntity("chimney", new ItemDisplayBuilder()
-                .itemStack(chimneyStack)
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":chimney")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.4, 0.0, -0.4)
@@ -119,28 +110,26 @@ public class DieselHammerHead extends RebarBlock implements
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(sideStack1)
+                .material(Material.BRICKS, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(1.1, 0.8, 0.8))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(sideStack2)
+                .material(Material.BRICKS, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(0.8, 0.8, 1.1))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("hammer_head", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.GRAY_CONCRETE)
-                        .addCustomModelDataString(getKey() + ":hammer_head")
-                )
+                .material(Material.GRAY_CONCRETE, getKey() + ":hammer_head")
                 .transformation(getHeadTransformation(0.7))
                 .build(getBlock().getLocation().toCenterLocation().add(0, -1, 0))
         );
         addEntity("hammer_tip", new ItemDisplayBuilder()
-                .itemStack(emptyHammerTipStack)
+                .material(Material.AIR, getKey() + ":hammer_tip:empty")
                 .transformation(getTipTransformation(-0.3))
                 .build(getBlock().getLocation().toCenterLocation().add(0, -1, 0))
         );

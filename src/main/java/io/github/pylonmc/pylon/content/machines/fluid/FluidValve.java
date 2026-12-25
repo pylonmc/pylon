@@ -67,11 +67,6 @@ public class FluidValve extends RebarBlock
         }
     }
 
-    public final ItemStackBuilder closedStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":closed");
-    public final ItemStackBuilder openStack = ItemStackBuilder.of(Material.WHITE_CONCRETE)
-            .addCustomModelDataString(getKey() + ":open");
-
     @SuppressWarnings("unused")
     public FluidValve(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
@@ -81,7 +76,7 @@ public class FluidValve extends RebarBlock
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.25F);
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false, 0.25F);
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(closedStack)
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":closed")
                 .transformation(new TransformBuilder()
                         .lookAlong(RebarUtils.rotateFaceToReference(getFacing(), BlockFace.NORTH).getDirection().toVector3d())
                         .scale(0.2, 0.2, 0.5)
@@ -120,7 +115,10 @@ public class FluidValve extends RebarBlock
         open = !open;
 
         getHeldEntityOrThrow(ItemDisplay.class, "main")
-                .setItemStack((open ? openStack : closedStack).build());
+                .setItemStack(ItemStackBuilder.of(open ? Material.WHITE_CONCRETE : Material.CYAN_TERRACOTTA)
+                        .addCustomModelDataString(getKey() + ":" + (open ? "open" : "closed"))
+                        .build()
+                );
     }
 
     @Override

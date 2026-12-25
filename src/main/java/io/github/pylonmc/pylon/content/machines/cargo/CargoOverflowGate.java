@@ -57,17 +57,6 @@ public class CargoOverflowGate extends RebarBlock
 
     private boolean isLeft = false;
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder verticalStack = ItemStackBuilder.of(Material.CRIMSON_STEM)
-            .addCustomModelDataString(getKey() + ":vertical");
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-    public final ItemStackBuilder outputLeftStack = ItemStackBuilder.of(Material.YELLOW_CONCRETE)
-            .addCustomModelDataString(getKey() + ":output_left");
-    public final ItemStackBuilder outputRightStack = ItemStackBuilder.of(Material.LIGHT_BLUE_CONCRETE)
-            .addCustomModelDataString(getKey() + ":output_right");
-
     public final ItemStackBuilder leftStack = ItemStackBuilder.gui(Material.YELLOW_STAINED_GLASS_PANE, getKey() + "left")
             .name(Component.translatable("pylon.gui.left"));
     public final ItemStackBuilder rightStack = ItemStackBuilder.gui(Material.LIGHT_BLUE_STAINED_GLASS_PANE, getKey() + "right")
@@ -121,7 +110,7 @@ public class CargoOverflowGate extends RebarBlock
         setCargoTransferRate(transferRate);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.7)
@@ -130,7 +119,7 @@ public class CargoOverflowGate extends RebarBlock
         );
 
         addEntity("vertical", new ItemDisplayBuilder()
-                .itemStack(verticalStack)
+                .material(Material.CRIMSON_STEM, getKey() + ":vertical")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(0, Math.PI / 4, 0)
@@ -140,7 +129,7 @@ public class CargoOverflowGate extends RebarBlock
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.2)
@@ -150,7 +139,7 @@ public class CargoOverflowGate extends RebarBlock
         );
 
         addEntity("output_left", new ItemDisplayBuilder()
-                .itemStack(outputLeftStack)
+                .material(Material.YELLOW_CONCRETE, getKey() + ":output_left")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(-0.2, 0, 0)
@@ -160,7 +149,7 @@ public class CargoOverflowGate extends RebarBlock
         );
 
         addEntity("output_right", new ItemDisplayBuilder()
-                .itemStack(outputRightStack)
+                .material(Material.LIGHT_BLUE_CONCRETE, getKey() + ":output_right")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.2, 0, 0)

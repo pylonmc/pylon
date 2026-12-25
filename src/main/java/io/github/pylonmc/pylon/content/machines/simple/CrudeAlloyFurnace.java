@@ -16,7 +16,6 @@ import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.datatypes.RebarSerializers;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
-import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.item.interfaces.VanillaFurnaceFuel;
@@ -72,11 +71,6 @@ public class CrudeAlloyFurnace extends RebarBlock implements
     private final VirtualInventory inputInventory = new VirtualInventory(3);
     private final VirtualInventory outputInventory = new VirtualInventory(1);
 
-    public final ItemStackBuilder chamberStack = ItemStackBuilder.of(Material.IRON_BLOCK)
-            .addCustomModelDataString(getKey() + ":chamber");
-    public final ItemStackBuilder chimneyStack = ItemStackBuilder.of(Material.GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":chimney");
-
     public final ItemStackBuilder fuelLeftStack = ItemStackBuilder.gui(Material.FLINT_AND_STEEL, getKey() + "fuel-left")
             .name(Component.translatable("pylon.gui.fuel-left"));
     public final ItemStackBuilder noFuelLeftStack = ItemStackBuilder.gui(Material.BARRIER, getKey() + "no-fuel-left")
@@ -97,7 +91,7 @@ public class CrudeAlloyFurnace extends RebarBlock implements
         setTickInterval(tickInterval);
         setFacing(context.getFacing());
         addEntity("chimney", new ItemDisplayBuilder()
-                .itemStack(chimneyStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":chimney")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.0, -0.5, -0.35)
@@ -105,7 +99,7 @@ public class CrudeAlloyFurnace extends RebarBlock implements
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("chamber", new ItemDisplayBuilder()
-                .itemStack(chamberStack)
+                .material(Material.IRON_BLOCK, getKey() + ":chamber")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.1, 0)
                         .scale(0.6))

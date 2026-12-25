@@ -47,15 +47,6 @@ public class CargoFilter extends RebarBlock implements
     private final VirtualInventory rightInventory = new VirtualInventory(1);
     private final VirtualInventory filterInventory = new VirtualInventory(5);
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-    public final ItemStackBuilder outputLeftStack = ItemStackBuilder.of(Material.YELLOW_CONCRETE)
-            .addCustomModelDataString(getKey() + ":output_left");
-    public final ItemStackBuilder outputRightStack = ItemStackBuilder.of(Material.LIGHT_BLUE_CONCRETE)
-            .addCustomModelDataString(getKey() + ":output_right");
-
     public final ItemStackBuilder filterGuiStack = ItemStackBuilder.gui(Material.PINK_STAINED_GLASS_PANE, getKey() + "filter")
             .name(Component.translatable("pylon.gui.filter"));
 
@@ -105,7 +96,7 @@ public class CargoFilter extends RebarBlock implements
         setCargoTransferRate(transferRate);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.7)
@@ -124,7 +115,7 @@ public class CargoFilter extends RebarBlock implements
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.2)
@@ -134,7 +125,7 @@ public class CargoFilter extends RebarBlock implements
         );
 
         addEntity("output_left", new ItemDisplayBuilder()
-                .itemStack(outputLeftStack)
+                .material(Material.YELLOW_CONCRETE, getKey() + ":output_left")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(-0.2, 0, 0)
@@ -144,7 +135,7 @@ public class CargoFilter extends RebarBlock implements
         );
 
         addEntity("output_right", new ItemDisplayBuilder()
-                .itemStack(outputRightStack)
+                .material(Material.LIGHT_BLUE_CONCRETE, getKey() + ":output_right")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.2, 0, 0)

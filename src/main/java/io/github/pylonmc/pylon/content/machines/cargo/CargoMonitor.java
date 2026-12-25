@@ -12,7 +12,6 @@ import io.github.pylonmc.rebar.entity.display.TextDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.logistics.slot.VirtualInventoryLogisticSlot;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
@@ -45,19 +44,6 @@ public class CargoMonitor extends RebarBlock implements
 
     public final int transferRate = getSettingOrThrow("transfer-rate", ConfigAdapter.INTEGER);
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder side1Stack = ItemStackBuilder.of(Material.BARREL)
-            .addCustomModelDataString(getKey() + ":side1");
-    public final ItemStackBuilder side2Stack = ItemStackBuilder.of(Material.BARREL)
-            .addCustomModelDataString(getKey() + ":side2");
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-    public final ItemStackBuilder outputStack = ItemStackBuilder.of(Material.RED_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":output");
-    public final ItemStackBuilder projectorStack = ItemStackBuilder.of(Material.PINK_STAINED_GLASS)
-            .addCustomModelDataString(getKey() + ":projector");
-
     public static class Item extends RebarItem {
 
         public final int transferRate = getSettingOrThrow("transfer-rate", ConfigAdapter.INTEGER);
@@ -88,7 +74,7 @@ public class CargoMonitor extends RebarBlock implements
         setCargoTransferRate(transferRate);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.6)
@@ -97,7 +83,7 @@ public class CargoMonitor extends RebarBlock implements
         );
 
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(side1Stack)
+                .material(Material.BARREL, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.PI / 2, Math.PI / 2, 0)
@@ -107,7 +93,7 @@ public class CargoMonitor extends RebarBlock implements
         );
 
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(side2Stack)
+                .material(Material.BARREL, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.PI / 2, Math.PI / 2, 0)
@@ -117,7 +103,7 @@ public class CargoMonitor extends RebarBlock implements
         );
 
         addEntity("projector", new ItemDisplayBuilder()
-                .itemStack(projectorStack)
+                .material(Material.PINK_STAINED_GLASS, getKey() + ":projector")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0.25, 0)
@@ -149,7 +135,7 @@ public class CargoMonitor extends RebarBlock implements
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.125)
@@ -159,7 +145,7 @@ public class CargoMonitor extends RebarBlock implements
         );
 
         addEntity("output", new ItemDisplayBuilder()
-                .itemStack(outputStack)
+                .material(Material.RED_TERRACOTTA, getKey() + ":output")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.125)

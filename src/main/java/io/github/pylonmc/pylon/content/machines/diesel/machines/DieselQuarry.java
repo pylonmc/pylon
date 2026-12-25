@@ -13,7 +13,6 @@ import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -65,8 +64,7 @@ public class DieselQuarry extends GenericQuarry implements
         super(block, context);
 
         addEntity("chimney", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-                        .addCustomModelDataString(getKey() + ":chimney"))
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":chimney")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.4, 0.0, -0.4)
@@ -74,31 +72,27 @@ public class DieselQuarry extends GenericQuarry implements
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.BRICKS)
-                        .addCustomModelDataString(getKey() + ":side1"))
+                .material(Material.BRICKS, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(1.1, 0.8, 0.8))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.BRICKS)
-                        .addCustomModelDataString(getKey() + ":side2"))
+                .material(Material.BRICKS, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(0.8, 0.8, 1.1))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("top1", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.YELLOW_TERRACOTTA)
-                        .addCustomModelDataString(getKey() + ":top"))
+                .material(Material.YELLOW_TERRACOTTA, getKey() + ":top")
                 .transformation(new TransformBuilder()
                         .scale(0.6, 0.199, 0.6))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("top2", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.YELLOW_TERRACOTTA)
-                        .addCustomModelDataString(getKey() + ":top"))
+                .material(Material.YELLOW_TERRACOTTA, getKey() + ":top")
                 .transformation(new TransformBuilder()
                         .scale(0.6, 0.2, 0.6)
                         .rotate(0, Math.PI / 4, 0))

@@ -14,7 +14,6 @@ import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.ProgressBar;
@@ -63,15 +62,6 @@ public class CargoFluidAccumulator extends RebarBlock implements
     public int fluidThreshold;
     public boolean allowFluidInputs;
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder sideStack = ItemStackBuilder.of(Material.NOTE_BLOCK)
-            .addCustomModelDataString(getKey() + ":side");
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-    public final ItemStackBuilder outputStack = ItemStackBuilder.of(Material.RED_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":output");
-
     public static class Item extends RebarItem {
 
         public final int fluidBuffer = getSettingOrThrow("fluid-buffer", ConfigAdapter.INTEGER);
@@ -111,7 +101,7 @@ public class CargoFluidAccumulator extends RebarBlock implements
         setCapacity(fluidBuffer);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.7)
@@ -120,7 +110,7 @@ public class CargoFluidAccumulator extends RebarBlock implements
         );
 
         addEntity("vertical", new ItemDisplayBuilder()
-                .itemStack(sideStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":side")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.55, 0.75, 0.55)
@@ -129,7 +119,7 @@ public class CargoFluidAccumulator extends RebarBlock implements
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.2)
@@ -139,7 +129,7 @@ public class CargoFluidAccumulator extends RebarBlock implements
         );
 
         addEntity("output", new ItemDisplayBuilder()
-                .itemStack(outputStack)
+                .material(Material.RED_TERRACOTTA, getKey() + ":output")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.2)
@@ -232,7 +222,7 @@ public class CargoFluidAccumulator extends RebarBlock implements
                         .valueGetter(() -> itemThreshold)
                         .valueSetter(value -> itemThreshold = value)
                         .valueFormatter(UnitFormat.ITEMS::format)
-                        .key(pylonKey(getKey() + ":item_threshold"))
+                        .customModelKey(getKey() + ":item_threshold")
                         .reopenWindow(this::open)
                         .build())
                 .addIngredient('T', NumberInputButton.builder()
@@ -245,7 +235,7 @@ public class CargoFluidAccumulator extends RebarBlock implements
                         .valueGetter(() -> fluidThreshold)
                         .valueSetter(value -> fluidThreshold = value)
                         .valueFormatter(UnitFormat.MILLIBUCKETS::format)
-                        .key(pylonKey(getKey() + ":fluid_threshold"))
+                        .customModelKey(getKey() + ":fluid_threshold")
                         .reopenWindow(this::open)
                         .build())
                 .build();
