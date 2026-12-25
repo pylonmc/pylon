@@ -192,7 +192,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
             Block block = getMultiblockBlock("fracture_cap");
             if (BlockStorage.breakBlock(block) != null && BlockStorage.placeBlock(block, PylonKeys.HYDRAULIC_FRACTURE) != null) {
                 Double maxYield = OilService.getOilYield(block);
-                BlockStorage.getAs(HydraulicFracture.class, block).setYield(RANDOM.nextDouble() * (maxYield == null ? 0.0 : maxYield));
+                BlockStorage.getAs(block, HydraulicFracture.class).setYield(RANDOM.nextDouble() * (maxYield == null ? 0.0 : maxYield));
             }
         });
     }
