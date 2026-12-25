@@ -1180,7 +1180,7 @@ item:
       <diamond> 1x <yellow><item:pylon:liselette_hydraulic_purifier/></yellow>
       <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>
       <diamond> 1x <yellow><item:pylon:fluid_output_hatch/></yellow>
-      <diamond> 1x <yellow><item:pylon:copper_framed_glass/></yellow>
+      <diamond> 2x <yellow><item:pylon:copper_framed_glass/></yellow>
       <diamond> 5x <yellow><item:pylon:steel_support_beam/></yellow>
       <diamond> 8x <yellow><item:pylon:liselette_collector/></yellow>
 
