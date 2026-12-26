@@ -60,7 +60,7 @@ public class Elevator extends RebarBlock implements SneakRebarBlockHandler, Jump
         BlockPosition position = new BlockPosition(getBlock());
         List<Elevator> elevators = new ArrayList<>();
         for (int i = 0; i < range; i++) {
-            position.addScalar(0, under ? -1 : 1, 0);
+            position = position.addScalar(0, under ? -1 : 1, 0);
             Elevator elevator = BlockStorage.getAs(Elevator.class, position);
             if (elevator != null) {
                 elevators.add(elevator);
