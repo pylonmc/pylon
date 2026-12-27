@@ -68,7 +68,7 @@ pylon:iron_melting:
 pylon:gold_melting:
   input1:
     pylon:crushed_raw_gold: 2
-  output-fluid: pylon:iron
+  output-fluid: pylon:gold
   output-fluid-amount: 432
   output-item:
     pylon:slag: 2
