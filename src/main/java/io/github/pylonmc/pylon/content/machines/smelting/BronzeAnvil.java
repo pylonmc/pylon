@@ -90,6 +90,9 @@ public final class BronzeAnvil extends RebarBlock implements
 
     @Override
     public void postInitialise() {
+        // if it is falling the block is air so don't even bother trying
+        if (getBlock().getType().isAir()) return;
+
         // handle falling case
         if (getItemDisplay() == null) {
             addEntity("item", new ItemDisplayBuilder()
