@@ -598,9 +598,9 @@ item:
       
       <u>Components</u>
       <diamond> 1x <yellow><item:pylon:potion_altar/></yellow>
+      <diamond> 1x <yellow><item:pylon:shimmer_pedestal/></yellow>
       <diamond> 2x <yellow>Lit Orange Candle</yellow>
       <diamond> 2x <yellow><item:pylon:potion_pedestal/></yellow>
-      <diamond> 2x <yellow><item:pylon:shimmer_pedestal/></yellow>
 
 
   potion_pedestal:
