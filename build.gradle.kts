@@ -98,6 +98,7 @@ tasks.runServer {
 
     maxHeapSize = "2G"
     minecraftVersion(minecraftVersion)
+    systemProperty("com.mojang.eula.agree", true)
     doFirst {
         if (!System.getenv("NO_DELETE_RUN").toBoolean()) {
             runFolder.deleteRecursively()

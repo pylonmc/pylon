@@ -63,14 +63,19 @@ jobs:
 
       - name: Run Pylon startup test
         timeout-minutes: 10
-        run: ./gradlew :pylon:runServer --console=plain
+        run: |
+          ./gradlew :pylon:runServer --console=plain
+          test "$(cat pylon/run/startup-test-result)" = "true"
 
       - name: Run startup tests with invalid configuration
         timeout-minutes: 30
         run: |
           ./gradlew :pylon:runServer -PstartupTestScenario=invalid-key --console=plain
+          test "$(cat pylon/run/startup-test-result)" = "false"
           ./gradlew :pylon:runServer -PstartupTestScenario=invalid-number --console=plain
+          test "$(cat pylon/run/startup-test-result)" = "false"
           ./gradlew :pylon:runServer -PstartupTestScenario=invalid-enum --console=plain
+          test "$(cat pylon/run/startup-test-result)" = "false"
 
       - name: Upload the artifact
         uses: actions/upload-artifact@v7
