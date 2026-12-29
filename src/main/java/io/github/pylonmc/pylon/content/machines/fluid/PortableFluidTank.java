@@ -150,7 +150,7 @@ public class PortableFluidTank extends RebarBlock implements FluidTankWithDispla
     }
 
     @Override
-    public @Nullable ItemStack getPickItem(@NotNull Player player) {
+    public @Nullable ItemStack getPickItem(@NotNull Player player, boolean includeData) {
         return getDrop();
     }
 
