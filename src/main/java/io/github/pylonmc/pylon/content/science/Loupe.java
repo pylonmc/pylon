@@ -184,7 +184,7 @@ public final class Loupe extends RebarItem implements InteractRebarItemHandler, 
             } else if (!hasUses(player, stack.getType())) {
                 player.sendActionBar(message("max_uses"));
             } else {
-                player.playSound(Sound.sound(SoundEventKeys.BLOCK_BELL_RESONATE, Sound.Source.PLAYER, 1f, 0.7f));
+                player.playSound(Sound.sound(SoundEventKeys.BLOCK_BELL_RESONATE.key(), Sound.Source.PLAYER, 1f, 0.7f));
                 player.sendActionBar(message("examining", RebarArgument.of("object", stack.effectiveName())));
                 SCANNING.put(player.getUniqueId(), scan);
             }
@@ -203,7 +203,7 @@ public final class Loupe extends RebarItem implements InteractRebarItemHandler, 
             } else if (!hasUses(player, entity.getType())) {
                 player.sendActionBar(message("max_uses"));
             } else {
-                player.playSound(Sound.sound(SoundEventKeys.BLOCK_BELL_RESONATE, Sound.Source.PLAYER, 1f, 0.7f));
+                player.playSound(Sound.sound(SoundEventKeys.BLOCK_BELL_RESONATE.key(), Sound.Source.PLAYER, 1f, 0.7f));
                 player.sendActionBar(message("examining", entityArg));
                 SCANNING.put(player.getUniqueId(), scan);
             }
@@ -221,7 +221,7 @@ public final class Loupe extends RebarItem implements InteractRebarItemHandler, 
             } else if (alreadyExamined(player, hit)) {
                 player.sendActionBar(message("already_examined", RebarArgument.of("object", Component.translatable(type))));
             } else {
-                player.playSound(Sound.sound(SoundEventKeys.BLOCK_BELL_RESONATE, Sound.Source.PLAYER, 1f, 0.7f));
+                player.playSound(Sound.sound(SoundEventKeys.BLOCK_BELL_RESONATE.key(), Sound.Source.PLAYER, 1f, 0.7f));
                 player.sendActionBar(message("examining", RebarArgument.of("object", Component.translatable(type))));
                 SCANNING.put(player.getUniqueId(), scan);
             }
@@ -266,7 +266,7 @@ public final class Loupe extends RebarItem implements InteractRebarItemHandler, 
             }
 
             new ParticleBuilder(Particle.ITEM).data(stack).speed(0.05).count(16).location(hit.getLocation().add(0, hit.getHeight() / 2, 0)).spawn();
-            hit.getWorld().playSound(Sound.sound(SoundEventKeys.ENTITY_ITEM_BREAK, Sound.Source.PLAYER, 0.5f, 1f), hit.getX(), hit.getY(), hit.getZ());
+            hit.getWorld().playSound(Sound.sound(SoundEventKeys.ENTITY_ITEM_BREAK.key(), Sound.Source.PLAYER, 0.5f, 1f), hit.getX(), hit.getY(), hit.getZ());
             if (player.getGameMode() != GameMode.ADVENTURE) {
                 if (stack.getAmount() == 1) {
                     hit.remove();
