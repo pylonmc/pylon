@@ -246,7 +246,7 @@ public class CargoExtractor extends CargoInteractor implements
 
     @Override
     public void tick() {
-        if (targetLogisticGroup == null || (isWhitelist && itemsToFilter.isEmpty())) {
+        if (!isFormedAndFullyLoaded() || targetLogisticGroup == null || (isWhitelist && itemsToFilter.isEmpty())) {
             return;
         }
 
