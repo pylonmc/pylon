@@ -25,6 +25,8 @@ import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import io.papermc.paper.persistence.PersistentDataKey;
 import java.util.List;
+import java.util.Map;
+import kotlin.Pair;
 import lombok.Getter;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ItemDisplay;
@@ -222,6 +224,13 @@ public class Crystallizer extends RebarBlock implements
             }
             throw new IllegalStateException("Unexpected fluid " + fluid.getKey());
         }
+    }
+
+    @Override
+    public @NotNull Map<@NotNull String, @NotNull Pair<@NotNull String, @NotNull Integer>> getBlockTextureProperties() {
+        var props = super.getBlockTextureProperties();
+        props.put("running", new Pair<>(String.valueOf(isProcessingRecipe()), 2));
+        return props;
     }
 
     @Override
