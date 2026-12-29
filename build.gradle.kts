@@ -1,4 +1,5 @@
 import net.minecrell.pluginyml.bukkit.BukkitPluginDescription
+import org.gradle.language.jvm.tasks.ProcessResources
 
 plugins {
     java
@@ -69,18 +70,64 @@ bukkit {
     load = BukkitPluginDescription.PluginLoadOrder.STARTUP
 }
 
+val startupTest = sourceSets.create("startupTest")
+configurations[startupTest.compileOnlyConfigurationName]
+    .extendsFrom(configurations.getByName("compileOnly"))
+val startupTestJar = tasks.register<Jar>("startupTestJar") {
+    from(startupTest.output)
+    archiveClassifier.set("startup-test")
+}
+tasks.named<ProcessResources>(startupTest.processResourcesTaskName) {
+    filesMatching("plugin.yml") {
+        expand("minecraftVersion" to minecraftVersion)
+    }
+}
+
 tasks.runServer {
     val runFolder = project.projectDir.resolve("run")
+    val startupTestResultFile = runFolder.resolve("startup-test-result")
+    val startupTestScenario = providers.gradleProperty("startupTestScenario").orElse("enabled")
 
     downloadPlugins {
         github("pylonmc", "rebar", rebarVersion, "rebar-$rebarVersion.jar")
     }
 
+    pluginJars(startupTestJar.flatMap { it.archiveFile })
+
     maxHeapSize = "2G"
     minecraftVersion(minecraftVersion)
     doFirst {
+        if (!System.getenv("NO_DELETE_RUN").toBoolean()) {
+            runFolder.deleteRecursively()
+        }
         runFolder.mkdirs()
         runFolder.resolve("eula.txt").writeText("eula=true")
+        startupTestResultFile.delete()
+
+        val scenario = startupTestScenario.get()
+        val invalidConfig = when (scenario) {
+            "enabled" -> null
+            "invalid-key" -> "talismans:\n  bartering-trigger-sound:\n    sound: 'not a valid key!'\n"
+            "invalid-number" -> "oil-scale: not-a-number\n"
+            "invalid-enum" -> "talismans:\n  bartering-trigger-sound:\n    source: invalid\n"
+            else -> throw GradleException("Unknown startup test scenario: $scenario")
+        }
+        if (invalidConfig != null) {
+            val configFile = runFolder.resolve("plugins/Pylon/config.yml")
+            configFile.parentFile.mkdirs()
+            configFile.writeText(invalidConfig)
+        }
+        runFolder.resolve("startup-test-expected").writeText((scenario == "enabled").toString())
+    }
+    doLast {
+        if (!startupTestResultFile.exists()) {
+            throw GradleException("Startup test plugin did not report Pylon's enabled state")
+        }
+        val expected = runFolder.resolve("startup-test-expected").readText().toBoolean()
+        val actual = startupTestResultFile.readText().toBoolean()
+        if (actual != expected) {
+            throw GradleException("Pylon enabled state was $actual; expected $expected for scenario ${startupTestScenario.get()}")
+        }
     }
 }
 

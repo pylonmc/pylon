@@ -11,6 +11,7 @@ on:
         default: ${{ github.sha }}
         required: false
         type: string
+  workflow_dispatch:
 
 jobs:
   build:
@@ -60,9 +61,16 @@ jobs:
         run: |
           ./gradlew :pylon:shadowJar -Pversion=${{ inputs.version || github.sha }}
 
-      - name: Startup test server startup
+      - name: Run Pylon startup test
+        timeout-minutes: 10
+        run: ./gradlew :pylon:runServer --console=plain
+
+      - name: Run startup tests with invalid configuration
+        timeout-minutes: 30
         run: |
-          python3 pylon/.github/scripts/smoke-test-server.py -- ./gradlew :pylon:runServer --console=plain
+          ./gradlew :pylon:runServer -PstartupTestScenario=invalid-key --console=plain
+          ./gradlew :pylon:runServer -PstartupTestScenario=invalid-number --console=plain
+          ./gradlew :pylon:runServer -PstartupTestScenario=invalid-enum --console=plain
 
       - name: Upload the artifact
         uses: actions/upload-artifact@v7

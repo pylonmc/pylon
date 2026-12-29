@@ -1,0 +1,7 @@
+name: PylonStartupTest
+version: '1.0.0'
+main: io.github.pylonmc.pylon.smoketest.PylonStartupTest
+api-version: '${minecraftVersion}'
+load: STARTUP
+softdepend:
+  - Pylon
