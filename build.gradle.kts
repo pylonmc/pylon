@@ -88,6 +88,8 @@ tasks.runServer {
     val startupTestResultFile = runFolder.resolve("startup-test-result")
     val startupTestScenario = providers.gradleProperty("startupTestScenario").orElse("enabled")
 
+    runDirectory(runFolder)
+
     downloadPlugins {
         github("pylonmc", "rebar", rebarVersion, "rebar-$rebarVersion.jar")
     }
