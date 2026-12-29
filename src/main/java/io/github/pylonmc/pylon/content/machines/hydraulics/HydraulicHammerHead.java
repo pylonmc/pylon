@@ -120,7 +120,6 @@ public class HydraulicHammerHead extends RebarBlock implements
 
     @Override
     public void postInitialise() {
-        hammerInventory.addPreUpdateHandler(event -> updateHammerTip(event.getNewItem()));
         hammerInventory.addPostUpdateHandler(event -> updateHammerTip(event.getNewItem()));
         createLogisticGroup("hammer", LogisticGroupType.INPUT, hammerInventory);
     }

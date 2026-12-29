@@ -76,7 +76,6 @@ public class DieselRefuelingStation extends RebarBlock implements
 
     @Override
     public void postInitialise() {
-        containerInventory.addPreUpdateHandler(event -> updateDisplayItem(event.getNewItem()));
         containerInventory.addPostUpdateHandler(event -> updateDisplayItem(event.getNewItem()));
         createLogisticGroup(
                 "tool",
