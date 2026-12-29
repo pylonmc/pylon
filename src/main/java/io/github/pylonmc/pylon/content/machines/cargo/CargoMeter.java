@@ -249,7 +249,7 @@ public class CargoMeter extends RebarBlock implements
                         .valueGetter(() -> numberOfMeasurements)
                         .valueSetter(value -> numberOfMeasurements = value)
                         .valueFormatter(value -> UnitFormat.formatDuration(getDuration(value), true, true))
-                        .key(pylonKey(getKey() + ":measurement_duration"))
+                        .key(pylonKey(getKey().getKey() + "/measurement_duration"))
                         .reopenWindow(this::open)
                         .build())
                 .build();
