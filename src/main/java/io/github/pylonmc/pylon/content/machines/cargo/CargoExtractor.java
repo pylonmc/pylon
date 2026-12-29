@@ -300,6 +300,7 @@ public class CargoExtractor extends CargoInteractor implements
                 break;
             }
         }
+        group.notifySlotsIfChanged();
     }
 
     @Override
