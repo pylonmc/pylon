@@ -70,12 +70,18 @@ bukkit {
 }
 
 tasks.runServer {
+    val runFolder = project.projectDir.resolve("run")
+
     downloadPlugins {
         github("pylonmc", "rebar", rebarVersion, "rebar-$rebarVersion.jar")
     }
 
     maxHeapSize = "2G"
     minecraftVersion(minecraftVersion)
+    doFirst {
+        runFolder.mkdirs()
+        runFolder.resolve("eula.txt").writeText("eula=true")
+    }
 }
 
 tasks.withType<Jar> {
