@@ -81,14 +81,14 @@ pylon:charcoal_block_from_charcoal:
   result: pylon:charcoal_block
   category: building
 
-pylon:sulfur_block_from_sulfur:
+pylon:sulfur_from_sulfur_powder:
   pattern:
     - "NNN"
     - "NNN"
     - "NNN"
   key:
-    N: pylon:sulfur
-  result: pylon:sulfur_block
+    N: pylon:sulfur_powder
+  result: minecraft:sulfur
   category: building
 
 pylon:gypsum_block_from_gypsum:

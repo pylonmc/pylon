@@ -24,6 +24,7 @@ import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
 import java.util.Map;
+import kotlin.Pair;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
@@ -59,6 +60,7 @@ public final class Crucible extends RebarBlock implements
     public final int smeltTime = getSettingOrThrow("smelt-time", ConfigAdapter.INTEGER);
 
     private ItemStack crucibleContent = null;
+    private boolean heated;
 
     private static final NamespacedKey PROCESSING_KEY = pylonKey("processing");
 
@@ -71,12 +73,14 @@ public final class Crucible extends RebarBlock implements
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.NORTH, context, false);
         setCapacity(1000.0);
         setFacing(context.getFacing());
+        heated = getHeatFactor() != null;
     }
 
     @SuppressWarnings("unused")
     public Crucible(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
         super(block, pdc);
         crucibleContent = pdc.get(PROCESSING_KEY, RebarSerializers.ITEM_STACK);
+        heated = getHeatFactor() != null;
     }
 
     //region Inventory handling
@@ -233,6 +237,12 @@ public final class Crucible extends RebarBlock implements
     //region Tick handling
     @Override
     public void tick() {
+        boolean heated = getHeatFactor() != null;
+        if (heated != this.heated) {
+            this.heated = heated;
+            refreshBlockTextureItem();
+        }
+
         tryDoRecipe();
     }
 
@@ -291,8 +301,19 @@ public final class Crucible extends RebarBlock implements
         int heatGenerated();
     }
 
+    @Override
+    public @NotNull Map<String, Pair<String, Integer>> getBlockTextureProperties() {
+        var properties = super.getBlockTextureProperties();
+        properties.put("heated", new Pair<>(String.valueOf(heated), 2));
+        return properties;
+    }
+
     public @Nullable Integer getHeatFactor() {
-        Block below = getBlock().getRelative(BlockFace.DOWN);
+        return getHeatFactor(getBlock());
+    }
+
+    public static @Nullable Integer getHeatFactor(@NotNull Block block) {
+        Block below = block.getRelative(BlockFace.DOWN);
         var pylonBlock = BlockStorage.get(below);
         if (pylonBlock != null) {
             if (pylonBlock instanceof HeatedBlock heatedBlock) {

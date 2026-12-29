@@ -13,7 +13,7 @@ run/
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
-
+*~
 ### Eclipse ###
 .apt_generated
 .classpath
@@ -38,8 +38,3 @@ bin/
 
 ### Mac OS ###
 .DS_Store
-
-### Local agent assets ###
-.codegraph/
-.trellis/
-.codebuddy/

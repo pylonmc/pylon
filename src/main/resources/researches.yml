@@ -102,8 +102,7 @@ smelting_2:
   unlocks:
     - pylon:kiln
     - pylon:carbon
-    - pylon:sulfur
-    - pylon:sulfur_block
+    - pylon:sulfur_powder
 
 smelting_3:
   item: pylon:smeltery_controller
