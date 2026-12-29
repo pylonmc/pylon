@@ -2,7 +2,6 @@ package io.github.pylonmc.pylon.recipes;
 
 import io.github.pylonmc.pylon.PylonItems;
 import io.github.pylonmc.pylon.content.machines.simple.Crucible;
-import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.BlockTypeWrapper;
 import io.github.pylonmc.rebar.block.RebarBlockSchema;
 import io.github.pylonmc.rebar.config.ConfigSection;
@@ -79,7 +78,7 @@ public record CrucibleRecipe(
         if (HEAT_SOURCES == null) {
             HEAT_SOURCES = new ArrayList<>();
             for (BlockTypeWrapper type : getHeatedBlocks()) {
-                HEAT_SOURCES.add(type.createItemStack());
+                HEAT_SOURCES.add(type.createDisplayItemStack());
             }
         }
 
