@@ -3878,7 +3878,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(FluidVoider.Item.class, CREATIVE_FLUID_VOIDER)
-                .withBlock(CreativeFluidSource.class)
+                .withBlock(FluidVoider.class)
                 .hideFromGuideUnlessAdmin()
                 .withGuidePage(PylonPages.CREATIVE_ITEMS);
     }
