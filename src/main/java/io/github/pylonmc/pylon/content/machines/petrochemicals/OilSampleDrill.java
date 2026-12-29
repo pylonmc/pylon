@@ -168,7 +168,9 @@ public class OilSampleDrill extends RebarBlock implements
                 case MEDIUM -> Material.YELLOW_CONCRETE;
                 case HIGH -> Material.LIME_CONCRETE;
             };
-            getHeldEntityOrThrow(ItemDisplay.class, "screen").setItemStack(new ItemStack(material));
+            getHeldEntityOrThrow(ItemDisplay.class, "screen").setItemStack(ItemStackBuilder.of(material)
+                    .addCustomModelDataString(getKey() + ":screen")
+                    .getStack());
         });
     }
 
