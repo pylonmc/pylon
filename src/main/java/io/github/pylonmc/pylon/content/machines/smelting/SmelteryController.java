@@ -642,13 +642,7 @@ public final class SmelteryController extends SmelteryComponent
     @Override
     public @NotNull Map<String, Pair<String, Integer>> getBlockTextureProperties() {
         var properties = super.getBlockTextureProperties();
-        try {
-            boolean isFormed = CompletableFuture.supplyAsync(this::isFormedAndFullyLoaded, Pylon.getMainThreadExecutor()).get();
-            properties.put("running", new Pair<>(String.valueOf(isFormed && running), 2));
-        } catch (Exception e) {
-            properties.put("running", new Pair<>(String.valueOf(false), 2));
-        }
-
+        properties.put("running", new Pair<>(String.valueOf(running), 2));
         properties.put("level", new Pair<>(String.valueOf((int) (getTotalFluid() / capacity * 10)), 10));
         return properties;
     }
