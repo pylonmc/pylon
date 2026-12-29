@@ -2917,7 +2917,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_WOOD
-            = ItemStackBuilder.rebar(Material.BROWN_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_WOOD)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_WOOD)
+            .itemModel(Material.BROWN_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2929,7 +2930,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_COPPER
-            = ItemStackBuilder.rebar(Material.ORANGE_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_COPPER)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_COPPER)
+            .itemModel(Material.ORANGE_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2941,7 +2943,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_TIN
-            = ItemStackBuilder.rebar(Material.GREEN_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_TIN)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_TIN)
+            .itemModel(Material.GREEN_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2953,7 +2956,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_IRON
-            = ItemStackBuilder.rebar(Material.LIGHT_GRAY_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_IRON)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_IRON)
+            .itemModel(Material.LIGHT_GRAY_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2965,7 +2969,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_BRONZE
-            = ItemStackBuilder.rebar(Material.ORANGE_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_BRONZE)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_BRONZE)
+            .itemModel(Material.ORANGE_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2977,7 +2982,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_OBSIDIAN
-            = ItemStackBuilder.rebar(Material.BLACK_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_OBSIDIAN)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_OBSIDIAN)
+            .itemModel(Material.BLACK_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2989,7 +2995,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_IGNEOUS_COMPOSITE
-            = ItemStackBuilder.rebar(Material.BLACK_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_IGNEOUS_COMPOSITE)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_IGNEOUS_COMPOSITE)
+            .itemModel(Material.BLACK_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -3001,7 +3008,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_STEEL
-            = ItemStackBuilder.rebar(Material.GRAY_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_STEEL)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_STEEL)
+            .itemModel(Material.GRAY_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
