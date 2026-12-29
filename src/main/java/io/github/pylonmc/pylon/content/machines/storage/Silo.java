@@ -171,23 +171,17 @@ public class Silo extends RebarBlock implements LogisticRebarBlock, InteractReba
 
     @Override
     public @Nullable ItemStack getDropItem(@NotNull BlockBreakContext context) {
-        ItemStack dropItem = context instanceof BlockBreakContext.PlayerBreak ?
-                getDefaultItem().createNewItemStack() : super.getDropItem(context);
-        if (dropItem != null) {
-            if (this.stack != null) {
-                dropItem.editPersistentDataContainer(pdc -> {
-                    pdc.set(STACK_KEY, RebarSerializers.ITEM_STACK, this.stack);
-                    pdc.set(AMOUNT_KEY, RebarSerializers.LONG, this.amount);
-                });
-            } else {
-                // We don't want to drop anything if the player is in creative and the silo is empty
-                if (context instanceof BlockBreakContext.PlayerBreak playerBreak) {
-                    // If this returns false, the player is in creative so we
-                    if (!playerBreak.normallyDrops()) {
-                        return null;
-                    }
-                }
-            }
+        ItemStack dropItem = super.getDropItem(context);
+        // If the drop isn't set already and the context is a PlayerBreak (which would mean the player
+        // breaking it is in creative), we only want to drop the item if the silo isn't empty
+        if (dropItem == null && this.stack != null && context instanceof BlockBreakContext.PlayerBreak) {
+            dropItem = getDefaultItem().createNewItemStack();
+        }
+        if (dropItem != null && this.stack != null) {
+            dropItem.editPersistentDataContainer(pdc -> {
+                pdc.set(STACK_KEY, RebarSerializers.ITEM_STACK, this.stack);
+                pdc.set(AMOUNT_KEY, RebarSerializers.LONG, this.amount);
+            });
         }
         return dropItem;
     }
