@@ -1272,12 +1272,51 @@ public final class PylonItems {
                 .withInfoPage(page -> page.addButton(new MachineRecipesButton(HammerRecipe.RECIPE_TYPE)));
     }
 
-    public static final ItemStack COPPER_GLASS_BREAKER = ItemStackBuilder.rebarToolWeapon(Material.CLAY_BALL, PylonKeys.COPPER_GLASS_BREAKER, RegistrySet.keySet(RegistryKey.BLOCK, PylonItemTag.GLASSLIKE.getValues().stream().map(it -> TypedKey.create(RegistryKey.BLOCK, it.getKey())).toList()), true, false, false)
-            .set(DataComponentTypes.ITEM_MODEL, Material.IRON_PICKAXE.getKey())
+    private static ItemStackBuilder makeGlassBreakerStack(NamespacedKey key) {
+        return ItemStackBuilder.rebarToolWeapon(
+                Material.CLAY_BALL,
+                key,
+                RegistrySet.keySet(RegistryKey.BLOCK, PylonTags.GLASSLIKE.getValues()
+                        .stream()
+                        .map(it -> TypedKey.create(RegistryKey.BLOCK, it.getKey()))
+                        .toList()
+                ),
+                true,
+                false,
+                false
+        );
+    }
+
+    public static final ItemStack COPPER_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.COPPER_GLASS_BREAKER)
+            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_SWORD.getKey())
             .build();
     static {
         RebarItem.register(RebarItem.class, COPPER_GLASS_BREAKER);
         PylonPages.TOOLS.addItem(COPPER_GLASS_BREAKER);
+    }
+
+    public static final ItemStack IRON_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.IRON_GLASS_BREAKER)
+            .set(DataComponentTypes.ITEM_MODEL, Material.IRON_SWORD.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, IRON_GLASS_BREAKER);
+        PylonPages.TOOLS.addItem(IRON_GLASS_BREAKER);
+    }
+
+    public static final ItemStack BRONZE_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.BRONZE_GLASS_BREAKER)
+            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_SWORD.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, BRONZE_GLASS_BREAKER);
+        PylonPages.TOOLS.addItem(BRONZE_GLASS_BREAKER);
+    }
+
+    public static final ItemStack STEEL_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.STEEL_GLASS_BREAKER)
+            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_SWORD.getKey())
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, STEEL_GLASS_BREAKER);
+        PylonPages.TOOLS.addItem(STEEL_GLASS_BREAKER);
     }
 
     public static final ItemStack BRONZE_AXE = ItemStackBuilder.rebarToolWeapon(Material.STONE_AXE, PylonKeys.BRONZE_AXE, RebarUtils.axeMineable(), true, false, true)

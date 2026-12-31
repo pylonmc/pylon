@@ -1,5 +1,5 @@
 # how long it takes to scan an object
-use-ticks: 60
+use-ticks: 50
 
 # after a successful scan, how long should the item be on cooldown
-cooldown-ticks: 60
+cooldown-ticks: 50

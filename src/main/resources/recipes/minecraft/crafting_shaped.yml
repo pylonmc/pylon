@@ -101,17 +101,52 @@ pylon:gypsum_block_from_gypsum:
   result: pylon:gypsum_block
   category: building
 
-pylon:glass_breaker:
+pylon:copper_glass_breaker:
   pattern:
     - "TCT"
-    - "RSR"
+    - " S "
     - " S "
   key:
     S: minecraft:stick
     C: minecraft:glowstone
-    T: pylon:tin_ingot
-    R: minecraft:redstone
-  result: pylon:glass_breaker
+    T: minecraft:copper_ingot
+  result: pylon:copper_glass_breaker
+  category: equipment
+
+pylon:iron_glass_breaker:
+  pattern:
+    - "TCT"
+    - " S "
+    - " S "
+  key:
+    S: minecraft:stick
+    C: minecraft:glowstone
+    T: minecraft:iron_ingot
+  result: pylon:iron_glass_breaker
+  category: equipment
+
+pylon:bronze_glass_breaker:
+  pattern:
+    - "TCT"
+    - " S "
+    - " S "
+  key:
+    S: minecraft:stick
+    C: minecraft:glowstone
+    T: pylon:bronze_ingot
+  result: pylon:bronze_glass_breaker
+  category: equipment
+
+pylon:steel_glass_breaker:
+  pattern:
+    - "TCT"
+    - " S "
+    - " S "
+  key:
+    S: minecraft:stick
+    C: minecraft:glowstone
+    T: pylon:steel_ingot
+  result: pylon:steel_glass_breaker
   category: equipment
 
 pylon:bronze_sword:
@@ -1052,7 +1087,7 @@ pylon:bronze_loupe:
     - " C "
   key:
     C: pylon:bronze_ingot
-    G: pylon:loupe
+    G: minecraft:glass_pane
   result: pylon:bronze_loupe
   category: equipment
 
@@ -1063,7 +1098,7 @@ pylon:steel_loupe:
     - " C "
   key:
     C: pylon:steel_ingot
-    G: pylon:loupe
+    G: minecraft:glass_pane
   result: pylon:steel_loupe
   category: equipment
 

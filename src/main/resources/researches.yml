@@ -271,6 +271,7 @@ bronze_equipment:
     - pylon:bronze_chestplate
     - pylon:bronze_helmet
     - pylon:bronze_hammer
+    - pylon:bronze_glass_breaker
 
 improved_hammers:
   item: pylon:iron_hammer
@@ -278,6 +279,13 @@ improved_hammers:
   unlocks:
     - pylon:iron_hammer
     - pylon:diamond_hammer
+
+glass_breakers:
+  item: pylon:copper_glass_breaker
+  cost: 3
+  unlocks:
+    - pylon:copper_glass_breaker
+    - pylon:iron_glass_breaker
 
 elevators:
   item: pylon:elevator_1
@@ -657,6 +665,7 @@ steel_equipment:
     - pylon:steel_shovel
     - pylon:steel_hoe
     - pylon:steel_hammer
+    - pylon:steel_glass_breaker
 
 steel_armor:
   item: pylon:steel_chestplate

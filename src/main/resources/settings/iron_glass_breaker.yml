@@ -1,6 +1,6 @@
-durability: 512
-mining-speed: 9.0
+durability: 250
+mining-speed: 3.0
 mining-durability-damage: 1
 attack-durability-damage: 1
-attack-damage: 4.5
+attack-damage: 4.0
 attack-speed: 1.2

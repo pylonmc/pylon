@@ -7,7 +7,10 @@ import org.bukkit.Material;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
-public class PylonItemTag {
+public final class PylonTags {
+
+    private PylonTags() {}
+
     public static final MaterialSetTag GLASSLIKE_BUKKIT = new MaterialSetTag(pylonKey("all_glass"))
             .endsWith("_GLASS")
             .endsWith("GLASS_PANE")

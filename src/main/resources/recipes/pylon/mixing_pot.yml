@@ -110,7 +110,7 @@ pylon:research_pack_2:
   input-items:
     - pylon:hydraulic_motor
     - pylon:carbon
-    - pylon:loupe
+    - pylon:copper_loupe
   input-fluid:
     pylon:obscyra: 500
   output:

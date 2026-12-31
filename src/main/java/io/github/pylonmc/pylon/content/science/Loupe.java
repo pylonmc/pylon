@@ -100,7 +100,7 @@ public final class Loupe extends RebarItem implements InteractRebarItemHandler, 
             for (String type : itemOverridesConfig.getKeys()) {
                 Material material = Registry.MATERIAL.get(Key.key(type));
                 if (material == null) {
-                    Pylon.getInstance().getLogger().warning("Invalid item type '" + type + "' under copper_loupe.yml/item_overrides, skipping!");
+                    Pylon.getInstance().getLogger().warning("Invalid item type '" + type + "' under config.yml/loupe/item_overrides, skipping!");
                     continue;
                 }
 
@@ -118,14 +118,14 @@ public final class Loupe extends RebarItem implements InteractRebarItemHandler, 
                 Tag<EntityType> tag = Registry.ENTITY_TYPE.getTag(TagKey.create(RegistryKey.ENTITY_TYPE, tagKey));
                 entityConfigs.put(tag, EntryConfig.loadFrom(entities.getSectionOrThrow(tagKey)));
             } catch (Exception e) {
-                Pylon.getInstance().getLogger().warning("Invalid entity tag '" + tagKey + "' under copper_loupe.yml/entities, skipping!");
+                Pylon.getInstance().getLogger().warning("Invalid entity tag '" + tagKey + "' under config.yml/loupe/entities, skipping!");
             }
         }
         if (entityOverridesConfig != null) {
             for (String type : entityOverridesConfig.getKeys()) {
                 EntityType entityType = Registry.ENTITY_TYPE.get(Key.key(type));
                 if (entityType == null) {
-                    Pylon.getInstance().getLogger().warning("Invalid entity type '" + type + "' under copper_loupe.yml/entity_overrides, skipping!");
+                    Pylon.getInstance().getLogger().warning("Invalid entity type '" + type + "' under config.yml/loupe/entity_overrides, skipping!");
                     continue;
                 }
 
