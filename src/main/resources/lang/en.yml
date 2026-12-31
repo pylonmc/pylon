@@ -1179,7 +1179,7 @@ item:
       <diamond> 1x <yellow><item:pylon:liselette_hydraulic_purifier/></yellow>
       <diamond> 1x <yellow><item:pylon:fluid_input_hatch/></yellow>
       <diamond> 1x <yellow><item:pylon:fluid_output_hatch/></yellow>
-      <diamond> 1x <yellow><item:pylon:copper_framed_glass/></yellow>
+      <diamond> 2x <yellow><item:pylon:copper_framed_glass/></yellow>
       <diamond> 5x <yellow><item:pylon:steel_support_beam/></yellow>
       <diamond> 8x <yellow><item:pylon:liselette_collector/></yellow>
 
@@ -2117,11 +2117,11 @@ item:
       <arrow> Takes time to heat up and cool down
       
       <u>Components</u>
-      <diamond> 1x <yellow><item:pylon:item.kiln/></yellow>
-      <diamond> 1x <yellow><item:pylon:item.bronze_grating/></yellow>
-      <diamond> 1x <yellow><item:pylon:item.fluid_output_hatch/></yellow>
-      <diamond> 1x <yellow><item:pylon:item.item_output_hatch/></yellow>
-      <diamond> 2x <yellow><item:pylon:item.item_input_hatch/></yellow>
+      <diamond> 1x <yellow><item:pylon:kiln/></yellow>
+      <diamond> 1x <yellow><item:pylon:bronze_grating/></yellow>
+      <diamond> 1x <yellow><item:pylon:fluid_output_hatch/></yellow>
+      <diamond> 1x <yellow><item:pylon:item_output_hatch/></yellow>
+      <diamond> 2x <yellow><item:pylon:item_input_hatch/></yellow>
       <diamond> 6x <yellow>Mud Bricks</yellow>
       <diamond> 12x <yellow>Mud Brick Wall</yellow>
 
