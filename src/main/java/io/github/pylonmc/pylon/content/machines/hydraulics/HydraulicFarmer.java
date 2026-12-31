@@ -39,7 +39,7 @@ public class HydraulicFarmer extends RebarBlock implements
         FluidBufferRebarBlock,
         DirectionalRebarBlock {
 
-    private static final Set<Material> CROPS_TO_BREAK = EnumSet.of(
+    public static final Set<Material> CROPS_TO_BREAK = EnumSet.of(
             Material.PUMPKIN,
             Material.MELON,
             Material.CARROTS,
@@ -51,7 +51,8 @@ public class HydraulicFarmer extends RebarBlock implements
     );
 
     // farmland -> crop item -> block
-    private static final Map<Material, Map<Material, Material>> CROP_TO_PLANT = Map.of(
+    // can be exposed as Map.of returns an immutable map
+    public static final Map<Material, Map<Material, Material>> CROP_TO_PLANT = Map.of(
             Material.FARMLAND, Map.of(
                     Material.CARROT, Material.CARROTS,
                     Material.POTATO, Material.POTATOES,
