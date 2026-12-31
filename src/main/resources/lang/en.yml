@@ -1201,7 +1201,6 @@ item:
     lore: |-
       <arrow> Clear nearby water.
       <arrow> <attr>Range:</attr> %check-range%
-      <arrow> Drop your fireproof rune and this sponge together to make a Lava Sponge
 
   lava_sponge:
     name: "Lava Sponge"
