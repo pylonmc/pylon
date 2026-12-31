@@ -1,7 +1,6 @@
 package io.github.pylonmc.pylon.content.machines.fluid;
 
 import io.github.pylonmc.pylon.content.machines.fluid.gui.FluidSelector;
-import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.FluidTankRebarBlock;
@@ -21,7 +20,6 @@ import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
@@ -62,12 +60,6 @@ public class FluidFilter extends RebarBlock
 
     public static final NamespacedKey FLUID_KEY = pylonKey("fluid");
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.WHITE_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStack noFluidStack = ItemStackBuilder.of(Material.RED_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":fluid:none")
-            .build();
-
     protected @Nullable RebarFluid fluid;
 
     @SuppressWarnings("unused")
@@ -79,7 +71,7 @@ public class FluidFilter extends RebarBlock
         setCapacity(buffer);
         setFacing(context.getFacing());
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.WHITE_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.25, 0.25, 0.5)
@@ -87,7 +79,7 @@ public class FluidFilter extends RebarBlock
                 .build(block.getLocation().toCenterLocation())
         );
         addEntity("fluid1", new ItemDisplayBuilder()
-                .itemStack(noFluidStack)
+                .material(Material.RED_TERRACOTTA, getKey() + ":fluid:none")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.2, 0.3, 0.45)
@@ -95,7 +87,7 @@ public class FluidFilter extends RebarBlock
                 .build(block.getLocation().toCenterLocation())
         );
         addEntity("fluid2", new ItemDisplayBuilder()
-                .itemStack(noFluidStack)
+                .material(Material.RED_TERRACOTTA, getKey() + ":fluid:none")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.3, 0.2, 0.45)
@@ -143,7 +135,9 @@ public class FluidFilter extends RebarBlock
 
     public void setFluid(RebarFluid fluid) {
         this.fluid = fluid;
-        ItemStack stack = fluid == null ? noFluidStack : fluid.getItem();
+        ItemStack stack = fluid == null
+                ? ItemStackBuilder.of(Material.RED_TERRACOTTA).addCustomModelDataString(getKey() + ":fluid:none").getStack()
+                : fluid.getItem();
         getHeldEntityOrThrow(ItemDisplay.class, "fluid1").setItemStack(stack);
         getHeldEntityOrThrow(ItemDisplay.class, "fluid2").setItemStack(stack);
     }

@@ -18,7 +18,6 @@ import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -64,15 +63,6 @@ public class HydraulicPumpjack extends RebarBlock implements
             );
         }
     }
-
-    public final ItemStackBuilder engineRodStack = ItemStackBuilder.of(Material.ORANGE_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":engine_rod");
-    public final ItemStackBuilder oilRodStack = ItemStackBuilder.of(Material.ORANGE_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":oil_rod");
-    public final ItemStackBuilder beamStack = ItemStackBuilder.of(Material.GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":beam");
-    public final ItemStackBuilder balanceStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":balance");
 
     public static final NamespacedKey ANIMATION_TICK = PylonUtils.pylonKey("animation_tick");
 
@@ -132,7 +122,7 @@ public class HydraulicPumpjack extends RebarBlock implements
         ));
 
         addEntity("engine_rod", new ItemDisplayBuilder()
-                .itemStack(engineRodStack)
+                .material(Material.ORANGE_TERRACOTTA, getKey() + ":engine_rod")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, -animationAmplitude, 0)
@@ -147,7 +137,7 @@ public class HydraulicPumpjack extends RebarBlock implements
         ));
 
         addEntity("oil_rod", new ItemDisplayBuilder()
-                .itemStack(oilRodStack)
+                .material(Material.ORANGE_TERRACOTTA, getKey() + ":oil_rod")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, animationAmplitude, 0)
@@ -162,7 +152,7 @@ public class HydraulicPumpjack extends RebarBlock implements
         ));
 
         addEntity("beam", new ItemDisplayBuilder()
-                .itemStack(beamStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":beam")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.asin(animationAmplitude / (0.5 * BEAM_LENGTH)), 0, 0)
@@ -172,7 +162,7 @@ public class HydraulicPumpjack extends RebarBlock implements
         );
 
         addEntity("balance", new ItemDisplayBuilder()
-                .itemStack(balanceStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":balance")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.asin(animationAmplitude / (0.5 * BEAM_LENGTH)), 0, 0)

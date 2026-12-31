@@ -21,11 +21,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class SmallBoiler extends AbstractSolidFuelBoiler {
 
-    public ItemStackBuilder panelStack = ItemStackBuilder.of(Material.ORANGE_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":panel");
-    public ItemStackBuilder gratingStack = ItemStackBuilder.of(Material.COPPER_BARS)
-            .addCustomModelDataString(getKey() + ":grating");
-
     private static final MultiblockStructure STRUCTURE = new MultiblockStructure()
             .add("water_input", -1, 0, 0, PylonKeys.FLUID_INPUT_HATCH)
             .add("steam_output", -1, 0, 1, PylonKeys.FLUID_OUTPUT_HATCH)
@@ -47,7 +42,7 @@ public class SmallBoiler extends AbstractSolidFuelBoiler {
         super(block, context);
 
         addEntity("vertical-panel", new ItemDisplayBuilder()
-                .itemStack(panelStack)
+                .material(Material.ORANGE_TERRACOTTA, getKey() + ":vertical_panel")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing().getOppositeFace())
                         .translate(0, 0, 3)
@@ -57,7 +52,7 @@ public class SmallBoiler extends AbstractSolidFuelBoiler {
         );
 
         addEntity("horizontal-panel", new ItemDisplayBuilder()
-                .itemStack(panelStack)
+                .material(Material.ORANGE_TERRACOTTA, getKey() + ":horizontal_panel")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing().getOppositeFace())
                         .translate(0, 0, 3)
@@ -68,7 +63,7 @@ public class SmallBoiler extends AbstractSolidFuelBoiler {
         );
 
         addEntity("grating-1", new ItemDisplayBuilder()
-                .itemStack(gratingStack)
+                .material(Material.COPPER_BARS, getKey() + ":grating_1")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.5)
@@ -79,7 +74,7 @@ public class SmallBoiler extends AbstractSolidFuelBoiler {
 
         // im a genius omg
         addEntity("grating-2", new ItemDisplayBuilder()
-                .itemStack(gratingStack)
+                .material(Material.COPPER_BARS, getKey() + ":grating_2")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing().getOppositeFace())
                         .translate(0, 0, 0.5)

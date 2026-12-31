@@ -19,7 +19,6 @@ import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.logistics.slot.ItemDisplayLogisticSlot;
 import io.github.pylonmc.rebar.util.ProgressBar;
@@ -58,9 +57,6 @@ public class HydraulicTableSaw extends RebarBlock implements
     public final int hydraulicFluidUsage = getSettingOrThrow("hydraulic-fluid-usage", ConfigAdapter.INTEGER);
     public final double buffer = getSettingOrThrow("buffer", ConfigAdapter.INTEGER);
 
-    public final ItemStackBuilder sawItem = ItemStackBuilder.of(Material.IRON_BARS)
-            .addCustomModelDataString(getKey() + ":saw");
-
     public static class Item extends RebarItem {
 
         public final int hydraulicFluidUsage = getSettingOrThrow("hydraulic-fluid-usage", ConfigAdapter.INTEGER);
@@ -92,7 +88,7 @@ public class HydraulicTableSaw extends RebarBlock implements
                 .build(block.getLocation().toCenterLocation().add(0, 0.65, 0))
         );
         addEntity("saw", new ItemDisplayBuilder()
-                .itemStack(sawItem)
+                .material(Material.IRON_BARS, getKey() + ":saw")
                 .transformation(new TransformBuilder()
                         .scale(0.6, 0.4, 0.4))
                 .build(block.getLocation().toCenterLocation().add(0, 0.7, 0))

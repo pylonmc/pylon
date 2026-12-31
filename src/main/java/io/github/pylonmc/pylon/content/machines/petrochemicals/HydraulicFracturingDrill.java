@@ -21,7 +21,6 @@ import io.github.pylonmc.rebar.entity.display.transform.LineBuilder;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.ItemTypeWrapper;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.processor.RebarProcessor;
 import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.ProgressBar;
@@ -120,9 +119,6 @@ public class HydraulicFracturingDrill extends RebarBlock implements
     public final double steamPerTick = (double) steamPerFracture / ticksToCreateFracture;
     public final double hydraulicFluidPerTick = (double) hydraulicFluidPerFracture / ticksToCreateFracture;
 
-    public ItemStackBuilder beamStack = ItemStackBuilder.of(Material.GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":beam");
-
     public RebarProcessor processor;
 
     @SuppressWarnings("unused")
@@ -131,7 +127,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
         setFacing(context.getFacing());
         setTickInterval(tickInterval);
         addEntity("beam-1", new ItemDisplayBuilder()
-                .itemStack(beamStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":beam")
                 .transformation(new LineBuilder()
                         .from(1, 0.4, 0)
                         .to(0.1, 5.4, 0)
@@ -141,7 +137,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation().add(0, 1, 0))
         );
         addEntity("beam-2", new ItemDisplayBuilder()
-                .itemStack(beamStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":beam")
                 .transformation(new LineBuilder()
                         .from(-1, 0.4, 0)
                         .to(-0.1, 5.4, 0)
@@ -151,7 +147,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation().add(0, 1, 0))
         );
         addEntity("beam-3", new ItemDisplayBuilder()
-                .itemStack(beamStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":beam")
                 .transformation(new LineBuilder()
                         .from(0, 0.4, 1)
                         .to(0, 5.4, 0.1)
@@ -161,7 +157,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation().add(0, 1, 0))
         );
         addEntity("beam-4", new ItemDisplayBuilder()
-                .itemStack(beamStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":beam")
                 .transformation(new LineBuilder()
                         .from(0, 0.4, -1)
                         .to(0, 5.4, -0.1)

@@ -11,7 +11,6 @@ import lombok.Builder;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.ComponentLike;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.jetbrains.annotations.NotNull;
@@ -35,7 +34,7 @@ public class NumberInputButton extends AbstractBoundItem {
     private final Supplier<Integer> valueGetter;
     private final Consumer<Integer> valueSetter;
 
-    private final NamespacedKey key;
+    private final String customModelKey;
 
     @lombok.Builder.Default
     private final Function<Integer, ComponentLike> valueFormatter = Component::text;
@@ -58,7 +57,7 @@ public class NumberInputButton extends AbstractBoundItem {
         if (max != null) {
             lore.add(Component.translatable("pylon.gui.number-button.max", RebarArgument.of("max", valueFormatter.apply(max))));
         }
-        return ItemStackBuilder.gui(material, key)
+        return ItemStackBuilder.gui(material, customModelKey)
                 .name(Component.translatable(
                         "pylon.gui.number-button.name",
                         RebarArgument.of("name", name),

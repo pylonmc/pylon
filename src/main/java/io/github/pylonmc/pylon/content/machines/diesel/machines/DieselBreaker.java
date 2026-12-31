@@ -15,7 +15,6 @@ import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -62,23 +61,13 @@ public class DieselBreaker extends GenericBreaker implements
             );
         }
     }
-    private ItemStackBuilder drillStack = ItemStackBuilder.of(Material.YELLOW_CONCRETE)
-            .addCustomModelDataString(getKey() + ":drill");
-    public ItemStackBuilder sideStack1 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side1");
-    public ItemStackBuilder sideStack2 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side2");
-    public ItemStackBuilder topStack = ItemStackBuilder.of(Material.BLUE_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":top");
-    public ItemStackBuilder chimneyStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":chimney");
 
     @SuppressWarnings("unused")
     public DieselBreaker(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.55F);
         addEntity("chimney", new ItemDisplayBuilder()
-                .itemStack(chimneyStack)
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":chimney")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.4, 0.0, -0.4)
@@ -86,7 +75,7 @@ public class DieselBreaker extends GenericBreaker implements
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(sideStack1)
+                .material(Material.BRICKS, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, -0.5, -0.1)
@@ -94,7 +83,7 @@ public class DieselBreaker extends GenericBreaker implements
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(sideStack2)
+                .material(Material.BRICKS, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, -0.5, 0)
@@ -102,13 +91,13 @@ public class DieselBreaker extends GenericBreaker implements
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("top", new ItemDisplayBuilder()
-                .itemStack(topStack)
+                .material(Material.BLUE_TERRACOTTA, getKey() + ":top")
                 .transformation(new TransformBuilder()
                         .scale(0.55, 0.2, 0.55))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("drill", new ItemDisplayBuilder()
-                .itemStack(drillStack)
+                .material(Material.YELLOW_CONCRETE, getKey() + ":drill")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, -0.5, 0.5)

@@ -57,8 +57,7 @@ public class DieselRefuelingStation extends RebarBlock implements
         setFacing(context.getFacing());
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false);
         addEntity("casing", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.GRAY_STAINED_GLASS)
-                        .addCustomModelDataString(getKey() + ":casing"))
+                .material(Material.GRAY_STAINED_GLASS, getKey() + ":casing")
                 .transformation(new TransformBuilder()
                         .translate(0, 0.1, 0)
                         .scale(0.7))

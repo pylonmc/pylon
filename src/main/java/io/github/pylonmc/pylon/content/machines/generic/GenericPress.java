@@ -39,10 +39,6 @@ public abstract class GenericPress extends RebarBlock implements
     public final double plantOilBuffer = getSettingOrThrow("plant-oil-buffer", ConfigAdapter.DOUBLE);
 
     protected final VirtualInventory inputInventory = new VirtualInventory(1);
-    protected final ItemStackBuilder pressStack = ItemStackBuilder.of(Material.COMPOSTER)
-            .addCustomModelDataString(getKey() + ":press");
-    protected final ItemStackBuilder pressLidStack = ItemStackBuilder.of(Material.COMPOSTER)
-            .addCustomModelDataString(getKey() + ":press_lid");
 
     @SuppressWarnings("unused")
     public GenericPress(@NotNull Block block, @NotNull BlockCreateContext context) {
@@ -71,14 +67,14 @@ public abstract class GenericPress extends RebarBlock implements
 
     protected void addPressEntities(@NotNull Block block) {
         addEntity("press", new ItemDisplayBuilder()
-                .itemStack(pressStack)
+                .material(Material.COMPOSTER, getKey() + ":press")
                 .transformation(new TransformBuilder()
                         .translate(0, 0.3, 0)
                         .scale(0.6))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("press_lid", new ItemDisplayBuilder()
-                .itemStack(pressLidStack)
+                .material(Material.COMPOSTER, getKey() + ":press_lid")
                 .transformation(new TransformBuilder()
                         .translate(0, 0.3, 0)
                         .rotate(Math.PI, 0, 0)

@@ -12,7 +12,6 @@ import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -60,8 +59,7 @@ public class DieselPipeBender extends GenericPipeBender implements FluidBufferRe
     public DieselPipeBender(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         addEntity("chimney", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-                        .addCustomModelDataString(getKey() + ":chimney"))
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":chimney")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.4, 0.0, -0.4)
@@ -69,24 +67,21 @@ public class DieselPipeBender extends GenericPipeBender implements FluidBufferRe
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.BRICKS)
-                        .addCustomModelDataString(getKey() + ":side1"))
+                .material(Material.BRICKS, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(1.1, 0.8, 0.8))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.BRICKS)
-                        .addCustomModelDataString(getKey() + ":side2"))
+                .material(Material.BRICKS, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(0.8, 0.8, 1.1))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("cube1", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.GRAY_CONCRETE)
-                        .addCustomModelDataString(getKey() + ":cube"))
+                .material(Material.GRAY_CONCRETE, getKey() + ":cube")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.2)
@@ -94,8 +89,7 @@ public class DieselPipeBender extends GenericPipeBender implements FluidBufferRe
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("cube2", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.GRAY_CONCRETE)
-                        .addCustomModelDataString(getKey() + ":cube"))
+                .material(Material.GRAY_CONCRETE, getKey() + ":cube")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.15, 0, -0.2)
@@ -103,8 +97,7 @@ public class DieselPipeBender extends GenericPipeBender implements FluidBufferRe
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("cube3", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.GRAY_CONCRETE)
-                        .addCustomModelDataString(getKey() + ":cube"))
+                .material(Material.GRAY_CONCRETE, getKey() + ":cube")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(-0.15, 0, -0.2)

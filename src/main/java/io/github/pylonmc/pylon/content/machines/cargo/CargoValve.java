@@ -59,15 +59,6 @@ public class CargoValve extends RebarBlock implements
 
     public boolean open;
 
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-    public final ItemStackBuilder outputStack = ItemStackBuilder.of(Material.RED_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":output");
-    public final ItemStackBuilder closedStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":closed");
-    public final ItemStackBuilder openStack = ItemStackBuilder.of(Material.WHITE_CONCRETE)
-            .addCustomModelDataString(getKey() + ":open");
-
     public static class Item extends RebarItem {
 
         public final int transferRate = getSettingOrThrow("transfer-rate", ConfigAdapter.INTEGER);
@@ -97,7 +88,7 @@ public class CargoValve extends RebarBlock implements
         addCargoLogisticGroup(getFacing().getOppositeFace(), "output");
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(closedStack)
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":closed")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.5, 0.5, 0.65)
@@ -106,7 +97,7 @@ public class CargoValve extends RebarBlock implements
         );
 
         addEntity("output", new ItemDisplayBuilder()
-                .itemStack(outputStack)
+                .material(Material.RED_TERRACOTTA, getKey() + ":output")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.15)
@@ -116,7 +107,7 @@ public class CargoValve extends RebarBlock implements
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.15)
@@ -158,7 +149,10 @@ public class CargoValve extends RebarBlock implements
         }
 
         getHeldEntityOrThrow(ItemDisplay.class, "main")
-                .setItemStack((open ? openStack : closedStack).build());
+                .setItemStack(ItemStackBuilder.of(open ? Material.WHITE_CONCRETE : Material.CYAN_TERRACOTTA)
+                        .addCustomModelDataString(getKey() + ":" + (open ? "open" : "closed"))
+                        .build()
+                );
     }
 
     @Override

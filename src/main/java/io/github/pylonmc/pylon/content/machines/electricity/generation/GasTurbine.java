@@ -16,7 +16,6 @@ import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformUtil;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.ArrayList;
@@ -208,8 +207,7 @@ public class GasTurbine extends RebarBlock implements
 
     private void setupDisplay() {
         addEntity("turbine_shaft", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Registry.MATERIAL.getOrThrow(NamespacedKey.minecraft("iron_block")))
-                        .addCustomModelDataString(getKey() + ":turbine_shaft"))
+                .material(Material.IRON_BLOCK, getKey() + ":turbine_shaft")
                 .transformation(new Matrix4f()
                         .scaleLocal(0.20031818431717888F, 0.1998618756962673F, 2.999928431318844F)
                         .rotateLocal(new Quaternionf().lookAlong(getFacing().getDirection().toVector3f().mul(-1F, -1F, 1F), new Vector3f(0, 1, 0)))
@@ -218,8 +216,7 @@ public class GasTurbine extends RebarBlock implements
         );
 
         addEntity("turbine_blisk", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Registry.MATERIAL.getOrThrow(NamespacedKey.minecraft("iron_block")))
-                        .addCustomModelDataString(getKey() + ":turbine_blisk"))
+                .material(Material.IRON_BLOCK, getKey() + ":turbine_blisk")
                 .transformation(new Matrix4f()
                         .scaleLocal(0.7001095104874101F, 0.7003343199606629F, 0.05027297059664036F)
                         .translateLocal(0F, 0F, 0.02499999999999991F)
@@ -230,8 +227,7 @@ public class GasTurbine extends RebarBlock implements
         );
 
         addEntity("turbine_blisk_1", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Registry.MATERIAL.getOrThrow(NamespacedKey.minecraft("iron_block")))
-                        .addCustomModelDataString(getKey() + ":turbine_blisk"))
+                .material(Material.IRON_BLOCK, getKey() + ":turbine_blisk")
                 .transformation(new Matrix4f()
                         .scaleLocal(0.5995684032343717F, 0.5998784121385513F, 0.049829445006917716F)
                         .translateLocal(0F, 0F, -0.025000000000000022F)
@@ -242,8 +238,7 @@ public class GasTurbine extends RebarBlock implements
         );
 
         addEntity("turbine_blisk_2", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Registry.MATERIAL.getOrThrow(NamespacedKey.minecraft("iron_block")))
-                        .addCustomModelDataString(getKey() + ":turbine_blisk"))
+                .material(Material.IRON_BLOCK, getKey() + ":turbine_blisk")
                 .transformation(new Matrix4f()
                         .scaleLocal(0.400408077237662F, 0.39961631863827995F, 0.049862215651233666F)
                         .translateLocal(0F, 0F, -0.02499999999999991F)
@@ -254,8 +249,7 @@ public class GasTurbine extends RebarBlock implements
         );
 
         addEntity("turbine_blisk_3", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Registry.MATERIAL.getOrThrow(NamespacedKey.minecraft("iron_block")))
-                        .addCustomModelDataString(getKey() + ":turbine_blisk"))
+                .material(Material.IRON_BLOCK, getKey() + ":turbine_blisk")
                 .transformation(new Matrix4f()
                         .scaleLocal(0.4998993373616677F, 0.4999216378035786F, 0.050083582762834034F)
                         .translateLocal(0F, 0F, -0.025000000000000022F)
@@ -266,8 +260,7 @@ public class GasTurbine extends RebarBlock implements
         );
 
         addEntity("turbine_blisk_4", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Registry.MATERIAL.getOrThrow(NamespacedKey.minecraft("iron_block")))
-                        .addCustomModelDataString(getKey() + ":turbine_blisk"))
+                .material(Material.IRON_BLOCK, getKey() + ":turbine_blisk")
                 .transformation(new Matrix4f()
                         .scaleLocal(0.6000367675274685F, 0.6501684628404046F, 0.04992085141408112F)
                         .translateLocal(0F, -0.025000000000000022F, 0.02499999999999991F)
@@ -278,8 +271,7 @@ public class GasTurbine extends RebarBlock implements
         );
 
         addEntity("turbine_blisk_5", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Registry.MATERIAL.getOrThrow(NamespacedKey.minecraft("iron_block")))
-                        .addCustomModelDataString(getKey() + ":turbine_blisk"))
+                .material(Material.IRON_BLOCK, getKey() + ":turbine_blisk")
                 .transformation(new Matrix4f()
                         .scaleLocal(0.5002561171050549F, 0.5496725403840674F, 0.050218433779457734F)
                         .translateLocal(0F, -0.02499999999999991F, -0.025000000000000133F)
@@ -290,8 +282,7 @@ public class GasTurbine extends RebarBlock implements
         );
 
         addEntity("turbine_blisk_6", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Registry.MATERIAL.getOrThrow(NamespacedKey.minecraft("iron_block")))
-                        .addCustomModelDataString(getKey() + ":turbine_blisk"))
+                .material(Material.IRON_BLOCK, getKey() + ":turbine_blisk")
                 .transformation(new Matrix4f()
                         .scaleLocal(0.2999681211206062F, 0.35012340582916684F, 0.049593864090870424F)
                         .translateLocal(0F, -0.025000000000000022F, -0.02499999999999991F)
@@ -302,8 +293,7 @@ public class GasTurbine extends RebarBlock implements
         );
 
         addEntity("turbine_blisk_7", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Registry.MATERIAL.getOrThrow(NamespacedKey.minecraft("iron_block")))
-                        .addCustomModelDataString(getKey() + ":turbine_blisk"))
+                .material(Material.IRON_BLOCK, getKey() + ":turbine_blisk")
                 .transformation(new Matrix4f()
                         .scaleLocal(0.5002451479182026F, 0.5003304693503907F, 0.049636693814377984F)
                         .translateLocal(0F, 0F, -0.025000000000000133F)
