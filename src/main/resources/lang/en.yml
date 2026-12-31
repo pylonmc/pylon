@@ -1218,8 +1218,8 @@ item:
   hot_lava_sponge:
     name: "Hot Lava Sponge"
     lore: |-
-      <arrow> No longer can clear lava but can clear water
-      <arrow> While it clears water, it can turn back into Lava Sponge
+      <arrow> Can no longer clear lava, but can clear water
+      <arrow> After clearing water, it turns back into a Lava Sponge
       <arrow> <attr>Range:</attr> %check-range%
 
   fluid_tank:
