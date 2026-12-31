@@ -269,6 +269,7 @@ public class CargoExtractor extends CargoInteractor implements
                 continue;
             }
 
+
             ItemStack singleton = null;
             if (isWhitelist) {
                 if (itemsToFilter.isEmpty()) {
@@ -293,18 +294,20 @@ public class CargoExtractor extends CargoInteractor implements
                 continue;
             }
 
+            long newAmount = slot.getAmount() - toTransfer;
+            ItemStack newStack = newAmount == 0 ? null : slotStack;
+            if (!slot.canSet(newStack, newAmount)) {
+                continue;
+            }
+
             if (output == null) {
                 RebarUtils.unsafeSet(outputInventory, 0, (singleton == null ? slotStack : singleton).asQuantity(toTransfer));
                 output = outputInventory.getUnsafeItem(0);
             } else {
                 RebarUtils.unsafeAdd(outputInventory, 0, toTransfer);
             }
-            long newAmount = slot.getAmount() - toTransfer;
 
-            ItemStack newStack = newAmount == 0 ? null : slotStack;
-            if (slot.canSet(newStack, newAmount)) {
-                slot.set(newStack, newAmount);
-            }
+            slot.set(newStack, newAmount);
 
             assert output != null; // shut up intellij, impossible due to it being set before
             remainingTransfers -= toTransfer;
