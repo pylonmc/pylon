@@ -1455,6 +1455,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CLIMBING_PICK = ItemStackBuilder.rebar(Material.DIAMOND_HOE, PylonKeys.CLIMBING_PICK)
+            .unset(Registry.DATA_COMPONENT_TYPE.getOrThrow(NamespacedKey.minecraft("block_transformer"))) // TODO: once paper implements their custom block transformer, use `DataComponentTypes.BLOCK_TRANSFORMER`
             .build();
 
     static {
@@ -4000,7 +4001,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(FluidVoider.Item.class, CREATIVE_FLUID_VOIDER)
-                .withBlock(CreativeFluidSource.class)
+                .withBlock(FluidVoider.class)
                 .hideFromGuideUnlessAdmin()
                 .withGuidePage(PylonPages.CREATIVE_ITEMS);
     }

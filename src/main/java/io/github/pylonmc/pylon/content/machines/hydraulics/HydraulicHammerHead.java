@@ -149,11 +149,12 @@ public class HydraulicHammerHead extends RebarBlock implements
         }
 
         Block baseBlock = getBlock().getRelative(BlockFace.DOWN, 3);
-        if (BlockStorage.isRebarBlock(baseBlock) || !hammer.baseBlock.matches(baseBlock)) {
+        if (!hammer.baseBlock.matches(baseBlock)) {
             return;
         }
 
-        if (fluidAmount(PylonFluids.HYDRAULIC_FLUID) < hydraulicFluidPerCraft) {
+        if (fluidAmount(PylonFluids.HYDRAULIC_FLUID) < hydraulicFluidPerCraft
+                || fluidSpaceRemaining(PylonFluids.DIRTY_HYDRAULIC_FLUID) < hydraulicFluidPerCraft) {
             return;
         }
 

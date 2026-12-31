@@ -39,6 +39,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 import xyz.xenondevs.invui.gui.Gui;
 import xyz.xenondevs.invui.inventory.VirtualInventory;
+import xyz.xenondevs.invui.inventory.event.PlayerUpdateReason;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
@@ -211,7 +212,7 @@ public class CargoMeter extends RebarBlock implements
             ItemStack newStack = event.getNewItem();
             getHeldEntityOrThrow(ItemDisplay.class, "item")
                     .setItemStack(newStack == null ? ItemStack.of(Material.BARRIER) : newStack);
-            if (event.isAdd()) {
+            if (event.isAdd() && !(event.getUpdateReason() instanceof PlayerUpdateReason)) {
                 itemsAddedLastUpdate += event.getAddedAmount();
             }
         });

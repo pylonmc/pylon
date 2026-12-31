@@ -121,6 +121,7 @@ public class DieselBreaker extends GenericBreaker implements
 
         progressProcess(tickInterval);
         Block drilling = getBlock().getRelative(getFacing());
+        if (!drilling.getType().isItem()) return;
         Vector smokePosition = Vector.fromJOML(RebarUtils.rotateVectorToFace(
                 new Vector3d(0.4, 0.7, -0.4),
                 getFacing().getOppositeFace()
