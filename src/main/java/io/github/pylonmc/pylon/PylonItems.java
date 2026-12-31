@@ -40,9 +40,7 @@ import io.github.pylonmc.pylon.content.science.Loupe;
 import io.github.pylonmc.pylon.content.science.ResearchPack;
 import io.github.pylonmc.pylon.content.talismans.*;
 import io.github.pylonmc.pylon.content.tools.*;
-import io.github.pylonmc.pylon.guide.HydraulicRefuelableItemsPage;
-import io.github.pylonmc.pylon.guide.LiquidFuelsPage;
-import io.github.pylonmc.pylon.guide.PressableItemsPage;
+import io.github.pylonmc.pylon.guide.*;
 import io.github.pylonmc.pylon.recipes.*;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.config.ConfigSection;
@@ -1317,7 +1315,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack IRON_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.IRON_GLASS_BREAKER)
-            .itemModel(Material.IRON_SWOR)
+            .itemModel(Material.IRON_SWORD)
             .build();
     static {
         RebarItem.register(RebarItem.class, IRON_GLASS_BREAKER);
@@ -1418,7 +1416,8 @@ public final class PylonItems {
 
     static {
         RebarItem.register(WateringCan.class, WATERING_CAN)
-                .withGuidePage(PylonPages.TOOLS);
+                .withGuidePage(PylonPages.TOOLS)
+                .withInfoPage(page -> page.addButton(WateredCropsPage.getButton()));
     }
 
     public static final ItemStack LUMBER_AXE = ItemStackBuilder.rebar(Material.WOODEN_AXE, PylonKeys.LUMBER_AXE)
@@ -2443,7 +2442,8 @@ public final class PylonItems {
     static {
         RebarItem.register(Sprinkler.Item.class, SPRINKLER)
                 .withBlock(Sprinkler.class)
-                .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES);
+                .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES)
+                .withInfoPage(page -> page.addButton(WateredCropsPage.getButton()));
     }
 
     public static final ItemStack CRUCIBLE = ItemStackBuilder.rebar(Material.CAULDRON, PylonKeys.CRUCIBLE)
@@ -2632,7 +2632,8 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, SMELTERY_HOPPER)
                 .withBlock(SmelteryHopper.class)
-                .withGuidePage(PylonPages.SMELTING);
+                .withGuidePage(PylonPages.SMELTING)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(MeltingRecipe.RECIPE_TYPE)));
     }
 
     public static final ItemStack SMELTERY_BURNER = ItemStackBuilder.rebar(Material.FURNACE, PylonKeys.SMELTERY_BURNER)
@@ -2659,7 +2660,8 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, CASTING_UNIT)
                 .withBlock(CastingUnit.class)
-                .withGuidePage(PylonPages.SMELTING);
+                .withGuidePage(PylonPages.SMELTING)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(CastingRecipe.RECIPE_TYPE)));
     }
 
     public static final ItemStack FORMING_TABLE = ItemStackBuilder.rebar(Material.CRAFTING_TABLE, PylonKeys.FORMING_TABLE)
@@ -3521,7 +3523,8 @@ public final class PylonItems {
     static {
         RebarItem.register(HydraulicFarmer.Item.class, HYDRAULIC_FARMER)
                 .withBlock(HydraulicFarmer.class)
-                .withGuidePage(PylonPages.HYDRAULIC_MACHINES);
+                .withGuidePage(PylonPages.HYDRAULIC_MACHINES)
+                .withInfoPage(page -> page.addButton(FarmerCropsPage.getButton()));
     }
 
     public static final ItemStack HYDRAULIC_BREAKER = ItemStackBuilder.rebar(Material.WAXED_EXPOSED_CUT_COPPER, PylonKeys.HYDRAULIC_BREAKER)
