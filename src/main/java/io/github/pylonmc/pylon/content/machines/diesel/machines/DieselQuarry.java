@@ -107,7 +107,7 @@ public class DieselQuarry extends GenericQuarry implements
 
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.55F);
 
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
+        createFluidBuffer(PylonFluids.DIESEL, dieselBuffer, true, false);
     }
 
     @SuppressWarnings("unused")
@@ -117,7 +117,7 @@ public class DieselQuarry extends GenericQuarry implements
 
     @Override
     public void tick() {
-        if (!isProcessing() || fluidAmount(PylonFluids.BIODIESEL) < dieselPerBlock) {
+        if (!isProcessing() || fluidAmount(PylonFluids.DIESEL) < dieselPerBlock) {
             return;
         }
 
@@ -138,20 +138,20 @@ public class DieselQuarry extends GenericQuarry implements
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(ProgressBar.fluidContents(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
+                        PylonFluids.DIESEL,
+                        fluidCapacity(PylonFluids.DIESEL),
+                        fluidAmount(PylonFluids.DIESEL)
                 ));
     }
 
     @Override
     protected boolean canBreakBlock() {
-        return fluidAmount(PylonFluids.BIODIESEL) >= dieselPerBlock;
+        return fluidAmount(PylonFluids.DIESEL) >= dieselPerBlock;
     }
 
     @Override
     protected void onBreakBlock() {
-        removeFluid(PylonFluids.BIODIESEL, dieselPerBlock);
+        removeFluid(PylonFluids.DIESEL, dieselPerBlock);
     }
 
     @Override

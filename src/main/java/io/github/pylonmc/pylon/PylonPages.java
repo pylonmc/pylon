@@ -57,7 +57,7 @@ public class PylonPages {
     };
 
     public static void initialise() {
-        RebarGuide.getRootPage().addPage(PylonItems.LOUPE, SCIENCE);
+        RebarGuide.getRootPage().addPage(PylonItems.COPPER_LOUPE, SCIENCE);
 
         RESOURCES.addPage(PylonItems.BRONZE_INGOT, RESOURCES_METALS);
         RESOURCES.addPage(PylonItems.SHALLOW_CORE_CHUNK, RESOURCES_CORE_CHUNKS);
