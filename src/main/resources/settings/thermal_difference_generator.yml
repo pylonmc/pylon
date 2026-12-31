@@ -1,0 +1,70 @@
+tick-interval: 10
+base-rate: 500
+steam-to-water-ratio: 10
+
+# Temperatures of biomes as described by the item tooltip
+# Can be 'frozen', 'cold', 'normal', 'warm', or 'hot'
+# Default value is 'normal'
+biomes:
+  ocean: normal
+  deep_ocean: normal
+  warm_ocean: warm
+  lukewarm_ocean: warm
+  deep_lukewarm_ocean: warm
+  cold_ocean: cold
+  deep_cold_ocean: cold
+  frozen_ocean: frozen
+  deep_frozen_ocean: frozen
+  frozen_river: frozen
+  river: normal
+  beach: normal
+  snowy_beach: cold
+
+  badlands: hot
+  wooded_badlands: hot
+  eroded_badlands: hot
+  desert: hot
+  windswept_savanna: warm
+  savanna: warm
+  savanna_plateau: warm
+
+  jungle: warm
+  bamboo_jungle: warm
+  sparse_jungle: warm
+  swamp: normal
+  mangrove_swamp: warm
+  forest: normal
+  flower_forest: normal
+  dark_forest: normal
+  pale_garden: normal
+  birch_forest: normal
+  old_growth_birch_forest: normal
+  cherry_grove: normal
+  taiga: cold
+  old_growth_pine_taiga: cold
+  old_growth_spruce_taiga: cold
+  windswept_forest: cold
+  dappled_forest: normal
+
+  plains: normal
+  sunflower_plains: normal
+  mushroom_fields: normal
+  meadow: normal
+  grove: cold
+
+  dripstone_caves: normal
+  deep_dark: cold
+  lush_caves: warm
+  sulfur_caves: hot
+
+  windswept_gravelly_hills: cold
+  windswept_hills: cold
+  stony_shore: normal
+  snowy_plains: cold
+  ice_spikes: frozen
+  snowy_taiga: cold
+
+  stony_peaks: cold
+  snowy_slopes: frozen
+  frozen_peaks: frozen
+  jagged_peaks: cold

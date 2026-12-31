@@ -4,8 +4,8 @@ import io.github.pylonmc.rebar.block.interfaces.FluidTankRebarBlock;
 import io.github.pylonmc.rebar.config.RebarConfig;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
+import io.github.pylonmc.rebar.fluid.FluidManager;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
-import io.github.pylonmc.rebar.util.RebarUtils;
 import java.util.Collections;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.ItemStack;
@@ -55,7 +55,7 @@ public interface FluidTankWithDisplayEntity extends FluidTankRebarBlock {
     default boolean setFluid(double amount) {
         double oldAmount = getFluidAmount();
         boolean wasFluidSet = FluidTankRebarBlock.super.setFluid(amount);
-        if (!wasFluidSet || Math.abs(oldAmount - amount) < RebarUtils.FLUID_EPSILON) {
+        if (!wasFluidSet || Math.abs(oldAmount - amount) < FluidManager.EPSILON) {
             return false;
         }
 

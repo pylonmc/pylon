@@ -1,18 +1,5 @@
 package io.github.pylonmc.pylon.recipes;
 
-import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
-
-import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItem;
-import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItemChoice;
-import io.github.pylonmc.rebar.recipe.ingredient.ItemChoice;
-import net.kyori.adventure.text.Component;
-
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
-import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
-
 import io.github.pylonmc.pylon.PylonItems;
 import io.github.pylonmc.pylon.api.MeltingPointProperty;
 import io.github.pylonmc.rebar.config.ConfigSection;
@@ -22,10 +9,22 @@ import io.github.pylonmc.rebar.guide.button.FluidButton;
 import io.github.pylonmc.rebar.guide.button.ItemButton;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
-import io.github.pylonmc.rebar.recipe.*;
+import io.github.pylonmc.rebar.recipe.ConfigurableRecipeType;
+import io.github.pylonmc.rebar.recipe.RebarRecipe;
+import io.github.pylonmc.rebar.recipe.RecipeType;
+import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItem;
+import io.github.pylonmc.rebar.recipe.ingredient.FluidOrItemChoice;
+import io.github.pylonmc.rebar.recipe.ingredient.ItemChoice;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
+import java.util.List;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.jetbrains.annotations.NotNull;
 import xyz.xenondevs.invui.gui.Gui;
+
+import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
 public record MeltingRecipe(
         @NotNull NamespacedKey key,
@@ -76,7 +75,7 @@ public record MeltingRecipe(
                 .addIngredient('i', ItemButton.of(input))
                 .addIngredient('t', ItemStackBuilder.of(Material.BLAZE_POWDER)
                         .name(Component.translatable(
-                                "pylon.guide.recipe.melting",
+                                "pylon.guide.recipe.temperature",
                                 RebarArgument.of("temperature", UnitFormat.CELSIUS.format(result.getProperty(MeltingPointProperty.class).temperature()))
                         ))
                 )

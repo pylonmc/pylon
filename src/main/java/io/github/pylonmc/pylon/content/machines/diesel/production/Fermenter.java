@@ -15,6 +15,7 @@ import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
+import io.github.pylonmc.rebar.fluid.FluidManager;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
@@ -179,7 +180,7 @@ public class Fermenter extends RebarBlock implements
         double sugarcaneProportion = fluidAmount(PylonFluids.SUGARCANE) / fluidCapacity(PylonFluids.SUGARCANE);
         double outputSpaceRemaining = outputHatch.getFluidSpaceRemaining();
         double ethanolToOutput = Math.min(outputSpaceRemaining, sugarcaneProportion * maxEthanolOutputRate * getTickInterval() / 20);
-        if (ethanolToOutput > RebarUtils.FLUID_EPSILON) {
+        if (ethanolToOutput > FluidManager.EPSILON) {
             removeFluid(PylonFluids.SUGARCANE, ethanolToOutput);
             outputHatch.addFluid(ethanolToOutput);
         }
@@ -207,7 +208,7 @@ public class Fermenter extends RebarBlock implements
         }
 
         double sugarcaneProportion = fluidAmount(PylonFluids.SUGARCANE) / fluidCapacity(PylonFluids.SUGARCANE);
-        int sugarcaneAmount = sugarcaneProportion < RebarUtils.FLUID_EPSILON
+        int sugarcaneAmount = sugarcaneProportion < FluidManager.EPSILON
                 ? 0
                 : Math.min(sugarcaneCapacity, (int) (sugarcaneProportion * sugarcaneCapacity) + 1);
         return WailaDisplay.of(this, player)

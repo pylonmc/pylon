@@ -8,6 +8,8 @@ import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.item.interfaces.InteractRebarItemHandler;
 import io.github.pylonmc.rebar.item.interfaces.InventoryTickerRebarItem;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
+import java.util.Collection;
+import java.util.List;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
@@ -21,9 +23,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.Collection;
-import java.util.List;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
@@ -79,7 +78,7 @@ public class ShimmerMagnet extends RebarItem implements InteractRebarItemHandler
     }
 
     @Override
-    public void onTick(@NotNull Player player) {
+    public void onTick(@NotNull Player player, int slot) {
         if (!isEnabled()) {
             return;
         }

@@ -43,6 +43,20 @@ pylon:steel_nuggets_from_steel_ingot:
     pylon:steel_nugget: 9
   category: misc
 
+pylon:nickel_nuggets_from_nickel_ingot:
+  ingredients:
+    - pylon:nickel_ingot
+  result:
+    pylon:nickel_nugget: 9
+  category: misc
+
+pylon:sodium_nuggets_from_sodium_ingot:
+  ingredients:
+    - pylon:sodium_ingot
+  result:
+    pylon:sodium_nugget: 9
+  category: misc
+
 pylon:charcoal_from_charcoal_block:
   ingredients:
     - pylon:charcoal_block
@@ -59,6 +73,22 @@ pylon:steel_ingots_from_steel_block:
   category: misc
   priority: -2
 
+pylon:nickel_ingots_from_nickel_block:
+  ingredients:
+    - pylon:nickel_block
+  result:
+    pylon:nickel_ingot: 9
+  category: misc
+  priority: -2
+
+pylon:sodium_ingots_from_sodium_block:
+  ingredients:
+    - pylon:sodium_block
+  result:
+    pylon:sodium_ingot: 9
+  category: misc
+  priority: -2
+
 pylon:sulfur_powder_from_sulfur:
   ingredients:
     - minecraft:sulfur
@@ -72,6 +102,22 @@ pylon:gypsum_from_gypsum_block:
     - pylon:gypsum_block
   result:
     pylon:gypsum: 9
+  category: building
+  priority: -2
+
+pylon:salt_from_salt_block:
+  ingredients:
+    - pylon:salt_block
+  result:
+    pylon:salt: 9
+  category: building
+  priority: -2
+
+pylon:carbon_from_carbon_block:
+  ingredients:
+    - pylon:carbon_block
+  result:
+    pylon:carbon: 9
   category: building
   priority: -2
 
@@ -132,15 +178,98 @@ pylon:gunpowder:
     - minecraft:charcoal
   result:
     minecraft:gunpowder: 3
+  category: misc
 
 pylon:forming_table:
   ingredients:
     - minecraft:crafting_table
     - minecraft:clay_ball
   result: pylon:forming_table
+  category: misc
 
 pylon:cleansing_potion:
   ingredients:
     - minecraft:potion[potion_contents={potion:"healing"}]: 1
     - pylon:disinfectant: 1
   result: pylon:cleansing_potion
+  category: equipment
+
+pylon:disposable_battery_1:
+  ingredients:
+    - pylon:copper_sheet
+    - pylon:salt
+  result: pylon:disposable_battery_1
+  category: equipment
+
+pylon:magnetic_bar:
+  ingredients:
+    - pylon:nickel_sheet
+    - minecraft:iron_ingot
+  result: pylon:magnetic_bar
+  category: misc
+
+pylon:electrolytic_powder:
+  ingredients:
+    - pylon:salt
+    - pylon:sulfur_powder
+  result: pylon:electrolytic_powder
+  category: misc
+
+pylon:nimh_mix:
+  ingredients:
+    - pylon:nickel_dust
+    - pylon:tin_dust
+    - pylon:iron_dust
+  result: pylon:nimh_mix
+  category: misc
+
+pylon:solder:
+  ingredients:
+    - minecraft:redstone
+    - pylon:tin_dust
+  result:
+    pylon:solder: 2
+  category: misc
+
+pylon:led:
+  ingredients:
+    - pylon:diode
+    - minecraft:copper_bulb
+  result: pylon:led
+  category: building
+
+pylon:personal_heater:
+  ingredients:
+    - pylon:heating_element
+    - pylon:battery_holder
+    - minecraft:bundle
+  result: pylon:personal_heater
+  category: equipment
+
+pylon:power_bank:
+  ingredients:
+    - pylon:antenna
+    - pylon:battery_holder
+  result: pylon:power_bank
+  category: equipment
+
+pylon:solar_power_bank:
+  ingredients:
+    - pylon:solar_cell
+    - pylon:power_bank
+  result: pylon:solar_power_bank
+  category: equipment
+
+pylon:electric_fluid_valve:
+  ingredients:
+    - pylon:fluid_valve
+    - pylon:electromagnet
+  result: pylon:electric_fluid_valve
+  category: building
+
+pylon:electric_cargo_valve:
+  ingredients:
+    - pylon:cargo_valve
+    - pylon:electromagnet
+  result: pylon:electric_cargo_valve
+  category: building

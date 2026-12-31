@@ -8,3 +8,31 @@ pylon:rocks:
   - minecraft:cobblestone
   - minecraft:cobbled_deepslate
   - minecraft:blackstone
+
+pylon:ingot_or_dust/copper:
+  - minecraft:copper_ingot
+  - pylon:copper_dust
+
+pylon:ingot_or_dust/iron:
+  - minecraft:iron_ingot
+  - pylon:iron_dust
+
+pylon:ingot_or_dust/gold:
+  - minecraft:gold_ingot
+  - pylon:gold_dust
+
+pylon:ingot_or_dust/tin:
+  - pylon:tin_ingot
+  - pylon:tin_dust
+
+pylon:ingot_or_dust/bronze:
+  - pylon:bronze_ingot
+  - pylon:bronze_dust
+
+pylon:ingot_or_dust/steel:
+  - pylon:steel_ingot
+  - pylon:steel_dust
+
+pylon:ingot_or_dust/nickel:
+  - pylon:nickel_ingot
+  - pylon:nickel_dust

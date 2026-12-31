@@ -4,16 +4,15 @@ import io.github.pylonmc.pylon.Pylon;
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.interfaces.FluidTankRebarBlock;
-import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.ItemTypeWrapper;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.PotionContents;
+import io.papermc.paper.persistence.PersistentDataKey;
+import java.util.Map;
+import java.util.function.Consumer;
 import lombok.experimental.UtilityClass;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ItemDisplay;
@@ -24,22 +23,23 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.BlockInventoryHolder;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionType;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3d;
-import org.jspecify.annotations.NonNull;
-
-import java.util.Map;
-import java.util.function.Consumer;
 
 @UtilityClass
 public class PylonUtils {
 
     public static @NotNull NamespacedKey pylonKey(@NotNull String key) {
         return new NamespacedKey(Pylon.getInstance(), key);
+    }
+
+    public static <C> @NotNull PersistentDataKey<C> pylonKey(@NotNull String key, @NotNull PersistentDataType<?, C> type) {
+        return PersistentDataKey.of(pylonKey(key), type);
     }
 
     public final Color METAL_GRAY = Color.fromRGB(0xaaaaaa);
@@ -106,7 +106,8 @@ public class PylonUtils {
     }
 
     public @NotNull TextDisplay spawnUnitSquareTextDisplay(@NotNull Location location, @NotNull Color color) {
-        return spawnUnitSquareTextDisplay(location, color, display -> {});
+        return spawnUnitSquareTextDisplay(location, color, display -> {
+        });
     }
 
     public @NotNull TextDisplay spawnUnitSquareTextDisplay(@NotNull Location location, @NotNull Color color, Consumer<TextDisplay> initializer) {
@@ -170,15 +171,15 @@ public class PylonUtils {
     }
 
     private static final Map<Material, Material> BLOCK_ITEM_FALLBACK = Map.of(
-        Material.FIRE, Material.FLINT_AND_STEEL,
-        Material.SOUL_FIRE, Material.FLINT_AND_STEEL,
-        Material.LAVA, Material.LAVA_BUCKET,
-        Material.WATER, Material.WATER_BUCKET
+            Material.FIRE, Material.FLINT_AND_STEEL,
+            Material.SOUL_FIRE, Material.FLINT_AND_STEEL,
+            Material.LAVA, Material.LAVA_BUCKET,
+            Material.WATER, Material.WATER_BUCKET
     );
 
     /**
      * Returns an item representing the key.
-     *
+     * <p>
      * If no representative item exists (e.g. fire) a fallback for that item will be used (if one exists)
      */
     public static ItemStack itemFromKey(NamespacedKey key) {
@@ -198,8 +199,8 @@ public class PylonUtils {
 
         if (fallback == Material.BARRIER) {
             stack.setData(
-                DataComponentTypes.ITEM_NAME,
-                Component.text("ERROR: " + mat)
+                    DataComponentTypes.ITEM_NAME,
+                    Component.text("ERROR: " + mat)
             );
         }
 

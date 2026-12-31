@@ -7,21 +7,16 @@ import io.github.pylonmc.pylon.content.components.FluidInputHatch;
 import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
-import io.github.pylonmc.rebar.registry.RebarRegistry;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
+import java.util.Random;
 import net.kyori.adventure.text.Component;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NonNull;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 
 
 public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
@@ -46,7 +41,7 @@ public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
         getMultiblockComponentOrThrow(FluidOutputHatch.class, "steam_output")
                 .setFluidType(PylonFluids.STEAM);
         getMultiblockComponentOrThrow(FluidInputHatch.class, "fuel_input")
-                .setAllowedFluids(getFlammableFluids());
+                .setAllowedFluids(RebarFluid.fluidsWithProperty(FlammableProperty.class));
     }
 
     @Override
@@ -114,15 +109,5 @@ public abstract class AbstractFluidFuelBoiler extends AbstractBoiler {
         return fuelInput.getFluidType() == null
                 ? 0
                 : fuelInput.getFluidType().getProperty(FlammableProperty.class).secondsPerBucket() * fuelInput.getFluidAmount() / 1000.0;
-    }
-
-    public static @NonNull List<RebarFluid> getFlammableFluids() {
-        List<RebarFluid> fluids = new ArrayList<>();
-        for (RebarFluid fluid : RebarRegistry.FLUIDS) {
-            if (fluid.hasProperty(FlammableProperty.class)) {
-                fluids.add(fluid);
-            }
-        }
-        return fluids;
     }
 }

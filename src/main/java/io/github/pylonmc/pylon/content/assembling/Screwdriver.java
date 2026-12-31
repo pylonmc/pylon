@@ -8,14 +8,13 @@ import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.interfaces.BlockInteractRebarItemHandler;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
+import java.util.List;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
 
 
 public class Screwdriver extends RebarItem implements BlockInteractRebarItemHandler {
@@ -34,7 +33,8 @@ public class Screwdriver extends RebarItem implements BlockInteractRebarItemHand
         );
     }
 
-    @Override @MultiHandler(priorities = { EventPriority.NORMAL, EventPriority.MONITOR })
+    @Override
+    @MultiHandler(priorities = {EventPriority.NORMAL, EventPriority.MONITOR})
     public void onInteractWithBlock(@NotNull PlayerInteractEvent event, @NotNull EventPriority priority) {
         if (!event.getAction().isLeftClick()
                 || event.getHand() != EquipmentSlot.HAND

@@ -1,0 +1,7 @@
+base-tick-interval: 2
+power-usage: 25
+sound:
+  sound: minecraft:block.conduit.ambient
+  source: player
+  volume: 1
+  pitch: 2

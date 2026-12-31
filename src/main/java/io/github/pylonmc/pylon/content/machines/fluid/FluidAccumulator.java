@@ -11,13 +11,13 @@ import io.github.pylonmc.rebar.datatypes.RebarSerializers;
 import io.github.pylonmc.rebar.entity.display.BlockDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
+import io.github.pylonmc.rebar.fluid.FluidManager;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
-import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
@@ -166,7 +166,7 @@ public class FluidAccumulator extends RebarBlock implements
             return 0.0;
         }
 
-        if (getFluidAmount() < RebarUtils.FLUID_EPSILON) {
+        if (getFluidAmount() < FluidManager.EPSILON) {
             isDischarging = false;
             getHeldEntityOrThrow(BlockDisplay.class, "lamp")
                 .setBlock(Material.REDSTONE_LAMP.createBlockData("[lit=false]"));
@@ -185,7 +185,7 @@ public class FluidAccumulator extends RebarBlock implements
             return FluidTankRebarBlock.super.getSuppliedFluids();
         }
 
-        if (getFluidSpaceRemaining() < RebarUtils.FLUID_EPSILON) {
+        if (getFluidSpaceRemaining() < FluidManager.EPSILON) {
             isDischarging = true;
             getHeldEntityOrThrow(BlockDisplay.class, "lamp")
                     .setBlock(Material.REDSTONE_LAMP.createBlockData("[lit=true]"));
