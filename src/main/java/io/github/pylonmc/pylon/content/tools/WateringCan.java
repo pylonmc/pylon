@@ -69,6 +69,9 @@ public class WateringCan extends RebarItem implements
         int horizontalRange = settings.horizontalRange();
         for (int x = -horizontalRange; x <= horizontalRange; x++) {
             for (int z = -horizontalRange; z <= horizontalRange; z++) {
+                double rngValue = random.nextDouble();
+                if (!settings.isValidTickForAny(rngValue)) continue;
+
                 Block block = center.getRelative(x, 0, z);
 
                 // Search down (for a maximum of RANGE blocks) to find the first solid block
@@ -79,7 +82,7 @@ public class WateringCan extends RebarItem implements
                     remainingYSteps--;
                 }
 
-                wasAnyTickAttempted |= tryGrowBlock(block, blockData, settings);
+                wasAnyTickAttempted |= tryGrowBlock(block, blockData, settings, rngValue);
             }
         }
 
@@ -88,21 +91,22 @@ public class WateringCan extends RebarItem implements
         }
     }
 
-    private static boolean tryGrowBlock(Block block, BlockData blockData, WateringSettings settings) {
+    private static boolean tryGrowBlock(Block block, BlockData blockData, WateringSettings settings, double rngValue) {
         Material material = blockData.getMaterial();
+
         if (material == Material.CACTUS) {
-            return growTallBlockWithRandomTick(block, material, settings.cactusChance(), settings.cactusTicks(), settings.particleChance());
+            return growTallBlockWithRandomTick(block, material, settings.cactusChance(), settings.cactusTicks(), settings.particleChance(), rngValue);
         } else if (material == Material.SUGAR_CANE) {
-            return growTallBlockWithRandomTick(block, material, settings.sugarCaneChance(), settings.sugarCaneTicks(), settings.particleChance());
+            return growTallBlockWithRandomTick(block, material, settings.sugarCaneChance(), settings.sugarCaneTicks(), settings.particleChance(), rngValue);
         } else if (Tag.BEE_GROWABLES.isTagged(material)) {
-            return growWithBonemeal(block, settings.cropChance(), settings.cropTicks(), settings.particleChance());
+            return growWithBonemeal(block, settings.cropChance(), settings.cropTicks(), settings.particleChance(), rngValue);
         } else if (Tag.SAPLINGS.isTagged(material)) {
-            return growWithBonemeal(block, settings.saplingChance(), settings.saplingTicks(), settings.particleChance());
+            return growWithBonemeal(block, settings.saplingChance(), settings.saplingTicks(), settings.particleChance(), rngValue);
         }
         return false;
     }
 
-    private static boolean growTallBlockWithRandomTick(@NotNull Block block, Material material, double tickChance, int ticks, double particleChance) {
+    private static boolean growTallBlockWithRandomTick(@NotNull Block block, Material material, double tickChance, int ticks, double particleChance, double rngValue) {
         Block topBlock = block.getRelative(BlockFace.UP);
         while (topBlock.getType() == material) {
             topBlock = topBlock.getRelative(BlockFace.UP);
@@ -121,7 +125,7 @@ public class WateringCan extends RebarItem implements
                     .spawn();
         }
 
-        if (random.nextDouble() < tickChance) {
+        if (rngValue < tickChance) {
             for (int i = 0; i < ticks; i++) {
                 topBlock.randomTick();
             }
@@ -130,7 +134,7 @@ public class WateringCan extends RebarItem implements
         return true;
     }
 
-    private static boolean growWithBonemeal(@NotNull Block block, double boneMealChance, int ticks, double particleChance) {
+    private static boolean growWithBonemeal(@NotNull Block block, double boneMealChance, int ticks, double particleChance, double rngValue) {
         if (random.nextDouble() < particleChance) {
             new ParticleBuilder(Particle.SPLASH)
                     .count(3)
@@ -139,7 +143,7 @@ public class WateringCan extends RebarItem implements
                     .spawn();
         }
 
-        if (random.nextDouble() < boneMealChance) {
+        if (rngValue < boneMealChance) {
             for (int i = 0; i < ticks; i++) {
                 block.applyBoneMeal(BlockFace.UP);
             }
