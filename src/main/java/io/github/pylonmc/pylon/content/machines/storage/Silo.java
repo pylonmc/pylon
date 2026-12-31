@@ -187,6 +187,18 @@ public class Silo extends RebarBlock implements LogisticRebarBlock, InteractReba
     }
 
     @Override
+    public @Nullable ItemStack getPickItem(@NotNull Player player, boolean includeData) {
+        ItemStack pickItem = getDefaultItem().createNewItemStack();
+        if (includeData && player.getGameMode() == GameMode.CREATIVE && this.stack != null) {
+            pickItem.editPersistentDataContainer(pdc -> {
+                pdc.set(STACK_KEY, RebarSerializers.ITEM_STACK, this.stack);
+                pdc.set(AMOUNT_KEY, RebarSerializers.LONG, this.amount);
+            });
+        }
+        return pickItem;
+    }
+
+    @Override
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         WailaDisplay display = WailaDisplay.of(this, player);
         if (stack == null) {
