@@ -1315,7 +1315,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack IRON_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.IRON_GLASS_BREAKER)
-            .itemModel(Material.IRON_SWOR)
+            .itemModel(Material.IRON_SWORD)
             .build();
     static {
         RebarItem.register(RebarItem.class, IRON_GLASS_BREAKER);
