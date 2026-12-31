@@ -14,7 +14,6 @@ import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -38,11 +37,6 @@ public class FluidLimiter extends RebarBlock implements DirectionalRebarBlock, F
 
     private static final NamespacedKey MAX_FLOW_RATE_KEY = pylonKey("amount");
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.WHITE_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder verticalStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":vertical");
-
     public final int buffer = getSettingOrThrow("buffer", ConfigAdapter.INTEGER);
     public final int minAmount = getSettingOrThrow("min-amount", ConfigAdapter.INTEGER);
     public final int maxAmount = getSettingOrThrow("max-amount", ConfigAdapter.INTEGER);
@@ -57,7 +51,7 @@ public class FluidLimiter extends RebarBlock implements DirectionalRebarBlock, F
         setFacing(context.getFacing());
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.WHITE_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.25, 0.25, 0.5)
@@ -65,7 +59,7 @@ public class FluidLimiter extends RebarBlock implements DirectionalRebarBlock, F
                 .build(block.getLocation().toCenterLocation())
         );
         addEntity("vertical", new ItemDisplayBuilder()
-                .itemStack(verticalStack)
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":vertical")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.2, 0.3, 0.45)
@@ -155,7 +149,7 @@ public class FluidLimiter extends RebarBlock implements DirectionalRebarBlock, F
                         .valueGetter(() -> maxFlowRate)
                         .valueSetter(value -> maxFlowRate = value)
                         .valueFormatter(UnitFormat.MILLIBUCKETS_PER_SECOND::format)
-                        .key(pylonKey(getKey() + ":max_flow_rate"))
+                        .customModelKey(getKey() + ":max_flow_rate")
                         .reopenWindow(this::open)
                         .build())
                 .build();

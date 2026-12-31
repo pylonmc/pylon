@@ -15,7 +15,6 @@ import io.github.pylonmc.rebar.event.RebarCargoDisconnectEvent;
 import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroup;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.util.RebarUtils;
@@ -44,13 +43,6 @@ public class CargoInserter extends CargoInteractor implements
 {
 
     public final int transferRate = getSettingOrThrow("transfer-rate", ConfigAdapter.INTEGER);
-
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-    public final ItemStackBuilder ductStack = ItemStackBuilder.of(Material.GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":duct");
 
     public static class Item extends RebarItem {
 
@@ -82,7 +74,7 @@ public class CargoInserter extends CargoInteractor implements
         setCargoTransferRate(transferRate);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.4)
@@ -92,7 +84,7 @@ public class CargoInserter extends CargoInteractor implements
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.3)
@@ -102,7 +94,7 @@ public class CargoInserter extends CargoInteractor implements
         );
 
         addEntity("duct", new ItemDisplayBuilder()
-                .itemStack(ductStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":duct")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.0625)

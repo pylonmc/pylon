@@ -131,6 +131,6 @@ public class DieselCoreDrill extends CoreDrill {
     public void onMultiblockFormed() {
         super.onMultiblockFormed();
         getMultiblockComponentOrThrow(FluidInputHatch.class, "fluid_input")
-                .setAllowedFluid(PylonFluids.BIODIESEL);
+                .setAllowedFluid(PylonFluids.DIESEL);
     }
 }

@@ -15,7 +15,6 @@ import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.TextDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.recipe.ingredient.ItemChoice;
 import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.ProgressBar;
@@ -62,17 +61,6 @@ public class AssemblyTable extends RebarBlock implements
             AssemblingRecipe.RECIPE_TYPE::getRecipeOrThrow
     );
 
-    public final ItemStackBuilder topStack = ItemStackBuilder.of(Material.STRIPPED_OAK_WOOD)
-            .addCustomModelDataString(getKey() + ":top");
-    public final ItemStackBuilder craftingTableStack = ItemStackBuilder.of(Material.CRAFTING_TABLE)
-            .addCustomModelDataString(getKey() + ":crafting_Table");
-    public final ItemStackBuilder worktopStack = ItemStackBuilder.of(Material.CYAN_CONCRETE)
-            .addCustomModelDataString(getKey() + ":worktop");
-    public final ItemStackBuilder legStack = ItemStackBuilder.of(Material.OAK_PLANKS)
-            .addCustomModelDataString(getKey() + ":leg");
-    public final ItemStackBuilder sideStack = ItemStackBuilder.of(Material.ORANGE_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":worktop");
-
     private @Nullable AssemblingRecipe recipe;
     private int stepIndex;
     private int remainingClicks;
@@ -94,7 +82,7 @@ public class AssemblyTable extends RebarBlock implements
         setFacing(context.getFacing());
 
         addEntity("top", new ItemDisplayBuilder()
-                .itemStack(topStack)
+                .material(Material.STRIPPED_OAK_WOOD, getKey() + ":top")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0.31, 0)
@@ -103,7 +91,7 @@ public class AssemblyTable extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation())
         );
         addEntity("crafting-table-1", new ItemDisplayBuilder()
-                .itemStack(craftingTableStack)
+                .material(Material.CRAFTING_TABLE, getKey() + ":crafting_table_1")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(-0.3, 0.45, -0.125)
@@ -112,7 +100,7 @@ public class AssemblyTable extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation())
         );
         addEntity("crafting-table-2", new ItemDisplayBuilder()
-                .itemStack(craftingTableStack)
+                .material(Material.CRAFTING_TABLE, getKey() + ":crafting_table_2")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(-0.3, 0.45, 0.125)
@@ -121,7 +109,7 @@ public class AssemblyTable extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation())
         );
         addEntity("worktop", new ItemDisplayBuilder()
-                .itemStack(worktopStack)
+                .material(Material.CYAN_CONCRETE, getKey() + ":worktop")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(scale + 0.1, 0.02005, scale + 0.1)
@@ -129,7 +117,7 @@ public class AssemblyTable extends RebarBlock implements
                 .build(getWorkspaceCenter())
         );
         addEntity("leg", new ItemDisplayBuilder()
-                .itemStack(legStack)
+                .material(Material.OAK_PLANKS, getKey() + ":leg")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.65)
@@ -138,7 +126,7 @@ public class AssemblyTable extends RebarBlock implements
         );
 
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(sideStack)
+                .material(Material.ORANGE_TERRACOTTA, getKey() + ":side_1")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0.31, 0.35)
@@ -147,7 +135,7 @@ public class AssemblyTable extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation())
         );
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(sideStack)
+                .material(Material.ORANGE_TERRACOTTA, getKey() + ":side_2")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0.31, -0.35)
@@ -156,7 +144,7 @@ public class AssemblyTable extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation())
         );
         addEntity("side3", new ItemDisplayBuilder()
-                .itemStack(sideStack)
+                .material(Material.ORANGE_TERRACOTTA, getKey() + ":side_3")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.55, 0.31, 0)
@@ -165,7 +153,7 @@ public class AssemblyTable extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation())
         );
         addEntity("side4", new ItemDisplayBuilder()
-                .itemStack(sideStack)
+                .material(Material.ORANGE_TERRACOTTA, getKey() + ":side_4")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(-0.55, 0.31, 0)

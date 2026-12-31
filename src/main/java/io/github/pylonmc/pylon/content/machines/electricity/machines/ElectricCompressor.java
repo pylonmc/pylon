@@ -13,7 +13,6 @@ import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformUtil;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
@@ -61,7 +60,7 @@ public class ElectricCompressor extends GenericMachine<HammerRecipe> implements 
         setRequiredPower(powerUsage);
 
         addEntity("shaft", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.NETHERITE_BLOCK).addCustomModelDataString(getKey() + ":shaft"))
+                .material(Material.NETHERITE_BLOCK, getKey() + ":shaft")
                 .transformation(new TransformBuilder()
                         .scale(0.3, 0.7, 0.3)
                         .translate(0, 0.4, 0)
