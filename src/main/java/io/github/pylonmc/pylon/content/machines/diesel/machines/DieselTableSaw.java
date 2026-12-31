@@ -12,7 +12,6 @@ import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -56,19 +55,12 @@ public class DieselTableSaw extends GenericTableSaw implements FluidBufferRebarB
         }
     }
 
-    public ItemStackBuilder sideStack1 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side1");
-    public ItemStackBuilder sideStack2 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side2");
-    public ItemStackBuilder chimneyStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":chimney");
-
     @SuppressWarnings("unused")
     public DieselTableSaw(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.55F);
         addEntity("chimney", new ItemDisplayBuilder()
-                .itemStack(chimneyStack)
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":chimney")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.4, 0.0, -0.4)
@@ -76,20 +68,20 @@ public class DieselTableSaw extends GenericTableSaw implements FluidBufferRebarB
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(sideStack1)
+                .material(Material.BRICKS, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(1.1, 0.8, 0.8))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(sideStack2)
+                .material(Material.BRICKS, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(0.8, 0.8, 1.1))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
+        createFluidBuffer(PylonFluids.DIESEL, dieselBuffer, true, false);
     }
 
     @SuppressWarnings("unused")
@@ -105,11 +97,11 @@ public class DieselTableSaw extends GenericTableSaw implements FluidBufferRebarB
 
     @Override
     public void tick() {
-        if (!isProcessingRecipe() || fluidAmount(PylonFluids.BIODIESEL) < dieselPerSecond * tickInterval / 20) {
+        if (!isProcessingRecipe() || fluidAmount(PylonFluids.DIESEL) < dieselPerSecond * tickInterval / 20) {
             return;
         }
 
-        removeFluid(PylonFluids.BIODIESEL, dieselPerSecond * tickInterval / 20);
+        removeFluid(PylonFluids.DIESEL, dieselPerSecond * tickInterval / 20);
         Vector smokePosition = Vector.fromJOML(RebarUtils.rotateVectorToFace(
                 new Vector3d(0.4, 0.7, -0.4),
                 getFacing().getOppositeFace()
@@ -133,9 +125,9 @@ public class DieselTableSaw extends GenericTableSaw implements FluidBufferRebarB
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(ProgressBar.fluidContents(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
+                        PylonFluids.DIESEL,
+                        fluidCapacity(PylonFluids.DIESEL),
+                        fluidAmount(PylonFluids.DIESEL)
                 ))
                 .add(isProcessingRecipe()
                         ? ProgressBar.recipeProgress(getRecipeProgress())

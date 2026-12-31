@@ -11,7 +11,6 @@ import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -55,13 +54,6 @@ public class DieselPress extends GenericPress {
         }
     }
 
-    public ItemStackBuilder sideStack1 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side1");
-    public ItemStackBuilder sideStack2 = ItemStackBuilder.of(Material.BRICKS)
-            .addCustomModelDataString(getKey() + ":side2");
-    public ItemStackBuilder chimneyStack = ItemStackBuilder.of(Material.CYAN_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":chimney");
-
     @SuppressWarnings("unused")
     public DieselPress(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
@@ -69,7 +61,7 @@ public class DieselPress extends GenericPress {
         createFluidPoint(FluidPointType.INPUT, BlockFace.NORTH, context, false, 0.55F);
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false, 0.55F);
         addEntity("chimney", new ItemDisplayBuilder()
-                .itemStack(chimneyStack)
+                .material(Material.CYAN_TERRACOTTA, getKey() + ":chimney")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0.37499, -0.15, 0.0)
@@ -77,20 +69,20 @@ public class DieselPress extends GenericPress {
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(sideStack1)
+                .material(Material.BRICKS, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(1.1, 0.8, 0.8))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(sideStack2)
+                .material(Material.BRICKS, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(0.8, 0.8, 1.1))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
+        createFluidBuffer(PylonFluids.DIESEL, dieselBuffer, true, false);
     }
 
     @SuppressWarnings("unused")
@@ -111,11 +103,11 @@ public class DieselPress extends GenericPress {
 
     @Override
     public void tick() {
-        if (!isProcessingRecipe() || fluidAmount(PylonFluids.BIODIESEL) < dieselPerSecond * tickInterval / 20) {
+        if (!isProcessingRecipe() || fluidAmount(PylonFluids.DIESEL) < dieselPerSecond * tickInterval / 20) {
             return;
         }
 
-        removeFluid(PylonFluids.BIODIESEL, dieselPerSecond * tickInterval / 20);
+        removeFluid(PylonFluids.DIESEL, dieselPerSecond * tickInterval / 20);
         progressRecipe(tickInterval);
         Vector smokePosition = Vector.fromJOML(RebarUtils.rotateVectorToFace(
                 new Vector3d(0.375, 1.5, 0),
@@ -134,9 +126,9 @@ public class DieselPress extends GenericPress {
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(ProgressBar.fluidContents(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
+                        PylonFluids.DIESEL,
+                        fluidCapacity(PylonFluids.DIESEL),
+                        fluidAmount(PylonFluids.DIESEL)
                 ))
                 .add(ProgressBar.fluidContents(
                         PylonFluids.PLANT_OIL,

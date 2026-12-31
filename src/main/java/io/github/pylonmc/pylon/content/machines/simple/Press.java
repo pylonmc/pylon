@@ -16,7 +16,6 @@ import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -81,8 +80,7 @@ public class Press extends RebarBlock implements
         super(block, context);
         setFacing(context.getFacing());
         addEntity("press_cover", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.SPRUCE_PLANKS)
-                        .addCustomModelDataString(getKey() + ":press_cover"))
+                .material(Material.SPRUCE_PLANKS, getKey() + ":press_cover")
                 .transformation(getCoverTransform(0.4))
                 .build(getBlock().getLocation().toCenterLocation())
         );

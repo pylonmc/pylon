@@ -8,7 +8,6 @@ import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.TextDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Color;
@@ -29,11 +28,6 @@ public class LargeFluidBoiler extends AbstractFluidFuelBoiler {
 
     private static final Map<BlockFace, MultiblockStructure> STRUCTURE_CACHE = new HashMap<>();
 
-    public ItemStackBuilder panelStack = ItemStackBuilder.of(Material.YELLOW_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":panel");
-    public ItemStackBuilder gratingStack = ItemStackBuilder.of(Material.COPPER_BARS)
-            .addCustomModelDataString(getKey() + ":grating");
-
     public final double minFuelConsumption = getSettingOrThrow("min-fuel-consumption", ConfigAdapter.DOUBLE);
     public final double maxFuelConsumption = getSettingOrThrow("max-fuel-consumption", ConfigAdapter.DOUBLE);
 
@@ -44,7 +38,7 @@ public class LargeFluidBoiler extends AbstractFluidFuelBoiler {
         BlockFace perpendicular = RebarUtils.rotateFaceToReference(getFacing(), BlockFace.WEST);
 
         addEntity("panel", new ItemDisplayBuilder()
-                .itemStack(panelStack)
+                .material(Material.YELLOW_TERRACOTTA, getKey() + ":panel")
                 .transformation(new TransformBuilder()
                         .lookAlong(perpendicular.getOppositeFace())
                         .translate(-0.5, -0.5, 4)
@@ -54,7 +48,7 @@ public class LargeFluidBoiler extends AbstractFluidFuelBoiler {
         );
 
         addEntity("grating-1", new ItemDisplayBuilder()
-                .itemStack(gratingStack)
+                .material(Material.COPPER_BARS, getKey() + ":grating_1")
                 .transformation(new TransformBuilder()
                         .lookAlong(perpendicular)
                         .translate(0.5, -0.5, -0.5)
@@ -65,7 +59,7 @@ public class LargeFluidBoiler extends AbstractFluidFuelBoiler {
 
         // im a genius omg
         addEntity("grating-2", new ItemDisplayBuilder()
-                .itemStack(gratingStack)
+                .material(Material.COPPER_BARS, getKey() + ":grating_2")
                 .transformation(new TransformBuilder()
                         .lookAlong(perpendicular.getOppositeFace())
                         .translate(-0.5, -0.5, 0.5)

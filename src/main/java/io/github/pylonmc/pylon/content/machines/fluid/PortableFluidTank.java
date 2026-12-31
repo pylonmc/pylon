@@ -2,11 +2,14 @@ package io.github.pylonmc.pylon.content.machines.fluid;
 
 import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.RebarBlock;
+import io.github.pylonmc.rebar.block.interfaces.EntityHolderRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.InteractRebarBlockHandler;
 import io.github.pylonmc.rebar.block.context.BlockBreakContext;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter;
 import io.github.pylonmc.rebar.datatypes.RebarSerializers;
+import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
+import io.github.pylonmc.rebar.entity.packet.BlockTextureEntity;
 import io.github.pylonmc.rebar.event.api.annotation.MultiHandler;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
@@ -14,13 +17,9 @@ import io.github.pylonmc.rebar.fluid.properties.FluidTemperature;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
-import io.github.pylonmc.rebar.registry.RebarRegistry;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
-import io.papermc.paper.datacomponent.DataComponentTypes;
-import io.papermc.paper.datacomponent.item.CustomModelData;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -38,14 +37,10 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
-
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
 
-public class PortableFluidTank extends RebarBlock implements FluidTankWithDisplayEntity, InteractRebarBlockHandler {
+public class PortableFluidTank extends RebarBlock implements FluidTankWithDisplayEntity, InteractRebarBlockHandler, EntityHolderRebarBlock {
 
     public static class Item extends RebarItem {
         public static final NamespacedKey FLUID_AMOUNT_KEY = pylonKey("fluid_amount");
@@ -121,11 +116,20 @@ public class PortableFluidTank extends RebarBlock implements FluidTankWithDispla
         createFluidPoint(FluidPointType.INPUT, BlockFace.UP);
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.DOWN);
         setCapacity(capacity);
+        addEntity("casing", new ItemDisplayBuilder()
+                .itemStack(getDefaultItem().createNewItemStack())
+                .transformation(builder -> builder.scale(1 + BlockTextureEntity.BLOCK_OVERLAP_INCREASE))
+                .build(block.getLocation().toCenterLocation()));
     }
 
     @SuppressWarnings("unused")
     public PortableFluidTank(@NotNull Block block, @NotNull PersistentDataContainer pdc) {
         super(block, pdc);
+    }
+
+    @Override
+    public void postInitialise() {
+        setDisableBlockTextureEntity(true);
     }
 
     @Override
@@ -150,19 +154,15 @@ public class PortableFluidTank extends RebarBlock implements FluidTankWithDispla
     }
 
     @Override
-    public @Nullable ItemStack getPickItem(@NotNull Player player) {
+    public @Nullable ItemStack getPickItem(@NotNull Player player, boolean includeData) {
         return getDrop();
     }
 
     public ItemStack getDrop() {
-        // TODO implement clone for RebarItem and just clone it
-        ItemStack stack = RebarRegistry.ITEMS.getOrThrow(getKey()).createNewItemStack();
-
-        Item item = new Item(stack);
+        Item item = (Item) getDefaultItem().createNewRebarItem();
         item.setFluid(getFluidType());
         item.setAmount(getFluidAmount());
-
-        return stack;
+        return item.getStack();
     }
 
     @Override @MultiHandler(priorities = { EventPriority.NORMAL, EventPriority.MONITOR }, ignoreCancelled = true)

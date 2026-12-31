@@ -5,7 +5,6 @@ import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.block.interfaces.EntityHolderRebarBlock;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import java.util.List;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -17,9 +16,6 @@ import org.jspecify.annotations.NonNull;
 
 public abstract class GenericTableSaw extends GenericMachine<TableSawRecipe> implements EntityHolderRebarBlock {
 
-    protected final ItemStackBuilder sawStack = ItemStackBuilder.of(Material.IRON_BARS)
-            .addCustomModelDataString(getKey() + ":saw");
-
     @SuppressWarnings("unused")
     public GenericTableSaw(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
@@ -30,7 +26,7 @@ public abstract class GenericTableSaw extends GenericMachine<TableSawRecipe> imp
                 .build(block.getLocation().toCenterLocation().add(0, 0.65, 0))
         );
         addEntity("saw", new ItemDisplayBuilder()
-                .itemStack(sawStack)
+                .material(Material.IRON_BARS, getKey() + ":saw")
                 .transformation(new TransformBuilder()
                         .scale(0.6, 0.4, 0.4))
                 .build(block.getLocation().toCenterLocation().add(0, 0.7, 0))

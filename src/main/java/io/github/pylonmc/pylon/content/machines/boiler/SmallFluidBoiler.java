@@ -21,11 +21,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class SmallFluidBoiler extends AbstractFluidFuelBoiler {
 
-    public ItemStackBuilder panelStack = ItemStackBuilder.of(Material.YELLOW_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":panel");
-    public ItemStackBuilder gratingStack = ItemStackBuilder.of(Material.COPPER_BARS)
-            .addCustomModelDataString(getKey() + ":grating");
-
     public final double minFuelConsumption = getSettingOrThrow("min-fuel-consumption", ConfigAdapter.DOUBLE);
     public final double maxFuelConsumption = getSettingOrThrow("max-fuel-consumption", ConfigAdapter.DOUBLE);
 
@@ -46,7 +41,7 @@ public class SmallFluidBoiler extends AbstractFluidFuelBoiler {
         super(block, context);
 
         addEntity("vertical-panel", new ItemDisplayBuilder()
-                .itemStack(panelStack)
+                .material(Material.YELLOW_TERRACOTTA, getKey() + ":vertical_panel")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing().getOppositeFace())
                         .translate(0, 0, 3)
@@ -56,7 +51,7 @@ public class SmallFluidBoiler extends AbstractFluidFuelBoiler {
         );
 
         addEntity("horizontal-panel", new ItemDisplayBuilder()
-                .itemStack(panelStack)
+                .material(Material.YELLOW_TERRACOTTA, getKey() + ":horizontal_panel")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing().getOppositeFace())
                         .translate(0, 0, 3)
@@ -67,7 +62,7 @@ public class SmallFluidBoiler extends AbstractFluidFuelBoiler {
         );
 
         addEntity("grating-1", new ItemDisplayBuilder()
-                .itemStack(gratingStack)
+                .material(Material.COPPER_BARS, getKey() + ":grating_1")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.5)
@@ -78,7 +73,7 @@ public class SmallFluidBoiler extends AbstractFluidFuelBoiler {
 
         // im a genius omg
         addEntity("grating-2", new ItemDisplayBuilder()
-                .itemStack(gratingStack)
+                .material(Material.COPPER_BARS, getKey() + ":grating_2")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing().getOppositeFace())
                         .translate(0, 0, 0.5)

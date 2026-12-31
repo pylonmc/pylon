@@ -14,8 +14,8 @@ import io.github.pylonmc.pylon.content.components.*;
 import io.github.pylonmc.pylon.content.machines.boiler.*;
 import io.github.pylonmc.pylon.content.machines.cargo.*;
 import io.github.pylonmc.pylon.content.machines.diesel.machines.*;
-import io.github.pylonmc.pylon.content.machines.diesel.production.Biorefinery;
-import io.github.pylonmc.pylon.content.machines.diesel.production.Fermenter;
+import io.github.pylonmc.pylon.content.machines.petrochemicals.Biorefinery;
+import io.github.pylonmc.pylon.content.machines.petrochemicals.Fermenter;
 import io.github.pylonmc.pylon.content.machines.electricity.Capacitor;
 import io.github.pylonmc.pylon.content.machines.electricity.ElectricityInputHatch;
 import io.github.pylonmc.pylon.content.machines.electricity.ElectricityOutputHatch;
@@ -58,7 +58,10 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.*;
 import io.papermc.paper.datacomponent.item.consumable.ConsumeEffect;
 import io.papermc.paper.datacomponent.item.consumable.ItemUseAnimation;
+import io.papermc.paper.registry.RegistryKey;
+import io.papermc.paper.registry.TypedKey;
 import io.papermc.paper.registry.keys.SoundEventKeys;
+import io.papermc.paper.registry.set.RegistrySet;
 import net.kyori.adventure.key.Key;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
@@ -78,23 +81,56 @@ public final class PylonItems {
 
     //<editor-fold desc="Research" defaultstate=collapsed>
 
-    public static final ItemStack LOUPE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.LOUPE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GLASS_PANE.getKey())
+    public static final ItemStack COPPER_LOUPE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COPPER_LOUPE)
+            .itemModel(Material.GLASS_PANE)
             .set(DataComponentTypes.CONSUMABLE, Consumable.consumable()
                     .animation(ItemUseAnimation.SPYGLASS)
                     .hasConsumeParticles(false)
-                    .consumeSeconds(ConfigSection.fromSettings(PylonKeys.LOUPE).getOrThrow("use-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                    .consumeSeconds(ConfigSection.fromSettings(PylonKeys.COPPER_LOUPE).getOrThrow("use-ticks", ConfigAdapter.INTEGER) / 20.0F)
                     .sound(SoundEventKeys.INTENTIONALLY_EMPTY)
             )
             .set(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(
-                            ConfigSection.fromSettings(PylonKeys.LOUPE).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F)
-                    .cooldownGroup(PylonKeys.LOUPE)
+                            ConfigSection.fromSettings(PylonKeys.COPPER_LOUPE).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                    .cooldownGroup(PylonKeys.COPPER_LOUPE)
             )
             .build();
 
     static {
-        RebarItem.register(Loupe.class, LOUPE)
-                .withGuidePage(PylonPages.SCIENCE);
+        RebarItem.register(Loupe.class, COPPER_LOUPE).withGuidePage(PylonPages.SCIENCE);
+    }
+
+    public static final ItemStack BRONZE_LOUPE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BRONZE_LOUPE)
+            .itemModel(Material.GLASS_PANE)
+            .set(DataComponentTypes.CONSUMABLE, Consumable.consumable()
+                .animation(ItemUseAnimation.SPYGLASS)
+                .hasConsumeParticles(false)
+                .consumeSeconds(ConfigSection.fromSettings(PylonKeys.BRONZE_LOUPE).getOrThrow("use-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                .sound(SoundEventKeys.INTENTIONALLY_EMPTY)
+            )
+            .set(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(
+                    ConfigSection.fromSettings(PylonKeys.BRONZE_LOUPE).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                .cooldownGroup(PylonKeys.COPPER_LOUPE)
+            )
+            .build();
+    static {
+        RebarItem.register(Loupe.class, BRONZE_LOUPE).withGuidePage(PylonPages.SCIENCE);
+    }
+
+    public static final ItemStack STEEL_LOUPE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.STEEL_LOUPE)
+            .itemModel(Material.GLASS_PANE)
+            .set(DataComponentTypes.CONSUMABLE, Consumable.consumable()
+                .animation(ItemUseAnimation.SPYGLASS)
+                .hasConsumeParticles(false)
+                .consumeSeconds(ConfigSection.fromSettings(PylonKeys.STEEL_LOUPE).getOrThrow("use-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                .sound(SoundEventKeys.INTENTIONALLY_EMPTY)
+            )
+            .set(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(
+                    ConfigSection.fromSettings(PylonKeys.STEEL_LOUPE).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F)
+                .cooldownGroup(PylonKeys.COPPER_LOUPE)
+            )
+            .build();
+    static {
+        RebarItem.register(Loupe.class, STEEL_LOUPE).withGuidePage(PylonPages.SCIENCE);
     }
 
     public static final ItemStack RESEARCH_PACK_1 = ItemStackBuilder.rebar(Material.RED_BANNER, PylonKeys.RESEARCH_PACK_1)
@@ -129,7 +165,7 @@ public final class PylonItems {
     //<editor-fold desc="Resources - Metals" defaultstate=collapsed>
 
     public static final ItemStack COPPER_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COPPER_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GLOWSTONE_DUST.getKey())
+            .itemModel(Material.GLOWSTONE_DUST)
             .build();
 
     static {
@@ -138,7 +174,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CRUSHED_RAW_COPPER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.CRUSHED_RAW_COPPER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GLOWSTONE_DUST.getKey())
+            .itemModel(Material.GLOWSTONE_DUST)
             .build();
 
     static {
@@ -147,7 +183,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack IRON_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.IRON_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GUNPOWDER.getKey())
+            .itemModel(Material.GUNPOWDER)
             .build();
 
     static {
@@ -156,7 +192,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CRUSHED_RAW_IRON = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.CRUSHED_RAW_IRON)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SUGAR.getKey())
+            .itemModel(Material.SUGAR)
             .build();
 
     static {
@@ -165,7 +201,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack GOLD_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.GOLD_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GLOWSTONE_DUST.getKey())
+            .itemModel(Material.GLOWSTONE_DUST)
             .build();
 
     static {
@@ -174,7 +210,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CRUSHED_RAW_GOLD = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.CRUSHED_RAW_GOLD)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GLOWSTONE_DUST.getKey())
+            .itemModel(Material.GLOWSTONE_DUST)
             .build();
 
     static {
@@ -183,7 +219,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack TIN_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.TIN_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SUGAR.getKey())
+            .itemModel(Material.SUGAR)
             .build();
 
     static {
@@ -192,7 +228,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CRUSHED_RAW_TIN = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.CRUSHED_RAW_TIN)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SUGAR.getKey())
+            .itemModel(Material.SUGAR)
             .build();
 
     static {
@@ -218,7 +254,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack TIN_INGOT = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.TIN_INGOT)
-            .set(DataComponentTypes.ITEM_MODEL, Material.IRON_INGOT.getKey())
+            .itemModel(Material.IRON_INGOT)
             .build();
 
     static {
@@ -244,7 +280,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack BRONZE_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BRONZE_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GLOWSTONE_DUST.getKey())
+            .itemModel(Material.GLOWSTONE_DUST)
             .build();
 
     static {
@@ -302,7 +338,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.STEEL_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GUNPOWDER.getKey())
+            .itemModel(Material.GUNPOWDER)
             .build();
 
     static {
@@ -377,7 +413,7 @@ public final class PylonItems {
 
     public static final ItemStack SHIMMER_DUST_1 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SHIMMER_DUST_1)
             .set(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SUGAR.getKey())
+            .itemModel(Material.SUGAR)
             .build();
 
     static {
@@ -386,7 +422,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack SHIMMER_DUST_2 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SHIMMER_DUST_2)
-            .set(DataComponentTypes.ITEM_MODEL, Material.REDSTONE.getKey())
+            .itemModel(Material.REDSTONE)
             .set(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true)
             .build();
 
@@ -396,7 +432,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack SHIMMER_DUST_3 = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SHIMMER_DUST_3)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GLOWSTONE_DUST.getKey())
+            .itemModel(Material.GLOWSTONE_DUST)
             .set(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true)
             .build();
 
@@ -406,7 +442,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack COVALENT_BINDER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COVALENT_BINDER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.LIGHT_BLUE_DYE.getKey())
+            .itemModel(Material.LIGHT_BLUE_DYE)
             .set(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true)
             .build();
 
@@ -416,7 +452,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack COHESIVE_UNIT = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COHESIVE_UNIT)
-            .set(DataComponentTypes.ITEM_MODEL, Material.ENDER_PEARL.getKey())
+            .itemModel(Material.ENDER_PEARL)
             .build();
 
     static {
@@ -434,7 +470,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack LISELETTE_CONDUCTOR = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.LISELETTE_CONDUCTOR)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BAMBOO_BUTTON.getKey())
+            .itemModel(Material.BAMBOO_BUTTON)
             .build();
 
     static {
@@ -443,7 +479,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack LISELETTE_CATHODE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.LISELETTE_CATHODE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.CRIMSON_BUTTON.getKey())
+            .itemModel(Material.CRIMSON_BUTTON)
             .build();
 
     static {
@@ -452,7 +488,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack LISELETTE_ANODE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.LISELETTE_ANODE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.WARPED_BUTTON.getKey())
+            .itemModel(Material.WARPED_BUTTON)
             .build();
 
     static {
@@ -495,7 +531,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack EON_WEAVE_CRYSTAL = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.EON_WEAVE_CRYSTAL)
-            .set(DataComponentTypes.ITEM_MODEL, Material.END_CRYSTAL.getKey())
+            .itemModel(Material.END_CRYSTAL)
             .build();
 
     static {
@@ -532,7 +568,7 @@ public final class PylonItems {
     //<editor-fold desc="Resources - Miscellaneous" defaultstate=collapsed>
 
     public static final ItemStack ROCK_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.ROCK_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GUNPOWDER.getKey())
+            .itemModel(Material.GUNPOWDER)
             .build();
 
     static {
@@ -557,7 +593,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack QUARTZ_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.QUARTZ_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SUGAR.getKey())
+            .itemModel(Material.SUGAR)
             .build();
 
     static {
@@ -566,7 +602,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack DIAMOND_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DIAMOND_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SUGAR.getKey())
+            .itemModel(Material.SUGAR)
             .build();
 
     static {
@@ -575,7 +611,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack EMERALD_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.EMERALD_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SUGAR.getKey())
+            .itemModel(Material.SUGAR)
             .build();
 
     static {
@@ -584,7 +620,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FIBER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FIBER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BAMBOO_MOSAIC.getKey())
+            .itemModel(Material.BAMBOO_MOSAIC)
             .build();
 
     static {
@@ -593,7 +629,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack COAL_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COAL_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GUNPOWDER.getKey())
+            .itemModel(Material.GUNPOWDER)
             .build();
 
     static {
@@ -627,7 +663,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack SULFUR_POWDER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.SULFUR_POWDER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GLOWSTONE_DUST.getKey())
+            .itemModel(Material.GLOWSTONE_DUST)
             .build();
 
     static {
@@ -653,7 +689,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack GYPSUM_DUST = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.GYPSUM_DUST)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SUGAR.getKey())
+            .itemModel(Material.SUGAR)
             .build();
 
     static {
@@ -815,7 +851,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack HYDRAULIC_CANNON_CHAMBER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.HYDRAULIC_CANNON_CHAMBER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SNOWBALL.getKey())
+            .itemModel(Material.SNOWBALL)
             .build();
 
     static {
@@ -824,7 +860,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack COPPER_PIPE_ASSEMBLY = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COPPER_PIPE_ASSEMBLY)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_CHAIN.getKey())
+            .itemModel(Material.COPPER_CHAIN)
             .build();
     static {
         RebarItem.register(RebarItem.class, COPPER_PIPE_ASSEMBLY)
@@ -832,7 +868,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack LARGE_COPPER_PIPE_ASSEMBLY = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.LARGE_COPPER_PIPE_ASSEMBLY)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_CHAIN.getKey())
+            .itemModel(Material.COPPER_CHAIN)
             .build();
     static {
         RebarItem.register(RebarItem.class, LARGE_COPPER_PIPE_ASSEMBLY)
@@ -840,7 +876,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FIREBOX = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FIREBOX)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BLAST_FURNACE.getKey())
+            .itemModel(Material.BLAST_FURNACE)
             .build();
     static {
         RebarItem.register(RebarItem.class, FIREBOX)
@@ -848,7 +884,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_FIREBOX = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FLUID_FIREBOX)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BLAST_FURNACE.getKey())
+            .itemModel(Material.BLAST_FURNACE)
             .build();
     static {
         RebarItem.register(RebarItem.class, FLUID_FIREBOX)
@@ -913,7 +949,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack INTERNAL_COMBUSTION_ENGINE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.INTERNAL_COMBUSTION_ENGINE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.DROPPER.getKey())
+            .itemModel(Material.DROPPER)
             .build();
 
     static {
@@ -922,7 +958,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_CIRCUIT = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.CARGO_CIRCUIT)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NOTE_BLOCK.getKey())
+            .itemModel(Material.NOTE_BLOCK)
             .build();
 
     static {
@@ -1076,12 +1112,13 @@ public final class PylonItems {
 
     static {
         RebarItem.register(RebarItem.class, SMOKESTACK_CAP)
-                .withBlock(RebarBlock.class)
+                .withBlock(SmokestackCap.class)
                 .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
     }
 
     public static final ItemStack FLARE_STACK_STRUCTURE = ItemStackBuilder.rebar(Material.NETHER_BRICK_FENCE, PylonKeys.FLARE_STACK_STRUCTURE)
             .build();
+
     static {
         RebarItem.register(RebarItem.class, FLARE_STACK_STRUCTURE)
                 .withBlock(RebarBlock.class)
@@ -1090,6 +1127,7 @@ public final class PylonItems {
 
     public static final ItemStack INJECTION_PIPE = ItemStackBuilder.rebar(Material.IRON_CHAIN, PylonKeys.INJECTION_PIPE)
             .build();
+
     static {
         RebarItem.register(RebarItem.class, INJECTION_PIPE)
                 .withBlock(RebarBlock.class)
@@ -1098,14 +1136,33 @@ public final class PylonItems {
 
     public static final ItemStack HYDRAULIC_FRACTURE_CAP = ItemStackBuilder.rebar(Material.POLISHED_ANDESITE, PylonKeys.HYDRAULIC_FRACTURE_CAP)
             .build();
+
     static {
         RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE_CAP)
                 .withBlock(RebarBlock.class)
                 .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
     }
 
+    public static final ItemStack CONDENSATION_CHAMBER = ItemStackBuilder.rebar(Material.QUARTZ_SLAB, PylonKeys.CONDENSATION_CHAMBER)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, CONDENSATION_CHAMBER)
+                .withBlock(CondensationChamber.class)
+                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
+    }
+
+    public static final ItemStack THERMAL_CONTROLLER = ItemStackBuilder.rebar(Material.POLISHED_BLACKSTONE_BUTTON, PylonKeys.THERMAL_CONTROLLER)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, THERMAL_CONTROLLER)
+                .withBlock(RebarBlock.class)
+                .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
+    }
+
     public static final ItemStack LISELETTE_COLLECTOR = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.LISELETTE_COLLECTOR)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BLACK_CONCRETE.getKey())
+            .itemModel(Material.BLACK_CONCRETE)
             .build();
 
     static {
@@ -1203,7 +1260,7 @@ public final class PylonItems {
             .set(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(0.00001f)
                     .cooldownGroup(PylonKeys.HAMMER)
                     .build())
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_PICKAXE.getKey())
+            .itemModel(Material.GOLDEN_PICKAXE)
             .noTool().build();
     static {
         RebarItem.register(Hammer.class, BRONZE_HAMMER)
@@ -1228,7 +1285,7 @@ public final class PylonItems {
             .set(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(0.00001f)
                     .cooldownGroup(PylonKeys.HAMMER)
                     .build())
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_PICKAXE.getKey())
+            .itemModel(Material.NETHERITE_PICKAXE)
             .noTool().build();
     static {
         RebarItem.register(Hammer.class, STEEL_HAMMER)
@@ -1236,8 +1293,55 @@ public final class PylonItems {
                 .withInfoPage(page -> page.addButton(new MachineRecipesButton(HammerRecipe.RECIPE_TYPE)));
     }
 
+    private static ItemStackBuilder makeGlassBreakerStack(NamespacedKey key) {
+        return ItemStackBuilder.rebarToolWeapon(
+                Material.CLAY_BALL,
+                key,
+                RegistrySet.keySet(RegistryKey.BLOCK, PylonTags.GLASSLIKE.getValues()
+                        .stream()
+                        .map(it -> TypedKey.create(RegistryKey.BLOCK, it.getKey()))
+                        .toList()
+                ),
+                true,
+                false,
+                false
+        );
+    }
+
+    public static final ItemStack COPPER_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.COPPER_GLASS_BREAKER)
+            .itemModel(Material.COPPER_SWORD)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, COPPER_GLASS_BREAKER);
+        PylonPages.TOOLS.addItem(COPPER_GLASS_BREAKER);
+    }
+
+    public static final ItemStack IRON_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.IRON_GLASS_BREAKER)
+            .itemModel(Material.IRON_SWOR)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, IRON_GLASS_BREAKER);
+        PylonPages.TOOLS.addItem(IRON_GLASS_BREAKER);
+    }
+
+    public static final ItemStack BRONZE_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.BRONZE_GLASS_BREAKER)
+            .itemModel(Material.COPPER_SWORD)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, BRONZE_GLASS_BREAKER);
+        PylonPages.TOOLS.addItem(BRONZE_GLASS_BREAKER);
+    }
+
+    public static final ItemStack STEEL_GLASS_BREAKER = makeGlassBreakerStack(PylonKeys.STEEL_GLASS_BREAKER)
+            .itemModel(Material.NETHERITE_SWORD)
+            .build();
+    static {
+        RebarItem.register(RebarItem.class, STEEL_GLASS_BREAKER);
+        PylonPages.TOOLS.addItem(STEEL_GLASS_BREAKER);
+    }
+
     public static final ItemStack BRONZE_AXE = ItemStackBuilder.rebarToolWeapon(Material.STONE_AXE, PylonKeys.BRONZE_AXE, RebarUtils.axeMineable(), true, false, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_AXE.getKey())
+            .itemModel(Material.GOLDEN_AXE)
             .build();
 
     static {
@@ -1246,7 +1350,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack BRONZE_PICKAXE = ItemStackBuilder.rebarToolWeapon(Material.STONE_PICKAXE, PylonKeys.BRONZE_PICKAXE, RebarUtils.pickaxeMineable(), true, false, false)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_PICKAXE.getKey())
+            .itemModel(Material.GOLDEN_PICKAXE)
             .build();
 
     static {
@@ -1255,7 +1359,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack BRONZE_SHOVEL = ItemStackBuilder.rebarToolWeapon(Material.STONE_SHOVEL, PylonKeys.BRONZE_SHOVEL, RebarUtils.shovelMineable(), true, false, false)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_SHOVEL.getKey())
+            .itemModel(Material.GOLDEN_SHOVEL)
             .build();
 
     static {
@@ -1264,7 +1368,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack BRONZE_HOE = ItemStackBuilder.rebarToolWeapon(Material.STONE_HOE, PylonKeys.BRONZE_HOE, RebarUtils.hoeMineable(), true, false, false)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_HOE.getKey())
+            .itemModel(Material.GOLDEN_HOE)
             .build();
 
     static {
@@ -1273,7 +1377,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_AXE = ItemStackBuilder.rebarToolWeapon(Material.DIAMOND_AXE, PylonKeys.STEEL_AXE, RebarUtils.axeMineable(), true, false, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_AXE.getKey())
+            .itemModel(Material.NETHERITE_AXE)
             .build();
 
     static {
@@ -1282,7 +1386,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_PICKAXE = ItemStackBuilder.rebarToolWeapon(Material.DIAMOND_PICKAXE, PylonKeys.STEEL_PICKAXE, RebarUtils.pickaxeMineable(), true, false, false)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_PICKAXE.getKey())
+            .itemModel(Material.NETHERITE_PICKAXE)
             .build();
 
     static {
@@ -1291,7 +1395,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_SHOVEL = ItemStackBuilder.rebarToolWeapon(Material.DIAMOND_SHOVEL, PylonKeys.STEEL_SHOVEL, RebarUtils.shovelMineable(), true, false, false)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_SHOVEL.getKey())
+            .itemModel(Material.NETHERITE_SHOVEL)
             .build();
 
     static {
@@ -1300,7 +1404,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_HOE = ItemStackBuilder.rebarToolWeapon(Material.DIAMOND_HOE, PylonKeys.STEEL_HOE, RebarUtils.hoeMineable(), true, false, false)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_HOE.getKey())
+            .itemModel(Material.NETHERITE_HOE)
             .build();
 
     static {
@@ -1351,6 +1455,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CLIMBING_PICK = ItemStackBuilder.rebar(Material.DIAMOND_HOE, PylonKeys.CLIMBING_PICK)
+            .unset(Registry.DATA_COMPONENT_TYPE.getOrThrow(NamespacedKey.minecraft("block_transformer"))) // TODO: once paper implements their custom block transformer, use `DataComponentTypes.BLOCK_TRANSFORMER`
             .build();
 
     static {
@@ -1360,7 +1465,7 @@ public final class PylonItems {
 
     public static final ItemStack BRICK_MOLD = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BRICK_MOLD)
             .useCooldown(ConfigSection.fromSettings(PylonKeys.BRICK_MOLD).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER), PylonKeys.BRICK_MOLD)
-            .set(DataComponentTypes.ITEM_MODEL, Material.OAK_FENCE_GATE.getKey())
+            .itemModel(Material.OAK_FENCE_GATE)
             .build();
 
     static {
@@ -1426,9 +1531,9 @@ public final class PylonItems {
 
     public static final ItemStack DIESEL_BOOSTER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DIESEL_BOOSTER)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
-            .set(DataComponentTypes.ITEM_MODEL, Material.FIREWORK_ROCKET.getKey())
+            .itemModel(Material.FIREWORK_ROCKET)
             .editPdc(pdc -> {
-                pdc.set(PylonFluids.BIODIESEL.getKey(), RebarSerializers.DOUBLE, 0.0);
+                pdc.set(PylonFluids.DIESEL.getKey(), RebarSerializers.DOUBLE, 0.0);
             })
             .build();
 
@@ -1439,7 +1544,7 @@ public final class PylonItems {
 
     @SuppressWarnings("ConstantConditions")
     public static final ItemStack CONFETTI_POPPER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.CONFETTI_POPPER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.FIREWORK_ROCKET.getKey())
+            .itemModel(Material.FIREWORK_ROCKET)
             .set(DataComponentTypes.CONSUMABLE, Consumable.consumable()
                     .consumeSeconds(
                             ConfigSection.fromSettings(PylonKeys.CONFETTI_POPPER).getOrThrow("consume-seconds", ConfigAdapter.DOUBLE).floatValue()
@@ -1469,7 +1574,7 @@ public final class PylonItems {
 //        PylonPages.TOOLS.addItem(FLIGHT_RING);
 //    }
     public static final ItemStack TAPE_MEASURE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.TAPE_MEASURE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.IRON_NAUTILUS_ARMOR.getKey())
+            .itemModel(Material.IRON_NAUTILUS_ARMOR)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .build();
     static {
@@ -1482,7 +1587,7 @@ public final class PylonItems {
     //<editor-fold desc="Combat" defaultstate=collapsed>
 
     public static final ItemStack BRONZE_SWORD = ItemStackBuilder.rebarWeapon(Material.STONE_SWORD, PylonKeys.BRONZE_SWORD, true, false, false)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_SWORD.getKey())
+            .itemModel(Material.GOLDEN_SWORD)
             .build();
 
     static {
@@ -1491,7 +1596,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_SWORD = ItemStackBuilder.rebarWeapon(Material.DIAMOND_SWORD, PylonKeys.STEEL_SWORD, true, false, false)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_SWORD.getKey())
+            .itemModel(Material.NETHERITE_SWORD)
             .build();
 
     static {
@@ -1539,7 +1644,7 @@ public final class PylonItems {
     public static final ItemStack DISINFECTANT = ItemStackBuilder.rebar(Material.BREWER_POTTERY_SHERD, PylonKeys.DISINFECTANT)
             // Using the actual potion material doesn't let you set the name properly, gives you a
             // class string of a nonexistant potion type for some reason
-            .set(DataComponentTypes.ITEM_MODEL, Material.POTION.getKey())
+            .itemModel(Material.POTION)
             .set(DataComponentTypes.CONSUMABLE, Consumable.consumable()
                     .hasConsumeParticles(false)
                     .consumeSeconds(ConfigSection.fromSettings(PylonKeys.DISINFECTANT).getOrThrow("consume-seconds", ConfigAdapter.DOUBLE).floatValue())
@@ -1606,7 +1711,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack HYDRAULIC_CANNON = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.HYDRAULIC_CANNON)
-            .set(DataComponentTypes.ITEM_MODEL, Material.IRON_HORSE_ARMOR.getKey())
+            .itemModel(Material.IRON_HORSE_ARMOR)
             .set(DataComponentTypes.USE_COOLDOWN, UseCooldown
                     .useCooldown(
                             ConfigSection.fromSettings(PylonKeys.HYDRAULIC_CANNON).getOrThrow("cooldown-ticks", ConfigAdapter.INTEGER) / 20.0F
@@ -1856,7 +1961,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack EXPERIENCE_TALISMAN_SIMPLE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.EXPERIENCE_TALISMAN_SIMPLE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.EXPERIENCE_BOTTLE.getKey())
+            .itemModel(Material.EXPERIENCE_BOTTLE)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .build();
 
@@ -1866,7 +1971,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack EXPERIENCE_TALISMAN_ADVANCED = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.EXPERIENCE_TALISMAN_ADVANCED)
-            .set(DataComponentTypes.ITEM_MODEL, Material.EXPERIENCE_BOTTLE.getKey())
+            .itemModel(Material.EXPERIENCE_BOTTLE)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .build();
 
@@ -1876,7 +1981,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack EXPERIENCE_TALISMAN_ULTIMATE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.EXPERIENCE_TALISMAN_ULTIMATE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.EXPERIENCE_BOTTLE.getKey())
+            .itemModel(Material.EXPERIENCE_BOTTLE)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .build();
 
@@ -1890,7 +1995,7 @@ public final class PylonItems {
     //<editor-fold desc="Armour" defaultstate=collapsed>
 
     public static final ItemStack BRONZE_HELMET = ItemStackBuilder.rebarHelmet(Material.LEATHER_HELMET, PylonKeys.BRONZE_HELMET, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_HELMET.getKey())
+            .itemModel(Material.GOLDEN_HELMET)
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.HEAD)
                     .assetId(Key.key("gold"))
                     .build())
@@ -1902,7 +2007,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack BRONZE_CHESTPLATE = ItemStackBuilder.rebarChestplate(Material.LEATHER_CHESTPLATE, PylonKeys.BRONZE_CHESTPLATE, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_CHESTPLATE.getKey())
+            .itemModel(Material.GOLDEN_CHESTPLATE)
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.CHEST)
                     .assetId(Key.key("gold"))
                     .build())
@@ -1914,7 +2019,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack BRONZE_LEGGINGS = ItemStackBuilder.rebarLeggings(Material.LEATHER_LEGGINGS, PylonKeys.BRONZE_LEGGINGS, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_LEGGINGS.getKey())
+            .itemModel(Material.GOLDEN_LEGGINGS)
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.LEGS)
                     .assetId(Key.key("gold"))
                     .build())
@@ -1926,7 +2031,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack BRONZE_BOOTS = ItemStackBuilder.rebarBoots(Material.LEATHER_BOOTS, PylonKeys.BRONZE_BOOTS, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_BOOTS.getKey())
+            .itemModel(Material.GOLDEN_BOOTS)
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.FEET)
                     .assetId(Key.key("gold"))
                     .build())
@@ -1938,7 +2043,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_HELMET = ItemStackBuilder.rebarHelmet(Material.DIAMOND_HELMET, PylonKeys.STEEL_HELMET, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_HELMET.getKey())
+            .itemModel(Material.NETHERITE_HELMET)
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.HEAD)
                     .assetId(Key.key("netherite"))
                     .equipSound(Key.key("item.armor.equip_netherite"))
@@ -1957,7 +2062,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_CHESTPLATE = ItemStackBuilder.rebarChestplate(Material.DIAMOND_CHESTPLATE, PylonKeys.STEEL_CHESTPLATE, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_CHESTPLATE.getKey())
+            .itemModel(Material.NETHERITE_CHESTPLATE)
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.CHEST)
                     .assetId(Key.key("netherite"))
                     .equipSound(Key.key("item.armor.equip_netherite"))
@@ -1976,7 +2081,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_LEGGINGS = ItemStackBuilder.rebarLeggings(Material.DIAMOND_LEGGINGS, PylonKeys.STEEL_LEGGINGS, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_LEGGINGS.getKey())
+            .itemModel(Material.NETHERITE_LEGGINGS)
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.LEGS)
                     .assetId(Key.key("netherite"))
                     .equipSound(Key.key("item.armor.equip_netherite"))
@@ -1995,7 +2100,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_BOOTS = ItemStackBuilder.rebarBoots(Material.DIAMOND_BOOTS, PylonKeys.STEEL_BOOTS, true)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_BOOTS.getKey())
+            .itemModel(Material.NETHERITE_BOOTS)
             .set(DataComponentTypes.EQUIPPABLE, Equippable.equippable(EquipmentSlot.FEET)
                     .assetId(Key.key("netherite"))
                     .equipSound(Key.key("item.armor.equip_netherite"))
@@ -2018,7 +2123,7 @@ public final class PylonItems {
     //<editor-fold desc="Food" defaultstate=collapsed>
 
     public static final ItemStack FLOUR = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.FLOUR)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SUGAR.getKey())
+            .itemModel(Material.SUGAR)
             .build();
 
     static {
@@ -2027,7 +2132,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack DOUGH = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DOUGH)
-            .set(DataComponentTypes.ITEM_MODEL, Material.YELLOW_DYE.getKey())
+            .itemModel(Material.YELLOW_DYE)
             .build();
 
     static {
@@ -2149,7 +2254,7 @@ public final class PylonItems {
     //<editor-fold desc="Assembling" defaultstate=collapsed>
 
     public static final ItemStack ASSEMBLY_TABLE = ItemStackBuilder.rebar(Material.ANVIL, PylonKeys.ASSEMBLY_TABLE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.CRAFTING_TABLE.getKey())
+            .itemModel(Material.CRAFTING_TABLE)
             .build();
 
     static {
@@ -2160,7 +2265,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack COPPER_SCREWDRIVER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.COPPER_SCREWDRIVER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_SHOVEL.getKey())
+            .itemModel(Material.COPPER_SHOVEL)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .set(DataComponentTypes.DAMAGE, 0)
             .set(DataComponentTypes.MAX_DAMAGE, ConfigSection.fromSettings(PylonKeys.COPPER_SCREWDRIVER).getOrThrow("durability", ConfigAdapter.INTEGER))
@@ -2177,7 +2282,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack IRON_SCREWDRIVER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.IRON_SCREWDRIVER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.IRON_SHOVEL.getKey())
+            .itemModel(Material.IRON_SHOVEL)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .set(DataComponentTypes.DAMAGE, 0)
             .set(DataComponentTypes.MAX_DAMAGE, ConfigSection.fromSettings(PylonKeys.IRON_SCREWDRIVER).getOrThrow("durability", ConfigAdapter.INTEGER))
@@ -2194,7 +2299,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack BRONZE_SCREWDRIVER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.BRONZE_SCREWDRIVER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GOLDEN_SHOVEL.getKey())
+            .itemModel(Material.GOLDEN_SHOVEL)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .set(DataComponentTypes.DAMAGE, 0)
             .set(DataComponentTypes.MAX_DAMAGE, ConfigSection.fromSettings(PylonKeys.BRONZE_SCREWDRIVER).getOrThrow("durability", ConfigAdapter.INTEGER))
@@ -2211,7 +2316,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack STEEL_SCREWDRIVER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.STEEL_SCREWDRIVER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NETHERITE_SHOVEL.getKey())
+            .itemModel(Material.NETHERITE_SHOVEL)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .set(DataComponentTypes.DAMAGE, 0)
             .set(DataComponentTypes.MAX_DAMAGE, ConfigSection.fromSettings(PylonKeys.STEEL_SCREWDRIVER).getOrThrow("durability", ConfigAdapter.INTEGER))
@@ -2228,7 +2333,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack REDSTONE_SOLDERING_IRON = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.REDSTONE_SOLDERING_IRON)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COMPASS.getKey())
+            .itemModel(Material.COMPASS)
             .set(DataComponentTypes.MAX_STACK_SIZE, 1)
             .set(DataComponentTypes.DAMAGE, 0)
             .set(DataComponentTypes.MAX_DAMAGE, ConfigSection.fromSettings(PylonKeys.REDSTONE_SOLDERING_IRON).getOrThrow("durability", ConfigAdapter.INTEGER))
@@ -2678,7 +2783,7 @@ public final class PylonItems {
     //<editor-fold desc="Logistics - Cargo" defaultstate="collapsed">
 
     public static final ItemStack CARGO_DUCT = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_DUCT)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GRAY_CONCRETE.getKey())
+            .itemModel(Material.GRAY_CONCRETE)
             .build();
 
     static {
@@ -2688,7 +2793,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_EXTRACTOR = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_EXTRACTOR)
-            .set(DataComponentTypes.ITEM_MODEL, Material.RED_TERRACOTTA.getKey())
+            .itemModel(Material.RED_TERRACOTTA)
             .build();
 
     static {
@@ -2698,7 +2803,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_INSERTER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_INSERTER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.LIME_TERRACOTTA.getKey())
+            .itemModel(Material.LIME_TERRACOTTA)
             .build();
 
     static {
@@ -2708,7 +2813,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_VALVE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_VALVE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
+            .itemModel(Material.WHITE_CONCRETE)
             .build();
 
     static {
@@ -2718,7 +2823,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_BUFFER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_BUFFER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BARREL.getKey())
+            .itemModel(Material.BARREL)
             .build();
 
     static {
@@ -2728,7 +2833,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_MONITOR = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_MONITOR)
-            .set(DataComponentTypes.ITEM_MODEL, Material.PINK_STAINED_GLASS.getKey())
+            .itemModel(Material.PINK_STAINED_GLASS)
             .build();
 
     static {
@@ -2738,7 +2843,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_METER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_METER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.LIGHT_BLUE_STAINED_GLASS.getKey())
+            .itemModel(Material.LIGHT_BLUE_STAINED_GLASS)
             .build();
 
     static {
@@ -2748,7 +2853,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_SPLITTER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_SPLITTER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.STRIPPED_CRIMSON_STEM.getKey())
+            .itemModel(Material.STRIPPED_CRIMSON_STEM)
             .build();
 
     static {
@@ -2758,7 +2863,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_MERGER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_MERGER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.STRIPPED_WARPED_STEM.getKey())
+            .itemModel(Material.STRIPPED_WARPED_STEM)
             .build();
 
     static {
@@ -2768,7 +2873,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_FILTER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_FILTER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COMPARATOR.getKey())
+            .itemModel(Material.COMPARATOR)
             .build();
 
     static {
@@ -2778,7 +2883,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_OVERFLOW_GATE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_OVERFLOW_GATE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.CRIMSON_STEM.getKey())
+            .itemModel(Material.CRIMSON_STEM)
             .build();
 
     static {
@@ -2788,7 +2893,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_GATE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_GATE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.REPEATER.getKey())
+            .itemModel(Material.REPEATER)
             .build();
 
     static {
@@ -2798,7 +2903,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_ACCUMULATOR = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_ACCUMULATOR)
-            .set(DataComponentTypes.ITEM_MODEL, Material.REDSTONE_LAMP.getKey())
+            .itemModel(Material.REDSTONE_LAMP)
             .build();
 
     static {
@@ -2808,7 +2913,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CARGO_FLUID_ACCUMULATOR = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CARGO_FLUID_ACCUMULATOR)
-            .set(DataComponentTypes.ITEM_MODEL, Material.NOTE_BLOCK.getKey())
+            .itemModel(Material.NOTE_BLOCK)
             .build();
 
     static {
@@ -2917,7 +3022,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_WOOD
-            = ItemStackBuilder.rebar(Material.BROWN_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_WOOD)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_WOOD)
+            .itemModel(Material.BROWN_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2929,7 +3035,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_COPPER
-            = ItemStackBuilder.rebar(Material.ORANGE_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_COPPER)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_COPPER)
+            .itemModel(Material.ORANGE_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2941,7 +3048,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_TIN
-            = ItemStackBuilder.rebar(Material.GREEN_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_TIN)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_TIN)
+            .itemModel(Material.GREEN_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2953,7 +3061,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_IRON
-            = ItemStackBuilder.rebar(Material.LIGHT_GRAY_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_IRON)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_IRON)
+            .itemModel(Material.LIGHT_GRAY_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2965,7 +3074,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_BRONZE
-            = ItemStackBuilder.rebar(Material.ORANGE_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_BRONZE)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_BRONZE)
+            .itemModel(Material.ORANGE_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2977,7 +3087,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_OBSIDIAN
-            = ItemStackBuilder.rebar(Material.BLACK_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_OBSIDIAN)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_OBSIDIAN)
+            .itemModel(Material.BLACK_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -2989,7 +3100,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_IGNEOUS_COMPOSITE
-            = ItemStackBuilder.rebar(Material.BLACK_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_IGNEOUS_COMPOSITE)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_IGNEOUS_COMPOSITE)
+            .itemModel(Material.BLACK_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -3001,7 +3113,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack PORTABLE_FLUID_TANK_STEEL
-            = ItemStackBuilder.rebar(Material.GRAY_STAINED_GLASS, PylonKeys.PORTABLE_FLUID_TANK_STEEL)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.PORTABLE_FLUID_TANK_STEEL)
+            .itemModel(Material.GRAY_STAINED_GLASS)
             .editPdc(pdc -> pdc.set(PortableFluidTank.Item.FLUID_AMOUNT_KEY, RebarSerializers.DOUBLE, 0.0))
             .addCustomModelDataString("pylon:fluid:empty")
             .build();
@@ -3023,7 +3136,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_TANK_CASING_WOOD
-            = ItemStackBuilder.rebar(Material.BROWN_STAINED_GLASS, PylonKeys.FLUID_TANK_CASING_WOOD)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.FLUID_TANK_CASING_WOOD)
+            .itemModel(Material.BROWN_STAINED_GLASS)
             .build();
 
     static {
@@ -3033,7 +3147,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_TANK_CASING_COPPER
-            = ItemStackBuilder.rebar(Material.ORANGE_STAINED_GLASS, PylonKeys.FLUID_TANK_CASING_COPPER)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.FLUID_TANK_CASING_COPPER)
+            .itemModel(Material.ORANGE_STAINED_GLASS)
             .build();
 
     static {
@@ -3043,7 +3158,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_TANK_CASING_TIN
-            = ItemStackBuilder.rebar(Material.GREEN_STAINED_GLASS, PylonKeys.FLUID_TANK_CASING_TIN)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.FLUID_TANK_CASING_TIN)
+            .itemModel(Material.GREEN_STAINED_GLASS)
             .build();
 
     static {
@@ -3053,7 +3169,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_TANK_CASING_IRON
-            = ItemStackBuilder.rebar(Material.LIGHT_GRAY_STAINED_GLASS, PylonKeys.FLUID_TANK_CASING_IRON)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.FLUID_TANK_CASING_IRON)
+            .itemModel(Material.LIGHT_GRAY_STAINED_GLASS)
             .build();
 
     static {
@@ -3063,7 +3180,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_TANK_CASING_BRONZE
-            = ItemStackBuilder.rebar(Material.ORANGE_STAINED_GLASS, PylonKeys.FLUID_TANK_CASING_BRONZE)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.FLUID_TANK_CASING_BRONZE)
+            .itemModel(Material.ORANGE_STAINED_GLASS)
             .build();
 
     static {
@@ -3073,7 +3191,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_TANK_CASING_OBSIDIAN
-            = ItemStackBuilder.rebar(Material.BLACK_STAINED_GLASS, PylonKeys.FLUID_TANK_CASING_OBSIDIAN)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.FLUID_TANK_CASING_OBSIDIAN)
+            .itemModel(Material.BLACK_STAINED_GLASS)
             .build();
 
     static {
@@ -3083,7 +3202,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_TANK_CASING_IGNEOUS_COMPOSITE
-            = ItemStackBuilder.rebar(Material.BLACK_STAINED_GLASS, PylonKeys.FLUID_TANK_CASING_IGNEOUS_COMPOSITE)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.FLUID_TANK_CASING_IGNEOUS_COMPOSITE)
+            .itemModel(Material.BLACK_STAINED_GLASS)
             .build();
 
     static {
@@ -3093,7 +3213,8 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_TANK_CASING_STEEL
-            = ItemStackBuilder.rebar(Material.GRAY_STAINED_GLASS, PylonKeys.FLUID_TANK_CASING_STEEL)
+            = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.FLUID_TANK_CASING_STEEL)
+            .itemModel(Material.GRAY_STAINED_GLASS)
             .build();
 
     static {
@@ -3116,7 +3237,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_VALVE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_VALVE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
+            .itemModel(Material.WHITE_CONCRETE)
             .build();
 
     static {
@@ -3126,7 +3247,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_FILTER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_FILTER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
+            .itemModel(Material.WHITE_CONCRETE)
             .build();
 
     static {
@@ -3166,7 +3287,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_LIMITER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_LIMITER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
+            .itemModel(Material.WHITE_CONCRETE)
             .build();
 
     static {
@@ -3176,7 +3297,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_METER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_METER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.LIGHT_BLUE_STAINED_GLASS.getKey())
+            .itemModel(Material.LIGHT_BLUE_STAINED_GLASS)
             .build();
 
     static {
@@ -3186,7 +3307,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_ACCUMULATOR = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_ACCUMULATOR)
-            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
+            .itemModel(Material.WHITE_CONCRETE)
             .build();
 
     static {
@@ -3232,7 +3353,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_VOIDER_1 = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_VOIDER_1)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BLACK_TERRACOTTA.getKey())
+            .itemModel(Material.BLACK_TERRACOTTA)
             .build();
 
     static {
@@ -3242,7 +3363,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack FLUID_VOIDER_2 = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_VOIDER_2)
-            .set(DataComponentTypes.ITEM_MODEL, Material.BLACK_TERRACOTTA.getKey())
+            .itemModel(Material.BLACK_TERRACOTTA)
             .build();
 
     static {
@@ -3370,7 +3491,8 @@ public final class PylonItems {
     static {
         RebarItem.register(HydraulicHammerHead.Item.class, HYDRAULIC_HAMMER_HEAD)
                 .withBlock(HydraulicHammerHead.class)
-                .withGuidePage(PylonPages.HYDRAULIC_MACHINES);
+                .withGuidePage(PylonPages.HYDRAULIC_MACHINES)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(HammerRecipe.RECIPE_TYPE)));
     }
 
     public static final ItemStack HYDRAULIC_PIPE_BENDER = ItemStackBuilder.rebar(Material.WAXED_CHISELED_COPPER, PylonKeys.HYDRAULIC_PIPE_BENDER)
@@ -3528,8 +3650,17 @@ public final class PylonItems {
 
     //<editor-fold desc="Petrochemicals - Oil Extraction" defaultstate=collapsed>
 
+    public static final ItemStack HYDRAULIC_FRACTURE = ItemStackBuilder.rebar(Material.LIGHT_BLUE_CONCRETE_POWDER, PylonKeys.HYDRAULIC_FRACTURE)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE)
+                .withBlock(HydraulicFracture.class)
+                .hideFromGuide();
+    }
+
     public static final ItemStack OIL_SAMPLE_DRILL = ItemStackBuilder.rebar(Material.CHISELED_DEEPSLATE, PylonKeys.OIL_SAMPLE_DRILL)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_BULB.getKey())
+            .itemModel(Material.COPPER_BULB)
             .build();
 
     static {
@@ -3569,6 +3700,15 @@ public final class PylonItems {
 
     //<editor-fold desc="Petrochemicals - Oil Refining" defaultstate=collapsed>
 
+    public static final ItemStack CONDENSATION_SEPARATOR = ItemStackBuilder.rebar(Material.MAGENTA_TERRACOTTA, PylonKeys.CONDENSATION_SEPARATOR)
+            .build();
+
+    static {
+        RebarItem.register(CondensationSeparator.Item.class, CONDENSATION_SEPARATOR)
+                .withBlock(CondensationSeparator.class)
+                .withGuidePage(PylonPages.OIL_REFINING);
+    }
+
     public static final ItemStack FERMENTER = ItemStackBuilder.rebar(Material.PINK_TERRACOTTA, PylonKeys.FERMENTER)
             .build();
 
@@ -3592,7 +3732,7 @@ public final class PylonItems {
     //<editor-fold desc="Diesel Machines" defaultstate="collapsed">
 
     public static final ItemStack DIESEL_GRINDSTONE = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.DIESEL_GRINDSTONE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.SMOOTH_STONE_SLAB.getKey())
+            .itemModel(Material.SMOOTH_STONE_SLAB)
             .build();
 
     static {
@@ -3603,7 +3743,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack DIESEL_MIXING_ATTACHMENT = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.DIESEL_MIXING_ATTACHMENT)
-            .set(DataComponentTypes.ITEM_MODEL, Material.LIGHT_GRAY_CONCRETE.getKey())
+            .itemModel(Material.LIGHT_GRAY_CONCRETE)
             .build();
 
     static {
@@ -3614,7 +3754,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack DIESEL_PRESS = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.DIESEL_PRESS)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COMPOSTER.getKey())
+            .itemModel(Material.COMPOSTER)
             .build();
 
     static {
@@ -3625,7 +3765,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack DIESEL_HAMMER_HEAD = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.DIESEL_HAMMER_HEAD)
-            .set(DataComponentTypes.ITEM_MODEL, Material.GRAY_CONCRETE.getKey())
+            .itemModel(Material.GRAY_CONCRETE)
             .build();
 
     static {
@@ -3646,7 +3786,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack DIESEL_TABLE_SAW = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.DIESEL_TABLE_SAW)
-            .set(DataComponentTypes.ITEM_MODEL, Material.IRON_BARS.getKey())
+            .itemModel(Material.IRON_BARS)
             .build();
 
     static {
@@ -3657,7 +3797,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack DIESEL_QUARRY = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.DIESEL_QUARRY)
-            .set(DataComponentTypes.ITEM_MODEL, Material.YELLOW_TERRACOTTA.getKey())
+            .itemModel(Material.YELLOW_TERRACOTTA)
             .build();
 
     static {
@@ -3685,7 +3825,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack DIESEL_BRICK_MOLDER = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.DIESEL_BRICK_MOLDER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.OAK_PLANKS.getKey())
+            .itemModel(Material.OAK_PLANKS)
             .build();
 
     static {
@@ -3726,7 +3866,7 @@ public final class PylonItems {
 
     // <editor-fold desc="Electricity - Electric Utilities" defaultstate=collapsed>
     public static final ItemStack WIRE_HUB = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.WIRE_HUB)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COPPER_BULB.key())
+            .itemModel(Material.COPPER_BULB.key())
             .build();
 
     static {
@@ -3745,7 +3885,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack WIRE_1_GAUGE = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.WIRE_1_GAUGE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.STRING.key())
+            .itemModel(Material.STRING)
             .build();
 
     static {
@@ -3838,7 +3978,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack ELECTRIC_PRESS = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.ELECTRIC_PRESS)
-            .set(DataComponentTypes.ITEM_MODEL, Material.COMPOSTER.getKey())
+            .itemModel(Material.COMPOSTER)
             .build();
 
     static {
@@ -3849,7 +3989,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack ELECTRIC_TABLE_SAW = ItemStackBuilder.rebar(Material.IRON_BLOCK, PylonKeys.ELECTRIC_TABLE_SAW)
-            .set(DataComponentTypes.ITEM_MODEL, Material.IRON_BARS.getKey())
+            .itemModel(Material.IRON_BARS)
             .build();
 
     static {
@@ -3902,12 +4042,12 @@ public final class PylonItems {
     //<editor-fold desc="Creative Items" defaultstate=collapsed>
 
     public static final ItemStack CREATIVE_FLUID_VOIDER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CREATIVE_FLUID_VOIDER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.PINK_CONCRETE.getKey())
+            .itemModel(Material.PINK_CONCRETE)
             .build();
 
     static {
         RebarItem.register(FluidVoider.Item.class, CREATIVE_FLUID_VOIDER)
-                .withBlock(CreativeFluidSource.class)
+                .withBlock(FluidVoider.class)
                 .hideFromGuideUnlessAdmin()
                 .withGuidePage(PylonPages.CREATIVE_ITEMS);
     }
@@ -3936,7 +4076,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CREATIVE_ITEM_SOURCE = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CREATIVE_ITEM_SOURCE)
-            .set(DataComponentTypes.ITEM_MODEL, Material.PINK_TERRACOTTA.getKey())
+            .itemModel(Material.PINK_TERRACOTTA)
             .build();
 
     static {
@@ -3947,7 +4087,7 @@ public final class PylonItems {
     }
 
     public static final ItemStack CREATIVE_ITEM_VOIDER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.CREATIVE_ITEM_VOIDER)
-            .set(DataComponentTypes.ITEM_MODEL, Material.PINK_TERRACOTTA.getKey())
+            .itemModel(Material.PINK_TERRACOTTA)
             .build();
 
     static {
@@ -3968,16 +4108,6 @@ public final class PylonItems {
     }
 
     //</editor-fold>
-
-    // Only used for displaying ghost blocks; unobtainable
-    public static final ItemStack HYDRAULIC_FRACTURE = ItemStackBuilder.rebar(Material.LIGHT_BLUE_CONCRETE_POWDER, PylonKeys.HYDRAULIC_FRACTURE)
-            .build();
-
-    static {
-        RebarItem.register(RebarItem.class, HYDRAULIC_FRACTURE)
-                .withBlock(HydraulicFracture.class)
-                .hideFromGuide();
-    }
 
     /**
      * PLEASE ADD ITEMS UNDER THE CORRECT CATEGORY ABOVE INSTEAD
