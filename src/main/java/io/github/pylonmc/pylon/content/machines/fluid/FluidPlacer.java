@@ -1,7 +1,5 @@
 package io.github.pylonmc.pylon.content.machines.fluid;
 
-import com.google.common.base.Preconditions;
-import io.github.pylonmc.pylon.util.PylonUtils;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.DispenserRebarBlockHandler;
 import io.github.pylonmc.rebar.block.interfaces.FluidBufferRebarBlock;
@@ -18,7 +16,6 @@ import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import io.papermc.paper.event.block.BlockPreDispenseEvent;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -66,10 +63,11 @@ public class FluidPlacer extends RebarBlock implements FluidBufferRebarBlock, Ti
     @SuppressWarnings("unused")
     public FluidPlacer(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
+        BlockFace facing = getBlockDataAs(Directional.class).getFacing();
         setTickInterval(tickInterval);
-        createFluidPoint(FluidPointType.INPUT, BlockFace.SOUTH, context, true);
+        createFluidPoint(FluidPointType.INPUT, facing.getOppositeFace(), 0.5F);
         createFluidBuffer(fluid, buffer, true, false);
-        placeBlock = getBlock().getRelative(getBlockDataAs(Directional.class).getFacing());
+        placeBlock = getBlock().getRelative(facing);
     }
 
     @SuppressWarnings("unused")

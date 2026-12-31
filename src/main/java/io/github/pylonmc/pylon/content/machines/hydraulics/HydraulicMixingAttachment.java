@@ -17,9 +17,7 @@ import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.ProgressBar;
-import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import net.kyori.adventure.text.Component;
@@ -82,9 +80,7 @@ public class HydraulicMixingAttachment extends RebarBlock implements
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false);
 
         addEntity("mixing_attachment_shaft", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-                        .addCustomModelDataString(getKey() + ":mixing_attachment_shaft")
-                )
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":mixing_attachment_shaft")
                 .transformation(getShaftTransformation(0.7))
                 .build(getBlock().getLocation().toCenterLocation().add(0, -1, 0))
         );
@@ -106,7 +102,7 @@ public class HydraulicMixingAttachment extends RebarBlock implements
             return;
         }
 
-        MixingPot mixingPot = BlockStorage.getAs(MixingPot.class, getBlock().getRelative(BlockFace.DOWN, 2));
+        MixingPot mixingPot = BlockStorage.getAs(getBlock().getRelative(BlockFace.DOWN, 2), MixingPot.class);
         if (mixingPot == null || fluidAmount(PylonFluids.HYDRAULIC_FLUID) < hydraulicFluidPerCraft
                 || fluidSpaceRemaining(PylonFluids.DIRTY_HYDRAULIC_FLUID) < hydraulicFluidPerCraft
                 || !mixingPot.tryDoRecipe()) {

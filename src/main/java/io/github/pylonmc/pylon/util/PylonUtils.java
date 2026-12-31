@@ -4,16 +4,11 @@ import io.github.pylonmc.pylon.Pylon;
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.interfaces.FluidTankRebarBlock;
-import io.github.pylonmc.rebar.i18n.RebarArgument;
-import io.github.pylonmc.rebar.item.ItemTypeWrapper;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.PotionContents;
 import lombok.experimental.UtilityClass;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
-import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.entity.ItemDisplay;
@@ -30,9 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3d;
-import org.jspecify.annotations.NonNull;
 
-import java.util.Map;
 import java.util.function.Consumer;
 
 @UtilityClass
@@ -167,43 +160,6 @@ public class PylonUtils {
                 && block.isPreferredTool(tool)
                 && isTool(tool)
                 && tool.hasData(DataComponentTypes.DAMAGE);
-    }
-
-    private static final Map<Material, Material> BLOCK_ITEM_FALLBACK = Map.of(
-        Material.FIRE, Material.FLINT_AND_STEEL,
-        Material.SOUL_FIRE, Material.FLINT_AND_STEEL,
-        Material.LAVA, Material.LAVA_BUCKET,
-        Material.WATER, Material.WATER_BUCKET
-    );
-
-    /**
-     * Returns an item representing the key.
-     *
-     * If no representative item exists (e.g. fire) a fallback for that item will be used (if one exists)
-     */
-    public static ItemStack itemFromKey(NamespacedKey key) {
-        ItemTypeWrapper wrapper = ItemTypeWrapper.of(key);
-
-        if (!(wrapper instanceof ItemTypeWrapper.Vanilla vanilla)) {
-            return wrapper.createItemStack();
-        }
-
-        Material mat = vanilla.material();
-        if (mat.isItem()) {
-            return vanilla.createItemStack();
-        }
-
-        Material fallback = BLOCK_ITEM_FALLBACK.getOrDefault(mat, Material.BARRIER);
-        ItemStack stack = ItemStack.of(fallback);
-
-        if (fallback == Material.BARRIER) {
-            stack.setData(
-                DataComponentTypes.ITEM_NAME,
-                Component.text("ERROR: " + mat)
-            );
-        }
-
-        return stack;
     }
 
     public boolean isPotion(Material material) {

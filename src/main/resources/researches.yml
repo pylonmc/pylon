@@ -262,6 +262,7 @@ bronze_equipment:
   item: pylon:bronze_pickaxe
   cost: 10
   unlocks:
+    - pylon:bronze_loupe
     - pylon:bronze_sword
     - pylon:bronze_axe
     - pylon:bronze_pickaxe
@@ -272,6 +273,7 @@ bronze_equipment:
     - pylon:bronze_chestplate
     - pylon:bronze_helmet
     - pylon:bronze_hammer
+    - pylon:bronze_glass_breaker
 
 improved_hammers:
   item: pylon:iron_hammer
@@ -279,6 +281,13 @@ improved_hammers:
   unlocks:
     - pylon:iron_hammer
     - pylon:diamond_hammer
+
+glass_breakers:
+  item: pylon:copper_glass_breaker
+  cost: 3
+  unlocks:
+    - pylon:copper_glass_breaker
+    - pylon:iron_glass_breaker
 
 elevators:
   item: pylon:elevator_1
@@ -487,7 +496,7 @@ advanced_tea_brewing:
     - pylon:large_boiler
     - pylon:large_fluid_boiler
 
-oil_drilling:
+petrochemicals_1:
   item: pylon:hydraulic_pumpjack
   cost: 80
   unlocks:
@@ -495,6 +504,14 @@ oil_drilling:
     - pylon:hydraulic_fracturing_drill
     - pylon:hydraulic_fracture_seal
     - pylon:hydraulic_pumpjack
+    - pylon:condensation_separator
+
+petrochemicals_2:
+  item: pylon:biorefinery
+  cost: 80
+  unlocks:
+    - pylon:fermenter
+    - pylon:biorefinery
 
 diesel_machines:
   item: pylon:diesel_pipe_bender
@@ -512,13 +529,6 @@ diesel_machines:
     - pylon:diesel_brick_molder
     - pylon:diesel_refueling_station
     - pylon:diesel_experience_bottler
-
-diesel_production:
-  item: pylon:biorefinery
-  cost: 40
-  unlocks:
-    - pylon:fermenter
-    - pylon:biorefinery
 
 diesel_booster:
   item: pylon:diesel_booster
@@ -597,6 +607,8 @@ components_2:
     - pylon:smokestack_ring
     - pylon:smokestack_cap
     - pylon:steel_drill_bit
+    - pylon:thermal_controller
+    - pylon:condensation_chamber
 
 straining:
   item: pylon:fluid_strainer
@@ -647,16 +659,18 @@ wither_reactivation:
     - pylon:reactivated_wither_skull
     - pylon:hyper_activated_wither_skull
 
-steel_tools:
+steel_equipment:
   item: pylon:steel_sword
   cost: 60
   unlocks:
+    - pylon:steel_loupe
     - pylon:steel_sword
     - pylon:steel_axe
     - pylon:steel_pickaxe
     - pylon:steel_shovel
     - pylon:steel_hoe
     - pylon:steel_hammer
+    - pylon:steel_glass_breaker
 
 steel_armor:
   item: pylon:steel_chestplate

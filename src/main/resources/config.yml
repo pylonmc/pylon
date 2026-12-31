@@ -17,6 +17,16 @@ oil-scale: 0.005
 # WARNING: Changing this will change the existing distribution of oil
 oil-cutoff: 0.4
 
+# Number of blocks within which a hydraulic fracture will affect the yield of other hydraulic fractures
+oil-fracture-usage-range: 10
+
+# The amount by which a hydraulic fracture being created within `oil-fracture-usage-range` blocks of another
+# fracture will have its yield decreased, proportional to the distance between them
+#
+# yield *= sum(1 - oil-fracture-usage-amount * horizontal-distance-to-other-fracture / oil-fracture-usage-range) for all
+# fractures within `oil-fracture-usage-range` blocks
+oil-fracture-usage-amount: 0.4
+
 talismans:
   bartering-trigger-sound:
     sound: minecraft:block.amethyst_block.resonate
@@ -38,3 +48,45 @@ talismans:
     source: player
     volume: 0.5
     pitch: 2
+
+loupe:
+  # By default, use an item/block's rarity to determine uses and points
+  # If an item/block has no rarity, default to common
+  # (Refer to: https://minecraft.wiki/w/Rarity)
+  items:
+    common:
+      uses: 1
+      points: 1
+    uncommon:
+      uses: 3
+      points: 5
+    rare:
+      uses: 5
+      points: 10
+    epic:
+      uses: 10
+      points: 25
+
+  # Per item/block overrides, higher priority than rarity
+  item_overrides:
+    minecraft:grass_block:
+      uses: 1
+      points: 1
+
+  # Default entity settings if no specific settings exist
+  entity_default:
+    uses: 1
+    points: 1
+
+  # Entity settings by tag (refer to: https://minecraft.wiki/w/Entity_type_tag_(Java_Edition))
+  # The first matching tag's options will be used (if any)
+  entities:
+    minecraft:undead:
+      uses: 1
+      points: 3
+
+  # Per entity type overrides, higher priority than tags
+  entity_overrides:
+    minecraft:cow:
+      uses: 1
+      points: 1

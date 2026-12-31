@@ -10,7 +10,6 @@ import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.util.List;
@@ -57,13 +56,13 @@ public class ElectricQuarry extends GenericQuarry implements SimpleElectricRebar
         setRequiredPower(powerUsage);
 
         addEntity("shaft", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.IRON_BLOCK).addCustomModelDataString(getKey() + ":shaft"))
+                .material(Material.IRON_BLOCK, getKey() + ":shaft")
                 .transformation(new TransformBuilder()
                         .scale(0.3, 1, 0.3))
                 .build(block.getLocation().toCenterLocation().add(0, 0.51, 0))
         );
         addEntity("bucket", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.COMPOSTER).addCustomModelDataString(getKey() + ":bucket"))
+                .material(Material.COMPOSTER, getKey() + ":bucket")
                 .transformation(new TransformBuilder()
                         .translate(0, -0.5, 0)
                         .scale(0.3)

@@ -47,7 +47,7 @@ public abstract class FluidHatch extends RebarBlock implements
     @Override
     public void onMultiblockFormed() {
         SimpleRebarMultiblock.super.onMultiblockFormed();
-        FluidTankCasing casing = BlockStorage.getAs(FluidTankCasing.class, getBlock().getRelative(BlockFace.UP));
+        FluidTankCasing casing = BlockStorage.getAs(getBlock().getRelative(BlockFace.UP), FluidTankCasing.class);
         Preconditions.checkState(casing != null);
         Waila.addWailaOverride(casing.getBlock(), this);
         setCapacity(casing.capacity);

@@ -35,4 +35,8 @@ public record WateringSettings(
                 config.getOrThrow("sound", ConfigAdapter.RANDOMIZED_SOUND)
         );
     }
+
+    public boolean isValidTickForAny(double random) {
+        return random < cropChance || random < sugarCaneChance || random < cactusChance || random < saplingChance;
+    }
 }

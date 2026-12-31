@@ -24,7 +24,6 @@ import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
-import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
 import io.github.pylonmc.rebar.util.ProgressBar;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -64,10 +63,6 @@ public class HydraulicHammerHead extends RebarBlock implements
     public final double buffer = getSettingOrThrow("buffer", ConfigAdapter.INTEGER);
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
 
-    private final ItemStack emptyHammerTipStack = ItemStackBuilder.of(Material.AIR)
-            .addCustomModelDataString(getKey() + ":hammer_tip:empty")
-            .build();
-
     public final ItemStackBuilder hammerStack = ItemStackBuilder.gui(Material.LIME_STAINED_GLASS_PANE, getKey() + ":hammer")
             .name(Component.translatable("pylon.gui.hammer"));
 
@@ -104,14 +99,12 @@ public class HydraulicHammerHead extends RebarBlock implements
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.SOUTH, context, false);
 
         addEntity("hammer_head", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.GRAY_CONCRETE)
-                        .addCustomModelDataString(getKey() + ":hammer_head")
-                )
+                .material(Material.GRAY_CONCRETE, getKey() + ":hammer_head")
                 .transformation(getHeadTransformation(0.7))
                 .build(getBlock().getLocation().toCenterLocation().add(0, -1, 0))
         );
         addEntity("hammer_tip", new ItemDisplayBuilder()
-                .itemStack(emptyHammerTipStack)
+                .material(Material.AIR, getKey() + ":hammer_tip:empty")
                 .transformation(getTipTransformation(-0.3))
                 .build(getBlock().getLocation().toCenterLocation().add(0, -1, 0))
         );
@@ -136,7 +129,7 @@ public class HydraulicHammerHead extends RebarBlock implements
             getHammerTip().setItemStack(null);
             return;
         }
-        getHammerTip().setItemStack(ItemStackBuilder.of(hammer.baseBlock.createItemStack())
+        getHammerTip().setItemStack(ItemStackBuilder.of(hammer.baseBlock.createDisplayItemStack())
                 .addCustomModelDataString(getKey() + ":hammer_tip:" + hammer.getKey().key())
                 .build()
         );
@@ -156,11 +149,12 @@ public class HydraulicHammerHead extends RebarBlock implements
         }
 
         Block baseBlock = getBlock().getRelative(BlockFace.DOWN, 3);
-        if (BlockStorage.isRebarBlock(baseBlock) || !hammer.baseBlock.matches(baseBlock)) {
+        if (!hammer.baseBlock.matches(baseBlock)) {
             return;
         }
 
-        if (fluidAmount(PylonFluids.HYDRAULIC_FLUID) < hydraulicFluidPerCraft) {
+        if (fluidAmount(PylonFluids.HYDRAULIC_FLUID) < hydraulicFluidPerCraft
+                || fluidSpaceRemaining(PylonFluids.DIRTY_HYDRAULIC_FLUID) < hydraulicFluidPerCraft) {
             return;
         }
 

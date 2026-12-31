@@ -1,6 +1,7 @@
 package io.github.pylonmc.pylon.content.machines.petrochemicals;
 
 import com.destroystokyo.paper.ParticleBuilder;
+import io.github.pylonmc.pylon.PylonConfig;
 import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonKeys;
 import io.github.pylonmc.pylon.content.components.FluidInputHatch;
@@ -20,7 +21,6 @@ import io.github.pylonmc.rebar.entity.display.transform.LineBuilder;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.ItemTypeWrapper;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.processor.RebarProcessor;
 import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.ProgressBar;
@@ -29,7 +29,6 @@ import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import java.time.Duration;
 import java.util.List;
-import java.util.Random;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
@@ -66,7 +65,8 @@ public class HydraulicFracturingDrill extends RebarBlock implements
                     RebarArgument.of("time-to-create-fracture", UnitFormat.formatDuration(Duration.ofSeconds(ticksToCreateFracture / 20))),
                     RebarArgument.of("steam-per-fracture", UnitFormat.MILLIBUCKETS.format(steamPerFracture)),
                     RebarArgument.of("hydraulic-fluid-per-fracture", UnitFormat.MILLIBUCKETS.format(hydraulicFluidPerFracture)),
-                    RebarArgument.of("sand-per-fracture", ticksToCreateFracture / (machineTicksPerSand * tickInterval))
+                    RebarArgument.of("sand-per-fracture", ticksToCreateFracture / (machineTicksPerSand * tickInterval)),
+                    RebarArgument.of("oil-fracture-usage-range", PylonConfig.OIL_FRACTURE_USAGE_RANGE)
             );
         }
     }
@@ -110,8 +110,6 @@ public class HydraulicFracturingDrill extends RebarBlock implements
             .add("hydraulic_fluid_input", -1, -1, 0, PylonKeys.FLUID_INPUT_HATCH)
             .add("steam_fluid_input", 1, -1, 0, PylonKeys.FLUID_INPUT_HATCH);
 
-    private static final Random RANDOM = new Random();
-
     public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
     public final int ticksToCreateFracture = getSettingOrThrow("ticks-to-create-fracture", ConfigAdapter.INTEGER);
     public final int steamPerFracture = getSettingOrThrow("steam-per-fracture", ConfigAdapter.INTEGER);
@@ -121,9 +119,6 @@ public class HydraulicFracturingDrill extends RebarBlock implements
     public final double steamPerTick = (double) steamPerFracture / ticksToCreateFracture;
     public final double hydraulicFluidPerTick = (double) hydraulicFluidPerFracture / ticksToCreateFracture;
 
-    public ItemStackBuilder beamStack = ItemStackBuilder.of(Material.GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":beam");
-
     public RebarProcessor processor;
 
     @SuppressWarnings("unused")
@@ -132,7 +127,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
         setFacing(context.getFacing());
         setTickInterval(tickInterval);
         addEntity("beam-1", new ItemDisplayBuilder()
-                .itemStack(beamStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":beam")
                 .transformation(new LineBuilder()
                         .from(1, 0.4, 0)
                         .to(0.1, 5.4, 0)
@@ -142,7 +137,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation().add(0, 1, 0))
         );
         addEntity("beam-2", new ItemDisplayBuilder()
-                .itemStack(beamStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":beam")
                 .transformation(new LineBuilder()
                         .from(-1, 0.4, 0)
                         .to(-0.1, 5.4, 0)
@@ -152,7 +147,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation().add(0, 1, 0))
         );
         addEntity("beam-3", new ItemDisplayBuilder()
-                .itemStack(beamStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":beam")
                 .transformation(new LineBuilder()
                         .from(0, 0.4, 1)
                         .to(0, 5.4, 0.1)
@@ -162,7 +157,7 @@ public class HydraulicFracturingDrill extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation().add(0, 1, 0))
         );
         addEntity("beam-4", new ItemDisplayBuilder()
-                .itemStack(beamStack)
+                .material(Material.GRAY_CONCRETE, getKey() + ":beam")
                 .transformation(new LineBuilder()
                         .from(0, 0.4, -1)
                         .to(0, 5.4, -0.1)
@@ -190,9 +185,8 @@ public class HydraulicFracturingDrill extends RebarBlock implements
     public void postInitialise() {
         processor.onFinish(() -> {
             Block block = getMultiblockBlock("fracture_cap");
-            if (BlockStorage.breakBlock(block) != null && BlockStorage.placeBlock(block, PylonKeys.HYDRAULIC_FRACTURE) != null) {
-                Double maxYield = OilService.getOilYield(block);
-                BlockStorage.getAs(HydraulicFracture.class, block).setYield(RANDOM.nextDouble() * (maxYield == null ? 0.0 : maxYield));
+            if (BlockStorage.breakBlock(block) != null) {
+                BlockStorage.placeBlock(block, PylonKeys.HYDRAULIC_FRACTURE);
             }
         });
     }
