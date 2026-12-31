@@ -25,7 +25,7 @@ public class WateringCropsPage extends SimpleDynamicGuidePage {
 
     @Getter
     private static final Item button = new PageButton(
-            ItemStackBuilder.of(PylonItems.WATERING_CAN)
+            ItemStackBuilder.copyOf (PylonItems.WATERING_CAN)
                     .name(Component.translatable("pylon.guide.page.watering_crops"))
                     .build(),
             INSTANCE

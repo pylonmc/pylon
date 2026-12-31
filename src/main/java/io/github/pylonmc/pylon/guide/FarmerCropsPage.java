@@ -27,7 +27,7 @@ public class FarmerCropsPage extends SimpleDynamicGuidePage {
 
     @Getter
     private static final Item button = new PageButton(
-            ItemStackBuilder.of(PylonItems.HYDRAULIC_FARMER)
+            ItemStackBuilder.copyOf(PylonItems.HYDRAULIC_FARMER)
                     .name(Component.translatable("pylon.guide.page.farmer_crops"))
                     .build(),
             INSTANCE
