@@ -8,7 +8,6 @@ import io.github.pylonmc.rebar.block.interfaces.VirtualInventoryRebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.logistics.slot.LogisticSlot;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
@@ -32,15 +31,6 @@ public class CreativeItemSource extends RebarBlock
 
     private final VirtualInventory inventory = new VirtualInventory(1);
 
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.PINK_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder side1Stack = ItemStackBuilder.of(Material.BEDROCK)
-            .addCustomModelDataString(getKey() + ":side1");
-    public final ItemStackBuilder side2Stack = ItemStackBuilder.of(Material.BEDROCK)
-            .addCustomModelDataString(getKey() + ":side2");
-    public final ItemStackBuilder outputStack = ItemStackBuilder.of(Material.RED_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":output");
-
     @SuppressWarnings("unused")
     public CreativeItemSource(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
@@ -51,7 +41,7 @@ public class CreativeItemSource extends RebarBlock
         setCargoTransferRate(Integer.MAX_VALUE);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.PINK_TERRACOTTA, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.6)
@@ -60,7 +50,7 @@ public class CreativeItemSource extends RebarBlock
         );
 
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(side1Stack)
+                .material(Material.BEDROCK, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.PI / 2, Math.PI / 2, 0)
@@ -70,7 +60,7 @@ public class CreativeItemSource extends RebarBlock
         );
 
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(side2Stack)
+                .material(Material.BEDROCK, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.PI / 2, Math.PI / 2, 0)
@@ -80,7 +70,7 @@ public class CreativeItemSource extends RebarBlock
         );
 
         addEntity("output", new ItemDisplayBuilder()
-                .itemStack(outputStack)
+                .material(Material.RED_TERRACOTTA, getKey() + ":output")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.125)

@@ -110,6 +110,10 @@ public class VacuumHopper extends RebarBlock implements
         return Map.of("filter", filterInventory);
     }
 
+    @Override
+    public boolean disableVanillaLogisticSlots() {
+        return false;
+    }
 
     @Override
     public void onItemMoveTo(@NotNull InventoryMoveItemEvent event, @NotNull EventPriority priority) {

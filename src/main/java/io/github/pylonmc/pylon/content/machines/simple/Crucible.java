@@ -69,7 +69,7 @@ public final class Crucible extends RebarBlock implements
     @SuppressWarnings("unused")
     public Crucible(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
-        createFluidDisplay();
+        createFluidDisplay(new Vector3d(0, 0, 0));
         createFluidPoint(FluidPointType.OUTPUT, BlockFace.NORTH, context, false);
         setCapacity(1000.0);
         setFacing(context.getFacing());

@@ -39,6 +39,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 import xyz.xenondevs.invui.gui.Gui;
 import xyz.xenondevs.invui.inventory.VirtualInventory;
+import xyz.xenondevs.invui.inventory.event.PlayerUpdateReason;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
@@ -62,19 +63,6 @@ public class CargoMeter extends RebarBlock implements
     private int numberOfMeasurements;
 
     private final VirtualInventory inventory = new VirtualInventory(1);
-
-    public final ItemStackBuilder mainStack = ItemStackBuilder.of(Material.LIGHT_GRAY_CONCRETE)
-            .addCustomModelDataString(getKey() + ":main");
-    public final ItemStackBuilder side1Stack = ItemStackBuilder.of(Material.BARREL)
-            .addCustomModelDataString(getKey() + ":side1");
-    public final ItemStackBuilder side2Stack = ItemStackBuilder.of(Material.BARREL)
-            .addCustomModelDataString(getKey() + ":side2");
-    public final ItemStackBuilder inputStack = ItemStackBuilder.of(Material.LIME_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":input");
-    public final ItemStackBuilder outputStack = ItemStackBuilder.of(Material.RED_TERRACOTTA)
-            .addCustomModelDataString(getKey() + ":output");
-    public final ItemStackBuilder projectorStack = ItemStackBuilder.of(Material.LIGHT_BLUE_STAINED_GLASS)
-            .addCustomModelDataString(getKey() + ":projector");
 
     public static class Item extends RebarItem {
 
@@ -117,7 +105,7 @@ public class CargoMeter extends RebarBlock implements
         setCargoTransferRate(transferRate);
 
         addEntity("main", new ItemDisplayBuilder()
-                .itemStack(mainStack)
+                .material(Material.LIGHT_GRAY_CONCRETE, getKey() + ":main")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .scale(0.6)
@@ -126,7 +114,7 @@ public class CargoMeter extends RebarBlock implements
         );
 
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(side1Stack)
+                .material(Material.BARREL, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.PI / 2, Math.PI / 2, 0)
@@ -136,7 +124,7 @@ public class CargoMeter extends RebarBlock implements
         );
 
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(side2Stack)
+                .material(Material.BARREL, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .rotate(Math.PI / 2, Math.PI / 2, 0)
@@ -146,7 +134,7 @@ public class CargoMeter extends RebarBlock implements
         );
 
         addEntity("projector", new ItemDisplayBuilder()
-                .itemStack(projectorStack)
+                .material(Material.LIGHT_BLUE_STAINED_GLASS, getKey() + ":projector")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0.25, 0)
@@ -178,7 +166,7 @@ public class CargoMeter extends RebarBlock implements
         );
 
         addEntity("input", new ItemDisplayBuilder()
-                .itemStack(inputStack)
+                .material(Material.LIME_TERRACOTTA, getKey() + ":input")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, 0.125)
@@ -188,7 +176,7 @@ public class CargoMeter extends RebarBlock implements
         );
 
         addEntity("output", new ItemDisplayBuilder()
-                .itemStack(outputStack)
+                .material(Material.RED_TERRACOTTA, getKey() + ":output")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, 0, -0.125)
@@ -224,7 +212,7 @@ public class CargoMeter extends RebarBlock implements
             ItemStack newStack = event.getNewItem();
             getHeldEntityOrThrow(ItemDisplay.class, "item")
                     .setItemStack(newStack == null ? ItemStack.of(Material.BARRIER) : newStack);
-            if (event.isAdd()) {
+            if (event.isAdd() && !(event.getUpdateReason() instanceof PlayerUpdateReason)) {
                 itemsAddedLastUpdate += event.getAddedAmount();
             }
         });
@@ -249,7 +237,7 @@ public class CargoMeter extends RebarBlock implements
                         .valueGetter(() -> numberOfMeasurements)
                         .valueSetter(value -> numberOfMeasurements = value)
                         .valueFormatter(value -> UnitFormat.formatDuration(getDuration(value), true, true))
-                        .key(pylonKey(getKey().getKey() + "/measurement_duration"))
+                        .customModelKey(getKey() + ":measurement_duration")
                         .reopenWindow(this::open)
                         .build())
                 .build();

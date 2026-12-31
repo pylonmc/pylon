@@ -10,7 +10,6 @@ import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.RebarItem;
-import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
 import io.github.pylonmc.rebar.waila.WailaDisplay;
 import io.papermc.paper.event.block.BlockPreDispenseEvent;
@@ -51,8 +50,7 @@ public class ElectricBreaker extends GenericBreaker implements SimpleElectricReb
     public ElectricBreaker(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
         addEntity("side1", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.BRICKS)
-                        .addCustomModelDataString(getKey() + ":side1"))
+                .material(Material.BRICKS, getKey() + ":side1")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, -0.5, -0.1)
@@ -60,8 +58,7 @@ public class ElectricBreaker extends GenericBreaker implements SimpleElectricReb
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("side2", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.BRICKS)
-                        .addCustomModelDataString(getKey() + ":side2"))
+                .material(Material.BRICKS, getKey() + ":side2")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, -0.5, 0)
@@ -69,15 +66,13 @@ public class ElectricBreaker extends GenericBreaker implements SimpleElectricReb
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("top", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.BLUE_GLAZED_TERRACOTTA)
-                        .addCustomModelDataString(getKey() + ":top"))
+                .material(Material.BLUE_GLAZED_TERRACOTTA, getKey() + ":top")
                 .transformation(new TransformBuilder()
                         .scale(0.55, 0.2, 0.55))
                 .build(block.getLocation().toCenterLocation().add(0, 0.5, 0))
         );
         addEntity("drill", new ItemDisplayBuilder()
-                .itemStack(ItemStackBuilder.of(Material.YELLOW_CONCRETE)
-                        .addCustomModelDataString(getKey() + ":drill"))
+                .material(Material.YELLOW_CONCRETE, getKey() + ":drill")
                 .transformation(new TransformBuilder()
                         .lookAlong(getFacing())
                         .translate(0, -0.5, 0.5)

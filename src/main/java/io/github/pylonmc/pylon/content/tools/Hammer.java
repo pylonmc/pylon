@@ -257,7 +257,7 @@ public class Hammer extends RebarItem implements BlockInteractRebarItemHandler {
     @Override
     public @NotNull List<@NotNull RebarArgument> getPlaceholders() {
         return List.of(
-                RebarArgument.of("base-block", baseBlock.createItemStack().effectiveName()),
+                RebarArgument.of("base-block", baseBlock.createDisplayItemStack().effectiveName()),
                 RebarArgument.of("cooldown", UnitFormat.SECONDS.format(cooldownTicks / 20.0))
         );
     }

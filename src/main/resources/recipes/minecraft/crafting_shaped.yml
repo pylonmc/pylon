@@ -101,6 +101,54 @@ pylon:gypsum_block_from_gypsum:
   result: pylon:gypsum_block
   category: building
 
+pylon:copper_glass_breaker:
+  pattern:
+    - "TCT"
+    - " S "
+    - " S "
+  key:
+    S: minecraft:stick
+    C: minecraft:glowstone
+    T: minecraft:copper_ingot
+  result: pylon:copper_glass_breaker
+  category: equipment
+
+pylon:iron_glass_breaker:
+  pattern:
+    - "TCT"
+    - " S "
+    - " S "
+  key:
+    S: minecraft:stick
+    C: minecraft:glowstone
+    T: minecraft:iron_ingot
+  result: pylon:iron_glass_breaker
+  category: equipment
+
+pylon:bronze_glass_breaker:
+  pattern:
+    - "TCT"
+    - " S "
+    - " S "
+  key:
+    S: minecraft:stick
+    C: minecraft:glowstone
+    T: pylon:bronze_ingot
+  result: pylon:bronze_glass_breaker
+  category: equipment
+
+pylon:steel_glass_breaker:
+  pattern:
+    - "TCT"
+    - " S "
+    - " S "
+  key:
+    S: minecraft:stick
+    C: minecraft:glowstone
+    T: pylon:steel_ingot
+  result: pylon:steel_glass_breaker
+  category: equipment
+
 pylon:bronze_sword:
   pattern:
     - " I "
@@ -1021,7 +1069,7 @@ pylon:fluid_voider_2:
   result: pylon:fluid_voider_2
   category: building
 
-pylon:loupe:
+pylon:copper_loupe:
   pattern:
     - " C "
     - "CGC"
@@ -1029,7 +1077,29 @@ pylon:loupe:
   key:
     C: minecraft:copper_ingot
     G: minecraft:glass_pane
-  result: pylon:loupe
+  result: pylon:copper_loupe
+  category: equipment
+
+pylon:bronze_loupe:
+  pattern:
+    - " C "
+    - "CGC"
+    - " C "
+  key:
+    C: pylon:bronze_ingot
+    G: minecraft:glass_pane
+  result: pylon:bronze_loupe
+  category: equipment
+
+pylon:steel_loupe:
+  pattern:
+    - " C "
+    - "CGC"
+    - " C "
+  key:
+    C: pylon:steel_ingot
+    G: minecraft:glass_pane
+  result: pylon:steel_loupe
   category: equipment
 
 pylon:fluid_strainer:
@@ -2981,4 +3051,65 @@ pylon:flare_stack_structure:
     B: minecraft:nether_brick
   result:
     pylon:flare_stack_structure: 2
+  category: building
+
+pylon:injection_pipe:
+  pattern:
+    - " I "
+    - " I "
+    - " N "
+  key:
+    I: pylon:fluid_pipe_iron
+    N: pylon:nozzle
+  result: pylon:injection_pipe
+  category: misc
+
+pylon:steel_foundation:
+  pattern:
+    - "   "
+    - "SSS"
+    - "BIB"
+  key:
+    S: pylon:steel_sheet
+    I: minecraft:iron_ingot
+    B: minecraft:bricks
+  result:
+    pylon:steel_foundation: 3
+  category: building
+
+pylon:hydraulic_fracture_cap:
+  pattern:
+    - "IBI"
+    - "NNN"
+    - "   "
+  key:
+    I: minecraft:iron_ingot
+    B: minecraft:iron_block
+    N: pylon:steel_nugget
+  result: pylon:hydraulic_fracture_cap
+  category: building
+
+pylon:condensation_chamber:
+  pattern:
+    - " C "
+    - "C C"
+    - "SRS"
+  key:
+    C: pylon:copper_sheet
+    S: minecraft:smooth_quartz_slab
+    R: pylon:refractory_bricks
+  result: pylon:condensation_chamber
+  category: building
+
+pylon:condensation_separator:
+  pattern:
+    - "SDS"
+    - "KDK"
+    - "SRS"
+  key:
+    S: pylon:steel_sheet
+    R: pylon:refractory_bricks
+    K: pylon:kinetic_control_mechanism
+    D: pylon:distillation_tower_ring
+  result: pylon:condensation_separator
   category: building

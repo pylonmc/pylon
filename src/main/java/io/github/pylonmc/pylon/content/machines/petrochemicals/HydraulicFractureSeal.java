@@ -17,13 +17,11 @@ import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.TNTPrimeEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import xyz.xenondevs.invui.gui.Gui;
 import xyz.xenondevs.invui.inventory.VirtualInventory;
 
@@ -67,7 +65,7 @@ public class HydraulicFractureSeal extends RebarBlock implements VirtualInventor
     @Override
     public void postInitialise() {
         inventory.addPostUpdateHandler(event -> {
-            HydraulicFracture fracture = BlockStorage.getAs(HydraulicFracture.class, getBlock().getRelative(BlockFace.DOWN));
+            HydraulicFracture fracture = BlockStorage.getAs(getBlock().getRelative(BlockFace.DOWN), HydraulicFracture.class);
             if (ItemTypeWrapper.of(Material.GRAVEL).matches(event.getNewItem())
                     && event.getNewItem().getAmount() >= gravelAmount
                     && fracture != null

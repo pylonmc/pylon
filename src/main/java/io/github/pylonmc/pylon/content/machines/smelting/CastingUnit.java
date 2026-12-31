@@ -5,6 +5,7 @@ import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.DirectionalRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.FluidRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.GuiRebarBlock;
+import io.github.pylonmc.rebar.block.interfaces.LogisticRebarBlock;
 import io.github.pylonmc.rebar.block.interfaces.VirtualInventoryRebarBlock;
 import io.github.pylonmc.rebar.block.context.BlockBreakContext;
 import io.github.pylonmc.rebar.block.context.BlockCreateContext;
@@ -13,6 +14,7 @@ import io.github.pylonmc.rebar.fluid.FluidPointType;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
+import io.github.pylonmc.rebar.logistics.LogisticGroupType;
 import io.github.pylonmc.rebar.util.MachineUpdateReason;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import io.github.pylonmc.rebar.util.gui.GuiItems;
@@ -44,7 +46,8 @@ public final class CastingUnit extends RebarBlock implements
         FluidRebarBlock,
         DirectionalRebarBlock,
         GuiRebarBlock,
-        VirtualInventoryRebarBlock {
+        VirtualInventoryRebarBlock,
+        LogisticRebarBlock {
 
     private static final NamespacedKey QUEUED_CASTS_KEY = pylonKey("queued_casts");
     private static final NamespacedKey AUTO_CAST_KEY = pylonKey("auto_cast");
@@ -109,6 +112,8 @@ public final class CastingUnit extends RebarBlock implements
         outputInv.addPreUpdateHandler(RebarUtils.DISALLOW_PLAYERS_FROM_ADDING_ITEMS_HANDLER);
         castInv.setGuiPriority(OperationCategory.ADD, 1);
         outputInv.setGuiPriority(OperationCategory.COLLECT, 1);
+        createLogisticGroup("cast", LogisticGroupType.BOTH, castInv);
+        createLogisticGroup("output", LogisticGroupType.OUTPUT, outputInv);
     }
 
     @Override
