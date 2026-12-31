@@ -10,13 +10,17 @@ import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.Tag;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ItemType;
 import org.jspecify.annotations.NonNull;
 import xyz.xenondevs.invui.item.Item;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
@@ -41,24 +45,22 @@ public class WateredCropsPage extends SimpleDynamicGuidePage {
             return buttons;
         }
 
-        ArrayList<Item> crops = new ArrayList<>();
+        Set<ItemStack> crops = new HashSet<>();
 
         Tag.BEE_GROWABLES.getValues()
                 .stream()
                 .map(RebarUtils::getBlockItemFallback)
-                .map(ItemButton::of)
                 .forEach(crops::add);
 
         Tag.SAPLINGS.getValues()
                 .stream()
                 .map(RebarUtils::getBlockItemFallback)
-                .map(ItemButton::of)
                 .forEach(crops::add);
 
-        crops.add(ItemButton.of(ItemType.CACTUS.createItemStack()));
-        crops.add(ItemButton.of(ItemType.SUGAR_CANE.createItemStack()));
+        crops.add(ItemType.CACTUS.createItemStack());
+        crops.add(ItemType.SUGAR_CANE.createItemStack());
 
-        buttons = crops;
-        return crops;
+        buttons = crops.stream().map(ItemButton::of).collect(Collectors.toList());
+        return buttons;
     }
 }
