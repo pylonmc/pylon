@@ -2832,7 +2832,7 @@ guide:
     soil_farmland: "Farmland"
     soil_soul_sand: "Soul sand"
     harvests: "Harvests"
-    watering_crops: "Watering Crops"
+    watered_crops: "Watered Crops"
     smeltery_burner_fuels: "Smeltery burner fuels"
     hydraulic_refuelable_items: "Hydraulic refuelable items"
   recipe:

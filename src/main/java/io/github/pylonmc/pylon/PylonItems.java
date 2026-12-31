@@ -1313,7 +1313,7 @@ public final class PylonItems {
     static {
         RebarItem.register(WateringCan.class, WATERING_CAN)
                 .withGuidePage(PylonPages.TOOLS)
-                .withInfoPage(page -> page.addButton(WateringCropsPage.getButton()));
+                .withInfoPage(page -> page.addButton(WateredCropsPage.getButton()));
     }
 
     public static final ItemStack LUMBER_AXE = ItemStackBuilder.rebar(Material.WOODEN_AXE, PylonKeys.LUMBER_AXE)
@@ -2338,7 +2338,7 @@ public final class PylonItems {
         RebarItem.register(Sprinkler.Item.class, SPRINKLER)
                 .withBlock(Sprinkler.class)
                 .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES)
-                .withInfoPage(page -> page.addButton(WateringCropsPage.getButton()));
+                .withInfoPage(page -> page.addButton(WateredCropsPage.getButton()));
     }
 
     public static final ItemStack CRUCIBLE = ItemStackBuilder.rebar(Material.CAULDRON, PylonKeys.CRUCIBLE)

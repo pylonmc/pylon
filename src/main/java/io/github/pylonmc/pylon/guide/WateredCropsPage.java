@@ -1,6 +1,5 @@
 package io.github.pylonmc.pylon.guide;
 
-import io.github.pylonmc.pylon.PylonFluids;
 import io.github.pylonmc.pylon.PylonItems;
 import io.github.pylonmc.rebar.guide.button.ItemButton;
 import io.github.pylonmc.rebar.guide.button.PageButton;
@@ -20,19 +19,19 @@ import java.util.Objects;
 
 import static io.github.pylonmc.pylon.util.PylonUtils.pylonKey;
 
-public class WateringCropsPage extends SimpleDynamicGuidePage {
-    public static final WateringCropsPage INSTANCE = new WateringCropsPage();
+public class WateredCropsPage extends SimpleDynamicGuidePage {
+    public static final WateredCropsPage INSTANCE = new WateredCropsPage();
 
     @Getter
     private static final Item button = new PageButton(
             ItemStackBuilder.copyOf (PylonItems.WATERING_CAN)
-                    .name(Component.translatable("pylon.guide.page.watering_crops"))
+                    .name(Component.translatable("pylon.guide.page.watered_crops"))
                     .build(),
             INSTANCE
     );
 
-    private WateringCropsPage() {
-        super(pylonKey("watering_crops"), WateringCropsPage::getButtons);
+    private WateredCropsPage() {
+        super(pylonKey("watered_crops"), WateredCropsPage::getButtons);
     }
 
     private static List<Item> buttons = null;
