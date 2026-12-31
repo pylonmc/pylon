@@ -5,6 +5,7 @@ import io.github.pylonmc.rebar.config.RebarConfig;
 import io.github.pylonmc.rebar.entity.display.ItemDisplayBuilder;
 import io.github.pylonmc.rebar.entity.display.transform.TransformBuilder;
 import io.github.pylonmc.rebar.fluid.RebarFluid;
+import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
 import io.github.pylonmc.rebar.util.RebarUtils;
 import java.util.Collections;
 import org.bukkit.entity.ItemDisplay;
@@ -42,13 +43,7 @@ public interface FluidTankWithDisplayEntity extends FluidTankRebarBlock {
     @Override
     default void setFluidType(@Nullable RebarFluid fluid) {
         FluidTankRebarBlock.super.setFluidType(fluid);
-        if (fluid == null) {
-            getFluidDisplay().setItemStack(null);
-        } else {
-            ItemStack item = fluid.getItem();
-            item.lore(Collections.emptyList()); // bandaid fix for Rebar#922
-            getFluidDisplay().setItemStack(item);
-        }
+        updateFluidItemStack();
     }
 
     @Override
@@ -75,7 +70,21 @@ public interface FluidTankWithDisplayEntity extends FluidTankRebarBlock {
         }
     }
 
+    default void updateFluidItemStack() {
+        if (getFluidType() == null) {
+            getFluidDisplay().setItemStack(null);
+        } else {
+            float proportion = (float) (getFluidAmount() / getFluidCapacity());
+            long height = Math.round(fluidDisplayScale().y * proportion);
+            getFluidDisplay().setItemStack(ItemStackBuilder.of(getFluidType().getItem())
+                    .addCustomModelDataString("fluid_height=" + height)
+                    .clearLore()
+                    .getStack());
+        }
+    }
+
     default void updateFluidDisplay(boolean interpolate) {
+        updateFluidItemStack();
         if (getFluidCapacity() < 1.0e-6 || getFluidAmount() < 1.0e-6) {
             Vector3d scale = fluidDisplayScale();
             getFluidDisplay().setTransformationMatrix(new TransformBuilder()
