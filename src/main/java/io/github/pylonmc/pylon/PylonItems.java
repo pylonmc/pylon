@@ -3371,7 +3371,8 @@ public final class PylonItems {
     static {
         RebarItem.register(HydraulicFarmer.Item.class, HYDRAULIC_FARMER)
                 .withBlock(HydraulicFarmer.class)
-                .withGuidePage(PylonPages.HYDRAULIC_MACHINES);
+                .withGuidePage(PylonPages.HYDRAULIC_MACHINES)
+                .withInfoPage(page -> page.addButton(FarmerCropsPage.getButton()));
     }
 
     public static final ItemStack HYDRAULIC_BREAKER = ItemStackBuilder.rebar(Material.WAXED_EXPOSED_CUT_COPPER, PylonKeys.HYDRAULIC_BREAKER)
