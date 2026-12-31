@@ -26,7 +26,7 @@ public class VanillaFuelsPage extends SimpleDynamicGuidePage {
 
     @Getter
     private static final Item button = new PageButton(
-            ItemStackBuilder.of(PylonFluids.BIODIESEL.getItem())
+            ItemStackBuilder.of(Material.COAL_BLOCK)
                     .name(Component.translatable("pylon.guide.page.vanilla_fuels"))
                     .build(),
             INSTANCE
