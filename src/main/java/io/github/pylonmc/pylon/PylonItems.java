@@ -2556,7 +2556,8 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, CASTING_UNIT)
                 .withBlock(CastingUnit.class)
-                .withGuidePage(PylonPages.SMELTING);
+                .withGuidePage(PylonPages.SMELTING)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(CastingRecipe.RECIPE_TYPE)));
     }
 
     public static final ItemStack FORMING_TABLE = ItemStackBuilder.rebar(Material.CRAFTING_TABLE, PylonKeys.FORMING_TABLE)
