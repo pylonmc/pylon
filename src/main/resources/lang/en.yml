@@ -2826,6 +2826,7 @@ guide:
     grindstone: "Grindstone"
     hammer: "Hammer"
     pressable_items: "Pressable items"
+    vanilla_fuels: "Vanilla fuels"
     liquid_fuels: "Liquid fuels"
     smeltery_burner_fuels: "Smeltery burner fuels"
     hydraulic_refuelable_items: "Hydraulic refuelable items"

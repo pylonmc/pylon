@@ -43,6 +43,7 @@ import io.github.pylonmc.pylon.content.tools.*;
 import io.github.pylonmc.pylon.guide.HydraulicRefuelableItemsPage;
 import io.github.pylonmc.pylon.guide.LiquidFuelsPage;
 import io.github.pylonmc.pylon.guide.PressableItemsPage;
+import io.github.pylonmc.pylon.guide.VanillaFuelsPage;
 import io.github.pylonmc.pylon.recipes.*;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.config.ConfigSection;
@@ -3555,7 +3556,8 @@ public final class PylonItems {
     static {
         RebarItem.register(Biorefinery.Item.class, BIOREFINERY)
                 .withBlock(Biorefinery.class)
-                .withGuidePage(PylonPages.OIL_REFINING);
+                .withGuidePage(PylonPages.OIL_REFINING)
+                .withInfoPage(page -> page.addButton(VanillaFuelsPage.getButton()));
     }
 
     //</editor-fold>
