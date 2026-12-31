@@ -2923,6 +2923,8 @@ guide:
     hammer: "Hammer"
     pressable_items: "Pressable items"
     liquid_fuels: "Liquid fuels"
+    farmer_crops: "Farmer crops"
+    watered_crops: "Watered Crops"
     smeltery_burner_fuels: "Smeltery burner fuels"
     hydraulic_refuelable_items: "Hydraulic refuelable items"
   recipe:
