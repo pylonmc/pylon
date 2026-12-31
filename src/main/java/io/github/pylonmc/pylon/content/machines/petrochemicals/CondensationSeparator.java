@@ -212,8 +212,8 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
             FluidOutputHatch outputHatch = output.getFirst();
             FluidWithAmount outputFluid = output.getSecond();
             if (outputHatch != null && outputFluid != null ) {
-                boolean isCorrectFluid = outputHatch.getFluidType() != outputFluid.fluid();
-                if (isCorrectFluid) {
+                boolean isCorrectFluid = outputHatch.getFluidType() == outputFluid.fluid();
+                if (!isCorrectFluid) {
                     if (outputHatch.getFluidAmount() > 1.0e-6) {
                         setPlayChamberAnimations(false);
                         return;
@@ -232,7 +232,7 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
         for (Pair<FluidOutputHatch, FluidWithAmount> output : outputs) {
             FluidOutputHatch outputHatch = output.getFirst();
             FluidWithAmount outputFluid = output.getSecond();
-            if (recipe.output1() != null) {
+            if (outputFluid != null) {
                 proportion = Math.min(proportion, outputHatch.getFluidSpaceRemaining() / (maxProportion * outputFluid.amount()));
             }
         }

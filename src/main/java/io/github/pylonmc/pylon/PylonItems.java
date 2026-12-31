@@ -1067,7 +1067,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(RebarItem.class, SMOKESTACK_RING)
-                .withBlock(SmokestackCap.class)
+                .withBlock(RebarBlock.class)
                 .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
     }
 
@@ -1076,7 +1076,7 @@ public final class PylonItems {
 
     static {
         RebarItem.register(RebarItem.class, SMOKESTACK_CAP)
-                .withBlock(RebarBlock.class)
+                .withBlock(SmokestackCap.class)
                 .withGuidePage(PylonPages.CONSTRUCTION_COMPONENTS);
     }
 

@@ -2801,6 +2801,16 @@ pylon:piped_cauldron:
   result: pylon:piped_cauldron
   category: building
 
+pylon:large_copper_pipe_assembly:
+  pattern:
+    - " C "
+    - "C C"
+    - " C "
+  key:
+    C: pylon:copper_pipe_assembly
+  result: pylon:large_copper_pipe_assembly
+  category: misc
+
 pylon:firebox:
   pattern:
     - "RBR"
