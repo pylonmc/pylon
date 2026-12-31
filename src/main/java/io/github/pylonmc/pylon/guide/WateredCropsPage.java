@@ -5,6 +5,7 @@ import io.github.pylonmc.rebar.guide.button.ItemButton;
 import io.github.pylonmc.rebar.guide.button.PageButton;
 import io.github.pylonmc.rebar.guide.pages.base.SimpleDynamicGuidePage;
 import io.github.pylonmc.rebar.item.builder.ItemStackBuilder;
+import io.github.pylonmc.rebar.util.RebarUtils;
 import lombok.Getter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -44,17 +45,13 @@ public class WateredCropsPage extends SimpleDynamicGuidePage {
 
         Tag.BEE_GROWABLES.getValues()
                 .stream()
-                .map(Material::asItemType)
-                .filter(Objects::nonNull)
-                .map(ItemType::createItemStack)
+                .map(RebarUtils::getBlockItemFallback)
                 .map(ItemButton::of)
                 .forEach(crops::add);
 
         Tag.SAPLINGS.getValues()
                 .stream()
-                .map(Material::asItemType)
-                .filter(Objects::nonNull)
-                .map(ItemType::createItemStack)
+                .map(RebarUtils::getBlockItemFallback)
                 .map(ItemButton::of)
                 .forEach(crops::add);
 

@@ -39,7 +39,7 @@ public class HydraulicFarmer extends RebarBlock implements
         FluidBufferRebarBlock,
         DirectionalRebarBlock {
 
-    private static final Set<Material> CROPS_TO_BREAK = EnumSet.of(
+    public static final Set<Material> CROPS_TO_BREAK = EnumSet.of(
             Material.PUMPKIN,
             Material.MELON,
             Material.CARROTS,
