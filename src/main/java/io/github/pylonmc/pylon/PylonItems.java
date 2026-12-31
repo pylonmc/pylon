@@ -3557,8 +3557,7 @@ public final class PylonItems {
     static {
         RebarItem.register(Biorefinery.Item.class, BIOREFINERY)
                 .withBlock(Biorefinery.class)
-                .withGuidePage(PylonPages.OIL_REFINING)
-                .withInfoPage(page -> page.addButton(VanillaFuelsPage.getButton()));
+                .withGuidePage(PylonPages.OIL_REFINING);
     }
 
     //</editor-fold>
