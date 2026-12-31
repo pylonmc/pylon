@@ -40,10 +40,7 @@ import io.github.pylonmc.pylon.content.science.Loupe;
 import io.github.pylonmc.pylon.content.science.ResearchPack;
 import io.github.pylonmc.pylon.content.talismans.*;
 import io.github.pylonmc.pylon.content.tools.*;
-import io.github.pylonmc.pylon.guide.HydraulicRefuelableItemsPage;
-import io.github.pylonmc.pylon.guide.LiquidFuelsPage;
-import io.github.pylonmc.pylon.guide.PressableItemsPage;
-import io.github.pylonmc.pylon.guide.VanillaFuelsPage;
+import io.github.pylonmc.pylon.guide.*;
 import io.github.pylonmc.pylon.recipes.*;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.config.ConfigSection;
@@ -1315,7 +1312,8 @@ public final class PylonItems {
 
     static {
         RebarItem.register(WateringCan.class, WATERING_CAN)
-                .withGuidePage(PylonPages.TOOLS);
+                .withGuidePage(PylonPages.TOOLS)
+                .withInfoPage(page -> page.addButton(WateringCropsPage.getButton()));
     }
 
     public static final ItemStack LUMBER_AXE = ItemStackBuilder.rebar(Material.WOODEN_AXE, PylonKeys.LUMBER_AXE)
@@ -2339,7 +2337,8 @@ public final class PylonItems {
     static {
         RebarItem.register(Sprinkler.Item.class, SPRINKLER)
                 .withBlock(Sprinkler.class)
-                .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES);
+                .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES)
+                .withInfoPage(page -> page.addButton(WateringCropsPage.getButton()));
     }
 
     public static final ItemStack CRUCIBLE = ItemStackBuilder.rebar(Material.CAULDRON, PylonKeys.CRUCIBLE)
