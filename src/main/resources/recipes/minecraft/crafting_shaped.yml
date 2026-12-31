@@ -901,6 +901,42 @@ pylon:fluid_filter:
     pylon:fluid_filter: 2
   category: building
 
+pylon:fluid_multi_filter_1:
+  pattern:
+    - " F "
+    - "PLP"
+    - "   "
+  key:
+    P: pylon:fluid_filter
+    F: pylon:filter_mesh
+    L: pylon:leaf_valve
+  result: pylon:fluid_multi_filter_1
+  category: building
+
+pylon:fluid_multi_filter_2:
+  pattern:
+    - " F "
+    - "PLP"
+    - "   "
+  key:
+    P: pylon:fluid_multi_filter_1
+    F: pylon:filter_mesh
+    L: pylon:leaf_valve
+  result: pylon:fluid_multi_filter_2
+  category: building
+
+pylon:fluid_multi_filter_3:
+  pattern:
+    - " F "
+    - "PLP"
+    - "   "
+  key:
+    P: pylon:fluid_multi_filter_2
+    F: pylon:filter_mesh
+    L: pylon:leaf_valve
+  result: fluid_multi_filter_3
+  category: building
+
 pylon:fluid_limiter:
   pattern:
     - " C "

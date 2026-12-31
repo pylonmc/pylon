@@ -206,6 +206,11 @@ public class PylonKeys {
     public static final NamespacedKey FLUID_VALVE = pylonKey("fluid_valve");
     public static final NamespacedKey FLUID_METER = pylonKey("fluid_meter");
     public static final NamespacedKey FLUID_FILTER = pylonKey("fluid_filter");
+
+    public static final NamespacedKey FLUID_MULTI_FILTER_1 = pylonKey("fluid_multi_filter_1");
+    public static final NamespacedKey FLUID_MULTI_FILTER_2 = pylonKey("fluid_multi_filter_2");
+    public static final NamespacedKey FLUID_MULTI_FILTER_3 = pylonKey("fluid_multi_filter_3");
+
     public static final NamespacedKey FLUID_LIMITER = pylonKey("fluid_limiter");
     public static final NamespacedKey FLUID_ACCUMULATOR = pylonKey("fluid_accumulator");
 

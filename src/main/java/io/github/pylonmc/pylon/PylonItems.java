@@ -3135,6 +3135,36 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES);
     }
 
+    public static final ItemStack FLUID_MULTI_FILTER_1 = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_MULTI_FILTER_1)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
+            .build();
+
+    static {
+        RebarItem.register(FluidMultiFilter.Item.class, FLUID_MULTI_FILTER_1)
+                .withBlock(FluidMultiFilter.class)
+                .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES);
+    }
+
+    public static final ItemStack FLUID_MULTI_FILTER_2 = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_MULTI_FILTER_2)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
+            .build();
+
+    static {
+        RebarItem.register(FluidMultiFilter.Item.class, FLUID_MULTI_FILTER_2)
+                .withBlock(FluidMultiFilter.class)
+                .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES);
+    }
+
+    public static final ItemStack FLUID_MULTI_FILTER_3 = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_MULTI_FILTER_3)
+            .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
+            .build();
+
+    static {
+        RebarItem.register(FluidMultiFilter.Item.class, FLUID_MULTI_FILTER_3)
+                .withBlock(FluidMultiFilter.class)
+                .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES);
+    }
+
     public static final ItemStack FLUID_LIMITER = ItemStackBuilder.rebar(Material.STRUCTURE_VOID, PylonKeys.FLUID_LIMITER)
             .set(DataComponentTypes.ITEM_MODEL, Material.WHITE_CONCRETE.getKey())
             .build();
