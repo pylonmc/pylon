@@ -2527,7 +2527,8 @@ public final class PylonItems {
     static {
         RebarItem.register(RebarItem.class, SMELTERY_HOPPER)
                 .withBlock(SmelteryHopper.class)
-                .withGuidePage(PylonPages.SMELTING);
+                .withGuidePage(PylonPages.SMELTING)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(MeltingRecipe.RECIPE_TYPE)));
     }
 
     public static final ItemStack SMELTERY_BURNER = ItemStackBuilder.rebar(Material.FURNACE, PylonKeys.SMELTERY_BURNER)
