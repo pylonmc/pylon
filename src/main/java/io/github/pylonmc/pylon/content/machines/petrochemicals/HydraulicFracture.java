@@ -33,6 +33,7 @@ public class HydraulicFracture extends RebarBlock implements BlockBreakRebarBloc
     @SuppressWarnings("unused")
     public HydraulicFracture(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
+        yield = OilService.getOilYield(block);
     }
 
     @SuppressWarnings("unused")
