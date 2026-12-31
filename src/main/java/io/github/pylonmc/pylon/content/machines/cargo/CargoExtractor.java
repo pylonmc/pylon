@@ -279,14 +279,22 @@ public class CargoExtractor extends CargoInteractor implements
                 continue;
             }
 
+            long newAmount = slot.getAmount() - toTransfer;
+            ItemStack newStack = newAmount == 0 ? null : slotStack;
+            if (!slot.canSet(newStack, newAmount)) {
+                continue;
+            }
+
             if (output == null) {
                 RebarUtils.unsafeSet(outputInventory, 0, slotStack.asQuantity(toTransfer));
                 output = outputInventory.getUnsafeItem(0);
             } else {
                 RebarUtils.unsafeAdd(outputInventory, 0, toTransfer);
             }
-            long newAmount = slot.getAmount() - toTransfer;
-            slot.set(newAmount == 0 ? null : slotStack, newAmount);
+
+            slot.set(newStack, newAmount);
+
+            assert output != null; // shut up intellij, impossible due to it being set before
             remainingTransfers -= toTransfer;
             if (output.getAmount() >= output.getMaxStackSize()) {
                 break;

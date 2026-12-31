@@ -134,7 +134,7 @@ public class DieselHammerHead extends RebarBlock implements
                 .build(getBlock().getLocation().toCenterLocation().add(0, -1, 0))
         );
 
-        createFluidBuffer(PylonFluids.BIODIESEL, dieselBuffer, true, false);
+        createFluidBuffer(PylonFluids.DIESEL, dieselBuffer, true, false);
     }
 
     @SuppressWarnings("unused")
@@ -153,7 +153,7 @@ public class DieselHammerHead extends RebarBlock implements
             getHammerTip().setItemStack(null);
             return;
         }
-        getHammerTip().setItemStack(ItemStackBuilder.of(hammer.baseBlock.createItemStack())
+        getHammerTip().setItemStack(ItemStackBuilder.of(hammer.baseBlock.createDisplayItemStack())
                 .addCustomModelDataString(getKey() + ":hammer_tip:" + hammer.getKey().key())
                 .build()
         );
@@ -163,11 +163,11 @@ public class DieselHammerHead extends RebarBlock implements
     public void tick() {
         if (isProcessing()) {
             double dieselToConsume = dieselPerCraft * getTickInterval() / getProcessTimeTicks();
-            if (fluidAmount(PylonFluids.BIODIESEL) < dieselToConsume) {
+            if (fluidAmount(PylonFluids.DIESEL) < dieselToConsume) {
                 return;
             }
 
-            removeFluid(PylonFluids.BIODIESEL, dieselToConsume);
+            removeFluid(PylonFluids.DIESEL, dieselToConsume);
             Vector smokePosition = Vector.fromJOML(RebarUtils.rotateVectorToFace(
                     new Vector3d(0.4, 0.7, -0.4),
                     getFacing().getOppositeFace()
@@ -191,7 +191,7 @@ public class DieselHammerHead extends RebarBlock implements
             return;
         }
 
-        if (fluidAmount(PylonFluids.BIODIESEL) < dieselPerCraft) {
+        if (fluidAmount(PylonFluids.DIESEL) < dieselPerCraft) {
             return;
         }
 
@@ -267,9 +267,9 @@ public class DieselHammerHead extends RebarBlock implements
     public @Nullable WailaDisplay getWaila(@NotNull Player player) {
         return WailaDisplay.of(this, player)
                 .add(ProgressBar.fluidContents(
-                        PylonFluids.BIODIESEL,
-                        fluidCapacity(PylonFluids.BIODIESEL),
-                        fluidAmount(PylonFluids.BIODIESEL)
+                        PylonFluids.DIESEL,
+                        fluidCapacity(PylonFluids.DIESEL),
+                        fluidAmount(PylonFluids.DIESEL)
                 ))
                 .add(isProcessing()
                         ? ProgressBar.timeRemaining(getProcessTimeSeconds(), getProcessSecondsRemaining())

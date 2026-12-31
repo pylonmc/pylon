@@ -108,7 +108,7 @@ public class DieselRefuelingStation extends RebarBlock implements
         DieselRefuelable refuelable = getHeldRefuelableItem();
         if (refuelable != null) {
             display.add(ProgressBar.fluidContents(
-                    PylonFluids.BIODIESEL, refuelable.getDieselCapacity(), refuelable.getDiesel()
+                    PylonFluids.DIESEL, refuelable.getDieselCapacity(), refuelable.getDiesel()
             ));
         }
         return display;
@@ -116,7 +116,7 @@ public class DieselRefuelingStation extends RebarBlock implements
 
     @Override
     public double fluidAmountRequested(@NotNull RebarFluid fluid) {
-        if (!fluid.equals(PylonFluids.BIODIESEL)) {
+        if (!fluid.equals(PylonFluids.DIESEL)) {
             return 0.0;
         }
         DieselRefuelable refuelable = getHeldRefuelableItem();

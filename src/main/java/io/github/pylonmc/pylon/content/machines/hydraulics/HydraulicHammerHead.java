@@ -129,7 +129,7 @@ public class HydraulicHammerHead extends RebarBlock implements
             getHammerTip().setItemStack(null);
             return;
         }
-        getHammerTip().setItemStack(ItemStackBuilder.of(hammer.baseBlock.createItemStack())
+        getHammerTip().setItemStack(ItemStackBuilder.of(hammer.baseBlock.createDisplayItemStack())
                 .addCustomModelDataString(getKey() + ":hammer_tip:" + hammer.getKey().key())
                 .build()
         );
