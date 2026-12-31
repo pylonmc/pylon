@@ -123,7 +123,9 @@ public class PylonKeys {
     public static final NamespacedKey STEEL_HAMMER = pylonKey("steel_hammer");
 
     public static final NamespacedKey WATERING_CAN = pylonKey("watering_can");
-    public static final NamespacedKey SPRINKLER = pylonKey("sprinkler");
+    public static final NamespacedKey SPRINKLER_1 = pylonKey("sprinkler_1");
+    public static final NamespacedKey SPRINKLER_2 = pylonKey("sprinkler_2");
+    public static final NamespacedKey SPRINKLER_3 = pylonKey("sprinkler_3");
 
     public static final NamespacedKey PORTABILITY_CATALYST = pylonKey("portability_catalyst");
 
