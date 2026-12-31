@@ -3340,7 +3340,8 @@ public final class PylonItems {
     static {
         RebarItem.register(HydraulicHammerHead.Item.class, HYDRAULIC_HAMMER_HEAD)
                 .withBlock(HydraulicHammerHead.class)
-                .withGuidePage(PylonPages.HYDRAULIC_MACHINES);
+                .withGuidePage(PylonPages.HYDRAULIC_MACHINES)
+                .withInfoPage(page -> page.addButton(new MachineRecipesButton(HammerRecipe.RECIPE_TYPE)));
     }
 
     public static final ItemStack HYDRAULIC_PIPE_BENDER = ItemStackBuilder.rebar(Material.WAXED_CHISELED_COPPER, PylonKeys.HYDRAULIC_PIPE_BENDER)
