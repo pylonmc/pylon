@@ -1213,7 +1213,7 @@ item:
   wet_powerful_water_sponge:
     name: "Wet Powerful Water Sponge"
     lore: |-
-      <arrow> <insn>Too much water inside... You must dry out it in a Blast Furnace, or dry out it by placing it in the nether.</insn>
+      <arrow> Too much water inside... You can dry out it in a Blast Furnace, or by placing it in the nether.
 
   hot_lava_sponge:
     name: "Hot Lava Sponge"
