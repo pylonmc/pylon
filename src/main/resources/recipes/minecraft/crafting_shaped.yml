@@ -1054,7 +1054,7 @@ pylon:sprinkler_1:
     B: minecraft:brick
     U: minecraft:bucket
     F: pylon:fluid_pipe_copper
-  result: pylon:sprinkler
+  result: pylon:sprinkler_1
   category: building
 
 pylon:sprinkler_2:
@@ -1067,7 +1067,7 @@ pylon:sprinkler_2:
     U: minecraft:bucket
     F: pylon:fluid_pipe_bronze
     I: pylon:iron_sheet
-  result: pylon:sprinkler
+  result: pylon:sprinkler_2
   category: building
 
 pylon:sprinkler_3:
@@ -1080,7 +1080,7 @@ pylon:sprinkler_3:
     U: minecraft:bucket
     F: pylon:fluid_pipe_steel
     S: pylon:steel_sheet
-  result: pylon:sprinkler
+  result: pylon:sprinkler_3
   category: building
 
 pylon:refractory_bricks:
