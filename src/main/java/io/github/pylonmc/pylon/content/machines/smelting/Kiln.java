@@ -103,11 +103,11 @@ public class Kiln extends RebarBlock implements
 
     private final ProgressItem fuelProgressItem = new ProgressItem(GuiItems.background());
 
-    public final ItemStackBuilder burningStack = ItemStackBuilder.gui(Material.FLINT_AND_STEEL, getKey() + "fuel-left")
+    public final ItemStackBuilder burningStack = ItemStackBuilder.gui(Material.FLINT_AND_STEEL, getKey() + ":fuel-left")
             .name(Component.translatable("pylon.gui.fuel-left"));
-    public final ItemStackBuilder fuelStack = ItemStackBuilder.gui(Material.BLACK_STAINED_GLASS_PANE, getKey() + "fuel")
+    public final ItemStackBuilder fuelStack = ItemStackBuilder.gui(Material.BLACK_STAINED_GLASS_PANE, getKey() + ":fuel")
             .name(Component.translatable("pylon.gui.fuel"));
-    public final ItemStackBuilder temperatureStack = ItemStackBuilder.gui(Material.REDSTONE, getKey() + "temperature")
+    public final ItemStackBuilder temperatureStack = ItemStackBuilder.gui(Material.REDSTONE, getKey() + ":temperature")
             .name(Component.translatable("pylon.gui.temperature"));
 
     public final AbstractItem temperatureItem = new TemperatureItem();

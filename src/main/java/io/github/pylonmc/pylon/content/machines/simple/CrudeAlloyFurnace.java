@@ -71,13 +71,13 @@ public class CrudeAlloyFurnace extends RebarBlock implements
     private final VirtualInventory inputInventory = new VirtualInventory(3);
     private final VirtualInventory outputInventory = new VirtualInventory(1);
 
-    public final ItemStackBuilder fuelLeftStack = ItemStackBuilder.gui(Material.FLINT_AND_STEEL, getKey() + "fuel-left")
+    public final ItemStackBuilder fuelLeftStack = ItemStackBuilder.gui(Material.FLINT_AND_STEEL, getKey() + ":fuel-left")
             .name(Component.translatable("pylon.gui.fuel-left"));
-    public final ItemStackBuilder noFuelLeftStack = ItemStackBuilder.gui(Material.BARRIER, getKey() + "no-fuel-left")
+    public final ItemStackBuilder noFuelLeftStack = ItemStackBuilder.gui(Material.BARRIER, getKey() + ":no-fuel-left")
             .name(Component.translatable("pylon.gui.no-fuel-left"));
-    public final ItemStackBuilder noRecipeStack = ItemStackBuilder.gui(Material.BARRIER, getKey() + "no-recipe")
+    public final ItemStackBuilder noRecipeStack = ItemStackBuilder.gui(Material.BARRIER, getKey() + ":no-recipe")
             .name(Component.translatable("pylon.gui.no-recipe"));
-    public final ItemStackBuilder fuelStack = ItemStackBuilder.gui(Material.BLACK_STAINED_GLASS_PANE, getKey() + "fuel")
+    public final ItemStackBuilder fuelStack = ItemStackBuilder.gui(Material.BLACK_STAINED_GLASS_PANE, getKey() + ":fuel")
             .name(Component.translatable("pylon.gui.fuel"));
 
     private final ProgressItem fuelProgressItem = new ProgressItem(GuiItems.background());
