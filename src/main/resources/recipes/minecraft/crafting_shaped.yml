@@ -669,6 +669,19 @@ pylon:fluid_tank:
   result: pylon:fluid_tank
   category: building
 
+pylon:multisized_fluid_tank:
+  pattern:
+    - "BCB"
+    - "VTV"
+    - "BCB"
+  key:
+    B: pylon:bronze_foundation
+    V: pylon:leaf_valve
+    C: pylon:thermal_controller
+    T: pylon:fluid_tank
+  result: pylon:multisized_fluid_tank
+  category: building
+
 pylon:fluid_tank_casing_wood:
   pattern:
     - "G G"

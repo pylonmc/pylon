@@ -184,6 +184,7 @@ public class PylonKeys {
     public static final NamespacedKey PORTABLE_FLUID_TANK_STEEL =  pylonKey("portable_fluid_tank_steel");
 
     public static final NamespacedKey FLUID_TANK = pylonKey("fluid_tank");
+    public static final NamespacedKey MULTISIZED_FLUID_TANK = pylonKey("multisized_fluid_tank");
     public static final NamespacedKey FLUID_TANK_CASING_WOOD = pylonKey("fluid_tank_casing_wood");
     public static final NamespacedKey FLUID_TANK_CASING_COPPER = pylonKey("fluid_tank_casing_copper");
     public static final NamespacedKey FLUID_TANK_CASING_TIN = pylonKey("fluid_tank_casing_tin");

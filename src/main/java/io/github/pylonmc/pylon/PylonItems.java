@@ -3137,6 +3137,16 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.FLUID_HANDLING_PIPES_AND_TANKS);
     }
 
+    public static final ItemStack MULTISIZED_FLUID_TANK
+            = ItemStackBuilder.rebar(Material.GRAY_TERRACOTTA, PylonKeys.MULTISIZED_FLUID_TANK)
+            .build();
+
+    static {
+        RebarItem.register(MultisizedFluidTank.Item.class, MULTISIZED_FLUID_TANK)
+                .withBlock(MultisizedFluidTank.class)
+                .withGuidePage(PylonPages.FLUID_HANDLING_PIPES_AND_TANKS);
+    }
+
     public static final ItemStack FLUID_TANK_CASING_WOOD
             = ItemStackBuilder.rebar(Material.GLASS, PylonKeys.FLUID_TANK_CASING_WOOD)
             .itemModel(Material.BROWN_STAINED_GLASS)
