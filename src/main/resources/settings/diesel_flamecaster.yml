@@ -1,0 +1,40 @@
+capacity: 5000.0
+
+recoil-velocity: 0.1
+diesel-per-shot: 20.0
+
+cooldown-ticks: 10
+
+projectile:
+  speed-blocks-per-second: 10.0
+  damage: 3.0
+  fire-ticks: 600 # 20s
+  amount: 40
+  spray: 0.25
+  size: 0.1
+  tick-interval: 1
+  lifetime-ticks: 60
+
+sound:
+  sound: minecraft:block.fire.ambient
+  source: player
+  volume: 1.0
+  pitch: 1.0
+
+empty-sound:
+  sound: minecraft:block.dispenser.fail
+  source: player
+  volume: 1.0
+  pitch: 1.0
+
+hit-sound:
+  sound: minecraft:block.fire.extinguish
+  source: player
+  volume: 1.0
+  pitch: 1.0
+
+player-hit-sound:
+  sound: minecraft:entity.blaze.hurt
+  source: player
+  volume: 1.0
+  pitch: 1.0

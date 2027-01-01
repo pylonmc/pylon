@@ -18,10 +18,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
-import org.bukkit.entity.Damageable;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.ItemDisplay;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
@@ -31,15 +28,16 @@ import org.joml.Vector3d;
 import net.kyori.adventure.sound.Sound;
 
 
-public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements TickingRebarEntity {
-    private static final Function<? super Double, Double> ZERO = Functions.constant(-0.0);
-    private final Player player;
-    private final float thickness;
-    private final double damage;
-    private final Vector locationStep;
-    private int remainingLifetimeTicks;
-    private final @Nullable Sound hitSound;
-    private final @Nullable Sound playerHitSound;
+public class DisplayProjectile extends RebarEntity<ItemDisplay> implements TickingRebarEntity {
+    protected static final Function<? super Double, Double> ZERO = Functions.constant(-0.0);
+    protected final Player player;
+    protected final float thickness;
+    protected final double damage;
+    protected final Particle particle;
+    protected final Vector locationStep;
+    protected int remainingLifetimeTicks;
+    protected final @Nullable Sound hitSound;
+    protected final @Nullable Sound playerHitSound;
 
     public DisplayProjectile(
             Player player,
@@ -53,6 +51,7 @@ public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements
             double damage,
             int tickInterval,
             int remainingLifetimeTicks,
+            Particle particle,
             @Nullable Sound hitSound,
             @Nullable Sound playerHitSound
     ) {
@@ -69,6 +68,7 @@ public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements
         this.player = player;
         this.thickness = thickness;
         this.damage = damage;
+        this.particle = particle;
         this.locationStep = direction.clone().multiply(speedBlockPerSecond * tickInterval / 20.0);
         this.remainingLifetimeTicks = remainingLifetimeTicks;
         this.hitSound = hitSound;
@@ -93,7 +93,7 @@ public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements
         Location teleportTo = entity.getLocation().add(locationStep);
         if (!teleportTo.getBlock().isPassable()) {
             teleportTo.getWorld().spawnParticle(
-                    Particle.CRIT,
+                    particle,
                     teleportTo,
                     15
             );
@@ -123,6 +123,7 @@ public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements
                     new EnumMap<EntityDamageEvent.DamageModifier, Function<? super Double, Double>>(ImmutableMap.of(EntityDamageEvent.DamageModifier.BASE, ZERO))
             );
             if (event.callEvent()) {
+                onDamage(hitEntity);
                 hitEntity.damage(damage, player);
                 hitEntity.setVelocity(locationStep.clone().normalize().multiply(0.2));
                 if (hitSound != null) {
@@ -135,4 +136,6 @@ public final class DisplayProjectile extends RebarEntity<ItemDisplay> implements
             entity.remove();
         });
     }
+
+    public void onDamage(Damageable hitEntity) {}
 }

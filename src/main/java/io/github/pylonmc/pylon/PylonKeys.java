@@ -337,6 +337,8 @@ public class PylonKeys {
     public static final NamespacedKey DIESEL_CORE_DRILL = pylonKey("diesel_core_drill");
     public static final NamespacedKey DIESEL_REFUELING_STATION = pylonKey("diesel_refueling_station");
     public static final NamespacedKey DIESEL_BOOSTER = pylonKey("diesel_booster");
+    public static final NamespacedKey DIESEL_FLAMECASTER = pylonKey("diesel_flamecaster");
+    public static final NamespacedKey DIESEL_FLAME_PROJECTILE = pylonKey("diesel_flame_projectile");
 
     public static final NamespacedKey CONDENSATION_SEPARATOR = pylonKey("condensation_separator");
     public static final NamespacedKey FERMENTER = pylonKey("fermenter");
