@@ -177,11 +177,17 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
         FluidOutputHatch output3 = getMultiblockComponentOrThrow(FluidOutputHatch.class, "output_3");
 
         // Coolant mutliplier
-        if (coolantInput.getFluidType() == null) {
+        RebarFluid coolantType = coolantInput.getFluidType();
+        if (coolantType == null) {
             setPlayChamberAnimations(false);
             return;
         }
-        double coolantMultiplier = coolantInput.getFluidType().getProperty(CoolantProperty.class).multiplier();
+
+        if (!coolantType.hasProperty(CoolantProperty.class)) {
+            return;
+        }
+
+        double coolantMultiplier = coolantType.getProperty(CoolantProperty.class).multiplier();
 
         // Determine recipe
         CondensationSeparatorRecipe recipe = null;
