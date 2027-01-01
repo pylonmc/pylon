@@ -1,3 +1,5 @@
+[![Latest Pylon](https://img.shields.io/github/v/release/pylonmc/pylon?style=flat-square&label=pylon)](https://github.com/pylonmc/pylon/releases/latest)
+
 ## What is Pylon?
 Pylon is an upcoming Minecraft Java technology plugin that will hugely expand vanilla gameplay with new content: electricity, diesel machines, new fluids and fluid pipes, logistics, and much, much more!
 
