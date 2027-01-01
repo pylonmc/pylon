@@ -105,6 +105,7 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
 
     private final double steamUsage = getSettingOrThrow("steam-usage", ConfigAdapter.DOUBLE);
     private final double coolantUsage = getSettingOrThrow("coolant-usage", ConfigAdapter.DOUBLE);
+    public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
 
     private @Nullable CondensationSeparatorRecipe lastRecipe;
 
@@ -128,6 +129,7 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
 
     public CondensationSeparator(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
+        setTickInterval(tickInterval);
         setFacing(context.getFacing());
     }
 
