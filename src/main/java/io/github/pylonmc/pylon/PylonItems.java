@@ -1191,6 +1191,25 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.HATCHES);
     }
 
+
+    public static final ItemStack FLUID_DIRECT_INPUT_HATCH = ItemStackBuilder.rebar(Material.LIGHT_BLUE_TERRACOTTA, PylonKeys.FLUID_DIRECT_INPUT_HATCH)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, FLUID_DIRECT_INPUT_HATCH)
+                .withBlock(FluidDirectInputHatch.class)
+                .withGuidePage(PylonPages.HATCHES);
+    }
+
+    public static final ItemStack FLUID_DIRECT_OUTPUT_HATCH = ItemStackBuilder.rebar(Material.ORANGE_TERRACOTTA, PylonKeys.FLUID_DIRECT_OUTPUT_HATCH)
+            .build();
+
+    static {
+        RebarItem.register(RebarItem.class, FLUID_DIRECT_OUTPUT_HATCH)
+                .withBlock(FluidDirectOutputHatch.class)
+                .withGuidePage(PylonPages.HATCHES);
+    }
+
     public static final ItemStack ITEM_INPUT_HATCH = ItemStackBuilder.rebar(Material.GREEN_TERRACOTTA, PylonKeys.ITEM_INPUT_HATCH)
             .build();
 
@@ -3134,6 +3153,16 @@ public final class PylonItems {
     static {
         RebarItem.register(FluidTank.Item.class, FLUID_TANK)
                 .withBlock(FluidTank.class)
+                .withGuidePage(PylonPages.FLUID_HANDLING_PIPES_AND_TANKS);
+    }
+
+    public static final ItemStack MULTISIZED_FLUID_TANK
+            = ItemStackBuilder.rebar(Material.GRAY_TERRACOTTA, PylonKeys.MULTISIZED_FLUID_TANK)
+            .build();
+
+    static {
+        RebarItem.register(MultisizedFluidTank.Item.class, MULTISIZED_FLUID_TANK)
+                .withBlock(MultisizedFluidTank.class)
                 .withGuidePage(PylonPages.FLUID_HANDLING_PIPES_AND_TANKS);
     }
 

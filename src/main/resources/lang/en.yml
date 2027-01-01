@@ -1250,6 +1250,17 @@ item:
       <diamond> 1x <yellow><item:pylon:fluid_tank/></yellow>
       <diamond> 1 or more <yellow>Fluid Tank Casing</yellow>
 
+  multisized_fluid_tank:
+    name: "Multisized Fluid Tank"
+    lore: |-
+      <star> Dynamic Multiblock
+      <arrow> Base layer must be at least 3x3 and made with <yellow><item:pylon:bronze_foundation></yellow>
+      <arrow> Must have at least 1 fluid input hatch and output hatch
+      <arrow> The input and output fluid hatches should be maximum the radius
+      <arrow> The layer above the base must all be of one type of casing
+      <arrow> <attr>Max height:</attr> %max-height%
+      <arrow> <attr>Max radius:</attr> %max-width%
+
   fluid_tank_casing_wood:
     name: "Wooden Fluid Tank Casing"
     lore: |-
@@ -1391,6 +1402,16 @@ item:
     lore: |-
       <arrow> Acts as a fluid output for multiblock machines
       <arrow> Requires a fluid casing above
+
+  fluid_direct_input_hatch:
+    name: "Fluid Direct Input Hatch"
+    lore: |-
+      <arrow> Acts as a fluid input for multiblock machines
+
+  fluid_direct_output_hatch:
+    name: "Fluid Direct Output Hatch"
+    lore: |-
+      <arrow> Acts as a fluid output for multiblock machines
 
   item_input_hatch:
     name: "Item Input Hatch"
