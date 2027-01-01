@@ -2003,6 +2003,30 @@ pylon:fluid_output_hatch:
   result: pylon:fluid_output_hatch
   category: building
 
+pylon:fluid_direct_input_hatch:
+  pattern:
+    - "BVB"
+    - " C "
+    - "BCB"
+  key:
+    B: pylon:bronze_sheet
+    C: pylon:fluid_pipe_copper
+    V: pylon:backflow_valve
+  result: pylon:fluid_direct_input_hatch
+  category: building
+
+pylon:fluid_direct_output_hatch:
+  pattern:
+    - "BCB"
+    - " C "
+    - "BVB"
+  key:
+    B: pylon:bronze_sheet
+    C: pylon:fluid_pipe_copper
+    V: pylon:leaf_valve
+  result: pylon:fluid_direct_output_hatch
+  category: building
+
 pylon:item_input_hatch:
   pattern:
     - "BHB"

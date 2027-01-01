@@ -196,6 +196,8 @@ public class PylonKeys {
 
     public static final NamespacedKey FLUID_INPUT_HATCH = pylonKey("fluid_input_hatch");
     public static final NamespacedKey FLUID_OUTPUT_HATCH = pylonKey("fluid_output_hatch");
+    public static final NamespacedKey FLUID_DIRECT_INPUT_HATCH = pylonKey("fluid_direct_input_hatch");
+    public static final NamespacedKey FLUID_DIRECT_OUTPUT_HATCH = pylonKey("fluid_direct_output_hatch");
     public static final NamespacedKey ITEM_INPUT_HATCH = pylonKey("item_input_hatch");
     public static final NamespacedKey ITEM_OUTPUT_HATCH = pylonKey("item_output_hatch");
 

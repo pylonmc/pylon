@@ -1,8 +1,8 @@
 package io.github.pylonmc.pylon.content.machines.fluid;
 
 import io.github.pylonmc.pylon.PylonKeys;
-import io.github.pylonmc.pylon.content.components.FluidInputHatch;
-import io.github.pylonmc.pylon.content.components.FluidOutputHatch;
+import io.github.pylonmc.pylon.content.components.FluidDirectInputHatch;
+import io.github.pylonmc.pylon.content.components.FluidDirectOutputHatch;
 import io.github.pylonmc.rebar.block.BlockStorage;
 import io.github.pylonmc.rebar.block.RebarBlock;
 import io.github.pylonmc.rebar.block.RebarBlockSchema;
@@ -56,8 +56,9 @@ public class MultisizedFluidTank extends RebarBlock
     @Getter
     private FluidTankCasing reference = null;
 
-    private final List<FluidInputHatch> fluidInputHatches = new ArrayList<>();
-    private final List<FluidOutputHatch> fluidOutputHatches = new ArrayList<>();
+    private final Set<ChunkPosition> targetChunks = new HashSet<>();
+    private final List<FluidDirectInputHatch> fluidInputHatches = new ArrayList<>();
+    private final List<FluidDirectOutputHatch> fluidOutputHatches = new ArrayList<>();
 
     public static class Item extends RebarItem {
         public final int maxWidth = getSettingOrThrow("max-width", ConfigAdapter.INTEGER);
@@ -79,6 +80,7 @@ public class MultisizedFluidTank extends RebarBlock
     @SuppressWarnings("unused")
     public MultisizedFluidTank(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
+        targetChunks.add(new ChunkPosition(block));
         setFacing(context.getFacing());
         createFluidDisplay(new Vector3d(0.0, 0.5, 0.0));
         setTickInterval(RebarConfig.FLUID_TICK_INTERVAL);
@@ -91,7 +93,11 @@ public class MultisizedFluidTank extends RebarBlock
 
     @Override
     public @NotNull Set<ChunkPosition> getChunksOccupied() {
-        return Set.of(new ChunkPosition(getBlock()));
+        if (targetChunks.isEmpty()) {
+            return Set.of(new ChunkPosition(getBlock()));
+        }
+
+        return targetChunks;
     }
 
     @Override
@@ -133,15 +139,15 @@ public class MultisizedFluidTank extends RebarBlock
             return false;
         }
 
-        setHatchesAllowedFluids(null);
+        setHatchesTarget(true);
+        setFluidType(null);
         allowedTemperatures.addAll(reference.allowedTemperatures);
-        setHatchesDisplayVisibility(false);
         return true;
     }
 
-    private boolean isPlatformValid(Block block, int radius, Consumer<FluidOutputHatch> outputHatchConsumer, Consumer<FluidInputHatch> inputHatchConsumer) {
-        List<FluidInputHatch> inHatches = new ArrayList<>();
-        List<FluidOutputHatch> outHatches = new ArrayList<>();
+    private boolean isPlatformValid(Block block, int radius, Consumer<FluidDirectOutputHatch> outputHatchConsumer, Consumer<FluidDirectInputHatch> inputHatchConsumer) {
+        List<FluidDirectInputHatch> inHatches = new ArrayList<>();
+        List<FluidDirectOutputHatch> outHatches = new ArrayList<>();
 
         // 3x3 --> radius 1 --> 1 each
         // 5x5 --> radius 2 --> 2 each
@@ -164,13 +170,13 @@ public class MultisizedFluidTank extends RebarBlock
                 }
 
                 var clazz = schema.getBlockClass();
-                if (clazz == FluidInputHatch.class) {
-                    inHatches.add((FluidInputHatch) rebarBlock);
+                if (clazz.equals(FluidDirectInputHatch.class)) {
+                    inHatches.add((FluidDirectInputHatch) rebarBlock);
                     if (inHatches.size() > maxHatch) return false;
 
                     continue;
-                } else if (clazz == FluidOutputHatch.class) {
-                    outHatches.add((FluidOutputHatch) rebarBlock);
+                } else if (clazz.equals(FluidDirectOutputHatch.class)) {
+                    outHatches.add((FluidDirectOutputHatch) rebarBlock);
                     if (outHatches.size() > maxHatch) return false;
 
                     continue;
@@ -217,11 +223,32 @@ public class MultisizedFluidTank extends RebarBlock
 
     @Override
     public void onMultiblockRefreshed() {
-        if (reference == null) return;
+        targetChunks.clear();
+
+        if (reference == null) {
+            targetChunks.add(new ChunkPosition(getBlock()));
+            return;
+        }
+
+
+        setHatchesTarget(true);
+        int centerX = getBlock().getX();
+        int centerZ = getBlock().getZ();
+
+        int minChunkX = Math.floorDiv(centerX - currentWidth / 2, 16);
+        int maxChunkX = Math.floorDiv(centerX + (currentWidth - 1) / 2, 16);
+
+        int minChunkZ = Math.floorDiv(centerZ - currentWidth / 2, 16);
+        int maxChunkZ = Math.floorDiv(centerZ + (currentWidth - 1) / 2, 16);
+
+        for (int x = minChunkX; x <= maxChunkX; x++) {
+            for (int z = minChunkZ; z <= maxChunkZ; z++) {
+                targetChunks.add(new ChunkPosition(x, z));
+            }
+        }
 
         allowedTemperatures.clear();
         allowedTemperatures.addAll(reference.allowedTemperatures);
-        setHatchesDisplayVisibility(false);
         setCapacity(currentHeight * (currentWidth * 2 + 1) * reference.capacity);
         setFluid(Math.min(getFluidCapacity(), getFluidAmount()));
 
@@ -242,9 +269,9 @@ public class MultisizedFluidTank extends RebarBlock
     @Override
     public void onMultiblockUnformed(boolean partUnloaded) {
         fullReset();
+        setHatchesTarget(false);
         if (!partUnloaded) {
             reference = null;
-            setHatchesDisplayVisibility(true);
             setCapacity(0);
             setFluid(0);
             setFluidType(null);
@@ -272,6 +299,7 @@ public class MultisizedFluidTank extends RebarBlock
 
         if (currentWidth == 0 || currentHeight == 0) return;
 
+        /*
         // fetch a valid fluid type
         RebarFluid fluidType = getFluidType();
         if (fluidType == null) {
@@ -321,6 +349,17 @@ public class MultisizedFluidTank extends RebarBlock
                     output.addFluid(toRemove);
                 }
             }
+        }*/
+    }
+
+    private void setHatchesTarget(boolean self) {
+        // maybe merge if not necessary to be separate
+        if (self) {
+            fluidOutputHatches.forEach(it -> it.setTarget(this));
+            fluidInputHatches.forEach(it -> it.setTarget(this));
+        } else {
+            fluidOutputHatches.forEach(it -> it.setTarget(null));
+            fluidInputHatches.forEach(it -> it.setTarget(null));
         }
     }
 
@@ -352,31 +391,10 @@ public class MultisizedFluidTank extends RebarBlock
         casings.values().forEach(it -> it.forEach(FluidTankCasing::reset));
     }
 
-    private void setHatchesAllowedFluids(RebarFluid fluid) {
-        fluidInputHatches.forEach(it -> {
-            if (fluid == null) {
-                it.setAllowedFluids(null);
-            } else {
-                it.setAllowedFluid(fluid);
-            }
-        });
-        fluidOutputHatches.forEach(it -> it.setFluidType(fluid));
-    }
-
-    private void setHatchesDisplayVisibility(boolean visible) {
-        fluidOutputHatches.stream()
-                .map(FluidTankWithDisplayEntity::getFluidDisplay)
-                .forEach(it -> it.setInvisible(!visible));
-
-        fluidInputHatches.stream()
-                .map(FluidTankWithDisplayEntity::getFluidDisplay)
-                .forEach(it -> it.setInvisible(!visible));
-    }
-
     private void fullReset() {
         resetCasings();
         casings.clear();
-        setHatchesDisplayVisibility(false);
+        setHatchesTarget(false);
         fluidInputHatches.clear();
         fluidOutputHatches.clear();
         allowedTemperatures.clear();

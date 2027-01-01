@@ -1403,6 +1403,16 @@ item:
       <arrow> Acts as a fluid output for multiblock machines
       <arrow> Requires a fluid casing above
 
+  fluid_direct_input_hatch:
+    name: "Fluid Direct Input Hatch"
+    lore: |-
+      <arrow> Acts as a fluid input for multiblock machines
+
+  fluid_direct_output_hatch:
+    name: "Fluid Direct Output Hatch"
+    lore: |-
+      <arrow> Acts as a fluid output for multiblock machines
+
   item_input_hatch:
     name: "Item Input Hatch"
     lore: |-
