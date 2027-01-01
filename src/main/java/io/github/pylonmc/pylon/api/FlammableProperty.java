@@ -1,5 +1,6 @@
 package io.github.pylonmc.pylon.api;
 
+import io.github.pylonmc.rebar.fluid.RebarFluid;
 import io.github.pylonmc.rebar.fluid.RebarFluidProperty;
 import io.github.pylonmc.rebar.i18n.RebarArgument;
 import io.github.pylonmc.rebar.util.gui.unit.UnitFormat;
@@ -18,5 +19,13 @@ public record FlammableProperty(double secondsPerBucket) implements RebarFluidPr
                         .valueStyle(Style.style(NamedTextColor.WHITE))
                 )
         );
+    }
+
+    public static double safeSecondsPerBucket(RebarFluid fluidType) {
+        if (fluidType == null) return 0;
+
+        if (!fluidType.hasProperty(FlammableProperty.class)) return 0;
+        FlammableProperty flammableProperty = fluidType.getProperty(FlammableProperty.class);
+        return flammableProperty.secondsPerBucket;
     }
 }
