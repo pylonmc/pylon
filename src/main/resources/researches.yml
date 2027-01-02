@@ -187,7 +187,9 @@ irrigation:
   cost: 5
   unlocks:
     - pylon:watering_can
-    - pylon:sprinkler
+    - pylon:sprinkler_1
+    - pylon:sprinkler_2
+    - pylon:sprinkler_3
 
 fluid_handling_1:
   item: pylon:fluid_pipe_copper

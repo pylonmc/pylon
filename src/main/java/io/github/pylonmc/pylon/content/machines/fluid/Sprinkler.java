@@ -105,13 +105,18 @@ public class Sprinkler extends RebarBlock
 
     public static class SprinklerPlaceListener implements Listener {
 
-        public final WateringSettings wateringSettings = WateringSettings.fromConfig(ConfigSection.fromSettings(PylonKeys.SPRINKLER));
-
         @EventHandler
         private void handle(@NotNull PreRebarBlockPlaceEvent event) {
-            if (event.getBlockSchema().getKey() != PylonKeys.SPRINKLER) {
+            if (!Sprinkler.class.isAssignableFrom(event.getBlockSchema().getBlockClass())) {
                 return;
             }
+
+            WateringSettings wateringSettings = WateringSettings.fromConfig(
+                    ConfigSection.fromSettings(
+                            event.getBlockSchema().getKey()
+                    )
+            );
+
 
             int horizontalRadiusToCheck = 2 * wateringSettings.horizontalRange();
             int verticalRadiusToCheck = 2 * wateringSettings.verticalRange();

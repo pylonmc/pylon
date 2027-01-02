@@ -2436,11 +2436,29 @@ public final class PylonItems {
                 .withInfoPage(page -> page.addButton(PressableItemsPage.getButton()));
     }
 
-    public static final ItemStack SPRINKLER = ItemStackBuilder.rebar(Material.FLOWER_POT, PylonKeys.SPRINKLER)
+    public static final ItemStack SPRINKLER_1 = ItemStackBuilder.rebar(Material.FLOWER_POT, PylonKeys.SPRINKLER_1)
             .build();
 
     static {
-        RebarItem.register(Sprinkler.Item.class, SPRINKLER)
+        RebarItem.register(Sprinkler.Item.class, SPRINKLER_1)
+                .withBlock(Sprinkler.class)
+                .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES);
+    }
+
+    public static final ItemStack SPRINKLER_2 = ItemStackBuilder.rebar(Material.FLOWER_POT, PylonKeys.SPRINKLER_2)
+            .build();
+
+    static {
+        RebarItem.register(Sprinkler.Item.class, SPRINKLER_2)
+                .withBlock(Sprinkler.class)
+                .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES);
+    }
+
+    public static final ItemStack SPRINKLER_3 = ItemStackBuilder.rebar(Material.FLOWER_POT, PylonKeys.SPRINKLER_3)
+            .build();
+
+    static {
+        RebarItem.register(Sprinkler.Item.class, SPRINKLER_3)
                 .withBlock(Sprinkler.class)
                 .withGuidePage(PylonPages.FLUID_HANDLING_FLUID_MACHINES)
                 .withInfoPage(page -> page.addButton(WateredCropsPage.getButton()));

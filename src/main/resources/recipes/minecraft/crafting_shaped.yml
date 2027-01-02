@@ -1115,7 +1115,7 @@ pylon:fluid_strainer:
   result: pylon:fluid_strainer
   category: building
 
-pylon:sprinkler:
+pylon:sprinkler_1:
   pattern:
     - " F "
     - "B B"
@@ -1124,7 +1124,33 @@ pylon:sprinkler:
     B: minecraft:brick
     U: minecraft:bucket
     F: pylon:fluid_pipe_copper
-  result: pylon:sprinkler
+  result: pylon:sprinkler_1
+  category: building
+
+pylon:sprinkler_2:
+  pattern:
+    - " F "
+    - "IBI"
+    - "BUB"
+  key:
+    B: pylon:shimmer_bronze
+    U: minecraft:bucket
+    F: pylon:fluid_pipe_bronze
+    I: pylon:iron_sheet
+  result: pylon:sprinkler_2
+  category: building
+
+pylon:sprinkler_3:
+  pattern:
+    - " F "
+    - "BSB"
+    - "SUS"
+  key:
+    B: pylon:covalent_binder
+    U: minecraft:bucket
+    F: pylon:fluid_pipe_steel
+    S: pylon:steel_sheet
+  result: pylon:sprinkler_3
   category: building
 
 pylon:refractory_bricks:

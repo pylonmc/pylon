@@ -1,24 +1,24 @@
-tick-interval: 80
-water-per-second: 350
-buffer: 1000
+tick-interval: 60
+water-per-second: 400
+buffer: 2000
 
 range:
   horizontal: 4
-  vertical: 2
+  vertical: 4
 
 chances:
   crops: 0.08
-  sugar-cane: 0.05
+  sugar-cane: 0.06
   cactus: 0.08
   sapling: 0.08
 
 ticks:
-  crops: 1
-  sugar-cane: 18
-  cactus: 18
-  sapling: 1
+  crops: 2
+  sugar-cane: 25
+  cactus: 25
+  sapling: 2
 
-particle-chance: 0.1
+particle-chance: 0.25
 sound:
   sound: minecraft:weather.rain
   source: ambient

@@ -889,8 +889,26 @@ item:
       <arrow> <attr>Heals:</attr> %heal-amount%
       <arrow> <attr>Apply time:</attr> %consume-seconds%
 
-  sprinkler:
-    name: "Sprinkler"
+  sprinkler_1:
+    name: "Sprinkler I"
+    lore: |-
+      <arrow> Makes crops, saplings, sugar cane, and cactus go brrr
+      <arrow> Requires water to be piped in
+      <arrow> <attr>Water consumption:</attr> %water_consumption%
+      <arrow> <attr>Range:</attr> %range%
+      <arrow> <attr>Buffer:</attr> %buffer%
+
+  sprinkler_2:
+    name: "Sprinkler II"
+    lore: |-
+      <arrow> Makes crops, saplings, sugar cane, and cactus go brrr
+      <arrow> Requires water to be piped in
+      <arrow> <attr>Water consumption:</attr> %water_consumption%
+      <arrow> <attr>Range:</attr> %range%
+      <arrow> <attr>Buffer:</attr> %buffer%
+
+  sprinkler_3:
+    name: "Sprinkler III"
     lore: |-
       <arrow> Makes crops, saplings, sugar cane, and cactus go brrr
       <arrow> Requires water to be piped in
