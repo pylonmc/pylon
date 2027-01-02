@@ -65,8 +65,7 @@ public interface HydraulicPurifier {
     static List<ItemStack> getPurifiers() {
         List<ItemStack> purifiers = new ArrayList<>();
         for (RebarBlockSchema blockSchema : RebarRegistry.BLOCKS.getValues()) {
-            var clazz = blockSchema.getBlockClass();
-            if (!HydraulicPurifier.class.isAssignableFrom(clazz)) continue;
+            if (!blockSchema.isType(HydraulicPurifier.class)) continue;
 
             RebarItemSchema itemSchema = RebarRegistry.ITEMS.get(blockSchema.getKey());
             if (itemSchema == null) continue; // should never happen
