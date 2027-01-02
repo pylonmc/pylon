@@ -64,7 +64,7 @@ public record CrucibleRecipe(
             }
 
             for (RebarBlockSchema schema : RebarRegistry.BLOCKS) {
-                if (Crucible.HeatedBlock.class.isAssignableFrom(schema.getBlockClass())) {
+                if (schema.isType(Crucible.HeatedBlock.class)) {
                     HEATED_BLOCKS.add(BlockTypeWrapper.of(schema));
                 }
             }
