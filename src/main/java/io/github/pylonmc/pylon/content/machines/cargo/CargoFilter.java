@@ -47,12 +47,12 @@ public class CargoFilter extends RebarBlock implements
     private final VirtualInventory rightInventory = new VirtualInventory(1);
     private final VirtualInventory filterInventory = new VirtualInventory(5);
 
-    public final ItemStackBuilder filterGuiStack = ItemStackBuilder.gui(Material.PINK_STAINED_GLASS_PANE, getKey() + "filter")
+    public final ItemStackBuilder filterGuiStack = ItemStackBuilder.gui(Material.PINK_STAINED_GLASS_PANE, getKey() + ":filter")
             .name(Component.translatable("pylon.gui.filter"));
 
-    public final ItemStackBuilder leftGuiStack = ItemStackBuilder.gui(Material.YELLOW_STAINED_GLASS_PANE, getKey() + "left")
+    public final ItemStackBuilder leftGuiStack = ItemStackBuilder.gui(Material.YELLOW_STAINED_GLASS_PANE, getKey() + ":left")
             .name(Component.translatable("pylon.gui.left"));
-    public final ItemStackBuilder rightGuiStack = ItemStackBuilder.gui(Material.LIGHT_BLUE_STAINED_GLASS_PANE, getKey() + "right")
+    public final ItemStackBuilder rightGuiStack = ItemStackBuilder.gui(Material.LIGHT_BLUE_STAINED_GLASS_PANE, getKey() + ":right")
             .name(Component.translatable("pylon.gui.right"));
 
     @Override

@@ -70,15 +70,15 @@ public class CargoSplitter extends RebarBlock implements
     private final VirtualInventory leftInventory = new VirtualInventory(1);
     private final VirtualInventory rightInventory = new VirtualInventory(1);
 
-    public final ItemStackBuilder leftStack = ItemStackBuilder.gui(Material.YELLOW_STAINED_GLASS_PANE, getKey() + "left")
+    public final ItemStackBuilder leftStack = ItemStackBuilder.gui(Material.YELLOW_STAINED_GLASS_PANE, getKey() + ":left")
             .name(Component.translatable("pylon.gui.left"));
-    public final ItemStackBuilder rightStack = ItemStackBuilder.gui(Material.LIGHT_BLUE_STAINED_GLASS_PANE, getKey() + "right")
+    public final ItemStackBuilder rightStack = ItemStackBuilder.gui(Material.LIGHT_BLUE_STAINED_GLASS_PANE, getKey() + ":right")
             .name(Component.translatable("pylon.gui.right"));
-    public final ItemStackBuilder ratioStack = ItemStackBuilder.gui(Material.WHITE_CONCRETE, getKey() + "ratio");
-    public final ItemStackBuilder leftButtonStack = ItemStackBuilder.gui(Material.YELLOW_STAINED_GLASS_PANE, getKey() + "left_button")
+    public final ItemStackBuilder ratioStack = ItemStackBuilder.gui(Material.WHITE_CONCRETE, getKey() + ":ratio");
+    public final ItemStackBuilder leftButtonStack = ItemStackBuilder.gui(Material.YELLOW_STAINED_GLASS_PANE, getKey() + ":left_button")
             .name(Component.translatable("pylon.gui.ratio.left_button.name"))
             .lore(Component.translatable("pylon.gui.ratio.left_button.lore"));
-    public final ItemStackBuilder rightButtonStack = ItemStackBuilder.gui(Material.LIGHT_BLUE_STAINED_GLASS_PANE, getKey() + "right_button")
+    public final ItemStackBuilder rightButtonStack = ItemStackBuilder.gui(Material.LIGHT_BLUE_STAINED_GLASS_PANE, getKey() + ":right_button")
             .name(Component.translatable("pylon.gui.ratio.right_button.name"))
             .lore(Component.translatable("pylon.gui.ratio.right_button.lore"));
 
