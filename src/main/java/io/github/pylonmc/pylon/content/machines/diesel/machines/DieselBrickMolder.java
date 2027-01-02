@@ -163,7 +163,7 @@ public class DieselBrickMolder extends GenericBrickMolder implements FluidBuffer
 
     @Override
     public void onRecipeFinished(@NotNull MoldingRecipe recipe) {
-        super.onRecipeFinished(recipe);
         getHeldEntityOrThrow(ItemDisplay.class, "item").setItemStack(null);
+        super.onRecipeFinished(recipe);
     }
 }

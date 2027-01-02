@@ -141,7 +141,7 @@ public abstract class GenericMachine<T extends RebarRecipe> extends RebarBlock i
 
         startRecipe(recipe, getRecipeTicks(recipe));
         getRecipeProgressItem().setItem(ItemStackBuilder.of(stack.asOne()).clearLore());
-        inputInventory.setItem(new MachineUpdateReason(), 0, RebarUtils.subtractItem(stack, input.getAmount(), replaceInputUseRemainder()));
+        inputInventory.setItem(new MachineUpdateReason(), 0, RebarUtils.subtractItem(stack.clone(), input.getAmount(), replaceInputUseRemainder()));
         return true;
     }
 
