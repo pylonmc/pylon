@@ -2455,7 +2455,7 @@ item:
       <diamond> 4x <yellow><item:pylon:reinforced_glass_casing/></yellow>
       <diamond> 4x <yellow><item:pylon:steel_support_beam/></yellow>
       <diamond> 8x <yellow><item:pylon:bronze_foundation/></yellow>
-      <diamond> 8x <yellow><item:pylon:reinforced_plating/></yellow>
+      <diamond> 15x <yellow><item:pylon:reinforced_plating/></yellow>
       <diamond> 9x <yellow><item:pylon:iron_support_beam/></yellow>
 
   steel_foundation:

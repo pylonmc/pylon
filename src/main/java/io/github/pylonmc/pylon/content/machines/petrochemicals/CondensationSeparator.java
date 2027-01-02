@@ -105,6 +105,7 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
 
     private final double steamUsage = getSettingOrThrow("steam-usage", ConfigAdapter.DOUBLE);
     private final double coolantUsage = getSettingOrThrow("coolant-usage", ConfigAdapter.DOUBLE);
+    public final int tickInterval = getSettingOrThrow("tick-interval", ConfigAdapter.INTEGER);
 
     private @Nullable CondensationSeparatorRecipe lastRecipe;
 
@@ -128,6 +129,7 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
 
     public CondensationSeparator(@NotNull Block block, @NotNull BlockCreateContext context) {
         super(block, context);
+        setTickInterval(tickInterval);
         setFacing(context.getFacing());
     }
 
@@ -175,11 +177,17 @@ public class CondensationSeparator extends RebarBlock implements SimpleRebarMult
         FluidOutputHatch output3 = getMultiblockComponentOrThrow(FluidOutputHatch.class, "output_3");
 
         // Coolant mutliplier
-        if (coolantInput.getFluidType() == null) {
+        RebarFluid coolantType = coolantInput.getFluidType();
+        if (coolantType == null) {
             setPlayChamberAnimations(false);
             return;
         }
-        double coolantMultiplier = coolantInput.getFluidType().getProperty(CoolantProperty.class).multiplier();
+
+        if (!coolantType.hasProperty(CoolantProperty.class)) {
+            return;
+        }
+
+        double coolantMultiplier = coolantType.getProperty(CoolantProperty.class).multiplier();
 
         // Determine recipe
         CondensationSeparatorRecipe recipe = null;
