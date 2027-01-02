@@ -396,6 +396,35 @@ item:
       <arrow> <attr>Buffer:</attr> %buffer%
     gui: "Fluid Filter"
 
+  fluid_multi_filter_1:
+    name: "Fluid Multi Filter I"
+    lore: |-
+      <arrow> Only lets certain fluids through
+      <arrow> <insn>Right click</insn> a fluid filter to change the filtered fluids
+      <arrow> <attr>Buffer:</attr> %buffer%
+      <arrow> <attr>Available Filters:</attr> %available-filters%
+    gui: "Fluid Multi Filter I"
+
+
+  fluid_multi_filter_2:
+    name: "Fluid Multi Filter II"
+    lore: |-
+      <arrow> Only lets certain fluids through
+      <arrow> <insn>Right click</insn> a fluid filter to change the filtered fluids
+      <arrow> <attr>Buffer:</attr> %buffer%
+      <arrow> <attr>Available Filters:</attr> %available-filters%
+    gui: "Fluid Multi Filter II"
+
+
+  fluid_multi_filter_3:
+    name: "Fluid Multi Filter III"
+    lore: |-
+      <arrow> Only lets certain fluids through
+      <arrow> <insn>Right click</insn> a fluid filter to change the filtered fluids
+      <arrow> <attr>Buffer:</attr> %buffer%
+      <arrow> <attr>Available Filters:</attr> %available-filters%
+    gui: "Fluid Multi Filter III"
+
   fluid_limiter:
     name: "Fluid Limiter"
     lore: |-
