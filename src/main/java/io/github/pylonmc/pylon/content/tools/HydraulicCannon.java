@@ -21,6 +21,7 @@ import java.util.List;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventPriority;
@@ -131,6 +132,7 @@ public class HydraulicCannon extends RebarItem implements InteractRebarItemHandl
                 projectileDamage,
                 projectileTickInterval,
                 projectileLifetimeTicks,
+                Particle.FLAME,
                 hitSound.create(),
                 playerHitSound.create()
         ));

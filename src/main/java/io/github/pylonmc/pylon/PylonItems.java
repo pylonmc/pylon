@@ -1541,6 +1541,19 @@ public final class PylonItems {
                 .withGuidePage(PylonPages.TOOLS);
     }
 
+    public static final ItemStack DIESEL_FLAMECASTER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.DIESEL_FLAMECASTER)
+            .set(DataComponentTypes.MAX_STACK_SIZE, 1)
+            .itemModel(Material.IRON_HORSE_ARMOR)
+            .editPdc(pdc -> {
+                pdc.set(PylonFluids.DIESEL.getKey(), RebarSerializers.DOUBLE, 0.0);
+            })
+            .build();
+
+    static {
+        RebarItem.register(DieselFlamecaster.class, DIESEL_FLAMECASTER)
+                .withGuidePage(PylonPages.TOOLS);
+    }
+
     @SuppressWarnings("ConstantConditions")
     public static final ItemStack CONFETTI_POPPER = ItemStackBuilder.rebar(Material.CLAY_BALL, PylonKeys.CONFETTI_POPPER)
             .itemModel(Material.FIREWORK_ROCKET)
